@@ -1151,6 +1151,17 @@ serial are false at the machine itself.
 | **Status** | `fixed` — 6502-EMULATOR 3.7.1 ignores a second press of a held key on the matrix keyboard and still types each one on the PS/2 port. The keyboard chapter's *Holding a key down* says a key types once and that a PS/2 keyboard repeats; the emulator chapter says the emulator ignores the computer's auto-repeat. |
 | **Consequence** | A program tested in the emulator could count on a held key repeating, a cursor or a menu that kept moving while an arrow was held, and find it moving one step at a time on the machine. |
 
+### A86 — "Rev 1.1 fits a 74HCT00 at U14" and wires the RAM to keep driving the bus: both came out, and the RAM is a Hitachi — **fixed**
+
+| | |
+|---|---|
+| **Claim** | `docs/the-ace.md` (*The DIP switches and the jumpers*, after A80): Rev 1.1 fits a 74HCT00 at U14, "which holds the bus a little longer", and wires the memory chip at U7 "to keep driving the bus until the processor has finished every read"; a fast memory chip "can stop driving the data bus a few nanoseconds before the processor has finished reading it". `data/systems.json`'s Rev 1.1 notes: U14 is a 74HCT00, and the RAM's output enable is inverted `RWB` (`RAEB`), the ROM's `ROEB`. |
+| **Truth** | The ACE Board Rev 1.1, never made and so changed in place, has a 74HC00 at U14 and the RAM's output enable (U7 pin 22) on `RB`, as Rev 1.0 has, and the ROM's enable is `REB` again (owner, 2026-11-28). Both revisions' parts lists order a Hitachi HM62256LP-70 for U7 in place of the Alliance AS6C62256: in the 2 MHz tests of 2026-11-10 and 11 the Alliance misread with one lot of 74HC00 at U14, and the Hitachi read clean with the same lot. Why the Alliance misreads isn't known, so the page no longer gives a cause. |
+| **Source** | 6502-ACE `REVISIONS.md` (ACE Board Rev 1.1), README *Clock* and `BOM.md`, 2026-11-28. |
+| **Check** | SCHEM — 6502-ACE `Tests/check-schematics.mjs` evaluates Rev 1.1 with U7's `/OE` as `RB` in all 524,288 bus states, so nothing drives the data bus while `PHI2` is low, and fails on the schematic with the RAM's `/OE` on inverted `RWB`; the netlist of Rev 1.1 matches the one of 2026-11-22, before the change, apart from U7's and U14's values. |
+| **Status** | `fixed` — the ACE chapter's 2 MHz paragraph says which RAM misread at 2 MHz in testing and which read clean, with no cause; `data/systems.json` drops the 74HCT00 and `RAEB`. |
+| **Consequence** | A Rev 1.1 builder would have bought a 74HCT00 the parts list no longer orders, and a reader would have taken an unproven cause for a known one. |
+
 ### O6 — A picture of a moving program cannot be pinned from the harness — **resolved**
 
 | | |

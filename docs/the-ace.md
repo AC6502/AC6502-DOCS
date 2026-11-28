@@ -82,14 +82,10 @@ and 2.
 
 On a **Rev 1.1** board, pins 2 and 3 run the whole machine at 2 MHz: the
 processor, the I/O chips and the sound chip together. That hasn't been tested
-the way 1 MHz has, so it's at your own risk. At 2 MHz some combinations of
-chips misread memory: a fast memory chip can stop driving the data bus a few
-nanoseconds before the processor has finished reading it. Rev 1.1 fits a
-74HCT00 at U14, the chip that ends each memory read, which holds the bus a
-little longer, and the test machine ran clean with it. Rev 1.1 also wires the
-memory chip at U7 to keep driving the bus until the processor has finished
-every read, and with that the test machine read memory clean at 1 MHz and
-2 MHz, at every supply voltage tried, from 4.5 to 5.24 volts. From version 2.1 on, the
+the way 1 MHz has, so it's at your own risk. At 2 MHz some memory chips
+misread. In testing, an Alliance AS6C62256 at U7, the memory chip the ACE was
+first built with, now and then returned a wrong byte at 2 MHz, and the Hitachi
+HM62256LP-70 that the ACE is built with now read clean. From version 2.1 on, the
 BIOS finds the CompactFlash card at start-up at 2 MHz and reads and writes it
 clean there. Versions before 2.1 miss the card at start-up at 2 MHz.
 

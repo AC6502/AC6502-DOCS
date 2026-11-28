@@ -178,7 +178,7 @@
         {
           "board": "ACE Board",
           "revision": "1.1",
-          "notes": "Drawn, not yet made. The banked SRAM works on the board itself, with no ACE RAM Patch: a 74HC02 (U13) makes the bank latches' enables, LOADL and LOADH, which now load only on a write to $83FF or $87FF. U14, which makes RB and WB, is a 74HCT00. The RAM's output enable (U7 pin 22) comes from inverted RWB, the net RAEB, in place of RB, so the RAM holds its byte to the end of every read; the ROM's enable is named ROEB. Five pull-ups (R2–R5, R27) go from 1 kΩ to 10 kΩ, and new 10 kΩ pull-ups go on RESB (R37) and on the PS/2 lines (R39, R40); SOB is tied to VCC. A BAT85 (D4) stops the video card's /INT holding IRQB high. The SID runs on the CPU's clock, as J1 sets it. The audio jacks carry the signal on the tip, where Rev 1.0 has it on the sleeve. Also adds the ACIA's crystal jumpers (open as shipped), a 10 µF bulk capacitor (C31), and a crystal (Y2) so that U18 takes a DS1501 as well as the DS1511Y; removes the SID's 12 V header (J5). The parts keep Rev 1.0's designators."
+          "notes": "Drawn, not yet made. The banked SRAM works on the board itself, with no ACE RAM Patch: a 74HC02 (U13) makes the bank latches' enables, LOADL and LOADH, which now load only on a write to $83FF or $87FF. Five pull-ups (R2–R5, R27) go from 1 kΩ to 10 kΩ, and new 10 kΩ pull-ups go on RESB (R37) and on the PS/2 lines (R39, R40); SOB is tied to VCC. A BAT85 (D4) stops the video card's /INT holding IRQB high. The SID runs on the CPU's clock, as J1 sets it. The audio jacks carry the signal on the tip, where Rev 1.0 has it on the sleeve. Also adds the ACIA's crystal jumpers (open as shipped), a 10 µF bulk capacitor (C31), and a crystal (Y2) so that U18 takes a DS1501 as well as the DS1511Y; removes the SID's 12 V header (J5). The parts keep Rev 1.0's designators."
         },
         {
           "board": "ACE Board",
@@ -187,7 +187,7 @@
         }
       ],
       "verified": true,
-      "check": "SCHEM — Hardware/ACE Board/Rev 1.0 and Rev 1.1, Hardware/ACE CF Adapter/Rev 1.0 (6502-ACE.kicad_sch): confirms W65C02S, AS6C62256, AT28C256, the Pico9918 footprint at U3 (the PICO9918 PRO v2.0 fits it with no board change; its firmware is 6502-PICOVDP, per 6502-PICOVDP SPEC.md §2), 6581/ARMSID, R6551AP+MAX238, 65C22, DS1511Y, AS6C4008, ATmega1284-P, PS/2 connector, X1, SW70, J1/J6/J8. Rev 1.1 revision note confirmed directly: R1-R4/R25 read 1k in Rev 1.0 and 10k in Rev 1.1, C31 (10uF) exists only in Rev 1.1, and U23 (74HC02) appears four times in Rev 1.1 driving the LOADL/LOADH global labels the note describes, absent from Rev 1.0.",
+      "check": "SCHEM — Hardware/ACE Board/Rev 1.0 and Rev 1.1, Hardware/ACE CF Adapter/Rev 1.0 (6502-ACE.kicad_sch): confirms W65C02S, AS6C62256 (Rev 1.0's value) or HM62256LP-70 (Rev 1.1's), AT28C256, the Pico9918 footprint at U3 (the PICO9918 PRO v2.0 fits it with no board change; its firmware is 6502-PICOVDP, per 6502-PICOVDP SPEC.md §2), 6581/ARMSID, R6551AP+MAX238, 65C22, DS1511Y, AS6C4008, ATmega1284-P, PS/2 connector, X1, SW70, J1/J6/J8. Rev 1.1 revision note confirmed directly: R1-R4/R25 read 1k in Rev 1.0 and 10k in Rev 1.1, C31 (10uF) exists only in Rev 1.1, and U23 (74HC02) appears four times in Rev 1.1 driving the LOADL/LOADH global labels the note describes, absent from Rev 1.0.",
       "optional": [],
       "builderNotes": [
         "The ACE CF Adapter is a separate small board that plugs into the Storage header — part of the machine, but its own PCB and its own BOM.",
@@ -330,7 +330,7 @@
         }
       ],
       "verified": true,
-      "check": "SCHEM — every card under Hardware/ confirms its claimed chip (65C02/65C816 CPU cards, AS6C62256+AT28C256 Memory Card, AS6C4008 RAM Card, DS1511Y RTC Card, CompactFlash Storage Card, Pico 2+W25Q128 Storage Card Pro (Rev 1.1; Rev 1.0 retired 2026-11-16), R6551AP+MAX232 Serial Card/Pro with DTR/DCD/DSR, 65C22 GPIO Card, Pico9918A VGA Card (VGA Card Pro retired 2026-11-16), TMS9918A Video Card, 65C22+16x2 LCD Card, 6581-socket Sound Card). Backplane Pro Rev 1.1 confirmed: adds a Barrel_Jack_Switch + POWER switch absent from Rev 1.0, and nearly every passive switches from _SMD to _THT footprints, matching \"entirely through-hole\" plus the power switch/barrel jack. Slot numbers (1-8) are not silkscreen-labeled in any schematic, so those remain sourced from the README rather than SCHEM."
+      "check": "SCHEM — every card under Hardware/ confirms its claimed chip (65C02/65C816 CPU cards, HM62256LP-70+AT28C256 Memory Card, AS6C4008 RAM Card, DS1511Y RTC Card, CompactFlash Storage Card, Pico 2+W25Q128 Storage Card Pro (Rev 1.1; Rev 1.0 retired 2026-11-16), R6551AP+MAX232 Serial Card/Pro with DTR/DCD/DSR, 65C22 GPIO Card, Pico9918A VGA Card (VGA Card Pro retired 2026-11-16), TMS9918A Video Card, 65C22+16x2 LCD Card, 6581-socket Sound Card). Backplane Pro Rev 1.1 confirmed: adds a Barrel_Jack_Switch + POWER switch absent from Rev 1.0, and nearly every passive switches from _SMD to _THT footprints, matching \"entirely through-hole\" plus the power switch/barrel jack. Slot numbers (1-8) are not silkscreen-labeled in any schematic, so those remain sourced from the README rather than SCHEM."
     },
     {
       "id": "dev",
@@ -645,7 +645,7 @@
         }
       ],
       "verified": true,
-      "check": "SCHEM — Main Board confirms 65C02 (U6), AS6C62256 (U2), AT28C256 (U3). Output Board confirms Pico9918A and a DIP-28 6581-compatible socket (ARMSID is the socketed part, not a schematic-visible string — same pattern as the ACE board). Input Board confirms 65C22 (U1) and ATmega1284-P, and — the highest-risk claim in this record — the J1/J2-to-VIA-port mapping is confirmed exactly: J1's Value property is \"PORT B\", J2's is \"PORT A\", matching \"J1 PORT B reads as JOY(1), J2 PORT A reads as JOY(2)\" verbatim. ROM Cart Rev 1.0a/1.0b confirm AT28C256/AT27C256 respectively. Main Board Rev 1.0→1.1 confirmed: R10-R14 all read 1k in Rev 1.0 and 10k in Rev 1.1 (R8 stays 10k in both, R1/R9 stay 1k in both), the same pull-up bump already confirmed on ACE."
+      "check": "SCHEM — Main Board confirms 65C02 (U6), AS6C62256 (U2; HM62256LP-70 on Rev 1.1), AT28C256 (U3). Output Board confirms Pico9918A and a DIP-28 6581-compatible socket (ARMSID is the socketed part, not a schematic-visible string — same pattern as the ACE board). Input Board confirms 65C22 (U1) and ATmega1284-P, and — the highest-risk claim in this record — the J1/J2-to-VIA-port mapping is confirmed exactly: J1's Value property is \"PORT B\", J2's is \"PORT A\", matching \"J1 PORT B reads as JOY(1), J2 PORT A reads as JOY(2)\" verbatim. ROM Cart Rev 1.0a/1.0b confirm AT28C256/AT27C256 respectively. Main Board Rev 1.0→1.1 confirmed: R10-R14 all read 1k in Rev 1.0 and 10k in Rev 1.1 (R8 stays 10k in both, R1/R9 stay 1k in both), the same pull-up bump already confirmed on ACE."
     }
   ]
 }

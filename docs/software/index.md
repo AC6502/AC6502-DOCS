@@ -43,11 +43,6 @@ cartridge for BIOS 2.x, and one set of sources builds it for Willis's VC83
 computer as well.
 -->
 
-**[LightCycles](https://github.com/jayrdeaton/6502-LightCycles)** by Jay Deaton.
-Tron on a 32 × 24 grid. The bikes never stop and never slow down — all you do
-is steer — and each one leaves a wall behind it, so the wall you have to worry
-about most is your own. Each player picks a trail color on the title screen.
-
 **[Pong](https://github.com/jayrdeaton/6502-Pong)** by Jay Deaton. One player
 against the machine, or two people at one keyboard. First to eleven wins.
 Player 1 is joystick 1 or WASD, player 2 is joystick 2 or the arrow keys, and
@@ -58,6 +53,15 @@ game: eat the food, grow longer, don't hit the walls or your own tail. Joystick
 in either port, with WASD and the arrow keys to fall back on when there's no
 stick. The title screen remembers the high score, and on a machine with the
 clock card fitted it remembers it after the power goes off too.
+
+**[TrailDuel](https://github.com/jayrdeaton/6502-TrailDuel)** by Jay Deaton. Two
+riders who never stop, each leaving a trail behind them, and the last one riding
+wins. All you do is steer, so the wall you have to worry about most is your own.
+Play the computer, a friend on the same machine, or a friend on another one with
+a null-modem cable between the two serial ports. The title screen sets the speed
+and each player's trail color. Player 1 is joystick 1 or WASD, and player 2 is
+joystick 2 or the arrow keys. It was called LightCycles until November 2026.
+TrailDuel is a 128 KB Flash Cart and needs BIOS 2.x.
 
 **[VC83 BASIC](https://github.com/willisblackburn/vc83basic)** by Willis
 Blackburn. A floating-point BASIC for the 6502, written from scratch and built

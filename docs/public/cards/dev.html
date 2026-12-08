@@ -24,7 +24,7 @@
     <div class="section">
       <span class="sec-title">Overview</span>
       <div class="note-box">
-        The <strong>6502-DEV</strong> (Development Environment Vehicle) is the emulation-based member of A.C. Wright's <strong>AC6502</strong> family. Instead of a physical 65C02 chip, it runs cycle-accurate 65C02 emulation on a <strong>Teensy 4.1</strong> microcontroller, paired with a second Teensy that emulates the video and sound chips. The result behaves exactly like the real hardware but adds developer luxuries: variable clock speed, single-stepping, SD-card loading, USB input, and a built-in web control panel.
+        The <strong>6502-DEV</strong> (Development Environment Vehicle) is the emulation-based member of A.C. Wright's <strong>AC6502</strong> family. Instead of a physical 65C02 chip, a <strong>Teensy 4.1</strong> runs a 65C02 core of its own, one clock cycle at a time, and drives a real bus for the real cards: a VGA Card and a Sound Card on a COB Backplane. It adds developer luxuries: a variable clock, single-stepping, SD-card loading, USB input, and a control page on your network.
       </div>
     </div>
 
@@ -32,7 +32,7 @@
     <div class="section">
       <span class="sec-title">History &amp; Design</span>
       <div class="note-box">
-        The DEV exists to make writing and debugging AC6502 software easy. The DEV Board's Teensy 4.1 emulates the CPU (via vrEmu6502) and handles storage, Ethernet and USB; the DEV Output Board's Teensy 4.0 emulates a TMS9918A video chip and a MOS 6581 SID, driven in real time over a high-speed serial link. Hardware buttons give run/stop, single-step, reset and clock-frequency control — turning an invisible CPU into something you can pause and inspect.
+        The DEV exists to make writing and debugging AC6502 software easy. The DEV Board's Teensy 4.1 runs the CPU, keeps the ROM, the RAM and most of the cards inside it, and handles storage, Ethernet and USB. Level shifters put its bus cycles on a real bus, with <code>PHI2</code> from a hardware timer, for the video and sound cards and any card you add. Hardware buttons give run/stop, single-step, reset and clock control, turning an invisible CPU into something you can pause and inspect.
       </div>
     </div>
 
@@ -41,16 +41,16 @@
       <span class="sec-title">System Specifications</span>
       <table>
         <tbody>
-          <tr><td class="td-label">CPU</td><td class="td-desc">Emulated 65C02 on Teensy 4.1 (vrEmu6502)</td></tr>
-          <tr><td class="td-label">Clock</td><td class="td-desc">Variable, single-step to multi-MHz</td></tr>
+          <tr><td class="td-label">CPU</td><td class="td-desc">65C02 core on a Teensy 4.1, one clock cycle at a time</td></tr>
+          <tr><td class="td-label">Clock</td><td class="td-desc">1 Hz to 1 MHz, or single-step</td></tr>
           <tr><td class="td-label">Memory</td><td class="td-desc">Standard AC6502 map (32KB RAM + ROM + banking)</td></tr>
-          <tr><td class="td-label">Video</td><td class="td-desc">Emulated TMS9918A on 2.4" ILI9341 TFT</td></tr>
-          <tr><td class="td-label">Audio</td><td class="td-desc">Emulated MOS 6581 SID (3 voices, ADSR)</td></tr>
+          <tr><td class="td-label">Video</td><td class="td-desc">TMS9918A, on a VGA Card on the Backplane</td></tr>
+          <tr><td class="td-label">Audio</td><td class="td-desc">SID, on a Sound Card on the Backplane</td></tr>
           <tr><td class="td-label">Storage</td><td class="td-desc">SD card — ROMs, carts, programs, snapshots</td></tr>
-          <tr><td class="td-label">Network</td><td class="td-desc">Ethernet + mDNS, web UI at <code>6502.local</code></td></tr>
+          <tr><td class="td-label">Network</td><td class="td-desc">Ethernet + mDNS, control page at <code>6502.local</code></td></tr>
           <tr><td class="td-label">Input</td><td class="td-desc">USB keyboard + Xbox 360/One controllers</td></tr>
-          <tr><td class="td-label">Serial</td><td class="td-desc">Terminal interface @ 115200 baud</td></tr>
-          <tr><td class="td-label">Controls</td><td class="td-desc">Run/Stop, Step, Reset, Frequency buttons</td></tr>
+          <tr><td class="td-label">Serial</td><td class="td-desc">Three USB ports: menu, console, commands</td></tr>
+          <tr><td class="td-label">Controls</td><td class="td-desc">Run/Stop, Step, Clock, Reset buttons</td></tr>
         </tbody>
       </table>
     </div>
@@ -59,7 +59,7 @@
     <div class="section">
       <span class="sec-title">At the machine</span>
       <div class="note-box">
-        The DEV is the developer's workbench of the family — the only one whose CPU you can <strong>pause and single-step</strong>. Use the front-panel buttons to stop the processor mid-program and step through one instruction at a time, or spin the clock up and down to watch programs speed up and slow down.
+        The DEV is the developer's workbench of the family — the only one whose CPU you can <strong>pause and single-step</strong>. Use the front-panel buttons to stop the processor mid-program and step through one instruction at a time, or slow the clock down to watch a program crawl.
       </div>
     </div>
 
@@ -77,7 +77,7 @@
         </tbody>
       </table>
       <div class="note-box" style="margin-top:5px;">
-        Because the DEV is cycle-accurate, software debugged here runs identically on the <strong>real-silicon</strong> ACE and COB.
+        The DEV runs every cycle as a 65C02 does, so software debugged here runs the same on the <strong>real-silicon</strong> ACE and COB, if a little slower here when it is busy on the video or sound card.
       </div>
     </div>
 
@@ -89,7 +89,7 @@
         <tbody>
           <tr><td class="td-addr">$0000–$07FF</td><td class="td-desc">Zero page, stack, input &amp; system variables</td></tr>
           <tr><td class="td-addr">$0800–$7FFF</td><td class="td-desc">Program / BASIC RAM (30 KB)</td></tr>
-          <tr><td class="td-addr">$8000–$9FFF</td><td class="td-desc">I/O hardware (emulated devices)</td></tr>
+          <tr><td class="td-addr">$8000–$9FFF</td><td class="td-desc">I/O: cards inside the Teensy, and real ones on the bus</td></tr>
           <tr><td class="td-addr">$A000–$B7FF</td><td class="td-desc">Kernal + jump table</td></tr>
           <tr><td class="td-addr">$B800–$BFFF</td><td class="td-desc">Character set ROM</td></tr>
           <tr><td class="td-addr">$C000–$EDFF</td><td class="td-desc">BASIC interpreter</td></tr>
@@ -104,10 +104,10 @@
     <div class="section">
       <span class="sec-title">Did You Know?</span>
       <div class="note-box">
-        There is <strong>no 6502 chip inside</strong> — a 600 MHz Teensy 4.1 pretends to be a 1 MHz 65C02, cycle for cycle.
+        There is <strong>no 6502 chip inside</strong>: a 600 MHz Teensy 4.1 is a 1 MHz 65C02, cycle for cycle, on a real bus.
       </div>
       <div class="note-box">
-        A second Teensy emulates <em>both</em> the TMS9918A video chip and the 6581 SID sound chip at the same time.
+        Each card the Teensy stands in for can be switched off, and a real card takes its window.
       </div>
     </div>
 
@@ -136,7 +136,7 @@
     <div class="section">
       <span class="sec-title">Getting Started</span>
       <div class="note-box">
-        Power on and the emulated 65C02 boots into the shared <strong>BIOS BASIC</strong> with the <code>OK</code> prompt, shown on the TFT display. Type at the connected USB keyboard. Press <strong>ESC</strong> at boot for the machine-code <strong>Monitor</strong>; type <code>X</code> to return. If anything misbehaves, tap the <strong>Reset</strong> button on the front panel.
+        Power on and the Teensy's 65C02 boots into the shared <strong>BIOS BASIC</strong> with the <code>OK</code> prompt, shown on the VGA Card's monitor. Type at the connected USB keyboard. Press <strong>ESC</strong> at boot for the machine-code <strong>Monitor</strong>; type <code>X</code> to return. If anything misbehaves, tap the <strong>Reset</strong> button on the front panel.
       </div>
     </div>
 
@@ -146,9 +146,9 @@
       <table>
         <thead><tr><th style="width:30%">Button</th><th>What It Does</th></tr></thead>
         <tbody>
-          <tr><td class="td-cmd">Run/Stop</td><td class="td-desc">Pause or resume the emulated CPU</td></tr>
+          <tr><td class="td-cmd">Run/Stop</td><td class="td-desc">Pause or resume the CPU</td></tr>
           <tr><td class="td-cmd">Step</td><td class="td-desc">Execute exactly one instruction (while stopped)</td></tr>
-          <tr><td class="td-cmd">Frequency</td><td class="td-desc">Cycle the CPU clock speed up/down</td></tr>
+          <tr><td class="td-cmd">Clock</td><td class="td-desc">One clock speed slower, from 1 MHz to 1 Hz, then back to 1 MHz</td></tr>
           <tr><td class="td-cmd">Reset</td><td class="td-desc">Restart back to the BASIC prompt</td></tr>
         </tbody>
       </table>
@@ -162,7 +162,7 @@
         <tbody>
           <tr><td class="td-cmd">DIR</td><td class="td-desc">List programs on the SD card</td></tr>
           <tr><td class="td-cmd">LOAD "NAME"</td><td class="td-desc">Load a program from SD</td></tr>
-          <tr><td class="td-desc">Web UI</td><td class="td-desc">Browse to <code>6502.local</code> to load ROMs &amp; snapshots</td></tr>
+          <tr><td class="td-desc">Control page</td><td class="td-desc">Open <code>6502.local</code> to load ROMs, carts &amp; programs, and upload files</td></tr>
         </tbody>
       </table>
     </div>
@@ -174,10 +174,10 @@
         <strong>Slow-motion CPU —</strong> start a scrolling program (<code>10 PRINT "DEV ";</code> / <code>20 GOTO 10</code> / <code>RUN</code>), then press <strong>Run/Stop</strong> and tap <strong>Step</strong> to watch it advance one instruction at a time.
       </div>
       <div class="note-box">
-        <strong>Make some noise —</strong> <code>SOUND 1,440,50</code> plays a tone through the emulated SID. Set <code>VOL 15</code> first.
+        <strong>Make some noise —</strong> <code>SOUND 1,440,50</code> plays a tone through the Sound Card's SID. Set <code>VOL 15</code> first.
       </div>
       <div class="note-box">
-        <strong>Visit the web panel —</strong> on a phone or laptop on the same network, open <code>6502.local</code> to control the machine from your browser.
+        <strong>Visit the control page —</strong> on a phone or laptop on the same network, open <code>6502.local</code> to control the machine from your browser.
       </div>
     </div>
 

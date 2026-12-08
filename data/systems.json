@@ -336,17 +336,17 @@
       "id": "dev",
       "name": "DEV",
       "fullName": "Development Environment Vehicle",
-      "tagline": "A 65C02 you can single-step, with the peripherals emulated alongside.",
+      "tagline": "A 65C02 you can single-step, driving real cards on a real bus.",
       "formFactor": "Teensy-hosted development board",
       "repo": "https://github.com/acwright/6502-DEV",
       "heroImage": "6502-DEV.png",
       "emulated": true,
-      "summary": "An emulation-based development system. It replaces the physical 65C02 with a Teensy 4.1 running cycle-accurate 65C02 emulation via vrEmu6502, and adds hardware Run/Stop, Step, Reset and Frequency controls — so the bus can be stopped and inspected in a way real silicon will not allow.",
+      "summary": "One board that holds most of a computer. Its Teensy 4.1 runs a 65C02 core of its own, one clock cycle at a time, keeps the ROM, the RAM and most of the cards inside it, and drives the AC6502 bus for the real ones, a VGA Card and a Sound Card on a COB Backplane. It adds hardware Run/Stop, Step, Clock and Reset controls, so the machine can be stopped and inspected in a way real silicon will not allow.",
       "onboard": [
         {
           "role": "CPU",
-          "part": "Teensy 4.1 running vrEmu6502",
-          "detail": "Cycle-accurate 65C02 emulation driving a real bus"
+          "part": "Teensy 4.1 running its own 65C02 core",
+          "detail": "One clock cycle at a time, driving a real bus with PHI2 from a hardware timer"
         },
         {
           "role": "Bus",
@@ -366,7 +366,7 @@
         {
           "role": "Input",
           "part": "USB host",
-          "detail": "USB keyboard and joystick input"
+          "detail": "A USB keyboard, or an Xbox One or Xbox 360 controller as the joystick"
         },
         {
           "role": "Controls",
@@ -381,35 +381,36 @@
       ],
       "optional": [
         {
-          "role": "AV output",
-          "part": "DEV Output Board",
-          "detail": "Teensy 4.0 + 2.4\" ILI9341 TFT emulating a TMS9918A and a 6581 SID, driven over high-speed serial. The DEV Board sends the same AV packets over USB simultaneously, so a browser can render the output in parallel."
+          "role": "Video and sound",
+          "part": "COB Backplane, VGA Card and Sound Card",
+          "detail": "On the bus connector's ribbon: the DEV's build, for the picture and the sound, with room for more cards"
+        },
+        {
+          "role": "Video and sound on one board",
+          "part": "VCS Output Board",
+          "detail": "On the bus connector's ribbon in the Backplane's place"
         },
         {
           "role": "Real hardware",
-          "part": "Bus connector + card slot",
-          "detail": "Level-shifted, for driving genuine COB cards"
+          "part": "Card slot",
+          "detail": "One more card on the DEV Board itself; each card the Teensy stands in for can be switched off so a real one takes its window"
         }
       ],
       "absent": [
         {
           "role": "Physical 65C02",
-          "reason": "Emulated by the Teensy — this is the point of the board"
+          "reason": "Run by the Teensy, one clock cycle at a time: this is the point of the board"
         }
       ],
       "boards": [
         {
           "name": "DEV Board",
           "path": "Hardware/DEV Board/"
-        },
-        {
-          "name": "DEV Output Board",
-          "path": "Hardware/DEV Output Board/"
         }
       ],
       "revisions": [],
       "verified": true,
-      "check": "SCHEM — Hardware/DEV Board/Rev 1.0/DEV Board.kicad_sch confirms the Teensy 4.1, exactly 5 SN74LVC4245APWR level shifters (U1/U2/U3/U5/U6), SW1-SW4 labeled Run/Stop, Step, Clock, Reset respectively, an RJ45 Ethernet jack, a CR2032 holder, and a USB-C USB Host receptacle. Hardware/DEV Output Board/Rev 1.0/DEV Output Board.kicad_sch confirms the Teensy 4.0 and a Waveshare 2.4in LCD module (the schematic doesn't name the driver IC, so \"ILI9341\" is the module's known datasheet part rather than a schematic-visible string); no TMS9918/6581 part strings appear since both are software-emulated on the Teensy 4.0, consistent with the design."
+      "check": "SCHEM — Hardware/DEV Board/Rev 1.0/DEV Board.kicad_sch confirms the Teensy 4.1, exactly 5 SN74LVC4245APWR level shifters (U1/U2/U3/U5/U6), SW1-SW4 labeled Run/Stop, Step, Clock, Reset respectively, an RJ45 Ethernet jack, a CR2032 holder, and a USB-C USB Host receptacle. README — 6502-DEV README and Firmware/DB Controller/README.md for the 65C02 core, the cards inside the Teensy, the Backplane build, the VCS Output Board on J5 and the speed under bus load (WizardsLab at about 85% of 1 MHz). The DEV Output Board was retired in 6502-DEV e73427a."
     },
     {
       "id": "kim",

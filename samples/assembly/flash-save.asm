@@ -15,7 +15,7 @@
 ;      region, where the vectors are.
 ;
 ; 6502-EMULATOR models that busy window, so a routine that got (3) wrong hangs
-; here exactly as it would on the board. The PicoCalc and the DB Emulator
+; here exactly as it would on the board. The PicoCalc and the DEV's DB Controller
 ; complete instantly and would run it happily; see ACCURACY.md.
 
 .setcpu "65C02"

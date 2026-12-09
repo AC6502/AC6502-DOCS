@@ -2,9 +2,9 @@
 /**
  * import-photos.mjs — bring the photographs of real machines into the site.
  *
- * Phase 8 of PLAN.md, tier 3. Everything a camera has to take already exists:
- * each KiCad repo carries one photograph of its machine in `Images/`, and those
- * cover the hero shot for the ACE, the KIM add-on and all three family pages.
+ * Every photograph of a machine lives in its KiCad repo's `Images/Photos/`, in a
+ * folder for its revision, named for the build it shows. (Each repo's
+ * `Images/6502-XXX.png` is a render, for the README, and isn't used here.)
  * They are 2–14 MB PNGs of 3000-pixel-wide photographs, which is right for a
  * repo that ships board files and wrong for a page a reader loads on a phone,
  * so they are resized and re-encoded here rather than copied.
@@ -31,7 +31,7 @@ const HOME = process.env.HOME ?? ''
 const KICAD = join(HOME, 'Developer/Kicad')
 // The PicoCalc port is firmware rather than a board, so its photograph lives
 // with the code instead of in a KiCad repo's `Images/`.
-const PICOCALC = join(HOME, 'Developer/Pi/6502-PICOCALC')
+const PICOCALC = join(HOME, 'Developer/C/6502-PICOCALC')
 const OUT = 'docs/public/images/photos'
 
 // Wide enough for a full-bleed figure on a retina display, small enough that a
@@ -48,32 +48,34 @@ const QUALITY = 82
 const PHOTOS = [
   {
     to: 'ace.jpg',
-    from: join(KICAD, '6502-ACE/Images/6502-ACE.png'),
-    subject: 'A complete ACE from above: the board, its 67 keys, and every connector along the back edge.'
+    from: join(KICAD, '6502-ACE/Images/Photos/Rev 1.0/ACE.png'),
+    subject: 'An ACE Board Rev 1.0, built, from above: the board, its 67 keys, and every connector along the back edge.'
   },
   {
     // The tour chapter walks the board part by part, so it wants the board
     // filling the frame rather than a machine sitting in it.
     to: 'ace-board.jpg',
-    from: join(KICAD, '6502-ACE/Images/6502-ACE.png'),
+    from: join(KICAD, '6502-ACE/Images/Photos/Rev 1.0/ACE.png'),
     crop: '3160x1430+95+85',
     subject: 'The top half of the same photograph — the board itself, connectors along the back edge, CPU and ROM in the middle, CF adapter at the right.'
   },
   {
     to: 'ace-keyboard.jpg',
-    from: join(KICAD, '6502-ACE/Images/6502-ACE.png'),
+    from: join(KICAD, '6502-ACE/Images/Photos/Rev 1.0/ACE.png'),
     crop: '3030x950+150+1500',
     subject: 'The bottom half — the 67 keys, soldered to the board, with the reset button above Esc.'
   },
   {
     to: 'kim.jpg',
-    from: join(KICAD, '6502-KIM/Images/6502-KIM.png'),
-    subject: 'The keypad add-on: Keypad Card, Keypad Helper and the 16×2 LCD, wired to a Main Board.'
+    from: join(KICAD, '6502-KIM/Images/Photos/Rev 1.0/KIM from above.jpg'),
+    subject: 'A KIM Rev 1.0 built from separate boards, from above: Main Board, Keypad Card, Keypad Helper and Keypad LCD Helper, with the LED latch on its breadboard.'
   },
   {
     // The keypad on its own, for the page that maps every key to what it does.
+    // From the earlier KIM build (the GPIO Card in place of the Keypad Card):
+    // its Keypad Helper is the same Rev 1.0, and only the keypad is in the crop.
     to: 'kim-keypad.jpg',
-    from: join(KICAD, '6502-KIM/Images/6502-KIM.png'),
+    from: join(KICAD, '6502-KIM/Images/Photos/Rev 1.0/KIM with GPIO Card.png'),
     crop: '1620x1700+1900+900',
     subject: 'The 24-key pad close up: 0–F, and the eight command keys down the sides.'
   },
@@ -87,27 +89,27 @@ const PHOTOS = [
   },
   {
     to: 'cob.jpg',
-    from: join(KICAD, '6502-COB/Images/6502-COB.png'),
-    subject: 'A populated COB backplane, side on, a dozen cards standing in their slots.'
+    from: join(KICAD, '6502-COB/Images/Photos/Rev 1.0/COB with Backplane Pro.png'),
+    subject: 'The COB Rev 1.0 as built, side on: its cards on a Backplane Pro and a Backplane, the GPIO Card on a Backplane Helper and the Keyboard Encoder Helper.'
   },
   {
     to: 'dev.jpg',
-    from: join(KICAD, '6502-DEV/Images/6502-DEV.png'),
-    subject: 'The DEV rig: Teensy-hosted CPU board with its four control buttons, and the output board with its LCD.'
+    from: join(KICAD, '6502-DEV/Images/Photos/Rev 1.0/DEV with DEV Output Board.png'),
+    subject: 'The first DEV: a DEV Board Rev 1.0 with its four buttons, beside the DEV Output Board Rev 1.0 (retired) with its LCD.'
   },
   {
     to: 'vcs.jpg',
-    from: join(KICAD, '6502-VCS/Images/6502-VCS.png'),
-    subject: 'A VCS with a ROM cartridge standing in the slot, Main Board and Input Board behind it.'
+    from: join(KICAD, '6502-VCS/Images/Photos/Rev 1.0/VCS with ROM Cart.png'),
+    subject: 'The VCS Rev 1.0 as three boards (Output, Main and Input), with a ROM Cart standing in the slot.'
   },
   {
-    // The one photograph that came out of ASSETS rather than a KiCad repo, and
-    // the only one showing a machine driving a monitor. Its banner is two major
-    // versions stale, which is why it is captioned as an older machine wherever
-    // it appears — see ACCURACY.md A9.
+    // The only photograph showing a machine driving a monitor. Its banner is
+    // two major versions stale, which is why the caption dates it (ACCURACY.md
+    // A9). It came from ASSETS as docs/public/images/6502.png; the VCS repo
+    // keeps it now, with the other photographs of the VCS.
     to: 'family-desk.jpg',
-    from: join(REPO, 'docs/public/images/6502.png'),
-    subject: 'An earlier machine on a desk with a monitor and a separate keyboard, photographed when BASIC still announced itself as v1.0.'
+    from: join(KICAD, '6502-VCS/Images/Photos/Rev 1.0/VCS with Keyboard Helper.png'),
+    subject: 'A VCS Rev 1.0 with a Keyboard Helper, driving a monitor, on an older BIOS 1.x when BASIC still announced itself as v1.0.'
   },
   {
     // Not a board render — an original photograph, so its source lives in
@@ -119,7 +121,7 @@ const PHOTOS = [
   {
     to: 'cartridge-burn.jpg',
     from: join(REPO, 'assets/photos/cartridge-burn.png'),
-    subject: 'An AT28C256 in the ZIF socket of a TL866 programmer, lid open, with a finished cartridge board and its label beside it.'
+    subject: 'An AT28C256 in the ZIF socket of a TL866 programmer, lid open, with a bare ROM Cart board and a finished cartridge in an earlier Cart Shell beside it.'
   },
   {
     // A CoolTerm window rather than a laptop-and-ACE photo — the placeholder

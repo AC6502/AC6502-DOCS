@@ -16,7 +16,7 @@ The machine with no processor chip in it.
 <Figure
   src="/images/photos/dev.jpg"
   alt="Two boards side by side on a plate: one with a Teensy module and a row of four buttons, the other carrying a small color LCD."
-  caption="The first DEV: the DEV Board, with the buttons, beside the DEV Output Board, since retired. A DEV now drives a Backplane and real cards."
+  caption="The first DEV: a DEV Board Rev 1.0, with the buttons, beside the DEV Output Board Rev 1.0, since retired. A DEV now drives a Backplane and real cards."
 />
 
 Where the CPU socket would be, the DEV Board has a **Teensy 4.1** running a

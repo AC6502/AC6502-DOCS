@@ -23,8 +23,8 @@ holds either way.
 
 <Figure
   src="/images/photos/kim.jpg"
-  alt="A keypad of 24 keys wired by ribbon cable to a small board carrying a two-line LCD, both connected to a 6502 main board."
-  caption="Twenty-four keys, a two-line display, and a ribbon cable back to the machine. That is the whole add-on."
+  alt="A KIM from above: a 6502 Main Board with its cards, a two-line LCD showing the KIM Monitor banner above a keypad of 24 keys, and a breadboard wired with a row of LEDs."
+  caption="Twenty-four keys and a two-line display. That is the whole add-on, here on a KIM Rev 1.0 built from separate boards, with a breadboard on the bus."
 />
 
 ## What you need

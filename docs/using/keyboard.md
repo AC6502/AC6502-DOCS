@@ -7,7 +7,7 @@ line. This chapter is the rest.
 <Figure
   src="/images/photos/ace-keyboard.jpg"
   alt="The ACE's keyboard: five rows of white and dark gray keycaps soldered to the board, with Esc, Insert, Delete and arrow keys down the right-hand side."
-  caption="Soldered to the board, so there is nothing to plug in and nothing to set up."
+  caption="The keyboard of an ACE Board Rev 1.0, soldered to the board, so there is nothing to plug in and nothing to set up."
 />
 
 <Diagram

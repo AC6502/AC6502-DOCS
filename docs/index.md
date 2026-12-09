@@ -8,7 +8,7 @@ tell it in thirty years.
 <Figure
   src="/images/photos/ace.jpg"
   alt="An ACE from above: one black circuit board carrying every chip, with a 67-key keyboard along the front and connectors across the back."
-  caption="This is the whole computer. Every chip, the keyboard, and every socket you will ever plug anything into, on one board."
+  caption="This is the whole computer, an ACE Board Rev 1.0. Every chip, the keyboard, and every socket you will ever plug anything into, on one board."
 />
 
 There is no operating system to log into and nothing to install. You switch it

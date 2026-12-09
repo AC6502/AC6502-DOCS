@@ -8,8 +8,8 @@ They all still exist, and they're all open hardware. If you want to *build* a
 
 <Figure
   src="/images/photos/family-desk.jpg"
-  alt="An older machine on a desk: a board and a separate keyboard in front of a monitor showing a BASIC banner and an OK prompt."
-  caption="One of the earlier machines, driving a monitor from a stack of boards with the keyboard on a cable — photographed some years ago, when BASIC still announced itself as version 1.0. The ACE is all of this on one board."
+  alt="A VCS on a desk: three boards on a plate and a separate keyboard, in front of a monitor showing a BASIC banner and an OK prompt."
+  caption="A VCS Rev 1.0, three boards with a Keyboard Helper on a cable, driving a monitor. It was photographed on an older BIOS, when BASIC still announced itself as version 1.0. The ACE is all of this on one board."
 />
 
 ## How it went

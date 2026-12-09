@@ -11,7 +11,7 @@ using the KC Monitor, [The KIM keypad](/addons/kim) is the page you want.
 <Figure
   src="/images/photos/kim-keypad.jpg"
   alt="A close-up of the keypad: sixteen white keys numbered 0 to 9 and A to F, with dark Esc, INS, DEL, PGUP, PGDN and arrow keys around them."
-  caption="Twenty-four keys. The white ones are the hexadecimal digits; the dark ones move you about and change what you are looking at."
+  caption="The twenty-four keys of the Keypad Helper Rev 1.0. The white ones are the hexadecimal digits; the dark ones move you about and change what you are looking at."
 />
 
 ## The pad as it sits

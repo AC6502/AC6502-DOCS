@@ -189,8 +189,8 @@ and no BASIC.
 
 <Figure
   src="/images/photos/cartridge-burn.jpg"
-  alt="A chip programmer with an EEPROM seated in its ZIF socket and a red LED lit, next to a finished cartridge board and its printed VC83 BASIC label."
-  caption="Chip in the programmer, cartridge board waiting beside it. Once it's burned, the chip moves from one to the other."
+  alt="A chip programmer with an EEPROM seated in its ZIF socket and a red LED lit, next to a bare cartridge board and a finished cartridge in an earlier Cart Shell with its VC83 BASIC label."
+  caption="Chip in the programmer, cartridge board waiting beside it. Once it's burned, the chip moves from one to the other. The finished cartridge is in an earlier design of the Cart Shell."
 />
 
 ::: details Why the image is 32 KB when the cartridge is 16 KB

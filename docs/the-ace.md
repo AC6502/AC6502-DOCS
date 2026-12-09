@@ -13,7 +13,7 @@ PCB. No cards to fit, no expansion decisions to make.
 <Figure
   src="/images/photos/ace-board.jpg"
   alt="The ACE board from above, without the keyboard: connectors along the back edge, the processor and ROM in the middle, and the CompactFlash adapter at the right."
-  caption="The board, front to back. Power and the connectors run along the top edge, the processor and the ROM sit in the middle, and the CompactFlash adapter is the small board on the right."
+  caption="An ACE Board Rev 1.0, front to back. Power and the connectors run along the top edge, the processor and the ROM sit in the middle, and the CompactFlash adapter is the small board on the right."
 />
 
 ## The tour

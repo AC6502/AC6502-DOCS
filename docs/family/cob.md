@@ -22,7 +22,7 @@ The first machine in the family, and still the best one to build if you want to
 <Figure
   src="/images/photos/cob.jpg"
   alt="A backplane seen from the side with about a dozen cards standing upright in its slots, each labeled along its top edge."
-  caption="A COB with its cards in. Every card is one job — processor, memory, video, sound, storage — and every card comes out."
+  caption="A COB Rev 1.0 with its cards in, on a Backplane Pro. Every card is one job — processor, memory, video, sound, storage — and every card comes out."
 />
 
 There is no motherboard here. A passive backplane carries the bus across five

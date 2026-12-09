@@ -17,7 +17,7 @@ serial port — you switch it on and it plays.
 <Figure
   src="/images/photos/vcs.jpg"
   alt="Three boards on a plate with a ROM cartridge standing upright in a slot at the front, its label reading EhBASIC."
-  caption="A VCS with a cartridge in the slot. Push it in, switch on, and whatever is on the ROM is what the machine runs."
+  caption="A VCS Rev 1.0, as three boards, with a cartridge in the slot. Push it in, switch on, and whatever is on the ROM is what the machine runs."
 />
 
 The VCS is where the family first stopped being a stack of cards. Three boards

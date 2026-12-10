@@ -100,7 +100,7 @@ jobs:
       - name: Checkout the emulator
         uses: actions/checkout@v7
         with:
-          repository: acwright/6502-EMULATOR
+          repository: AC6502/AC6502-EMULATOR
           ref: ${{ env.EMULATOR_REF }}
           path: .emulator
 

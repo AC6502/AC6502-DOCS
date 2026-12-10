@@ -15,7 +15,7 @@ check its work instead of guessing at it.
 ## The short version
 
 Point your agent at
-[**AGENTS.md**](https://github.com/acwright/6502-EMULATOR/blob/main/docs/AGENTS.md)
+[**AGENTS.md**](https://github.com/AC6502/AC6502-EMULATOR/blob/main/docs/AGENTS.md)
 in the emulator's repository. It's written to be copied into your own project's
 agent instructions, and it covers the whole method with runnable examples.
 

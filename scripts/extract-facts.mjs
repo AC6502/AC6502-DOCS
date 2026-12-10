@@ -423,7 +423,7 @@ const SLOT_CHIPS = {
 // TMS9918A's names), a name a reader can say out loud, and the RGB the
 // PICOVDP shows for it. That is row 0 of the card's default palette (SPEC §11),
 // which is 12-bit, so each is the TMS9918A's color to the nearest four bits a
-// channel. Read from `6502-EMULATOR/src/core/IO/Video.ts`, `DEFAULT_PALETTE`,
+// channel. Read from `AC6502-EMULATOR/src/core/IO/Video.ts`, `DEFAULT_PALETTE`,
 // at the release `data/emulator.json` pins, and the same on the hardware since
 // the firmware's palette is that table. The TMS9918A's own 24-bit values are
 // the v1 edition's.
@@ -511,7 +511,7 @@ function extractHardware(src) {
         hex
       })),
       source:
-        'AC6502-ASM/6502-VDP.inc (names); 6502-EMULATOR/src/core/IO/Video.ts DEFAULT_PALETTE ' +
+        'AC6502-ASM/6502-VDP.inc (names); AC6502-EMULATOR/src/core/IO/Video.ts DEFAULT_PALETTE ' +
         'row 0 and 6502-PICOVDP SPEC.md §11 (RGB)',
       check: 'INSPECT'
     }

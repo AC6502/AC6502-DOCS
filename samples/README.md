@@ -62,7 +62,7 @@ listing. What is left is whether the page works, which needs a browser:
    checks those parameters against the release the site is pinned to.
 
 Repeat 1 whenever the frame's contract moves — that is,
-`6502-EMULATOR/docs/EMBEDDING.md`.
+`AC6502-EMULATOR/docs/EMBEDDING.md`.
 
 ## Cases that are not files
 
@@ -194,7 +194,7 @@ real directory line.
 ## How it runs
 
 The method is the one in
-[`6502-EMULATOR/docs/AGENTS.md`](https://github.com/acwright/6502-EMULATOR/blob/main/docs/AGENTS.md):
+[`AC6502-EMULATOR/docs/AGENTS.md`](https://github.com/AC6502/AC6502-EMULATOR/blob/main/docs/AGENTS.md):
 
 - **The site's machine, or none.** Every emulator starts with `--vdp picovdp`
   and nothing said about flow control, which is on unless `--peer-rts ignore`

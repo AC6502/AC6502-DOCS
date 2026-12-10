@@ -202,7 +202,7 @@ async function head(url, method) {
     const headers = {
       // A default Node user-agent is refused outright by two of the vendor
       // sites these docs cite. Identify as what this is.
-      'user-agent': '6502-DOCS link checker (+https://github.com/acwright/6502-DOCS)',
+      'user-agent': 'AC6502-DOCS link checker (+https://github.com/AC6502/AC6502-DOCS)',
       accept: '*/*'
     }
     if (GITHUB_TOKEN && new URL(url).hostname === 'api.github.com') {

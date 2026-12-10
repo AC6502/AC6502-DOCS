@@ -108,7 +108,7 @@ chips, jumper wires from the bus, and an evening.
 
 📐 **[LED demo schematic (PDF)](/schematics/kim-demo.pdf)** — one page, every
 part and every bus pin. The KiCad project it was drawn in is
-[in this site's repository](https://github.com/acwright/6502-DOCS/tree/main/assets/kim-demo)
+[in this site's repository](https://github.com/AC6502/AC6502-DOCS/tree/main/assets/kim-demo)
 if you'd rather change it than copy it.
 
 </div>
@@ -161,7 +161,7 @@ of that: it is drawn at every size and takes a finger as it is.
 There's a full version at <https://kimulator.ac6502.org/>, wide
 enough on a desktop to stand all four panels beside each other with no switch,
 and a desktop application on
-[its releases page](https://github.com/acwright/6502-KIMULATOR) that can load
+[its releases page](https://github.com/AC6502/AC6502-KIMULATOR) that can load
 your own `KC Monitor.bin` and attach a real serial port.
 
 Both run the KIM at 1 MHz, and both have a **CPU CLOCK** setting that offers

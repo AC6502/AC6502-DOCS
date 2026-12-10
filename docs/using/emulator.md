@@ -42,7 +42,7 @@ connect to a real serial port, keep a debug server running, and remember your
 settings.
 
 Grab it from the
-[6502-EMULATOR releases page](https://github.com/acwright/6502-EMULATOR/releases).
+[AC6502-EMULATOR releases page](https://github.com/AC6502/AC6502-EMULATOR/releases).
 The first time it opens, check **Settings → VIDEO CARD** says
 **6502-PICOVDP**.
 
@@ -103,7 +103,7 @@ Keypad Card's ROM replaces BASIC, and the video and keyboard
 give way to a two-line display and twenty-four keys. That's a different machine,
 so it gets a different emulator — the **KIMulator**, at
 <https://kimulator.ac6502.org/>, with desktop builds on
-[its releases page](https://github.com/acwright/6502-KIMULATOR).
+[its releases page](https://github.com/AC6502/AC6502-KIMULATOR).
 
 Everything below is about this one. The KIMulator has the same shape — a
 browser build, a desktop app, a command line, and the same trick for putting a
@@ -471,7 +471,7 @@ Everything above happens as the frame loads. It can also be driven afterwards �
 a **Run this** button next to a listing, a reset button, keystrokes sent on
 demand — over `postMessage`. That's a web developer's job rather than a
 BASIC programmer's, and it's documented in
-[EMBEDDING.md](https://github.com/acwright/6502-EMULATOR/blob/main/docs/EMBEDDING.md)
+[EMBEDDING.md](https://github.com/AC6502/AC6502-EMULATOR/blob/main/docs/EMBEDDING.md)
 along with every parameter above.
 :::
 

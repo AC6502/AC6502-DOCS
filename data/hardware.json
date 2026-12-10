@@ -834,7 +834,7 @@
         "hex": "#FFFFFF"
       }
     ],
-    "source": "AC6502-ASM/6502-VDP.inc (names); 6502-EMULATOR/src/core/IO/Video.ts DEFAULT_PALETTE row 0 and 6502-PICOVDP SPEC.md §11 (RGB)",
+    "source": "AC6502-ASM/6502-VDP.inc (names); AC6502-EMULATOR/src/core/IO/Video.ts DEFAULT_PALETTE row 0 and 6502-PICOVDP SPEC.md §11 (RGB)",
     "check": "INSPECT"
   }
 }

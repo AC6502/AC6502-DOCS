@@ -97,7 +97,7 @@ quits. It needs the pad and the eight-LED circuit from
 ## Adding to this list
 
 Written something for the ACE, or for any machine in the family? It belongs
-here. **[Open an issue](https://github.com/acwright/6502-DOCS/issues/new/choose)**
+here. **[Open an issue](https://github.com/AC6502/AC6502-DOCS/issues/new/choose)**
 on this site's repository and say:
 
 - **Where it lives** — a link to the repository, or wherever you keep it

@@ -5,13 +5,13 @@ family of homebrew 65C02 computers. A friendly, tutorial-first manual in the
 spirit of the Commodore 64 and VIC-20 books that came in the box, and a
 companion to the more technical READMEs in the sibling repos below.
 
-Published at **<https://acwright.github.io/6502-DOCS/v1/>**.
+Published at **<https://docs.ac6502.org/v1/>**.
 
 > **This branch is the frozen legacy edition.** It documents the TMS9918A video
 > card and BIOS v1.6, the last 1.x release, for the COB, DEV, KIM, VCS,
 > PicoCalc and ACEs still on the original video card. It stays pinned to BIOS
 > v1.6 and emulator 2.7.0 and is not bumped. Fix mistakes here; new material
-> goes on `main`, which is published at <https://acwright.github.io/6502-DOCS/>.
+> goes on `main`, which is published at <https://docs.ac6502.org/>.
 
 Built with [VitePress](https://vitepress.dev/), deployed to GitHub Pages.
 

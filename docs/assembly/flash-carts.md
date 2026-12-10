@@ -27,7 +27,7 @@ everything on this page applies to a VCS or an ACE running BIOS 1.6, and the
 cartridge you build will run on one.
 
 Two things live in the
-[current edition](https://acwright.github.io/6502-DOCS/assembly/flash-carts)
+[current edition](https://docs.ac6502.org/assembly/flash-carts)
 of this guide rather than here, because both were written against a newer
 emulator than this edition describes: the two complete worked programs — one
 that prints a string stored in a bank, one that erases a sector and programs a
@@ -275,7 +275,7 @@ fixes that call to the address the routine has in ROM — so the copy running in
 RAM would jump back into the cartridge and run there, with the chip busy.
 
 The complete routine, short enough to read in one go, is in the
-[current edition's chapter](https://acwright.github.io/6502-DOCS/assembly/flash-carts#saving).
+[current edition's chapter](https://docs.ac6502.org/assembly/flash-carts#saving).
 
 The sector is 4 KB and it erases as a unit, so a save area wants a sector of
 its own. Erasing the sector your level data is in will do exactly what it
@@ -319,7 +319,7 @@ order the banks end up in on the chip.
 
 Trying a banked image before programming a cart needs a newer emulator than
 this edition describes. The
-[current edition's emulator chapter](https://acwright.github.io/6502-DOCS/using/emulator#flash-carts-and-their-saves)
+[current edition's emulator chapter](https://docs.ac6502.org/using/emulator#flash-carts-and-their-saves)
 covers loading one and where its saves are written.
 
 ## Getting it onto a cart

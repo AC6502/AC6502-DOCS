@@ -20,17 +20,17 @@ const BIOS_VERSION: string = JSON.parse(
 // browser resolves, but a link preview is assembled by a scraper on someone
 // else's machine, and Open Graph requires those URLs absolute — a path-only
 // `og:image` is simply dropped. Everything social below is built from this.
-const BASE = '/6502-DOCS/v1/'
-const SITE = `https://acwright.github.io${BASE}`
+const BASE = '/v1/'
+const SITE = `https://docs.ac6502.org${BASE}`
 const OG_CARD = `${SITE}images/og-card.png`
 
 // The current edition, which this one is the frozen predecessor of. Every way
 // out of /v1/ points here: the banner across the top of every page, and the
 // edition menu in the nav bar.
-const CURRENT = 'https://acwright.github.io/6502-DOCS/'
+const CURRENT = 'https://docs.ac6502.org/'
 
 export default defineConfig({
-  title: 'ACE Documentation',
+  title: 'AC6502 Docs',
   description:
     "The user's and programmer's guide to the ACE — a whole 65C02 computer on one board.",
   lang: 'en-US',
@@ -65,7 +65,7 @@ export default defineConfig({
     // Everything on the card except the title, the description and the URL,
     // which are per-page and set in `transformHead` below.
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:site_name', content: 'ACE Documentation' }],
+    ['meta', { property: 'og:site_name', content: 'AC6502 Docs' }],
     ['meta', { property: 'og:image', content: OG_CARD }],
     ['meta', { property: 'og:image:width', content: '1200' }],
     ['meta', { property: 'og:image:height', content: '630' }],
@@ -122,7 +122,7 @@ export default defineConfig({
     // The attribute has to go on *after* VitePress's own link rule has run:
     // that rule is what prepends `base`, and it skips any link that already
     // carries a `target`. Setting the attribute first silently costs every
-    // card link its `/6502-DOCS/` prefix — the same broken-link bug in a new
+    // card link its `base` prefix — the same broken-link bug in a new
     // spot. So let it rewrite the href on the token, then add the attribute
     // and render the token again.
     config(md) {

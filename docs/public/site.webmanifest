@@ -1,28 +1,28 @@
 {
-  "name": "ACE Documentation",
-  "short_name": "ACE Docs",
+  "name": "AC6502 Docs",
+  "short_name": "AC6502 Docs",
   "description": "The user's and programmer's guide to the ACE — a whole 65C02 computer on one board.",
-  "id": "/6502-DOCS/v1/",
-  "start_url": "/6502-DOCS/v1/",
-  "scope": "/6502-DOCS/v1/",
+  "id": "/v1/",
+  "start_url": "/v1/",
+  "scope": "/v1/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#ffffff",
   "icons": [
     {
-      "src": "/6502-DOCS/v1/icons/icon-192.png",
+      "src": "/v1/icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/6502-DOCS/v1/icons/icon-512.png",
+      "src": "/v1/icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/6502-DOCS/v1/icons/icon-maskable-512.png",
+      "src": "/v1/icons/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

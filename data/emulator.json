@@ -18,8 +18,8 @@
   "version": "2.7.0",
 
   "web": {
-    "app": "https://acwright.github.io/6502-EMULATOR/v2/",
-    "frame": "https://acwright.github.io/6502-EMULATOR/v2/embed.html",
+    "app": "https://emulator.ac6502.org/v2/",
+    "frame": "https://emulator.ac6502.org/v2/embed.html",
     "contract": "https://github.com/acwright/6502-EMULATOR/blob/v2.7.0/docs/EMBEDDING.md"
   },
 

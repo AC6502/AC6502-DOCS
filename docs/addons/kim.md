@@ -149,7 +149,7 @@ there goes down the serial line rather than to the pad — it is
 the cable, Shift and Ctrl sticky so a finger can reach them. The pad needs none
 of that: it is drawn at every size and takes a finger as it is.
 
-There's a full version at <https://acwright.github.io/6502-KIMULATOR/>, wide
+There's a full version at <https://kimulator.ac6502.org/>, wide
 enough on a desktop to stand all four panels beside each other with no switch,
 and a desktop application on
 [its releases page](https://github.com/acwright/6502-KIMULATOR) that can load

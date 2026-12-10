@@ -1,6 +1,6 @@
 name: Redeploy Pages from main
 
-# This branch is the frozen legacy edition, published under /6502-DOCS/v1/.
+# This branch is the frozen legacy edition, published under /v1/ on docs.ac6502.org.
 # Pages publishes one artifact for the whole site, and only main's deploy
 # workflow builds both editions into it. So a push here asks main to redeploy
 # rather than deploying anything itself: an artifact built here would hold

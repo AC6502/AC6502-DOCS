@@ -5,7 +5,7 @@
  * The link to the current docs is absolute on purpose: `withBase` would resolve
  * it back into `/v1/`, which is the one place it must not go.
  */
-const CURRENT = 'https://acwright.github.io/6502-DOCS/'
+const CURRENT = 'https://docs.ac6502.org/'
 </script>
 
 <template>
@@ -19,7 +19,7 @@ const CURRENT = 'https://acwright.github.io/6502-DOCS/'
       `target` is what makes this leave the v1 edition at all. The current docs
       are on the same origin as these, so VitePress's router treats the link as
       one of its own pages, calls preventDefault(), and client-side routes to
-      `/6502-DOCS/` — an address this build has no page for, so the reader gets
+      `/` — an address this build has no page for, so the reader gets
       v1's 404 instead of the current guide. The router skips any link carrying
       a `target`, which restores a plain full-page navigation in the same tab.
       The same reasoning is why the edition menu's entry carries one.

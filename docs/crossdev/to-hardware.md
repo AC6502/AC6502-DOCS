@@ -293,7 +293,7 @@ Programming a cart puts the image on it and nothing more.
 A save lives in a `.sav` file beside the image. Running a banked cartridge
 needs a newer emulator than this edition describes, so where those files come
 from is covered in the
-[current edition's emulator chapter](https://acwright.github.io/6502-DOCS/using/emulator#flash-carts-and-their-saves).
+[current edition's emulator chapter](https://docs.ac6502.org/using/emulator#flash-carts-and-their-saves).
 The only route from a `.sav` back to a `.crt` is deliberate:
 
 ```

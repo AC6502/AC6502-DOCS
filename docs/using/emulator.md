@@ -13,7 +13,7 @@ CompactFlash card.
 
 ## In the browser
 
-<https://acwright.github.io/6502-EMULATOR/v2/>
+<https://emulator.ac6502.org/v2/>
 
 Nothing to install. Open it, and you get the splash and the `OK` prompt in a
 tab. Everything in this guide works there.
@@ -59,7 +59,7 @@ Fit the [KIM keypad](/addons/kim) and you aren't running an ACE any more: the
 Keypad Card's ROM replaces BASIC and the Monitor, and the video and keyboard
 give way to a two-line display and twenty-four keys. That's a different machine,
 so it gets a different emulator — the **KIMulator**, at
-<https://acwright.github.io/6502-KIMULATOR/>, with desktop builds on
+<https://kimulator.ac6502.org/>, with desktop builds on
 [its releases page](https://github.com/acwright/6502-KIMULATOR).
 
 Everything below is about this one. The KIMulator has the same shape — a
@@ -207,7 +207,7 @@ inside a page of yours:
 
 ```html
 <iframe
-  src="https://acwright.github.io/6502-EMULATOR/v2/embed.html?prg=https://your-site.example/game.prg&autostart=1&autotype=RUN%5Cr"
+  src="https://emulator.ac6502.org/v2/embed.html?prg=https://your-site.example/game.prg&autostart=1&autotype=RUN%5Cr"
   width="640" height="520"
   allow="autoplay; gamepad; fullscreen"
   style="border: 0"

@@ -166,7 +166,7 @@ const addr = (html) => ({ cls: 'td-addr', html })
 const label = (html) => ({ cls: 'td-label', html })
 const desc = (html) => ({ cls: 'td-desc', html })
 
-const SIDE = (line) => `A.C. Wright 6502 BIOS<br>${line}`
+const SIDE = (line) => `AC6502 BIOS<br>${line}`
 
 /**
  * Lowercase a sentence's first word so it can be joined into a list — unless
@@ -905,7 +905,7 @@ function keyboardLayout() {
   return card({
     file: 'keyboard-layout.html',
     title: '6502 Keyboard Layout',
-    side: `A.C. Wright 6502<br>ACE &middot; ${count} keys`,
+    side: `AC6502<br>ACE &middot; ${count} keys`,
     subtitle: '6502 KEYBOARD LAYOUT',
     pages: [
       {

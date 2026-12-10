@@ -632,22 +632,22 @@ to `v1` runs its `redeploy.yml`, which starts this workflow on `main`; the
 
 | Repo | Purpose |
 |---|---|
-| [6502-BIOS](https://github.com/acwright/6502-BIOS) | Shared BIOS — Kernal, BASIC, Monitor. Source of truth for software behavior. |
+| [6502-BIOS](https://github.com/AC6502/AC6502-BIOS) | Shared BIOS — Kernal, BASIC, Monitor. Source of truth for software behavior. |
 | [6502-EMULATOR](https://github.com/acwright/6502-EMULATOR) | Desktop/browser emulator and CLI used to verify every sample in these docs. |
-| [6502-PICOCALC](https://github.com/acwright/6502-PICOCALC) | The same machine as firmware for a ClockworkPi PicoCalc — documented in `docs/using/picocalc.md`. |
-| [6502-ACE](https://github.com/acwright/6502-ACE) | **The machine this site documents.** All-in-one single-board computer. |
-| [6502-COB](https://github.com/acwright/6502-COB) | Backplane and card-based system. Builder-facing. |
-| [6502-DEV](https://github.com/acwright/6502-DEV) | Teensy-emulated CPU development vehicle. Builder-facing. |
-| [6502-KIM](https://github.com/acwright/6502-KIM) | Keypad/LCD boards — an ACE add-on, and a standalone build. |
-| [6502-VCS](https://github.com/acwright/6502-VCS) | Cartridge-based console. Builder-facing. Also holds the Flash Cart, the Flash Helper that programs it, and `6502-flash`. |
-| [6502-PRG](https://github.com/acwright/6502-PRG) | Cross-dev template for RAM programs. |
-| [6502-CRT](https://github.com/acwright/6502-CRT) | Cross-dev template for cartridges and banked Flash Carts. |
-| [6502-BIN](https://github.com/acwright/6502-BIN) | Cross-dev template for raw binaries with no BASIC stub. |
-| [6502-ASM](https://github.com/acwright/6502-ASM) | Small assembly programs — demos, samples, scratchpads and tests, one directory each. Also the copy of `6502.inc` and `6502-VDP.inc` that this site's samples are kept in step with (see [`samples/README.md`](samples/README.md)). Games and applications live in repositories of their own. |
-| [6502-BAS](https://github.com/acwright/6502-BAS) | The same, in BASIC: short listings, one directory each. |
-| [6502-C](https://github.com/acwright/6502-C) | The same, in C: short programs built with cc65, plus `6502.h` and the `6502.lib` they link against. |
-| [bastok](https://github.com/acwright/bastok) | BASIC tokenizer (`.bas` text → `.prg`). |
-| [cffs](https://github.com/acwright/cffs) | CompactFlash disk image tool. |
+| [6502-PICOCALC](https://github.com/AC6502/AC6502-PICOCALC) | The same machine as firmware for a ClockworkPi PicoCalc — documented in `docs/using/picocalc.md`. |
+| [6502-ACE](https://github.com/AC6502/AC6502-ACE) | **The machine this site documents.** All-in-one single-board computer. |
+| [6502-COB](https://github.com/AC6502/AC6502-COB) | Backplane and card-based system. Builder-facing. |
+| [6502-DEV](https://github.com/AC6502/AC6502-DEV) | Teensy-emulated CPU development vehicle. Builder-facing. |
+| [6502-KIM](https://github.com/AC6502/AC6502-KIM) | Keypad/LCD boards — an ACE add-on, and a standalone build. |
+| [6502-VCS](https://github.com/AC6502/AC6502-VCS) | Cartridge-based console. Builder-facing. Also holds the Flash Cart, the Flash Helper that programs it, and `6502-flash`. |
+| [6502-PRG](https://github.com/AC6502/AC6502-PRG) | Cross-dev template for RAM programs. |
+| [6502-CRT](https://github.com/AC6502/AC6502-CRT) | Cross-dev template for cartridges and banked Flash Carts. |
+| [6502-BIN](https://github.com/AC6502/AC6502-BIN) | Cross-dev template for raw binaries with no BASIC stub. |
+| [6502-ASM](https://github.com/AC6502/AC6502-ASM) | Small assembly programs — demos, samples, scratchpads and tests, one directory each. Also the copy of `6502.inc` and `6502-VDP.inc` that this site's samples are kept in step with (see [`samples/README.md`](samples/README.md)). Games and applications live in repositories of their own. |
+| [6502-BAS](https://github.com/AC6502/AC6502-BAS) | The same, in BASIC: short listings, one directory each. |
+| [6502-C](https://github.com/AC6502/AC6502-C) | The same, in C: short programs built with cc65, plus `6502.h` and the `6502.lib` they link against. |
+| [bastok](https://github.com/AC6502/AC6502-BASTOK) | BASIC tokenizer (`.bas` text → `.prg`). |
+| [cffs](https://github.com/AC6502/AC6502-CFFS) | CompactFlash disk image tool. |
 | [bin2woz](https://github.com/acwright/bin2woz) | Binary → Wozmon paste-able upload helper. |
 | [TMS9918-EDITOR](https://github.com/acwright/TMS9918-EDITOR) | Character/screen/sprite editor. |
 

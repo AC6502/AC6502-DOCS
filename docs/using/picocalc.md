@@ -33,7 +33,7 @@ and the sound.
 - **An SD card**, formatted FAT32. This is where programs, cartridges and the
   memory card live.
 - **The firmware**, from the
-  [6502-PICOCALC releases page](https://github.com/acwright/6502-PICOCALC/releases).
+  [6502-PICOCALC releases page](https://github.com/AC6502/AC6502-PICOCALC/releases).
   There's one file per board; take the one that matches yours.
 
 ## Putting it on
@@ -201,6 +201,6 @@ either.
 ## Where it comes from
 
 The firmware, the source and the build instructions are in the
-[6502-PICOCALC repository](https://github.com/acwright/6502-PICOCALC). It's the
+[6502-PICOCALC repository](https://github.com/AC6502/AC6502-PICOCALC). It's the
 same machine as [the emulator](/using/emulator) — the cards were written against
 it — so a program that runs in one runs in the other.

@@ -62,7 +62,7 @@ works on the bus connector in the Backplane's place.
 
 ## Where to get it
 
-[6502-DEV repository](https://github.com/acwright/6502-DEV) — schematics, board
+[6502-DEV repository](https://github.com/AC6502/AC6502-DEV) — schematics, board
 files, build guides, and the Teensy firmware. The printable reference sheet is
 [here](/cards/dev.html).
 

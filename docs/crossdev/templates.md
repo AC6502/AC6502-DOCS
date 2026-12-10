@@ -6,9 +6,9 @@ them carrying the file you would otherwise spend an evening writing by hand.
 
 | Template | What it makes | Runs |
 |---|---|---|
-| [`6502-PRG`](https://github.com/acwright/6502-PRG) | A program in RAM, loaded from BASIC | Alongside BASIC, the Kernal, everything |
-| [`6502-CRT`](https://github.com/acwright/6502-CRT) | A cartridge ROM, or a banked Flash Cart | Instead of BASIC — it owns the machine |
-| [`6502-BIN`](https://github.com/acwright/6502-BIN) | Raw machine code, with no BASIC stub in front of it | Alongside BASIC, but started by hand |
+| [`6502-PRG`](https://github.com/AC6502/AC6502-PRG) | A program in RAM, loaded from BASIC | Alongside BASIC, the Kernal, everything |
+| [`6502-CRT`](https://github.com/AC6502/AC6502-CRT) | A cartridge ROM, or a banked Flash Cart | Instead of BASIC — it owns the machine |
+| [`6502-BIN`](https://github.com/AC6502/AC6502-BIN) | Raw machine code, with no BASIC stub in front of it | Alongside BASIC, but started by hand |
 
 Start with `6502-PRG`. A cartridge is the right answer for a finished game you
 want to plug in, and the wrong answer for anything you are still writing. A raw
@@ -19,7 +19,7 @@ machine over. [It has a section below](#the-raw-binary-template).
 ## Clone it
 
 ```sh
-git clone https://github.com/acwright/6502-PRG.git countdown
+git clone https://github.com/AC6502/AC6502-PRG.git countdown
 cd countdown
 make
 ```
@@ -283,9 +283,9 @@ that works — a directory each, with its own build and its own README:
 
 | | |
 |---|---|
-| [`6502-ASM`](https://github.com/acwright/6502-ASM) | Assembly programs, including worked examples of all three templates |
-| [`6502-BAS`](https://github.com/acwright/6502-BAS) | BASIC listings, kept as text the way [BASIC from your editor](/crossdev/basic) describes |
-| [`6502-C`](https://github.com/acwright/6502-C) | C programs, compiled with the cc65 you already installed |
+| [`6502-ASM`](https://github.com/AC6502/AC6502-ASM) | Assembly programs, including worked examples of all three templates |
+| [`6502-BAS`](https://github.com/AC6502/AC6502-BAS) | BASIC listings, kept as text the way [BASIC from your editor](/crossdev/basic) describes |
+| [`6502-C`](https://github.com/AC6502/AC6502-C) | C programs, compiled with the cc65 you already installed |
 
 Each of those says what a new directory needs. Anything with a life of its own
 — a game, an application, something with releases and issues of its own — wants

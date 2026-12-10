@@ -172,7 +172,7 @@ to lock it down for a run of them, and a third time to let go.
 ## Attaching a card
 
 **Settings → CF Card**. In the desktop app, **Select…** picks a `.img` file —
-the sort [`cffs`](https://github.com/acwright/cffs) builds — and it stays
+the sort [`cffs`](https://github.com/AC6502/AC6502-CFFS) builds — and it stays
 attached across restarts. In the browser, **Load** uploads one and **Export**
 downloads the current card so you can keep it.
 

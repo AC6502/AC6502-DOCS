@@ -100,7 +100,7 @@ keying in by hand, which is worth doing once.
 
 **Take something apart.** The ROM's own source is the best-commented 65C02 on
 this machine, and everything in this section is a call into it —
-[6502-BIOS](https://github.com/acwright/6502-BIOS).
+[6502-BIOS](https://github.com/AC6502/AC6502-BIOS).
 
 **Write a game.** The pieces are all in this section now: a screen you can draw
 on, sticks you can read, sound, a clock to time with, and a card to save the

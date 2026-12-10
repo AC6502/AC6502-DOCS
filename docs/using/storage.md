@@ -143,7 +143,7 @@ Reseat the card, or see [When something's
 wrong](/getting-started/troubleshooting).
 
 ::: details Making cards on your computer
-[`cffs`](https://github.com/acwright/cffs) builds and edits CompactFlash images
+[`cffs`](https://github.com/AC6502/AC6502-CFFS) builds and edits CompactFlash images
 from a Mac, PC or Linux box — create a card image, drop files into it, then
 write it to a real card or hand it straight to the
 [emulator](/using/emulator). It's the easiest way to move a big pile of

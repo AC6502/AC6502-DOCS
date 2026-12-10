@@ -77,7 +77,7 @@ Everything else is an upgrade.
 
 Schematics, board files, bills of materials and the keyboard controller
 firmware are all in the
-[6502-COB repository](https://github.com/acwright/6502-COB). The printable
+[6502-COB repository](https://github.com/AC6502/AC6502-COB). The printable
 reference sheet is [here](/cards/cob.html).
 
 The COB's cards are also what you'd use to build a

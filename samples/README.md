@@ -223,10 +223,10 @@ reader's own `make FLASH=512K` uses. Same rule: do not edit it here.
 
 ## `lib/6502-VDP.inc` is a copy
 
-It is [`6502-ASM`](https://github.com/acwright/6502-ASM)'s `6502-VDP.inc`,
+It is [`6502-ASM`](https://github.com/AC6502/AC6502-ASM)'s `6502-VDP.inc`,
 byte for byte — the include a reader's `make VDP=1` project uses, and the one
-the [`6502-PRG`](https://github.com/acwright/6502-PRG) and
-[`6502-CRT`](https://github.com/acwright/6502-CRT) templates ship. So every
+the [`6502-PRG`](https://github.com/AC6502/AC6502-PRG) and
+[`6502-CRT`](https://github.com/AC6502/AC6502-CRT) templates ship. So every
 listing on the site says `.include "6502-VDP.inc"` exactly as the reader's own
 program would.
 

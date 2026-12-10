@@ -72,7 +72,7 @@ jobs:
       - name: Checkout 6502-ASSETS
         uses: actions/checkout@v7
         with:
-          repository: acwright/6502-ASSETS
+          repository: AC6502/AC6502-ASSETS
           path: .assets
 
       - name: Check migration coverage
@@ -121,7 +121,7 @@ jobs:
       - name: Checkout cffs
         uses: actions/checkout@v7
         with:
-          repository: acwright/cffs
+          repository: AC6502/AC6502-CFFS
           ref: ${{ env.CFFS_REF }}
           path: .cffs
 
@@ -146,7 +146,7 @@ jobs:
       - name: Checkout bastok
         uses: actions/checkout@v7
         with:
-          repository: acwright/bastok
+          repository: AC6502/AC6502-BASTOK
           ref: ${{ env.BASTOK_REF }}
           path: .bastok
 

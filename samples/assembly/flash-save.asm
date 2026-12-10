@@ -31,7 +31,7 @@ TARGET_BANK = $03
 TARGET      = $C000
 SAVE_VALUE  = $5A
 
-; The two unlock cycles of 6502-VCS PLAN.md §3, as the CPU sees them. The chip
+; The two unlock cycles of AC6502-VCS PLAN.md §3, as the CPU sees them. The chip
 ; wants flash $5555 and $2AAA; the window is 8 KB, so flash $5555 is offset
 ; $1555 of bank $02 and flash $2AAA is offset $0AAA of bank $01. There is no
 ; way to write both without a bank switch in between, and that is the point of

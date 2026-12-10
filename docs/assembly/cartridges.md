@@ -4,7 +4,7 @@ A cartridge is a program in ROM that owns the machine. Plug one into the
 cartridge slot and it boots instead of BASIC, with no loading, no waiting, and
 no memory card required. It is how you ship a game.
 
-The [`6502-CRT` template](https://github.com/AC6502/AC6502-CRT) is a working
+The [`AC6502-CRT` template](https://github.com/AC6502/AC6502-CRT) is a working
 one; this chapter is what it is doing and why.
 
 ## What a cartridge replaces

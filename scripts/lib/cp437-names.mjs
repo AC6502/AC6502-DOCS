@@ -1,13 +1,13 @@
 // The names of the 256 CP437 glyphs in PICOVDP font $00.
 //
-// Generated once from 6502-BIOS v1.6 `Chars.asm`, whose comments named every
+// Generated once from AC6502-BIOS v1.6 `Chars.asm`, whose comments named every
 // character (`; Character $01 - ☺ (white smiling face)`). BIOS 2.0 moved the
 // font onto the video card and kept only its bytes (`tests/fixtures/cp437-font.hex`),
 // so the names no longer have a source file to be read from. The bytes are the
 // same bytes (SPEC §7 hashes them), so the names still belong to them.
 //
 // Each entry is [glyph, name], indexed by character code. Do not edit by hand:
-// regenerate from `git -C 6502-BIOS show v1.6:Chars.asm` if a name is wrong.
+// regenerate from `git -C AC6502-BIOS show v1.6:Chars.asm` if a name is wrong.
 
 export const CP437_NAMES = [
   ["NULL", "blank"], // $00

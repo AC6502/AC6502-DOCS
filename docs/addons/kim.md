@@ -36,7 +36,7 @@ holds either way.
 | **Keypad Helper** | The 24 keys. Sits on the LCD Helper, or straight on the Keypad Card if you'd rather have no display. |
 
 They stack. All three are in the
-[6502-KIM repository](https://github.com/AC6502/AC6502-KIM) with schematics,
+[AC6502-KIM repository](https://github.com/AC6502/AC6502-KIM) with schematics,
 board files and a bill of materials.
 
 ## Plugging it in
@@ -200,12 +200,12 @@ recipe is a stack of COB cards:
 That build is a KIM and nothing else — no video, no sound, no BASIC. It's a
 lovely object and a genuinely good way to learn the 65C02. The full parts list
 and the wiring are in the
-[6502-KIM repository](https://github.com/AC6502/AC6502-KIM); the cards it needs
+[AC6502-KIM repository](https://github.com/AC6502/AC6502-KIM); the cards it needs
 come from [COB](/family/cob).
 
 <div class="card-link">
 
-📄 **[6502-KIM card](/cards/kim.html)** — the boards, the overlay and the pad,
+📄 **[AC6502-KIM card](/cards/kim.html)** — the boards, the overlay and the pad,
 on two printable pages. The **[Keypad Mapping card](/cards/keypad-mapping.html)**
 has all twenty-four keycodes; [the keypad map](/reference/keypad-map) explains
 them.

@@ -121,7 +121,7 @@ which part is misbehaving.
 ::: details Building one yourself
 The ACE is open hardware — the KiCad project, the bill of materials and the
 production files are all in the
-[6502-ACE repository](https://github.com/AC6502/AC6502-ACE). A few things worth
+[AC6502-ACE repository](https://github.com/AC6502/AC6502-ACE). A few things worth
 knowing before you order boards:
 
 <ul>
@@ -139,7 +139,7 @@ Board revisions to date:
 
 <div class="card-link">
 
-📄 **[6502-ACE card](/cards/ace.html)** — this chapter, the memory map and
+📄 **[AC6502-ACE card](/cards/ace.html)** — this chapter, the memory map and
 the first things to type, on two printable pages. The
 [card index](/reference/) has the rest.
 

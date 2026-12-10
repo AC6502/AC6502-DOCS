@@ -6,7 +6,7 @@ about as small as a useful assembly program gets.
 <<< @/../samples/crossdev/countdown.asm{ca65}
 
 Save that over the template's `Program.asm`, or drop it into a clone of
-[`6502-PRG`](https://github.com/AC6502/AC6502-PRG) as `countdown.asm`.
+[`AC6502-PRG`](https://github.com/AC6502/AC6502-PRG) as `countdown.asm`.
 
 ## Build it
 

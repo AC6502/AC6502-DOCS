@@ -465,7 +465,7 @@ function buildAssembly(caseFile) {
     [
       '-t', 'none',
       '-C', join(SAMPLES, 'lib', '6502.cfg'),
-      // 6502-VDP.inc, 6502-ASM's include, lives in samples/lib, next to the config.
+      // 6502-VDP.inc, AC6502-ASM's include, lives in samples/lib, next to the config.
       '--asm-include-dir', join(SAMPLES, 'lib'),
       '-o', prg,
       caseFile.path

@@ -17,7 +17,7 @@ A listing that cannot be verified does not go in.
 | `embed/` | The starter page the emulator chapter hands a reader who wants their program on the web |
 | `_checks/` | Regression cases that are **never shown** in the docs |
 | `_harness/` | Cases that test the harness itself, not the machine |
-| `lib/` | `6502.cfg` and `6502-512K.cfg` (linker configs) and `6502-VDP.inc` (**a copy of 6502-ASM's** — see below) |
+| `lib/` | `6502.cfg` and `6502-512K.cfg` (linker configs) and `6502-VDP.inc` (**a copy of AC6502-ASM's** — see below) |
 | `build/` | Assembler output and boot snapshots. Git-ignored, rebuilt every run. |
 
 ### Shown versus not shown
@@ -217,20 +217,20 @@ The method is the one in
 cannot fail is not testing anything, so that case is reported `ok` when its
 assertions do *not* hold — and goes red if they ever do.
 
-`lib/6502-512K.cfg` is a copy too — of 6502-ASM's, which is a copy of the one
-6502-CRT generates — so a Flash Cart sample here links against the same file a
+`lib/6502-512K.cfg` is a copy too — of AC6502-ASM's, which is a copy of the one
+AC6502-CRT generates — so a Flash Cart sample here links against the same file a
 reader's own `make FLASH=512K` uses. Same rule: do not edit it here.
 
 ## `lib/6502-VDP.inc` is a copy
 
-It is [`6502-ASM`](https://github.com/AC6502/AC6502-ASM)'s `6502-VDP.inc`,
+It is [`AC6502-ASM`](https://github.com/AC6502/AC6502-ASM)'s `6502-VDP.inc`,
 byte for byte — the include a reader's `make VDP=1` project uses, and the one
-the [`6502-PRG`](https://github.com/AC6502/AC6502-PRG) and
-[`6502-CRT`](https://github.com/AC6502/AC6502-CRT) templates ship. So every
+the [`AC6502-PRG`](https://github.com/AC6502/AC6502-PRG) and
+[`AC6502-CRT`](https://github.com/AC6502/AC6502-CRT) templates ship. So every
 listing on the site says `.include "6502-VDP.inc"` exactly as the reader's own
 program would.
 
 Do not edit it here. `npm run facts` and `npm run facts:check` hold it to the
 fact base — every Kernal slot, `HW_*` flag, I/O register and palette row 0
 color, and every RAM variable it names — and fail if the BIOS has moved on
-without it. The fix is a fresh copy from `6502-ASM`, never a local change.
+without it. The fix is a fresh copy from `AC6502-ASM`, never a local change.

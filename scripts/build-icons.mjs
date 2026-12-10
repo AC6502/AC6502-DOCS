@@ -24,7 +24,7 @@
  * runs `--check`, which reads PNG headers directly and needs nothing at all.
  *
  * `docs/public/favicon.ico` is deliberately not written here. It is copied
- * byte-for-byte out of 6502-ASSETS by `migrate-assets.mjs`, which fails if the
+ * byte-for-byte out of AC6502-ASSETS by `migrate-assets.mjs`, which fails if the
  * two ever differ — so the .ico stays the 16×16 original it has always been and
  * the PNGs below carry the sizes it does not have.
  */

@@ -28,7 +28,7 @@ laptop with no internet looks the same as one printed online.
 
 | Card | What it covers | The chapter it condenses |
 |---|---|---|
-| 📄 **[6502-ACE](/cards/ace.html)** | The whole machine on two pages: what is on the board, the memory map, the first things to type, and enough BASIC to get going. The one to print first | [The ACE](/the-ace) |
+| 📄 **[AC6502-ACE](/cards/ace.html)** | The whole machine on two pages: what is on the board, the memory map, the first things to type, and enough BASIC to get going. The one to print first | [The ACE](/the-ace) |
 | 📄 **[Memory Map](/cards/memory-map.html)** | All 64 KB, then RAM and ROM in detail, then every I/O register on the board | [The memory map](/assembly/memory-map) |
 | 📄 **[Connectors](/cards/connectors.html)** | Every socket and header, pin by pin, off the schematic | [Connectors](/reference/connectors) |
 | 📄 **[Keyboard Layout](/cards/keyboard-layout.html)** | The 67 keys as they sit, and the ones that do something out of the ordinary | [The keyboard](/using/keyboard) |
@@ -46,7 +46,7 @@ laptop with no internet looks the same as one printed online.
 
 | Card | What it covers | The chapter it condenses |
 |---|---|---|
-| 📄 **[6502-KIM](/cards/kim.html)** | The three boards, what they overlay, the pad, and the serial monitor | [The KIM keypad](/addons/kim) |
+| 📄 **[AC6502-KIM](/cards/kim.html)** | The three boards, what they overlay, the pad, and the serial monitor | [The KIM keypad](/addons/kim) |
 | 📄 **[Keypad Mapping](/cards/keypad-mapping.html)** | All twenty-four keycodes and what the LCD shows for each | [The keypad map](/reference/keypad-map) |
 
 Two more sheets have the LED demos laid out to key in, byte by byte:
@@ -59,9 +59,9 @@ Written for someone building one, not using one.
 
 | Card | Machine |
 |---|---|
-| 📄 **[6502-COB](/cards/cob.html)** | The modular original — a passive backplane and a stack of cards. [COB](/family/cob) |
-| 📄 **[6502-DEV](/cards/dev.html)** | The development rig — an emulated CPU you can single-step. [DEV](/family/dev) |
-| 📄 **[6502-VCS](/cards/vcs.html)** | The console — cartridges and joysticks. [VCS](/family/vcs) |
+| 📄 **[AC6502-COB](/cards/cob.html)** | The modular original — a passive backplane and a stack of cards. [COB](/family/cob) |
+| 📄 **[AC6502-DEV](/cards/dev.html)** | The development rig — an emulated CPU you can single-step. [DEV](/family/dev) |
+| 📄 **[AC6502-VCS](/cards/vcs.html)** | The console — cartridges and joysticks. [VCS](/family/vcs) |
 
 ## Older BIOS versions
 

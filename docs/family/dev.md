@@ -62,7 +62,7 @@ works on the bus connector in the Backplane's place.
 
 ## Where to get it
 
-[6502-DEV repository](https://github.com/AC6502/AC6502-DEV) — schematics, board
+[AC6502-DEV repository](https://github.com/AC6502/AC6502-DEV) — schematics, board
 files, build guides, and the Teensy firmware. The printable reference sheet is
 [here](/cards/dev.html).
 
@@ -71,7 +71,7 @@ cycle against Tom Harte's `wdc65c02` suite.
 
 <div class="card-link">
 
-📄 **[6502-DEV card](/cards/dev.html)** — the machine on two printable
+📄 **[AC6502-DEV card](/cards/dev.html)** — the machine on two printable
 pages. The [card index](/reference/) has the rest.
 
 </div>

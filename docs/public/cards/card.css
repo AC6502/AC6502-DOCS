@@ -2,7 +2,7 @@
    card.css — the shared print stylesheet for every AC6502 reference card.
    ═══════════════════════════════════════════════════════════════════════════
 
-   Extracted from the inline <style> blocks of the original 6502-ASSETS sheets,
+   Extracted from the inline <style> blocks of the original AC6502-ASSETS sheets,
    which each carried their own ~250-line copy of nearly the same CSS. Those
    copies had drifted into two size regimes and pulled their fonts from Google
    Fonts, so they rendered wrong offline. Both problems are fixed here.

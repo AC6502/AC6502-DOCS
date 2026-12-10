@@ -40,7 +40,7 @@ memory card. Three ways to get one:
 
 ```sh
 bastok -t -o game.prg game.bas     # from a BASIC listing
-make                               # from the 6502-PRG template
+make                               # from the AC6502-PRG template
 ```
 
 …or `SAVE "GAME"` on the machine and copy the file off the card with `cffs`.

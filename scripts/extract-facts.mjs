@@ -9,7 +9,7 @@
 //   node scripts/extract-facts.mjs            # regenerate data/*.json
 //   node scripts/extract-facts.mjs --check    # fail if data/ is stale
 //
-// Both modes also hold samples/lib/6502-VDP.inc, a verbatim copy of 6502-ASM's
+// Both modes also hold samples/lib/6502-VDP.inc, a verbatim copy of AC6502-ASM's
 // include, to the fact base (`checkInclude`).
 //   node scripts/extract-facts.mjs --bios ../AC6502-BIOS
 //
@@ -419,7 +419,7 @@ const SLOT_CHIPS = {
 }
 
 // The sixteen colors a program names with the `TMS_*` symbols: index, the
-// symbol (`6502-ASM/6502-VDP.inc`, which the samples include, keeps the
+// symbol (`AC6502-ASM/6502-VDP.inc`, which the samples include, keeps the
 // TMS9918A's names), a name a reader can say out loud, and the RGB the
 // PICOVDP shows for it. That is row 0 of the card's default palette (SPEC §11),
 // which is 12-bit, so each is the TMS9918A's color to the nearest four bits a
@@ -511,7 +511,7 @@ function extractHardware(src) {
         hex
       })),
       source:
-        '6502-ASM/6502-VDP.inc (names); 6502-EMULATOR/src/core/IO/Video.ts DEFAULT_PALETTE ' +
+        'AC6502-ASM/6502-VDP.inc (names); 6502-EMULATOR/src/core/IO/Video.ts DEFAULT_PALETTE ' +
         'row 0 and 6502-PICOVDP SPEC.md §11 (RGB)',
       check: 'INSPECT'
     }
@@ -753,7 +753,7 @@ function readmeBasicForms(readme) {
           syntax: syntaxFor(index),
           description,
           verified: false,
-          source: '6502-BIOS/README.md',
+          source: 'AC6502-BIOS/README.md',
           check: 'pending RUN (Phase 4)'
         })
       })
@@ -791,7 +791,7 @@ function readmeLimits(readme) {
     floatBytes: 5,
     significantDigits: 9,
     printZoneWidth: 14,
-    source: '6502-BIOS/README.md',
+    source: 'AC6502-BIOS/README.md',
     check: 'RUN (Phase 4, re-measured Phase 9)',
     verified: true
   }
@@ -806,7 +806,7 @@ function readmePrecedence(readme) {
     rank: i + 1,
     level: row[0],
     operators: [...row[1].matchAll(/`([^`]+)`/g)].map((m) => m[1]),
-    source: '6502-BIOS/README.md',
+    source: 'AC6502-BIOS/README.md',
     verified: false
   }))
 }
@@ -1080,7 +1080,7 @@ function versionEquate(inc, symbol) {
 // samples/lib/6502-VDP.inc — held to the fact base, not generated from it
 // ---------------------------------------------------------------------------
 
-// The samples assemble against 6502-ASM's `6502-VDP.inc`, copied here verbatim:
+// The samples assemble against AC6502-ASM's `6502-VDP.inc`, copied here verbatim:
 // it is the file a reader's `make VDP=1` project includes, so a listing on the
 // site is written exactly as the reader's own program would be. It is not
 // generated, so it can fall behind a BIOS release — and this is what notices.
@@ -1227,7 +1227,7 @@ function main() {
     console.log(`ok   samples/lib/6502-VDP.inc agrees with the fact base (${include} names)`)
   } else {
     for (const problem of include) console.error(`FAIL samples/lib/6502-VDP.inc: ${problem}`)
-    console.error('\nthe include disagrees with this BIOS — copy 6502-ASM\'s current 6502-VDP.inc')
+    console.error('\nthe include disagrees with this BIOS — copy AC6502-ASM\'s current 6502-VDP.inc')
     process.exit(1)
   }
 

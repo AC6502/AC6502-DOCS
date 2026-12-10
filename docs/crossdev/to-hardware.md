@@ -154,7 +154,7 @@ with `SYS`, not for programs you intend to `RUN`.
 
 If the cable is your only way in, build a raw binary instead — no stub, entry
 at `$0800`, started with `800R` where it sits. That is what
-[`6502-BIN`](https://github.com/AC6502/AC6502-BIN) is for, and
+[`AC6502-BIN`](https://github.com/AC6502/AC6502-BIN) is for, and
 [the template chapter](/crossdev/templates#the-raw-binary-template) covers it.
 :::
 
@@ -165,7 +165,7 @@ put back. A [Flash Cart](/assembly/flash-carts) is programmed differently and
 [has its own section below](#programming-a-flash-cart).
 
 A cartridge is a 32 KB image for an AT28C256 EEPROM, and `make` in the
-[`6502-CRT`](https://github.com/AC6502/AC6502-CRT) template produces one:
+[`AC6502-CRT`](https://github.com/AC6502/AC6502-CRT) template produces one:
 
 ```
 cl65 -t none -C 6502.cfg -l Cart.lst -o Cart.crt Cart.asm
@@ -216,10 +216,10 @@ drives the whole thing from your end.
 ### Where the Helper and `6502-flash` come from
 
 Both the Flash Cart and the Flash Helper are part of the
-[6502-VCS repository](https://github.com/AC6502/AC6502-VCS), which is where
+[AC6502-VCS repository](https://github.com/AC6502/AC6502-VCS), which is where
 the VCS's own boards live. Three directories matter:
 
-| In 6502-VCS | What it is |
+| In AC6502-VCS | What it is |
 |---|---|
 | [`Hardware/Flash Cart/`](https://github.com/AC6502/AC6502-VCS/tree/main/Hardware/Flash%20Cart) | The cartridge board itself — schematic, layout and a `DESIGN.md` covering the mapper and the programming sequences |
 | [`Hardware/Flash Helper/`](https://github.com/AC6502/AC6502-VCS/tree/main/Hardware/Flash%20Helper) | The programmer board. Two parts: an Arduino Mega 2560 R3 and one card-edge connector |

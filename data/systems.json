@@ -6,27 +6,27 @@
     "biosVersion": "2.0",
     "sources": [
       {
-        "file": "6502-ACE/README.md",
+        "file": "AC6502-ACE/README.md",
         "rank": 4
       },
       {
-        "file": "6502-COB/README.md",
+        "file": "AC6502-COB/README.md",
         "rank": 4
       },
       {
-        "file": "6502-DEV/README.md",
+        "file": "AC6502-DEV/README.md",
         "rank": 4
       },
       {
-        "file": "6502-KIM/README.md",
+        "file": "AC6502-KIM/README.md",
         "rank": 4
       },
       {
-        "file": "6502-VCS/README.md",
+        "file": "AC6502-VCS/README.md",
         "rank": 4
       },
       {
-        "file": "6502-{ACE,COB,DEV,KIM,VCS}/Schematics",
+        "file": "AC6502-{ACE,COB,DEV,KIM,VCS}/Schematics",
         "rank": 1,
         "status": "verified — Phase 3"
       }
@@ -40,7 +40,7 @@
     "ioWindow": "$8000–$9FFF, eight 1 KB slots — see data/hardware.json",
     "bus": "16-bit address bus, 8-bit bidirectional data bus, standard 65C02 control signals (RW, PHI2, RESET, IRQ, NMI, RDY, SYNC)",
     "bios": "The common BIOS provides the Kernal, Monitor and BASIC on every machine",
-    "source": "6502-ACE/README.md#architecture (identical text in all five)",
+    "source": "AC6502-ACE/README.md#architecture (identical text in all five)",
     "check": "GREP",
     "verified": false
   },
@@ -410,7 +410,7 @@
       ],
       "revisions": [],
       "verified": true,
-      "check": "SCHEM — Hardware/DEV Board/Rev 1.0/DEV Board.kicad_sch confirms the Teensy 4.1, exactly 5 SN74LVC4245APWR level shifters (U1/U2/U3/U5/U6), SW1-SW4 labeled Run/Stop, Step, Clock, Reset respectively, an RJ45 Ethernet jack, a CR2032 holder, and a USB-C USB Host receptacle. README — 6502-DEV README and Firmware/DB Controller/README.md for the 65C02 core, the cards inside the Teensy, the Backplane build, the VCS Output Board on J5 and the speed under bus load (WizardsLab at about 85% of 1 MHz). The DEV Output Board was retired in 6502-DEV e73427a."
+      "check": "SCHEM — Hardware/DEV Board/Rev 1.0/DEV Board.kicad_sch confirms the Teensy 4.1, exactly 5 SN74LVC4245APWR level shifters (U1/U2/U3/U5/U6), SW1-SW4 labeled Run/Stop, Step, Clock, Reset respectively, an RJ45 Ethernet jack, a CR2032 holder, and a USB-C USB Host receptacle. README — AC6502-DEV README and Firmware/DB Controller/README.md for the 65C02 core, the cards inside the Teensy, the Backplane build, the VCS Output Board on J5 and the speed under bus load (WizardsLab at about 85% of 1 MHz). The DEV Output Board was retired in AC6502-DEV e73427a."
     },
     {
       "id": "kim",
@@ -501,7 +501,7 @@
             "contents": "CPU vectors — the cartridge's own"
           }
         ],
-        "source": "6502-KIM/README.md#keypad-card",
+        "source": "AC6502-KIM/README.md#keypad-card",
         "verified": true,
         "check": "SCHEM — Keypad Card's 74HC138 U1 decodes A13-A15; its Y6 output ($C000-$DFFF, 8 KB granularity) drives net PEB into the 65C21's CS2B, and net REB (from the same decode stage) gates both the AT28C64's CE and OE, consistent with a contiguous ROM block at the top of the map. The precise $E000-$FFF9 vs $FFFA-$FFFF vector split could not be traced to a single decoder output pin-for-pin (likely additional glue logic), so that exact boundary remains sourced from the README rather than fully pin-traced."
       },

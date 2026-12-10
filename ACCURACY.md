@@ -25,7 +25,7 @@ it on the emulator), `INSPECT` (`6502 dbg mem` / `disasm` / `screen`), `SCHEM`
 **Baseline for entries from here on:** BIOS v2.0, emulator 3.2.0 on its PICOVDP
 card (`--vdp picovdp`, and the RTS/CTS flow control that release leaves on),
 cc65 built from HEAD (`cl65 V2.19 - Git 547d92358`). The fact base is extracted
-from `6502-BIOS` tag **`v2.0.2`** (`bd476a8`), which reports the same version
+from `AC6502-BIOS` tag **`v2.0.2`** (`bd476a8`), which reports the same version
 string — and that is the ROM emulator 3.2.0 bundles, so the firmware the fact
 base describes and the firmware every sample and screenshot runs are for the
 first time on the 2.x line the same build. A70 is what their being different had
@@ -64,7 +64,7 @@ fourth turned up behind it.**
 the ROM had stopped producing on a serial console two BIOS tags earlier, and
 only said so once the pinned emulator started carrying the ROM the fact base
 describes. **A71** is the flow control that stopped needing to be asked for, and
-the second setting of the same name that arrived with it. **A72** — `6502-ASM`'s
+the second setting of the same name that arrived with it. **A72** — `AC6502-ASM`'s
 include having no name for `VID_BORDER` — was fixed in the same close-out, in
 all five copies of the include and the C header. **O7** went red in CI a commit later, and was not the release's
 doing: a one-shot `dbg wait` kept only what arrived before its match, so a case
@@ -86,9 +86,9 @@ shape on the 1.x line, recorded here rather than unfrozen there.
 
 **Phase 9 closed the ledger's upstream backlog.** Every confirmed item that
 named a sibling repo has been fixed in that repo, one commit each, with the
-source-of-truth citation in the message: `6502-BIOS` (A8, A21, A22, A23, A24,
-A36, O2), `6502-ACE` (A20, A42), `6502-KIM` (A4), `6502-PRG` (A8, A33),
-`6502-CRT` (A8, A35), `6502-EMULATOR` (A6, A31, A32, O5), `6502-DEV` (a new
+source-of-truth citation in the message: `AC6502-BIOS` (A8, A21, A22, A23, A24,
+A36, O2), `AC6502-ACE` (A20, A42), `AC6502-KIM` (A4), `AC6502-PRG` (A8, A33),
+`AC6502-CRT` (A8, A35), `6502-EMULATOR` (A6, A31, A32, O5), `AC6502-DEV` (a new
 one). What remains open is **A44** and **A48**, which need a camera and an ACE
 respectively, plus **A26** and **O5's** documentation notes, which are
 observations rather than defects.
@@ -103,7 +103,7 @@ the emulator and not against the page framing it, which is what the plan and
 `EMBEDDING.md` both implied it did.
 
 **Phase 10 closed A1**, the oldest entry here, in the only way it could be
-closed: `6502-ASSETS` is archived, and the README that called v1.4 current was
+closed: `AC6502-ASSETS` is archived, and the README that called v1.4 current was
 replaced with a notice pointing at this site before the repo went read-only.
 The ledger opened on that claim and now outlives the document that made it.
 
@@ -170,7 +170,7 @@ serial are false at the machine itself.
 
 ## Confirmed
 
-### A1 — `6502-ASSETS/README.md`: BIOS v1.4 described as current
+### A1 — `AC6502-ASSETS/README.md`: BIOS v1.4 described as current
 
 | | |
 |---|---|
@@ -179,9 +179,9 @@ serial are false at the machine itself.
 | **Source** | `BIOS.inc:134-135` (`BIOS_VERSION_MAJOR = 1`, `BIOS_VERSION_MINOR = 5`); splash literal `-- 6502 BIOS v1.5 --` at `Kernal.asm:3059` |
 | **Check** | GREP + RUN (the emulator prints the splash on boot) |
 | **Status** | `fixed` |
-| **Fix** | Phase 10 retired the repo. `6502-ASSETS` 7519e25 replaces that README wholesale with a notice pointing at this site, so the claim is gone rather than corrected — the v1.5 cards Phase 7 generated are the replacement it points to. The same commit removes the memory-map summary that carried **A4** and **A8**. |
+| **Fix** | Phase 10 retired the repo. `AC6502-ASSETS` 7519e25 replaces that README wholesale with a notice pointing at this site, so the claim is gone rather than corrected — the v1.5 cards Phase 7 generated are the replacement it points to. The same commit removes the memory-map summary that carried **A4** and **A8**. |
 
-### A2 — `6502-ASSETS/Documentation/ACE/ACE.html`: ROM boundary wrong
+### A2 — `AC6502-ASSETS/Documentation/ACE/ACE.html`: ROM boundary wrong
 
 | | |
 |---|---|
@@ -201,7 +201,7 @@ serial are false at the machine itself.
 | **Check** | GREP + RUN |
 | **Fix** | Phase 7. |
 
-### A4 — `6502-ASSETS/README.md`: `$A000–$BFFF` called "KERNAL, 8KB"
+### A4 — `AC6502-ASSETS/README.md`: `$A000–$BFFF` called "KERNAL, 8KB"
 
 | | |
 |---|---|
@@ -209,8 +209,8 @@ serial are false at the machine itself.
 | **Truth** | `$A000–$B7FF` is the Kernal (6,144 bytes); `$B800–$BFFF` is the **CP437 character set** (2,048 bytes), which is a separate segment and separate content. |
 | **Source** | `BIOS.cfg`: `KERNAL: start=$A000, size=$1800`, `CHARS: start=$B800, size=$0800`. INSPECT: `$B800` reads as character-pattern data, not code. |
 | **Check** | GREP + INSPECT |
-| **Also affects** | `6502-KIM/README.md#keypad-card` repeated the conflation in its overlay table: "`$A000–$BFFF` BIOS Kernal (unchanged, still callable)". Both halves *are* still readable under the overlay, so the row was not wrong about reachability — only about the name. |
-| **Fix** | `fixed` — `6502-KIM` d88eb9a splits the row into `$A000–$B7FF` Kernal and `$B800–$BFFF` character set. The BIOS README's own ROM map already had it right. |
+| **Also affects** | `AC6502-KIM/README.md#keypad-card` repeated the conflation in its overlay table: "`$A000–$BFFF` BIOS Kernal (unchanged, still callable)". Both halves *are* still readable under the overlay, so the row was not wrong about reachability — only about the name. |
+| **Fix** | `fixed` — `AC6502-KIM` d88eb9a splits the row into `$A000–$B7FF` Kernal and `$B800–$BFFF` character set. The BIOS README's own ROM map already had it right. |
 
 ### A5 — PLAN.md: "51 published jump-table slots"
 
@@ -233,33 +233,33 @@ serial are false at the machine itself.
 | **Note** | The *substance* of Appendix C #3 — that the prompt is `OK` and not `READY.` — is correct; only the version number in the quoted banner is wrong. |
 | **Fix** | `fixed` — `6502-EMULATOR` 19e3a95 corrects both transcripts (`docs/AGENTS.md` and `README.md`). |
 
-### A7 — PLAN.md and `6502-ASM/README.md`: which things need a post-2.19 cc65
+### A7 — PLAN.md and `AC6502-ASM/README.md`: which things need a post-2.19 cc65
 
 | | |
 |---|---|
 | **Claim** | PLAN.md Appendix C #4 and Phase 5 chapter 2: "The ROM **and templates** use `.setcpu "W65C02"`, which cc65 only gained in July 2025." |
-| **Truth** | Only the **BIOS** does. `BIOS.asm:22` sets `.setcpu "W65C02"` and `BIOS.asm:28` raises an explicit `.error` if it is not in force. Every reader-facing source uses plain `.setcpu "65C02"`, which cc65 2.19 supports: `6502-PRG/Program.asm:1`, `6502-CRT/Cart.asm:1`, and all six `6502-ASM` samples. |
-| **Source** | GREP across `6502-BIOS`, `6502-PRG`, `6502-CRT`, `6502-ASM` |
+| **Truth** | Only the **BIOS** does. `BIOS.asm:22` sets `.setcpu "W65C02"` and `BIOS.asm:28` raises an explicit `.error` if it is not in force. Every reader-facing source uses plain `.setcpu "65C02"`, which cc65 2.19 supports: `AC6502-PRG/Program.asm:1`, `AC6502-CRT/Cart.asm:1`, and all six `AC6502-ASM` samples. |
+| **Source** | GREP across `AC6502-BIOS`, `AC6502-PRG`, `AC6502-CRT`, `AC6502-ASM` |
 | **Check** | GREP |
-| **Consequence** | The 2.19 trap blocks **building the BIOS**, not **building a program from a template**. Phase 5 chapter 2 has to say which is which, or it will send every reader off to build cc65 from source for no reason. `6502-BIOS/README.md#install-cc65-toolchain` already states it correctly and is the text to follow. |
+| **Consequence** | The 2.19 trap blocks **building the BIOS**, not **building a program from a template**. Phase 5 chapter 2 has to say which is which, or it will send every reader off to build cc65 from source for no reason. `AC6502-BIOS/README.md#install-cc65-toolchain` already states it correctly and is the text to follow. |
 | **Aside** | A HEAD build still reports `cl65 V2.19 - Git <sha>`, so the version string cannot answer the question. `scripts/preflight.mjs` assembles a probe using `.setcpu "W65C02"`, `wai`, `stp` and `rmb0` instead. |
 
 ### A8 — `BIOS.inc`: `USER_VARS` names a range that is not user memory
 
 | | |
 |---|---|
-| **Claim** | `BIOS.inc:138`: `USER_VARS := $0400 ; $0400-$07FF`. Repeated as "User Variables" in `6502-ASSETS/README.md:132` and as "User Variables / BASIC workspace" in `6502-PRG/6502.inc`. |
+| **Claim** | `BIOS.inc:138`: `USER_VARS := $0400 ; $0400-$07FF`. Repeated as "User Variables" in `AC6502-ASSETS/README.md:132` and as "User Variables / BASIC workspace" in `AC6502-PRG/6502.inc`. |
 | **Truth** | None of `$0400–$07FF` is free for a user program. `$0400` is `BAS_LINBUF` (raw input line), `$0500` is `BAS_TOKBUF` (tokenized scratch), and `$0600–$07FF` is `FS_SECTOR_BUF`, which **any** filesystem call clobbers. |
 | **Source** | `BASIC.asm:209-210`, `BIOS.inc:120` |
 | **Check** | GREP |
 | **Consequence** | A reader who trusts the name will POKE into BASIC's line buffer. The genuinely free RAM is `$003A–$00FF` in zero page and everything above the program in `$0800–$7FFF`. |
-| **Fix** | `fixed` in three repos. `6502-BIOS` bbca238 documents `USER_VARS` in `BIOS.inc` for what it is — a legacy name kept only because Wozmon builds its input buffer there — and the README's RAM map now names `BAS_LINBUF` and `BAS_TOKBUF` separately with a note that none of `$0400–$07FF` is free. `6502-PRG` 25869c5 and `6502-CRT` 672e813 reword the same line in their `6502.inc`, and qualify the zero-page line as well: `$003A–$00FF` is free for a program that has taken the machine over, which is A26's point. |
+| **Fix** | `fixed` in three repos. `AC6502-BIOS` bbca238 documents `USER_VARS` in `BIOS.inc` for what it is — a legacy name kept only because Wozmon builds its input buffer there — and the README's RAM map now names `BAS_LINBUF` and `BAS_TOKBUF` separately with a note that none of `$0400–$07FF` is free. `AC6502-PRG` 25869c5 and `AC6502-CRT` 672e813 reword the same line in their `6502.inc`, and qualify the zero-page line as well: `$003A–$00FF` is free for a program that has taken the machine over, which is A26's point. |
 
 ### A9 — The family hero photo shows a two-major-versions-stale banner
 
 | | |
 |---|---|
-| **Claim** | `6502-ASSETS/Images/6502.png` — now `docs/public/images/6502.png` — is the one photograph of a real machine in the whole asset set, and PLAN.md Phase 3 chapter 1 and Appendix B both earmark it for the introduction. Its monitor reads `6502 BASIC v1.0` / `30719 BYTES FREE` / `OK`. |
+| **Claim** | `AC6502-ASSETS/Images/6502.png` — now `docs/public/images/6502.png` — is the one photograph of a real machine in the whole asset set, and PLAN.md Phase 3 chapter 1 and Appendix B both earmark it for the introduction. Its monitor reads `6502 BASIC v1.0` / `30719 BYTES FREE` / `OK`. |
 | **Truth** | The banner is **`6502 BASIC V2.0`** (uppercase `V`, major version 2) and the machine reports **`30718 BYTES FREE`**. |
 | **Source** | RUN: `6502 run --headless --exit-on 'OK'` prints `-- 6502 BIOS v1.5 --` / `6502 BASIC V2.0` / `30718 BYTES FREE` / `OK`. |
 | **Check** | RUN |
@@ -296,10 +296,10 @@ serial are false at the machine itself.
 
 | | |
 |---|---|
-| **Observation** | This repo generates its own `samples/lib/6502.inc` from the BIOS source (rank 1). The `6502-PRG` and `6502-CRT` templates ship a hand-maintained `6502.inc` (rank 3) that readers actually use. Both describe the same machine and should agree. |
-| **Status** | `fixed` — compared in Phase 9, and **they agree**. 204 symbols appear in both files and **not one disagrees on its value**. The template additionally carries 142 symbols the extractor does not emit (hardware constants and bit masks), and the generated file carries 53 the template does not (BASIC's own internals — `BAS_TXTTAB`, `BAS_WARM` and the like, which are not part of the published API). `6502-PRG/6502.inc` and `6502-CRT/6502.inc` are byte-identical to each other. |
+| **Observation** | This repo generates its own `samples/lib/6502.inc` from the BIOS source (rank 1). The `AC6502-PRG` and `AC6502-CRT` templates ship a hand-maintained `6502.inc` (rank 3) that readers actually use. Both describe the same machine and should agree. |
+| **Status** | `fixed` — compared in Phase 9, and **they agree**. 204 symbols appear in both files and **not one disagrees on its value**. The template additionally carries 142 symbols the extractor does not emit (hardware constants and bit masks), and the generated file carries 53 the template does not (BASIC's own internals — `BAS_TXTTAB`, `BAS_WARM` and the like, which are not part of the published API). `AC6502-PRG/6502.inc` and `AC6502-CRT/6502.inc` are byte-identical to each other. |
 | **Note** | No template bug to fix, which is the outcome worth recording: the hand-maintained include has kept up with the ROM. What the templates *did* need was a wording fix, in A8. |
-| **Update, 2026-09-17** | Superseded. `samples/lib/` no longer holds a generated include: `samples/lib/6502-VDP.inc` is 6502-ASM's own file, copied verbatim, and the extractor holds it to the fact base in both modes (every Kernal slot, `HW_*` flag, I/O register and palette row 0 color, and every RAM variable it names) instead of writing it. On the first comparison against BIOS v2.0 all 226 names it shares with the fact base agree. It names no joystick bits (`JOY_*`), which the generated file did, so `samples/assembly/stick.asm` names them itself. |
+| **Update, 2026-09-17** | Superseded. `samples/lib/` no longer holds a generated include: `samples/lib/6502-VDP.inc` is AC6502-ASM's own file, copied verbatim, and the extractor holds it to the fact base in both modes (every Kernal slot, `HW_*` flag, I/O register and palette row 0 color, and every RAM variable it names) instead of writing it. On the first comparison against BIOS v2.0 all 226 names it shares with the fact base agree. It names no joystick bits (`JOY_*`), which the generated file did, so `samples/assembly/stick.asm` names them itself. |
 | **Check** | GREP — symbol/value pairs parsed out of all three files and compared, rather than a text diff, since the files are laid out differently. |
 
 ### O4 — The migrated cards still carry their original v1.0-era content — **resolved**
@@ -339,7 +339,7 @@ serial are false at the machine itself.
 |---|---|
 | **Claim** | "A 5 V DC supply, barrel jack on ACE and VCS's Main Board; the COB Backplane Pro adds an onboard power switch (Rev 1.1) and its own barrel jack." |
 | **Truth** | The VCS Main Board is powered over **USB-C** (`J3`, USB 2.0 Type-C receptacle), not a barrel jack — and the KIM inherits that when it is built on a Main Board. The DEV board is powered through the **Teensy's USB connector**. Only the ACE (`J16`) and the COB Backplane Pro Rev 1.1 (`J1`) take a 5 V barrel jack. |
-| **Source** | SCHEM/BOM: `6502-VCS/README.md` connector table `J3 | USB-C`; `6502-ACE/README.md` `J16 | 5V DC | DC Barrel Jack`; `6502-COB/README.md` Backplane Pro `J1 | 5V DC | DC Barrel Jack` and `SW1 | POWER`. |
+| **Source** | SCHEM/BOM: `AC6502-VCS/README.md` connector table `J3 | USB-C`; `AC6502-ACE/README.md` `J16 | 5V DC | DC Barrel Jack`; `AC6502-COB/README.md` Backplane Pro `J1 | 5V DC | DC Barrel Jack` and `SW1 | POWER`. |
 | **Check** | SCHEM |
 | **Fix** | Corrected. The rewritten Setting Up chapter documents the ACE's barrel jack only; the family pages carry each machine's own arrangement. |
 
@@ -349,7 +349,7 @@ serial are false at the machine itself.
 |---|---|
 | **Claim** | "ACE and VCS use an ATmega1284P running the AB Controller firmware". |
 | **Truth** | Three different firmwares, one per machine. The **ACE** runs **AB Controller**; the **VCS** Input Board runs **IB Controller**; the **COB** keyboard/encoder card runs **KEH Controller**. They do similar jobs and are not the same code. |
-| **Source** | `6502-ACE/README.md#ab-controller`, `6502-VCS/README.md#ib-controller`, `6502-COB/README.md#keh-controller`. |
+| **Source** | `AC6502-ACE/README.md#ab-controller`, `AC6502-VCS/README.md#ib-controller`, `AC6502-COB/README.md#keh-controller`. |
 | **Check** | GREP |
 | **Fix** | Corrected. The ACE chapters name AB Controller only, and no page now claims a shared firmware across machines. |
 
@@ -359,7 +359,7 @@ serial are false at the machine itself.
 |---|---|
 | **Claim** | The ACE record listed **Banked RAM (AS6C4008)** and **Storage (ACE CF Adapter)** under `optional`, so the generated comparison table told a reader their ACE might not have either. |
 | **Truth** | The ACE is the family's finished, fully-specified machine and ships with both. The CF Adapter being a separate small PCB, and Rev 1.0 needing the RAM Patch to latch banked SRAM reliably, are facts about *building* one — not about what a reader's machine can do. |
-| **Source** | `6502-ACE/README.md` (ACE Board: "32KB SRAM (62256) + Optional 512K banked SRAM (AS6C4008)"; ACE CF Adapter; ACE RAM Patch) read against the intended product definition. |
+| **Source** | `AC6502-ACE/README.md` (ACE Board: "32KB SRAM (62256) + Optional 512K banked SRAM (AS6C4008)"; ACE CF Adapter; ACE RAM Patch) read against the intended product definition. |
 | **Check** | SCHEM + editorial |
 | **Fix** | Both moved into `onboard`; the two build-time caveats moved to a new `builderNotes` array, which `docs/your-ace.md` renders inside a collapsed "Building one yourself" block. |
 
@@ -380,7 +380,7 @@ serial are false at the machine itself.
 |---|---|
 | **Claim** | Setting Up offered "two sockets" — PS/2 or an 8×8 matrix header — as the way to get a keyboard, and the keyboard chapter opened on "two keyboards, one input path". |
 | **Truth** | The ACE **has a keyboard**. 67 Cherry MX switches are soldered to the board in a full typing layout, and that is the shipped configuration. The PS/2 socket and the matrix header are alternatives a builder uses when enclosing the board — in which case the on-board switches simply aren't fitted. |
-| **Source** | SCHEM/BOM: `6502-ACE/README.md` switch rows total 67 Cherry MX switches (54 × 1.00u, 5 × 1.25u, 2 × 1.50u, 1 × 1.75u CAPS LOCK, 1 × 2.00u BACKSPACE, 3 × 2.25u, 1 × 6.25u SPACE); the Rev 1.0 and Rev 1.1 schematics both carry 70 `Switch:` symbols. |
+| **Source** | SCHEM/BOM: `AC6502-ACE/README.md` switch rows total 67 Cherry MX switches (54 × 1.00u, 5 × 1.25u, 2 × 1.50u, 1 × 1.75u CAPS LOCK, 1 × 2.00u BACKSPACE, 3 × 2.25u, 1 × 6.25u SPACE); the Rev 1.0 and Rev 1.1 schematics both carry 70 `Switch:` symbols. |
 | **Check** | SCHEM |
 | **Fix** | Setting Up's keyboard step is now "nothing to do", with the two builder routes in a collapsed block. The keyboard chapter opens on the board's own keys. |
 
@@ -390,7 +390,7 @@ serial are false at the machine itself.
 |---|---|
 | **Claim** | "BASIC works in upper case… Leave Caps Lock on and stop thinking about it", followed by an example contrasting `print` with `PRINT`. |
 | **Truth** | The AB Controller emits **upper case unconditionally** — Shift affects symbols and numbers only, never letters — and Caps Lock is explicitly an ignored key that "produces no output and tracks no state". There is nothing to leave on, and lower case cannot be typed at the machine at all, which makes the `print` example unreachable. Lower case only enters over the serial line. |
-| **Source** | `6502-ACE/Firmware/AB Controller/README.md`: "Always Uppercase Letters: Letters are always output as uppercase ASCII regardless of modifiers"; "Ignored Keys: Caps Lock, Menu/GUI, Alt, Fn — produce no output and track no state"; modifier precedence at §"Ctrl / Shift". |
+| **Source** | `AC6502-ACE/Firmware/AB Controller/README.md`: "Always Uppercase Letters: Letters are always output as uppercase ASCII regardless of modifiers"; "Ignored Keys: Caps Lock, Menu/GUI, Alt, Fn — produce no output and track no state"; modifier precedence at §"Ctrl / Shift". |
 | **Check** | GREP |
 | **Fix** | Rewritten: the ACE types capitals, period; Caps Lock does nothing; mixed case is a serial-only capability, noted in a collapsed block. |
 
@@ -424,7 +424,7 @@ serial are false at the machine itself.
 | **Check** | GREP |
 | **Fix** | The chapter now documents the real toolbar, the paste button, the Settings file rows, and fullscreen. |
 
-### A20 — `6502-ACE/README.md`: switch reference designators disagree with the schematic
+### A20 — `AC6502-ACE/README.md`: switch reference designators disagree with the schematic
 
 | | |
 |---|---|
@@ -433,11 +433,11 @@ serial are false at the machine itself.
 | **Source** | SCHEM: `Hardware/ACE Board/Rev 1.0/ACE Board.kicad_sch` and `Rev 1.1/*.kicad_sch`, symbol Reference/Value pairs. The DIP switch's eight positions carry the labels `$8000`, `$8400`, `$8800`, `$8C00`, `$9000`, `$9400`, `$9800`, `$9C00` — one per I/O slot. |
 | **Check** | SCHEM |
 | **Consequence** | Anyone cross-referencing the README against the board or the schematic is sent to the wrong part. Schematics outrank READMEs, so the README is the thing to fix. |
-| **Fix** | `fixed` — `6502-ACE` 2b8d717. The audit went further than this entry: the schematic numbers RESET as **SW17**, a push button inside the keyboard's own numbering, which shifts *every* designator from SW15 up by one, so the BOM's size groupings were wrong too (CAPS LOCK is SW32 not SW31, SPACE is SW62 not SW61, the 2.25u group is SW42/SW45/SW50). All of it was re-derived from the schematic's Footprint properties rather than transcribed. These docs continue to name no designator — "just above the Esc key" is more use to a reader anyway. |
+| **Fix** | `fixed` — `AC6502-ACE` 2b8d717. The audit went further than this entry: the schematic numbers RESET as **SW17**, a push button inside the keyboard's own numbering, which shifts *every* designator from SW15 up by one, so the BOM's size groupings were wrong too (CAPS LOCK is SW32 not SW31, SPACE is SW62 not SW61, the 2.25u group is SW42/SW45/SW50). All of it was re-derived from the schematic's Footprint properties rather than transcribed. These docs continue to name no designator — "just above the Esc key" is more use to a reader anyway. |
 
 > **Superseded by A78.** The README was right about the board and this entry was wrong: the schematic it trusted had drifted from the silkscreen. On Rev 1.0, `SW70` is RESET, `SW69` is IO ENABLE and `SW68` is POWER.
 
-### A21 — `6502-BIOS/README.md`: BASIC numbers documented as six significant digits
+### A21 — `AC6502-BIOS/README.md`: BASIC numbers documented as six significant digits
 
 | | |
 |---|---|
@@ -446,9 +446,9 @@ serial are false at the machine itself.
 | **Source** | RUN, at the `OK` prompt on a v1.5 machine. |
 | **Check** | RUN |
 | **Consequence** | A programmer trusting six digits would round away three digits of real precision. |
-| **Fix** | `fixed` — `6502-BIOS` bbca238 says nine and shows the two examples. `data/basic-keywords.json` now carries nine as well. |
+| **Fix** | `fixed` — `AC6502-BIOS` bbca238 says nine and shows the two examples. `data/basic-keywords.json` now carries nine as well. |
 
-### A22 — `6502-BIOS/README.md`: variable names documented as single-letter
+### A22 — `AC6502-BIOS/README.md`: variable names documented as single-letter
 
 | | |
 |---|---|
@@ -457,9 +457,9 @@ serial are false at the machine itself.
 | **Source** | RUN. |
 | **Check** | RUN |
 | **Consequence** | Understated by a long way: the README describes 26 numeric variables where the machine offers hundreds, and it gives no warning about the collision rule that comes with them — or about names containing a keyword (`SCORE` contains `OR` and will not parse). |
-| **Fix** | `fixed` — `6502-BIOS` bbca238 states the real rule, the two-character collision and the buried-keyword trap in a callout of its own. [Numbers and variables](docs/basic/numbers-and-variables.md) already had all three. |
+| **Fix** | `fixed` — `AC6502-BIOS` bbca238 states the real rule, the two-character collision and the buried-keyword trap in a callout of its own. [Numbers and variables](docs/basic/numbers-and-variables.md) already had all three. |
 
-### A23 — `6502-BIOS/README.md`: FOR/NEXT nesting documented as 8 levels
+### A23 — `AC6502-BIOS/README.md`: FOR/NEXT nesting documented as 8 levels
 
 | | |
 |---|---|
@@ -470,9 +470,9 @@ serial are false at the machine itself.
 | **Correction** | **This entry was wrong when it was written**, and in the more dangerous direction: it said "at least 16" on the strength of a single sixteen-deep program that appeared to pass. Re-running it under Phase 9 with a counter variable outside the loop set showed it had never been printing anything — the original test's counter was `N`, which was also one of its sixteen loop variables. |
 | **Why 14** | `BASIC.asm:7650-7678` pushes an 18-byte frame per `FOR` — `TXTPTR`, `CURLIN`, the 5-byte limit, the step sign, the 5-byte step, the variable address, and the `$81` tag. Fourteen of those is 252 bytes, and page 1 is 256. |
 | **The real finding** | Not the number — the failure mode. `BasCmdGosub` guards its push against `GOSUB_STACK_MIN` and raises `OUT OF MEMORY` when it would overflow; **`BasCmdFor` has no such guard**. The fifteenth frame silently overwrites the bottom of the stack, and the error surfaces later, at that loop's `NEXT`, as `?NEXT WITHOUT FOR ERROR` — naming a line that is correct. |
-| **Fix** | `fixed` — `6502-BIOS` bbca238 documents 14, the frame size, the missing guard and the misleading error. [Loops](docs/basic/loops.md) carries the same in a `::: tip`, framed as something you meet by accident or not at all. |
+| **Fix** | `fixed` — `AC6502-BIOS` bbca238 documents 14, the frame size, the missing guard and the misleading error. [Loops](docs/basic/loops.md) carries the same in a `::: tip`, framed as something you meet by accident or not at all. |
 
-### A24 — `6502-BIOS/README.md`: `NEXT` documented with a comma list it does not accept
+### A24 — `AC6502-BIOS/README.md`: `NEXT` documented with a comma list it does not accept
 
 | | |
 |---|---|
@@ -481,15 +481,15 @@ serial are false at the machine itself.
 | **Source** | RUN: a two-deep nest closed with `NEXT J, I` prints ` 1 1 1 2` then `?NEXT WITHOUT FOR ERROR IN 40`. |
 | **Check** | RUN |
 | **Consequence** | The most consequential of this batch: it is documented syntax that fails at runtime, in the middle of a loop, with an error naming a cause that isn't the real one. |
-| **Fix** | `fixed` — `6502-BIOS` bbca238 gives the syntax as `NEXT [var]` and says in the same row that the comma form fails at runtime, and where. The guide already taught one `NEXT` per loop; `data/basic-examples.json` pins it with a running case. |
+| **Fix** | `fixed` — `AC6502-BIOS` bbca238 gives the syntax as `NEXT [var]` and says in the same row that the comma form fails at runtime, and where. The guide already taught one `NEXT` per loop; `data/basic-examples.json` pins it with a running case. |
 
-### A25 — `6502-BIOS/README.md`: seven keyword syntax lines copied from the wrong entry
+### A25 — `AC6502-BIOS/README.md`: seven keyword syntax lines copied from the wrong entry
 
 | | |
 |---|---|
 | **Claim** | `data/basic-keywords.json` gave: `COS` → `SIN(x)`, `TAN` → `SIN(x)`, `RIGHT$` → `LEFT$(s$,n)`, `MAX` → `MIN(a,b)`, `BSAVE` → `BLOAD <addr>,"name"`, `SAVE` → `LOAD "name"`, and `INPUT` → `INPUT ["prompt"{;` (truncated). Phase 4 read this as seven syntax lines copied from the neighbouring entry and not edited, and recorded it as a bug in the BIOS README. |
 | **Truth** | **The README was never wrong. This repo's extractor was.** The README groups related keywords on one row — ``​`SIN(x)` / `COS(x)` / `TAN(x)`​`` in one cell, ``​`LOAD "name"` / `SAVE "name"`​`` in another — and `readmeBasicForms` took `firstSpan()` of the syntax cell and gave it to *every* keyword the row named. Six of the seven are that. The seventh, `INPUT`, is the same function truncating at an escaped pipe: the README writes the literal `|` in `INPUT ["prompt"{;`&#124;`,}] var [, var ...]` as `&#124;`, which splits one logical span into two, and the first of them ends at the semicolon. |
-| **Source** | GREP. `6502-BIOS/README.md` has not been touched since 2026-07-31, before Phase 4 ran, so the text Phase 4 read is the text there now — and it gives `SIN(x) / COS(x) / TAN(x)`, `MIN(a,b) / MAX(a,b)`, `BLOAD <addr>,"name" / BSAVE <addr>,<len>,"name"` and the full `INPUT` line, all correct. |
+| **Source** | GREP. `AC6502-BIOS/README.md` has not been touched since 2026-07-31, before Phase 4 ran, so the text Phase 4 read is the text there now — and it gives `SIN(x) / COS(x) / TAN(x)`, `MIN(a,b) / MAX(a,b)`, `BLOAD <addr>,"name" / BSAVE <addr>,<len>,"name"` and the full `INPUT` line, all correct. |
 | **Check** | GREP + RUN |
 | **Consequence** | The ledger accused the wrong repo, and would have had Phase 9 "fix" a README that was right. It is also the one class of error the fact base is supposed to prevent: a generated file was wrong, the hand-authored `data/basic-examples.json` was right, and the disagreement was read as the *source* being wrong rather than the *extraction*. |
 | **Fix** | `fixed` in this repo. `scripts/lib/markdown.mjs` gains `spans()` and `cellText()`; `readmeBasicForms` pairs spans to names positionally when the counts line up and falls back to the whole decoded cell when they do not, which also reassembles `INPUT`. All seven now extract correctly. `data/basic-examples.json` remains the hand-authored, machine-checked source [the reference](docs/basic/reference.md) prints. |
@@ -510,7 +510,7 @@ serial are false at the machine itself.
 |---|---|
 | **Observation** | A7 established that only the BIOS needs a post-2.19 cc65. Phase 5 settled the remaining question — what a reader on 2.19 gives up — by building the actual 2.19 release from its source tarball into a throwaway prefix and running both toolchains over the same program. |
 | **Truth** | Nothing, until the program uses an instruction the plain 65C02 lacks. `samples/crossdev/countdown.asm` assembled with the 2.19 release and with `cl65 V2.19 - Git 547d92358` produces **byte-identical** output (49 bytes, `cmp` clean). The same 2.19 toolchain fails on the ROM at `BIOS.asm(22): Error: CPU not supported`. |
-| **Source** | Built `cc65-2.19` from `github.com/cc65/cc65` tag `V2.19` (`make bin`, `mkdir -p lib`, `make none`, install to a scratch prefix — the recipe in `6502-BIOS/README.md`, which this exercise also confirms works as written). |
+| **Source** | Built `cc65-2.19` from `github.com/cc65/cc65` tag `V2.19` (`make bin`, `mkdir -p lib`, `make none`, install to a scratch prefix — the recipe in `AC6502-BIOS/README.md`, which this exercise also confirms works as written). |
 | **Check** | RUN |
 | **Status** | `confirmed` — refines A7 with the measurement it was missing. |
 | **Consequence** | `docs/crossdev/cc65.md` tells a reader to install whatever their package manager has, and to go and get a newer toolchain only when they want to build the ROM. |
@@ -567,32 +567,32 @@ serial are false at the machine itself.
 | **Status** | `fixed` — `6502-EMULATOR` 19e3a95 adds a `parseByte` that takes `$EA`, `0xEA` and decimal across `$00-$FF`, zero included, and `mem fill` uses it. Verified: `mem fill $0400 16 0`, `$EA` and `0x00` all work, and `256` and `ZZ` are refused with the range in the message. |
 | **Consequence** | Closed in Phase 11. The workaround is gone from `docs/crossdev/debugging.md`: `mem fill` now takes `0`, `$EA` and `0x00`, and the chapter says so and shows one. Verified again on 2.6.0, which is the release this site is written against and the first one a reader can get the fix in. |
 
-### A33 — `6502-PRG/Makefile`: `clean` fails on a clean tree and misses one artefact
+### A33 — `AC6502-PRG/Makefile`: `clean` fails on a clean tree and misses one artefact
 
 | | |
 |---|---|
 | **Observation** | `make cf` copies the program to its 8.3 name (`PROGRAM.PRG`) before adding it to the image, and `clean` does not remove that copy. Separately, `clean` uses `rm` without `-f`, so running it twice stops with an error the second time. |
 | **Truth** | Both are small template warts rather than wrong documentation. |
-| **Status** | `fixed` — `6502-PRG` 25869c5. `clean` is one `rm -f` line covering the 8.3 copy as well, and `.PHONY` lists every target rather than two. `6502-CRT` 672e813 got the same treatment. |
+| **Status** | `fixed` — `AC6502-PRG` 25869c5. `clean` is one `rm -f` line covering the 8.3 copy as well, and `.PHONY` lists every target rather than two. `AC6502-CRT` 672e813 got the same treatment. |
 | **Consequence** | `docs/crossdev/makefile.md` shows the corrected `clean` line and a `.PHONY` list, framed as housekeeping the reader adds. |
 
-### A34 — `6502-PRG/README.md` and `6502-CRT/README.md` still say `brew install cc65`
+### A34 — `AC6502-PRG/README.md` and `AC6502-CRT/README.md` still say `brew install cc65`
 
 | | |
 |---|---|
-| **Claim** | Both templates' prerequisites read `brew install cc65` with no version qualification; `6502-ASM/README.md` is the instance PLAN.md Appendix C #4 already records. |
+| **Claim** | Both templates' prerequisites read `brew install cc65` with no version qualification; `AC6502-ASM/README.md` is the instance PLAN.md Appendix C #4 already records. |
 | **Truth** | For these two repos the plain install is **correct** — A27 shows 2.19 builds both templates byte-identically. The line is not wrong; it is merely silent about the one case (building the ROM) where it isn't enough. |
 | **Status** | `wontfix` for the templates, other than an optional pointer to the BIOS README's fuller explanation. Recorded so Phase 9 does not "fix" three READMEs into telling every reader to build cc65 from source. |
 
-### A35 — `6502-CRT/Cart.asm`: `KernalInit` documented at the wrong address
+### A35 — `AC6502-CRT/Cart.asm`: `KernalInit` documented at the wrong address
 
 | | |
 |---|---|
 | **Claim** | The template's header comment reads `KernalInit ($A072) initializes all hardware`. |
 | **Truth** | `KernalInit` is slot 40, at **`$A078`**. `$A072` is `StWaitReady`. The same repo gets it right everywhere else — `6502.inc:416`, `README.md:14` and `README.md:34` all say `$A078` — so this is one stale comment, not a wrong build. |
-| **Source** | `Kernal.asm` jump table; `6502-CRT/6502.inc` |
+| **Source** | `Kernal.asm` jump table; `AC6502-CRT/6502.inc` |
 | **Check** | GREP |
-| **Status** | `fixed` — `6502-CRT` 672e813. Cart.crt rebuilds byte-identically, the comment being the only change. |
+| **Status** | `fixed` — `AC6502-CRT` 672e813. Cart.crt rebuilds byte-identically, the comment being the only change. |
 | **Consequence** | Harmless in practice: the code calls the symbol, not the number. But a reader copying the comment into their own cartridge would call the CompactFlash wait routine at power-on and wonder why the machine hangs on a machine with no card. `docs/assembly/cartridges.md` never prints a jump-table address. |
 
 ### A36 — A chained IRQ handler must not push anything
@@ -603,7 +603,7 @@ serial are false at the machine itself.
 | **Truth** | Chaining works only if the new front of the chain leaves the stack exactly as the processor left it — so it either uses instructions that touch no register (`inc`, `dec`, `stz` on absolute addresses) or restores everything it used before handing over. Nothing in the BIOS README says so. |
 | **Source** | `Kernal.asm` IRQ handler; confirmed by a chained counting handler that reports six interrupts for six typed characters |
 | **Check** | RUN |
-| **Status** | `fixed` — `6502-BIOS` bbca238 adds a *Chaining an IRQ Handler* section next to the cartridge vectors, quoting the `tsx` / `lda $104,x` that makes the constraint real and giving both ways out: touch no register, or replace the vector and end in `rti`. |
+| **Status** | `fixed` — `AC6502-BIOS` bbca238 adds a *Chaining an IRQ Handler* section next to the cartridge vectors, quoting the `tsx` / `lda $104,x` that makes the constraint real and giving both ways out: touch no register, or replace the vector and end in `rti`. |
 | **Consequence** | `docs/assembly/interrupts.md` states it as a warning and the chapter's program is one `inc` long on purpose. The alternative — replacing the vector outright and ending in `rti` — is documented alongside it. |
 
 ### A37 — "The screen drops codes above 126" is a property of `Chrout`, not of the screen
@@ -660,7 +660,7 @@ serial are false at the machine itself.
 | **Consequence** | Inherited Commodore muscle memory. Mild, but it teaches a keystroke that fails, and `?` is what the machine puts in *front of* an error — so a reader who tries it sees `?SYNTAX ERROR` and may not realize the first character is the machine's, not theirs. |
 | **Fix** | The cards say `PRINT`. |
 
-### A42 — `6502-ACE/README.md`: nine connector designators are shifted
+### A42 — `AC6502-ACE/README.md`: nine connector designators are shifted
 
 | | |
 |---|---|
@@ -669,7 +669,7 @@ serial are false at the machine itself.
 | **Source** | SCHEM: `Hardware/ACE Board/Rev 1.0/ACE Board.kicad_sch` and `Rev 1.1/*.kicad_sch`, Reference/Value pairs on every connector symbol. |
 | **Check** | SCHEM |
 | **Consequence** | The same class of error as A20, which found the switch designators shifted — and it means A11's citation of "`J16` `5V DC`" from the README named the wrong part. The barrel jack is **`J17`**. Anyone cross-referencing the README against the board from `J14` up is sent one connector out. |
-| **Fix** | `fixed` — `6502-ACE` 2b8d717 renumbers all nine. [Connectors](docs/reference/connectors.md) and `docs/public/cards/connectors.html` were already built from the schematic, so nothing on the site changes. |
+| **Fix** | `fixed` — `AC6502-ACE` 2b8d717 renumbers all nine. [Connectors](docs/reference/connectors.md) and `docs/public/cards/connectors.html` were already built from the schematic, so nothing on the site changes. |
 
 > **Superseded by A78.** The README was right about the board and this entry was wrong: the schematic it trusted had drifted from the silkscreen. A11's citation of `J16` for the barrel jack was correct.
 
@@ -690,12 +690,12 @@ serial are false at the machine itself.
 
 | | |
 |---|---|
-| **Claim** | `6502-ACE/Images/6502-ACE.png` — imported here as `photos/ace.jpg` and `photos/ace-board.jpg`, and used as the site's first and most prominent image — is a photograph of a complete ACE. |
+| **Claim** | `AC6502-ACE/Images/6502-ACE.png` — imported here as `photos/ace.jpg` and `photos/ace-board.jpg`, and used as the site's first and most prominent image — is a photograph of a complete ACE. |
 | **Truth** | It is, and the board is right in every respect the chapters point at. But the EPROM in the ZIF socket carries a hand-written label reading `BIOS V1.0`, legible at the size the Welcome page shows it, on a site whose every other statement is about **v1.5**. |
 | **Source** | The photograph itself, at full size; `BIOS.inc` for the version the site documents. |
 | **Check** | INSPECT |
 | **Consequence** | Small but real, and the same class as A9: a reader who looks closely gets a version number the rest of the site contradicts. It is a sticker on a socketed chip rather than anything about the design, so no claim in the guide depends on it. |
-| **Fix** | No caption on any page reads a version off the photograph, and none refers to the ROM label. Resolving it properly means re-shooting the board with a v1.5 chip in the socket — a Phase 9 item for `6502-ACE`, because the photograph lives in that repo and fixing it there fixes it everywhere. |
+| **Fix** | No caption on any page reads a version off the photograph, and none refers to the ROM label. Resolving it properly means re-shooting the board with a v1.5 chip in the socket — a Phase 9 item for `AC6502-ACE`, because the photograph lives in that repo and fixing it there fixes it everywhere. |
 
 ### A45 — `docs/basic/sound-and-video.md`: "colors don't apply retrospectively"
 
@@ -755,7 +755,7 @@ serial are false at the machine itself.
 | **Consequence** | Anyone reading the v1.8 sheet plans a HUD drawn in the bitmap layer over their sprites, and cannot make it work. |
 | **Fix** | `data/f18a.json` records the v1.9 reading with the conflict noted, and `docs/f18a/bitmap.md` states the rule in the negative — *the bitmap layer is never drawn over a sprite* — because that is the form a reader needs. |
 
-### A50 — `6502-BIOS/README.md`: the GOSUB and FOR stacks put in the wrong page
+### A50 — `AC6502-BIOS/README.md`: the GOSUB and FOR stacks put in the wrong page
 
 | | |
 |---|---|
@@ -764,9 +764,9 @@ serial are false at the machine itself.
 | **Source** | GREP. `BASIC.asm:204` says it in as many words — "GOSUB / FOR stacks live elsewhere; `$0500-$05FF` doubles as the tokenization scratch buffer" — and `BASIC.asm:209-210` defines both buffers. `BasCmdGosub` and `BasCmdFor` both `pha` their frames. |
 | **Check** | GREP |
 | **Consequence** | It is the reason A23's "up to 8 nested loops" looked plausible: a 512-byte region would explain a small fixed limit, where the truth is a 256-byte page shared with everything else the interpreter is doing. Anyone reasoning about how deep they can nest from this map reasons from the wrong number and the wrong place. |
-| **Fix** | `fixed` — `6502-BIOS` bbca238 splits the row in two, names each buffer, notes that the CPU stack row is where the frames actually live, and adds a caution under the table that none of `$0400–$07FF` is free memory. |
+| **Fix** | `fixed` — `AC6502-BIOS` bbca238 splits the row in two, names each buffer, notes that the CPU stack row is where the frames actually live, and adds a caution under the table that none of `$0400–$07FF` is free memory. |
 
-### A51 — `6502-DEV/README.md`: the Output Board's J1 named SPEAKER
+### A51 — `AC6502-DEV/README.md`: the Output Board's J1 named SPEAKER
 
 | | |
 |---|---|
@@ -775,7 +775,7 @@ serial are false at the machine itself.
 | **Source** | SCHEM: `Hardware/DEV Output Board/Rev 1.0/DEV Output Board.kicad_sch`. |
 | **Check** | SCHEM |
 | **Consequence** | Trivial on its own. It is recorded because of how it was found: every designator in all five KiCad repos was compared against the schematic of the same name, revision by revision, after A20 and A42 showed the ACE's had drifted. This was the only other disagreement in the family — the COB's 33 board sections, the VCS's five boards and the KIM's three all agree with their schematics. |
-| **Fix** | `fixed` — `6502-DEV` f5e5649. |
+| **Fix** | `fixed` — `AC6502-DEV` f5e5649. |
 
 ### A52 — The frame reports a normal startup as a permanent error
 
@@ -938,7 +938,7 @@ serial are false at the machine itself.
 |---|---|
 | **Claim** | `docs/public/cards/kim.html`, *Did you know?*: the KC Monitor's serial half "speaks the Apple I's **Wozmon** command language, byte for byte — so `bin2woz` output pastes straight in. The only difference is the prompt: `>` rather than a backslash." The card's serial table gives `XXXX R` as "Run the program at XXXX" and says nothing more, while the keypad page opposite it says code launched from `▲` runs as a subroutine and comes back on `RTS`. |
 | **Truth** | There are two differences now, and the second is the one a reader trips over. `XXXX R` is a `JSR` through `XAML` in the KC Monitor build this site pins, not Wozmon's `JMP (XAML)`, so a program ending in `RTS` returns to the parser and gets a fresh `> ` prompt — which is what the pad has always done, and the reason the firmware changed. The old build did not merely leave the prompt off: `SER_IDX` still pointed into the line that launched the program, so the next line typed was appended to the live `XXXX R` and re-ran it rather than being parsed. |
-| **Source** | `6502-KIMULATOR/assets/roms/KCMonitor.bin` at v1.0.7 (`029fb5bd…`) against v1.0.8 (`06601fb6…`), built from `6502-KIM` @ `3b5aa805`; `assets/roms/README.md`, *Serial `R` is a call in this build*. |
+| **Source** | `6502-KIMULATOR/assets/roms/KCMonitor.bin` at v1.0.7 (`029fb5bd…`) against v1.0.8 (`06601fb6…`), built from `AC6502-KIM` @ `3b5aa805`; `assets/roms/README.md`, *Serial `R` is a call in this build*. |
 | **Check** | RUN — the same four lines into both ROMs through the KIMulator's headless CLI: deposit `A9 5A 8D 00 09 60` at `$0800`, `0800 R`, then `0900`. On v1.0.8 the run returns, the prompt reprints, and the line after it is answered `0900: 5A`. On v1.0.7, over `--card-rom`, the terminal shows `0800: A90900` — the address typed after the run swallowed into the line that launched it — and the run never ends. |
 | **Status** | `fixed` — this repository, v1.6.8, in the same commit as the pin. The card names both differences and its `R` row says the program comes back on `RTS`; the KIM chapter's *The serial monitor* now gives the command set and says the two consoles agree about what running a program means. |
 | **Consequence** | Nothing shipped wrong: the claim was true of every build this site has ever pinned, and stopped being true at the moment of the bump. That is the point of recording it. A61 argued for re-reading the pages a bump touches rather than only its numbers; this is the same lesson with the contract taken out — `EMBEDDING.md` is byte-identical between these two releases, the parameter table and the frame shape did not move, and the link checker, which is the one guard that reads a release at all, had nothing to report. What moved was 8 KB of firmware bundled inside the release, described in a file the pin had never listed as a source. `data/kimulator.json` names `assets/roms/README.md` now, so the next bump is told where else to look. |
@@ -960,7 +960,7 @@ serial are false at the machine itself.
 |---|---|
 | **Claim** | `docs/the-ace.md`, `docs/using/keyboard.md`, `docs/reference/glossary.md` (*warm start*), the ACE card and the keyboard card: the reset button "leaves memory alone", so "your program and your variables are still there". `docs/basic/debugging.md`: after a lock-up and a reset "your program is gone". |
 | **Truth** | On BIOS 2.0 every reset is a cold BASIC start that keeps the program: the header prints again, `LIST` shows the program, and every variable is cleared. `A=5`, reset, `PRINT A` prints ` 0`, and the header's byte count is `30718` less the program's size. The two claims were each half right. |
-| **Source** | `6502-BIOS` v2.0 `README.md`, *Boot Sequence* step 8. |
+| **Source** | `AC6502-BIOS` v2.0 `README.md`, *Boot Sequence* step 8. |
 | **Check** | RUN — emulator 3.1.0 on the PICOVDP card: a one-line program and `A=5`, then `dbg reset --warm`, `LIST` and `PRINT A`. |
 | **Status** | `fixed` — all six places, in the Phase 3 commits on `bios-2.0` (D1b). |
 | **Consequence** | A reader who trusted the variables to survive would restart a long computation from wrong values; one who trusted the program to be gone would retype it. |
@@ -971,7 +971,7 @@ serial are false at the machine itself.
 |---|---|
 | **Claim** | `docs/assembly/serial.md`: "The Kernal's interrupt handler does the flow control for you: when the ring buffer gets close to full it raises RTS to ask the other end to stop, and drops it again once `Chrin` has drained things." `docs/assembly/console.md`: keys and serial bytes land in the 256-byte ring buffer and "nothing is lost while your program is busy, up to a full buffer's worth". |
 | **Truth** | On `v2.0.1` the decision lives in one routine, `ScRts`, and three callers reach it: `Irq` after it stores a byte, `ReadBuffer` after it takes one, and `SerialChrout` at the end of each character. The third is the one the page could not have guessed. The 6551's TIC bits raise RTS *and* switch the transmitter off, so a machine holding RTS up cannot send — and BASIC echoes every character it reads, so the old scheme could wedge a real board: `SerialChrout` spun on a TDRE that could never arrive, the buffer never drained, and the pin never came down. `SerialChrout` now drops RTS for each byte and puts it back afterwards, with interrupts held off so `Irq` cannot raise it mid-character, and the marks moved down to leave room for what each of those windows lets in — `$C0` up, below `$80` down, the same `$40` of hysteresis the old `$F0`/`$B0` pair had. Two more behaviors came with it: `WriteBuffer` refuses to lap the reader, so a byte arriving on a full buffer is dropped rather than written over input nobody has read, and above the high mark `SerialChrout` drops the outgoing byte instead of opening the gate — the console goes quiet under a flood rather than echoing its way into losing the paste. |
-| **Source** | `6502-BIOS` tag `v2.0.1` (`62254c1`), `Kernal.asm` — `ScRts`, `ScRtsLow`, `ScRxPoll`, `ScFlooded`, `WriteBufferImpl` — and the `SC_CMD_*` and `SC_RTS_*_WATER` equates added to `BIOS.inc`. |
+| **Source** | `AC6502-BIOS` tag `v2.0.1` (`62254c1`), `Kernal.asm` — `ScRts`, `ScRtsLow`, `ScRxPoll`, `ScFlooded`, `WriteBufferImpl` — and the `SC_CMD_*` and `SC_RTS_*_WATER` equates added to `BIOS.inc`. |
 | **Check** | GREP — the tag's `Kernal.asm` read against `v2.0`'s. The hang itself was found on a real R6551, not here; the BIOS carries the case that reproduces it. |
 | **Status** | `fixed` — this repository, in the same commit as the pin. The serial chapter now names all three places the line moves and says the transmitter goes with it, which is what somebody writing `SC_CMD` themselves needs to know; the console chapter says what happens past a full buffer. |
 | **Consequence** | Nothing on the site was measurably wrong and nothing shipped broken, which is the point of recording it. The fact base pins slot *addresses*, and not one of the 72 moved — 42 slot *targets* did, and the extractor never sees a target address — so a re-extraction that ought to have been the loudest signal of the release came back as two changed note blocks and a set of hashes. The prose was the only place the change could show up at all, and prose is the one thing in this repository no check reads for truth. It is A58's shape again: the sentence was true of the machine the docs are checked against (emulator 3.1.0 still carries the `v2.0` ROM) and false of the machine they describe. |
@@ -982,7 +982,7 @@ serial are false at the machine itself.
 |---|---|
 | **Claim** | `docs/assembly/interrupts.md`, under *Chaining*: a transcript ending `THE PROCESSOR WAS INTERRUPTED 6 TIMES`, and the line beneath it, "Five letters and an Enter: six characters, six interrupts." `samples/assembly/ticker.expect` asserted the same six over a serial console. |
 | **Truth** | Six at the machine's own keyboard, where every key is an interrupt and nothing else picks one up. Over a serial console it has been three or four since BIOS `v2.0.1`, and not the same number twice: `SerialChrout` calls `ScRxPoll` while it echoes, which reads the ACIA's receive register straight into the ring buffer, and a byte taken that way clears the interrupt the chip was about to raise. The typed character is not lost — it never needed waking the processor for. Three runs of the old case on the new ROM gave 3, 3 and 4. |
-| **Source** | `6502-BIOS` `Kernal.asm` — `ScRxPoll` and its call from `SerialChrout`, added at tag `v2.0.1` (`62254c1`) and unchanged at `v2.0.2`. |
+| **Source** | `AC6502-BIOS` `Kernal.asm` — `ScRxPoll` and its call from `SerialChrout`, added at tag `v2.0.1` (`62254c1`) and unchanged at `v2.0.2`. |
 | **Check** | RUN — emulator 3.2.0, the case on both consoles. Six every time on `--console video`, eight runs; three or four on the serial console. |
 | **Status** | `fixed` — this repository, in the same commit as the pin. `ticker.expect` runs on a video console, which is the machine the chapter shows and the machine in the frame beside it, and asserts the count off the screen. The chapter keeps its six and gains a tip saying what a serial line does to the number and why. |
 | **Consequence** | This is the entry A69 said was coming. The claim was true of the ROM the site described until `v2.0.1`, and the site went on checking it against emulator 3.1.0's bundled `v2.0` image for as long as that was the pinned release — so the one sample that could have caught the change was the one being asked the question on the wrong machine. It surfaced the moment the two came back into step, as the single failing case out of 153. The lesson is not about interrupts: a sample whose assertion depends on which console it runs on should name the console it means, and this one did not. |
@@ -998,15 +998,15 @@ serial are false at the machine itself.
 | **Status** | `fixed` — this repository, in the same commit as the pin. Every page that told a reader to switch it on now says it is already on and what turning it off costs; the emulator chapter names both settings and which cable each one belongs to; `scripts/preflight.mjs` and `samples/crossdev/test.sh` stopped passing a flag and kept reading the answer back. |
 | **Consequence** | A reader following the old text would have gone looking for a tick box that is ticked, which is harmless, and an agent would have passed a flag that does nothing, which is also harmless. The part that was not harmless is the two settings with one name: the new **Flow Control** is about the *real* port and the old one about the *emulated* ACIA, and a chapter that said "flow control" without saying whose would have sent somebody to change the wrong one while debugging a cable. The advice for a real terminal in `docs/using/serial.md` and `docs/assembly/serial.md` was never about the emulator and did not move. |
 
-### A72 — `6502-ASM/6502-VDP.inc` predates `VID_BORDER` — **fixed**
+### A72 — `AC6502-ASM/6502-VDP.inc` predates `VID_BORDER` — **fixed**
 
 | | |
 |---|---|
 | **Claim** | `6502-VDP.inc` — the include a reader's `make VDP=1` project uses, copied verbatim into `samples/lib/` — ends the Kernal's video variables at `VDP_P3` (`$039B`), and describes `InitVideo` as setting "the border from `VID_PEN`". |
 | **Truth** | BIOS `v2.0.2` adds `VID_BORDER` at `$039C`, and `InitVideo` sets the border from *it* rather than from the pen — which is the whole point of the variable: the border a `COLOR fg,bg,border` asked for survives a return to the Text console, and a console brought up by that `COLOR` comes up in the right border instead of flashing the old one. `VideoSetColor`'s contract is unchanged; it now stores the background in `VID_BORDER` on the way through. |
-| **Source** | `6502-BIOS` tag `v2.0.2` (`bd476a8`) — `BIOS.inc` (`VID_BORDER`), `Kernal.asm` (`VideoSetPenBorder`, `InitVideoImpl`, `KernalInitImpl`). |
+| **Source** | `AC6502-BIOS` tag `v2.0.2` (`bd476a8`) — `BIOS.inc` (`VID_BORDER`), `Kernal.asm` (`VideoSetPenBorder`, `InitVideoImpl`, `KernalInitImpl`). |
 | **Check** | GREP — the tag's `BIOS.inc` and `Kernal.asm` read against `v2.0.1`'s, and `data/memory-map.json` re-extracted, which is where the address on the site comes from. |
-| **Status** | `fixed` — `6502-ASM` `7476e62` names `VID_BORDER` at `$039C`, corrects `InitVideo`'s description and records that `VideoSetColor` stores the background there; the same commit went into `6502-CRT`, `6502-PRG`, `6502-BIN` and `6502-C`'s `6502-VDP.h`, and `samples/lib/6502-VDP.inc` was re-copied so the listing on the site is still byte-identical to the one a reader assembles. The extractor's include check passed either way, because a RAM variable the include leaves out is not an error — it is how the include drops BASIC's and the filesystem's internals on purpose. |
+| **Status** | `fixed` — `AC6502-ASM` `7476e62` names `VID_BORDER` at `$039C`, corrects `InitVideo`'s description and records that `VideoSetColor` stores the background there; the same commit went into `AC6502-CRT`, `AC6502-PRG`, `AC6502-BIN` and `AC6502-C`'s `6502-VDP.h`, and `samples/lib/6502-VDP.inc` was re-copied so the listing on the site is still byte-identical to the one a reader assembles. The extractor's include check passed either way, because a RAM variable the include leaves out is not an error — it is how the include drops BASIC's and the filesystem's internals on purpose. |
 | **Consequence** | Small and easy to hit: a program that wants to set a border before the console comes up has no name for the byte, and the comment sends anyone reading it to `VID_PEN`. Nothing on the site is wrong — the memory map, the Kernal variables table and the screen chapter all come off the fact base or were rewritten with it — and no sample names `VID_BORDER`, so nothing fails to assemble. |
 
 ### A73 — The emulator never modelled CTS, so the far end could never stop it — **fixed**
@@ -1015,7 +1015,7 @@ serial are false at the machine itself.
 |---|---|
 | **Claim** | `docs/reference/connectors.md` names `CTS EN` and `DCD EN` and says what moving them does to a real R6551. The emulator the site's samples run on had the same chip with CTS tied to ground by fiat — its own `ACIA.ts`: "Every board ties it low or to the cable's CTS ('CTS EN'), so the transmitter is never disabled by it here" — and DCD and DSR read as constants. So nothing the site said about the handshake jumpers could be tried in the emulator. |
 | **Truth** | Measured on a real KIM on 2026-09-18 (Serial Card Pro, real R6551, BIOS 1.6, 19,200 baud, the host driving the lines through a characterised null-modem). CTS high stops the transmitter within about 26 ms. A byte written during the gate is held one deep in the data register with TDRE clear, and a second write overwrites it: four writes, one byte out on release, the last. Software that waits on TDRE therefore blocks and loses nothing. DCD high stops the receiver, and a byte arriving meanwhile is lost. DSR high is a status bit and gates nothing. Status bits 5 and 6 track the pins, active low: `$10` at rest, `$70` with both high, `$50` with `DCD Select` moved to ground. A reset with CTS already high printed nothing for fourteen seconds, then the whole banner the moment CTS returned. |
-| **Source** | The bench run, recorded in `6502-EMULATOR/src/core/IO/ACIA.ts` on `transmitterEnabled` and `receiverEnabled`. The pin wiring per card is in `6502-EMULATOR/src/core/IO/SerialCard.ts`, read from the 6502-COB and 6502-ACE schematics. |
+| **Source** | The bench run, recorded in `6502-EMULATOR/src/core/IO/ACIA.ts` on `transmitterEnabled` and `receiverEnabled`. The pin wiring per card is in `6502-EMULATOR/src/core/IO/SerialCard.ts`, read from the AC6502-COB and AC6502-ACE schematics. |
 | **Check** | RUN — emulator 3.3.0: `6502 run --headless --cts cable` with the console's CTS dropped prints nothing, then BIOS 1.6's whole banner once it returns. With `--cts ground` the same run is not held. The full sample suite, 153 cases, passes unchanged at the defaults. |
 | **Status** | `fixed` — `6502-EMULATOR` v3.3.0 and `6502-KIMULATOR` v1.2.0 model the card and its jumpers, and CTS and DCD gate the chip as measured. Both default to ground, where nothing changes. The PicoCalc and the DEV's DB Emulator model a standard Serial Card with its lines at ground, where CTS never gates anything, so neither has one to model. `docs/reference/connectors.md` now says the emulator has the same two jumpers. |
 | **Consequence** | Nothing on the site was wrong about the hardware, and no sample could have caught this: every sample runs at the defaults, where a grounded CTS and a missing one behave the same. It matters to a reader who moves a jumper on a real board and wants to see what that costs before building a cable, and to anyone who read the emulator's silence about CTS as the chip's. |
@@ -1039,7 +1039,7 @@ serial are false at the machine itself.
 | **Truth** | Bit 6 of the bank register selects the cart's second chip. On a 512 KB cart, which has only U1 fitted, bank values `$40`–`$7F` select a chip that is not there, and every byte of the 8 KB window reads `$FF` for as long as one of them is selected. 6502-EMULATOR does this today; the PicoCalc port and the DEV's DB Emulator do not run a flash cart at all yet, and `$FF` is the value all three are to give when they do. |
 | **On the board** | A floating bus. The window's data lines are pulled nowhere in particular and hold whatever the last driven cycle left on them, so a real cart reads back something that depends on what the CPU did immediately before — often the low byte of the address, often the last opcode, and not reliably either. |
 | **Why it stays** | `$FF` is what an erased chip reads, what the linker fills with, and what one value all three emulators can implement the same way. Modelling a floating bus faithfully would mean modelling bus capacitance, and would make a program that reads an absent chip behave differently in each of the three — which is worse than being predictably wrong, because a program that accidentally depends on it would then appear to work in one place and not another. A cart selecting a chip it does not have is a bug in the cart either way. |
-| **Check** | RUN — emulator 3.4.0, a 512 KB cart with bank `$40` selected, reads `$FF` across `$C000-$DFFF`. RUN — the same case in 6502-PICOCALC `test/cart` and in 6502-DEV `Firmware/DB Emulator/test/cart`, both against `banked-128K.crt`, where `$40` selects an unfitted U2. SCHEM — 6502-VCS `Hardware/Flash Cart/Rev 1.0`, where U2's footprint is unpopulated on every size below 1 MB and nothing pulls the bus. |
+| **Check** | RUN — emulator 3.4.0, a 512 KB cart with bank `$40` selected, reads `$FF` across `$C000-$DFFF`. RUN — the same case in 6502-PICOCALC `test/cart` and in AC6502-DEV `Firmware/DB Emulator/test/cart`, both against `banked-128K.crt`, where `$40` selects an unfitted U2. SCHEM — AC6502-VCS `Hardware/Flash Cart/Rev 1.0`, where U2's footprint is unpopulated on every size below 1 MB and nothing pulls the bus. |
 | **Status** | `wontfix` — a decision taken for the whole family rather than a property of one emulator, and recorded here so that a reader who finds `$FF` on their own does not conclude the documentation is wrong. |
 
 ### A76 — Program and erase finish instantly on two of the three emulators — **wontfix**
@@ -1050,7 +1050,7 @@ serial are false at the machine itself.
 | **Truth** | That is true of the hardware and of one emulator. 6502-EMULATOR paces the CPU against a fixed clock, so it models the busy window — 20 µs for a byte program, 25 ms for a sector erase, 100 ms for a chip erase — and a routine that got this wrong hangs there exactly as it would on the board. The PicoCalc port and the DEV's DB Emulator do not pace the CPU that way and so have no cycle count to measure a window against. Both now run a flash cart, and both complete a program or an erase instantly rather than grow a clock for it, which is what this entry was written in advance to say. Both standard polling loops still terminate on them, because a read taken after the write already returns data. |
 | **Consequence** | A self-programming routine that runs from the cartridge instead of from RAM will **work on those two and hang on real hardware**. It is the worst shape a divergence can take: the mistake is invisible exactly where somebody is most likely to be trying things out, and shows up only when the cart is real. |
 | **Why it stays** | Neither of those two is where a self-programming cartridge is developed, and giving either a cycle-accurate clock to model one chip's timing would be a large change for one feature. 6502-EMULATOR is where carts get written and is where the window is modelled; the sample routine in *Bigger cartridges* is written and run there. |
-| **Check** | RUN — the chapter's save routine on emulator 3.4.0, which erases, programs and reads back through the standard `DQ7` polls, and would hang if it ran from the cartridge. RUN — 6502-PICOCALC `test/cart` and 6502-DEV `Firmware/DB Emulator/test/cart`, where a byte programmed into the live window reads back on the very next access, with no window to wait out. What neither port has done yet is run a cart on its own board; that is hardware, not this entry. |
+| **Check** | RUN — the chapter's save routine on emulator 3.4.0, which erases, programs and reads back through the standard `DQ7` polls, and would hang if it ran from the cartridge. RUN — 6502-PICOCALC `test/cart` and AC6502-DEV `Firmware/DB Emulator/test/cart`, where a byte programmed into the live window reads back on the very next access, with no window to wait out. What neither port has done yet is run a cart on its own board; that is hardware, not this entry. |
 | **Status** | `wontfix` — settled for the family before either port was written, and now what both of them do. Written down because of the consequence above rather than left to be discovered. |
 
 ### A77 — The guide called 2 MHz "free performance", and the ACE's sound chip cannot run there — **fixed**
@@ -1059,7 +1059,7 @@ serial are false at the machine itself.
 |---|---|
 | **Claim** | `docs/the-ace.md`: "`J1 PHI2 SELECT` picks the CPU speed: **1 MHz or 2 MHz** … 2 MHz is free performance if your particular set of chips is happy with it". `65c02.md`, `idioms.md`, `projects.md`, the ACE and connector cards and `data/systems.json` all offered 2 MHz the same way, and the emulator chapter documented a **1 MHz / 2 MHz** toolbar toggle and `--freq 2`. |
 | **Truth** | The SID's clock (U9 pin 6) is wired to the 74HC163's fixed 1 MHz output, not to the jumper, and its chip select is decoded from the address alone. At 2 MHz the SID's clock is high for all of one CPU cycle and low for all of the next, so only every other CPU cycle can reach it: a write in the other cycle is lost, and a read there returns whatever the bus last held. A Rev 1.0 ACE at 2 MHz found its SID on some boots and not others, and its CompactFlash card too, whose probe waits a number of CPU cycles, half as long in time at 2 MHz. The ACE now runs at 1 MHz only: Rev 1.1 drops the jumper, and emulator 3.5.0 drops the setting. |
-| **Source** | 6502-ACE `TODO.md`, "The ACE runs at 1 MHz only", from the Rev 1.0 and Rev 1.1 netlists and 6502-PICOVDP's Phase 14 results. 6502-EMULATOR v3.5.0. |
+| **Source** | AC6502-ACE `TODO.md`, "The ACE runs at 1 MHz only", from the Rev 1.0 and Rev 1.1 netlists and 6502-PICOVDP's Phase 14 results. 6502-EMULATOR v3.5.0. |
 | **Check** | SCHEM — `U9.6` is on `U5.11` (Q3, 1 MHz) in both revisions; `J1` switches only the CPU, VIA, ACIA and connectors. RUN — the emulator's core with the ACE's 2 MHz clocking added: BIOS 1.6 and 2.0.2 boot with the SID found on one cycle parity and missing on the other. RUN — emulator 3.5.0, `6502 run --freq 2` exits 1: *the emulator runs at 1 MHz only, as the ACE does*. |
 | **Status** | `fixed` — this repository, in the same commit as the 3.5.0 pin. The ACE chapter tells a Rev 1.0 owner to leave `J1` on 1 MHz and why; the cards and `data/systems.json` say 1 MHz; the toggle and `--freq 2` are gone from the emulator chapter and `build-run-loop.md`. Emulator 3.7.0 brings 2 MHz back, as Settings → CPU CLOCK rather than a toolbar toggle, under a note that 1 MHz is the AC6502 standard and every machine is tested at it, that 2 MHz is untested on most machines, and that the SID plays an octave higher there, since 3.7.0 runs it on the CPU's clock, as every current board does; with it come `--freq 1\|2` and `freq=` in a frame. The emulator chapter's *The clock* documents it with that note and tells the reader to leave it at 1 MHz. |
 | **Consequence** | A reader who took the advice got a machine that seemed to work and then lost notes, or booted without its sound chip or its memory card on some starts and not others — a fault that looks like a bad chip or a bad socket, and is neither. |
@@ -1069,11 +1069,11 @@ serial are false at the machine itself.
 | | |
 |---|---|
 | **Claim** | A20 and A42 said the ACE README's designators were wrong because they disagreed with the Rev 1.0 schematic. `docs/public/cards/connectors.html` put the barrel jack at `J17`, `CART` at `J18`, `BUS` at `J19`, `STORAGE` at `J22` and `KEYBOARD` at `J14`. |
-| **Truth** | The Rev 1.0 files were edited after the board was ordered. On 2026-05-31, `6502-ACE` c862158 removed `R1` and re-annotated, 18 days after the order. It renumbered every resistor after `R1`, moved `J14`–`J22`, and moved `SW17`–`SW70`. On the board that was made, the barrel jack is `J16`, `CART` is `J17`, `BUS` is `J18`, `STORAGE` is `J21`, `KEYBOARD` is `J22` and RESET is `SW70`. That is what the README said before A20 and A42 changed it. The ACE CF Adapter drifted the same way: `6502-ACE` e6add3f renamed `J21` to `J1` and `J3` to `J2` after that board was ordered. So did thirteen COB boards, whose later edits went into Rev 1.0 instead of a new revision: Blinkenlights Card, Serial Card Pro, PS2 Helper, Joystick Helper, Video Card, VGA Card, Clock Helper, DB25 Helper, GPIO Helper, Keyboard Encoder Helper, CPU Card, Prototype Card and LCD Card. So did the DEV Output Board, whose J1 reads `SPEAKER` on the boards that were made (see A51), and the Keypad LCD Helper. |
-| **Source** | JLCPCB's own copies of the orders. Y91, the ACE Board: its 13 Gerber and drill files are byte-identical to the export in `6502-ACE` 83b1b1a. Y89, the CF Adapter: its 13 are byte-identical to ef6370e. The owner checked the silkscreen on real boards. |
+| **Truth** | The Rev 1.0 files were edited after the board was ordered. On 2026-05-31, `AC6502-ACE` c862158 removed `R1` and re-annotated, 18 days after the order. It renumbered every resistor after `R1`, moved `J14`–`J22`, and moved `SW17`–`SW70`. On the board that was made, the barrel jack is `J16`, `CART` is `J17`, `BUS` is `J18`, `STORAGE` is `J21`, `KEYBOARD` is `J22` and RESET is `SW70`. That is what the README said before A20 and A42 changed it. The ACE CF Adapter drifted the same way: `AC6502-ACE` e6add3f renamed `J21` to `J1` and `J3` to `J2` after that board was ordered. So did thirteen COB boards, whose later edits went into Rev 1.0 instead of a new revision: Blinkenlights Card, Serial Card Pro, PS2 Helper, Joystick Helper, Video Card, VGA Card, Clock Helper, DB25 Helper, GPIO Helper, Keyboard Encoder Helper, CPU Card, Prototype Card and LCD Card. So did the DEV Output Board, whose J1 reads `SPEAKER` on the boards that were made (see A51), and the Keypad LCD Helper. |
+| **Source** | JLCPCB's own copies of the orders. Y91, the ACE Board: its 13 Gerber and drill files are byte-identical to the export in `AC6502-ACE` 83b1b1a. Y89, the CF Adapter: its 13 are byte-identical to ef6370e. The owner checked the silkscreen on real boards. |
 | **Check** | SCHEM — the restored PCB's copper, mask, outline and drills regenerate to the same geometry as JLCPCB's files, and its parity against the restored schematic is clean. |
 | **Consequence** | "Schematics outrank READMEs" holds only while the schematic still describes the board. For a board that has been made, the Gerbers sent to the fab outrank both. Check a designator against them, or against the board, before calling it wrong. Anyone who followed the numbers from J14 up, or the resistor numbers, was sent to the wrong part: the build notes' `J20` is the POWER LED header on a real board, not VCC. |
-| **Status** | `fixed` — `6502-ACE` ba72e5a restores both boards' Rev 1.0 files to the orders, and corrects its README, its firmware README and the build notes. `6502-COB` 8547d58, ead6448 and bd61605, `6502-DEV` ed979f4 and `6502-KIM` 0d88c00 do the same for those boards, and keep their later edits as Rev 1.1. This repository corrects the connector card, the keyboard card's source comment and the Rev 1.1 note in `data/systems.json`. `data/systems.json` already named the reset button `SW70`, which is correct for Rev 1.0, so it stays. |
+| **Status** | `fixed` — `AC6502-ACE` ba72e5a restores both boards' Rev 1.0 files to the orders, and corrects its README, its firmware README and the build notes. `AC6502-COB` 8547d58, ead6448 and bd61605, `AC6502-DEV` ed979f4 and `AC6502-KIM` 0d88c00 do the same for those boards, and keep their later edits as Rev 1.1. This repository corrects the connector card, the keyboard card's source comment and the Rev 1.1 note in `data/systems.json`. `data/systems.json` already named the reset button `SW70`, which is correct for Rev 1.0, so it stays. |
 
 ### A79 — The connector pages swapped pins 4 and 6, and called `HRDB` a hard-reset line — **fixed**
 
@@ -1092,8 +1092,8 @@ serial are false at the machine itself.
 |---|---|
 | **Claim** | `docs/the-ace.md` (after A77): "Rev 1.1 boards don't have the jumper", and the 2 MHz advice addressed only Rev 1.0. `docs/reference/connectors.md`, the ACE and connector cards and `data/systems.json` said `PHI2 SELECT` is on Rev 1.0 boards only. Nothing mentioned the serial chip's crystal jumpers. |
 | **Truth** | The ACE Board Rev 1.1, never made and so changed in place, has `J1 PHI2 SELECT` back where Rev 1.0 has it: pin 1 is the 74HC163's 1 MHz output, pin 2 `PHI2`, pin 3 its 2 MHz output. Unlike Rev 1.0, the SID's clock is `PHI2`, so at 2 MHz the sound chip follows the CPU. 1 MHz stays the family's tested speed; 2 MHz on Rev 1.1 is at the builder's risk. On 2026-11-10 and 11, at 2 MHz, an ACE with an Alliance AS6C62256 RAM and a fast-releasing 74HC00 lot at U14 (the gate that ends `RB` and `WB`) misread one bit of RAM reads; a 74HCT00 at U14, which ends them a few nanoseconds later, or a slower Hitachi RAM, cured it, and the 74HCT00 ran an hour of reads and writes clean. Rev 1.1 fits the 74HCT00. Rev 1.1 also adds the COB Serial Card's optional crystal parts, 1 MΩ and 22 pF behind solder jumpers `JP1` and `JP2`, open for the R6551AP; a Rockwell R65C51P2 gives no serial on a bare crystal and runs with them closed. |
-| **Source** | 6502-ACE `REVISIONS.md` and README *Clock*; commits `9217663`, `54643ab`, `959c38e` (J1 and the crystal jumpers), `8764eeb` (U14), on 2026-11-11. The bench runs of 2026-11-09 to 11 are to be published with 6502-ACE's bench log (`Bench/2MHZ.md`). |
-| **Check** | SCHEM — 6502-ACE `Tests/check-schematics.mjs` evaluates Rev 1.1 with `J1` on pins 1–2 (the CPU, VIA, ACIA and SID all on U5 pin 11) and on pins 2–3 (all on U5 pin 12); the same 2 MHz check fails on Rev 1.0, whose SID stays on pin 11. BENCH — R65C51P2 on a Serial Card at IO5 with JP2/JP3 closed: 6.3 million register reads and 100 XMODEM loads, no errors. |
+| **Source** | AC6502-ACE `REVISIONS.md` and README *Clock*; commits `9217663`, `54643ab`, `959c38e` (J1 and the crystal jumpers), `8764eeb` (U14), on 2026-11-11. The bench runs of 2026-11-09 to 11 are to be published with AC6502-ACE's bench log (`Bench/2MHZ.md`). |
+| **Check** | SCHEM — AC6502-ACE `Tests/check-schematics.mjs` evaluates Rev 1.1 with `J1` on pins 1–2 (the CPU, VIA, ACIA and SID all on U5 pin 11) and on pins 2–3 (all on U5 pin 12); the same 2 MHz check fails on Rev 1.0, whose SID stays on pin 11. BENCH — R65C51P2 on a Serial Card at IO5 with JP2/JP3 closed: 6.3 million register reads and 100 XMODEM loads, no errors. |
 | **Status** | `fixed` — the ACE chapter's section is now *The DIP switches and the jumpers*, giving both revisions' advice and the solder jumpers; the connectors page, both cards and `data/systems.json` say `PHI2 SELECT` sets the clock on either revision. The emulator ran at 1 MHz only until 3.7.0, which adds 2 MHz as a Setting (see A77). |
 | **Consequence** | A Rev 1.1 builder told the board has no jumper would have looked for one that's there, and left it without a shunt: with no shunt the CPU has no clock. |
 
@@ -1101,9 +1101,9 @@ serial are false at the machine itself.
 
 | | |
 |---|---|
-| **Claim** | 6502-EMULATOR and 6502-KIMULATOR: a read of an empty slot returns `$00`. 6502-BIOS 1.6 and 2.0.2: the boot probe records a SID when voice 3's output reads anything but `$00` or `$FF`, and waits for a CF card for a fixed 65,536 polls. |
+| **Claim** | 6502-EMULATOR and 6502-KIMULATOR: a read of an empty slot returns `$00`. AC6502-BIOS 1.6 and 2.0.2: the boot probe records a SID when voice 3's output reads anything but `$00` or `$FF`, and waits for a CF card for a fixed 65,536 polls. |
 | **Truth** | Nothing drives the data bus in an empty slot, and the boards have no pull-ups, so a read returns the last byte on the bus: for `LDA $981B` the operand's high byte, `$98`. A KIM with no Sound Card therefore booted with `HW_PRESENT` `$50` and ran the SID setup into an empty window, and read `$8C` (busy) at the CF status register and waited out the CF probe's 0.85 s on every boot. Real CF cards took 426 to 545 ms to start, so at 2 MHz, where the count halves, all three measured would have been missed. |
-| **Source** | BIOS 1.7 and 2.1.0 (6502-BIOS `v1.7`, `v2.1.0`): the SID probe wants voice 3's noise to change between reads; the CF probe recognises an empty slot (`$8C` at `$8C07` and `$8F` at `$8F07`) and otherwise waits up to 3.0 s, leaving how long at `$0376–$0378`. 6502-EMULATOR 3.6.0 and 6502-KIMULATOR 1.4.0 read an empty slot as open bus, bundle those ROMs, and the emulator adds `--cf-busy` for a card that takes time to start. |
+| **Source** | BIOS 1.7 and 2.1.0 (AC6502-BIOS `v1.7`, `v2.1.0`): the SID probe wants voice 3's noise to change between reads; the CF probe recognises an empty slot (`$8C` at `$8C07` and `$8F` at `$8F07`) and otherwise waits up to 3.0 s, leaving how long at `$0376–$0378`. 6502-EMULATOR 3.6.0 and 6502-KIMULATOR 1.4.0 read an empty slot as open bus, bundle those ROMs, and the emulator adds `--cf-busy` for a card that takes time to start. |
 | **Check** | BENCH — a KIM over serial, 2026-11-03 and 11: `$981B` read `$98`, `$8C07` `$8C`, `$8F07` `$8F`, with no Storage Card or an empty socket; with BIOS 1.7, 20 boots of 20 read `HW_PRESENT` `$10` without a Sound Card and `$50` with its ARMSID; three CF cards timed at 425.6 ms (Promaster 128 MB) and 460.6 to 550.0 ms (two SanDisk Ultra II 2 GB), all busy as `$80`. RUN — emulator 3.6.0 with `--empty sound`: BIOS 2.0.2 and 1.6 read `HW_PRESENT` 127, 2.1.0 and 1.7 read 63. |
 | **Status** | `fixed` — in the BIOS and both emulators, and here: the fact base, cards, transcripts and screenshots follow 2.1, the pages for the 1.x machines say they run 1.7, and the site is verified against emulator 3.6.0. |
 | **Consequence** | Every ROM tested on an emulator passed a probe that a real machine without the card would fail, and the emulators showed nothing wrong. A program that checked `HW_SID` before playing sound would have written to an empty slot on any machine without one. |
@@ -1114,19 +1114,19 @@ serial are false at the machine itself.
 |---|---|
 | **Claim** | `docs/the-ace.md`, *The DIP switches and the jumpers*: "The current BIOS also misses the CompactFlash card at start-up at 2 MHz", true of 2.0.2 and left standing when the site moved to 2.1.0 (A81). |
 | **Truth** | BIOS 2.1.0's CF probe waits up to 30,000 polls, 1.5 s at 2 MHz, so it finds the card at start-up at 2 MHz; 2.0.x's counted wait was about 426 ms there, shorter than a Promaster 128 MB takes. Files written and read at 2 MHz match byte for byte. |
-| **Source** | 6502-BIOS `v2.1.0`; the ACE round of 2026-11-12 (6502-WORKING `BIOS-PLAN.md`, to be published with 6502-ACE's bench log). |
+| **Source** | AC6502-BIOS `v2.1.0`; the ACE round of 2026-11-12 (6502-WORKING `BIOS-PLAN.md`, to be published with AC6502-ACE's bench log). |
 | **Check** | BENCH — an ACE Rev 1.0 with RAM Patch 1.1 and a 74HCT00 at U14, BIOS 2.1.0 (`991ba3c2…`), J1 at 2 MHz: the Promaster found on 6 boots of 6 (8,595 to 8,604 polls, about 430 ms); ROM `$C000–$FFFF` saved to the card with `BSAVE`, loaded back with `BLOAD` over a zeroed buffer and returned over XMODEM: 0 bytes of 16,384 differing in each of 4 files written at 2 MHz and read at 2 MHz and at 1 MHz, and a 1 MHz file read at 2 MHz. |
-| **Status** | `fixed` — the page says BIOS v2.1 finds the card at 2 MHz and earlier versions don't. 6502-ACE's README says the same, with the SID and CF probes' bench results under *Known limits*. |
+| **Status** | `fixed` — the page says BIOS v2.1 finds the card at 2 MHz and earlier versions don't. AC6502-ACE's README says the same, with the SID and CF probes' bench results under *Known limits*. |
 | **Consequence** | A builder running Rev 1.1 at 2 MHz on 2.1.0 would have been told their CF card can't be found at start-up. |
 ### A83 — The pages name only the DS1511Y; the RTC Adapter and Rev 1.1's DS1501 now fit too — **confirmed**
 
 | | |
 |---|---|
 | **Claim** | `docs/the-ace.md`, `docs/assembly/clock.md`, `docs/public/cards/ace.html`, `cob.html` and `memory-map.html`, `docs/.vitepress/diagrams/io-slots.svg`, and the fact base (`data/hardware.json`, `data/systems.json`, `scripts/extract-facts.mjs`): the RTC is a DS1511Y. |
-| **Truth** | Still the part every board was made and tested with, so nothing here is false. But a builder now has two cheaper choices the pages don't mention: the RTC Adapter (6502-COB), a DS1501 and its crystal on a DIP-28 plug that fits the DS1511Y's socket on any ACE Board or RTC Card, and a bare DS1501 on ACE Board 1.1 and RTC Card 1.1, which carry its crystal. Both are untested, and both need the CR2032 kept fitted and the Crystal Select bit cleared once (`POKE 34831,PEEK(34831) AND 191`) until 6502-BIOS #4 is fixed. |
-| **Source** | 6502-ACE README, *The RTC* (`98c0763`); 6502-COB README, *Adapters* (`0e34485b`); [6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4). |
-| **Check** | SCHEM — 6502-COB `Hardware/RTC Adapter/Rev 1.1`: U1, a DS1501, straight through to the plug but for pins 2, 3, 21 and 25; ACE Board 1.1 and RTC Card 1.1 put a 32.768 kHz crystal on the socket's pins 2 and 3 and ground 21 and 25. |
-| **Status** | `confirmed` — to be worked with the rewrite of the machine pages, from the two READMEs. BIOS 1.8 and 2.2.0 close 6502-BIOS #4: the boot probe clears the Crystal Select bit at every boot, so with either of them the one-time `POKE` is not needed, and a page that names the DS1501 says to use BIOS 1.8 or 2.2.0 or later rather than giving it. The fact base, re-extracted from 2.2.0, already names both parts (`RTC (DS1511Y or DS1501)`), and `samples/lib/6502-VDP.inc` carries `RTC_CTRL_B_CS`. |
+| **Truth** | Still the part every board was made and tested with, so nothing here is false. But a builder now has two cheaper choices the pages don't mention: the RTC Adapter (AC6502-COB), a DS1501 and its crystal on a DIP-28 plug that fits the DS1511Y's socket on any ACE Board or RTC Card, and a bare DS1501 on ACE Board 1.1 and RTC Card 1.1, which carry its crystal. Both are untested, and both need the CR2032 kept fitted and the Crystal Select bit cleared once (`POKE 34831,PEEK(34831) AND 191`) until AC6502-BIOS #4 is fixed. |
+| **Source** | AC6502-ACE README, *The RTC* (`98c0763`); AC6502-COB README, *Adapters* (`0e34485b`); [AC6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4). |
+| **Check** | SCHEM — AC6502-COB `Hardware/RTC Adapter/Rev 1.1`: U1, a DS1501, straight through to the plug but for pins 2, 3, 21 and 25; ACE Board 1.1 and RTC Card 1.1 put a 32.768 kHz crystal on the socket's pins 2 and 3 and ground 21 and 25. |
+| **Status** | `confirmed` — to be worked with the rewrite of the machine pages, from the two READMEs. BIOS 1.8 and 2.2.0 close AC6502-BIOS #4: the boot probe clears the Crystal Select bit at every boot, so with either of them the one-time `POKE` is not needed, and a page that names the DS1501 says to use BIOS 1.8 or 2.2.0 or later rather than giving it. The fact base, re-extracted from 2.2.0, already names both parts (`RTC (DS1511Y or DS1501)`), and `samples/lib/6502-VDP.inc` carries `RTC_CTRL_B_CS`. |
 | **Consequence** | A reader pricing a build sees only the $41 module. |
 
 ### A84 — "Ten times a second", and an emulator keyboard that never waited for a held stick — **fixed**
@@ -1135,7 +1135,7 @@ serial are false at the machine itself.
 |---|---|
 | **Claim** | `docs/reference/keyboard-matrix.md`, *Why reading a joystick is fiddly*: the controller scans the ports "ten times a second", and `KBDisable` leaves "about 200 µs of settling". `docs/assembly/input.md` and `docs/basic/controls.md` said nothing about how often to read a stick or what a held stick does to typing. 6502-EMULATOR before 3.7.0: a key typed with a stick held arrived at once, a key code stayed on its port until the program read it, and a stick read in a tight loop cost the keyboard nothing. |
 | **Truth** | The AB Controller sweeps the grid every 10 ms, a hundred times a second, and calls a key pressed after two sweeps agree. `KBDisable` waits 50 loops of 5 cycles, about 250 µs at 1 MHz. A controller sends a key open-drain and reads it back; a held stick, or two held keys that bridge a row, holds the key back until released, and the keys typed after it queue behind it, so a key arrives late but never wrong. With left held every letter waits; with right held nothing does. A key in the column of a held joystick-1 line, or the row of a held joystick-2 line, is not seen until the stick lets go. Each code stays on its port for 20 ms and the port then reads idle, so a program polling the VIA's flag less than once a frame loses keys. Each `ReadJoystick1` or `ReadJoystick2` takes both ports for a quarter of a millisecond, and a loop that reads one back to back leaves the keyboard dead. The emulator modelled none of it, so a program that polled too slowly, or read a stick in a tight loop, worked in the emulator and lost keys, or the whole keyboard, on the machine. |
-| **Source** | 6502-ACE `Firmware/AB Controller/README.md`, *Matrix Mode*, *Sending a key code* and *Joystick Reads*; 6502-BIOS `v2.2.0` `Kernal.asm`, `KB_SETTLE_COUNT` and the `ReadJoystick1` notes in `6502-VDP.inc`; 6502-EMULATOR `v3.7.0`, whose keyboard encoder follows the controller firmware. |
+| **Source** | AC6502-ACE `Firmware/AB Controller/README.md`, *Matrix Mode*, *Sending a key code* and *Joystick Reads*; AC6502-BIOS `v2.2.0` `Kernal.asm`, `KB_SETTLE_COUNT` and the `ReadJoystick1` notes in `6502-VDP.inc`; 6502-EMULATOR `v3.7.0`, whose keyboard encoder follows the controller firmware. |
 | **Check** | BENCH — from the firmware README: an ACE Rev 1.0 at 1 MHz, BIOS 2.1.0, 2026-11-21 and 22, with a RetroRadionics Arcader on JOYSTICK B: a key typed with a direction held waited for the release, `:` arrived with Shift and `;`, and the board's keyboard sent nothing while a program read a stick back to back on the earlier firmware. RUN — emulator 3.7.0, video console: `dbg input joystick left --side b`, then `input type 'PRINT 7'`: nothing reaches the screen in 2,000,000 cycles; `--mask 0` releases it and `PRINT 7` appears. With right held, `X` arrives at once. |
 | **Status** | `fixed` — the keyboard matrix page gives a hundred times a second and about 250 µs, and points at the new sections of the assembly input chapter: *Once a frame, and twice to be sure* (read a stick once a frame, debounce over two reads), *Three ways to read the controls*, *Keys typed while a stick is held* and *Polling for keys instead of taking the interrupt*. The BASIC controls page says to keep the game loop to one pass a frame with `VSYNC`, and that a key typed while a stick is held waits for the stick. The emulator chapter says its keyboard does the same. 6502-EMULATOR 3.7.0 models the controller; this site is verified against it. |
 | **Consequence** | A game written and tested in the emulator could read its stick in a tight loop, or poll for keys once in a while, and work there, then lose keys or have no keyboard at all on a real ACE. A player holding a stick saw typed keys go missing for a moment and come back, and nothing on the site explained it. |
@@ -1146,7 +1146,7 @@ serial are false at the machine itself.
 |---|---|
 | **Claim** | 6502-EMULATOR before 3.7.1: a key held on the computer's keyboard typed again each time the computer auto-repeated it, so holding <kbd>K</kbd> typed `KKK…`. No page said whether a held key repeats on the machine. |
 | **Truth** | The board's keyboard has no repeat. The AB Controller's sweep types a key only as it goes down (a key pressed now that was not pressed at the last sweep), so a held key types once and again only after it has been released. A PS/2 keyboard does repeat: the keyboard resends a held key's make code, the controller queues every make code it receives, and it never sends the keyboard a command that would turn the repeat off. |
-| **Source** | 6502-ACE `Firmware/AB Controller/src/main.cpp`, `scanMatrix()` (*Phase 3*, a key event on the press transition only) and `ps2ToAscii()` (a key queued for every make code); the KEH and IB Controllers carry the same code. 6502-EMULATOR `v3.7.1`, `0482ae6`. |
+| **Source** | AC6502-ACE `Firmware/AB Controller/src/main.cpp`, `scanMatrix()` (*Phase 3*, a key event on the press transition only) and `ps2ToAscii()` (a key queued for every make code); the KEH and IB Controllers carry the same code. 6502-EMULATOR `v3.7.1`, `0482ae6`. |
 | **Check** | GREP — the firmware, as above. RUN — headless, `--console video --vdp picovdp`, after boot: `dbg input key KeyK --down` three times with 300,000 cycles between (the first press, then two the way a host's auto-repeat sends them), then `--up`: 3.7.0 leaves `KKK` on the prompt line, 3.7.1 leaves `K`. |
 | **Status** | `fixed` — 6502-EMULATOR 3.7.1 ignores a second press of a held key on the matrix keyboard and still types each one on the PS/2 port. The keyboard chapter's *Holding a key down* says a key types once and that a PS/2 keyboard repeats; the emulator chapter says the emulator ignores the computer's auto-repeat. |
 | **Consequence** | A program tested in the emulator could count on a held key repeating, a cursor or a menu that kept moving while an arrow was held, and find it moving one step at a time on the machine. |
@@ -1157,8 +1157,8 @@ serial are false at the machine itself.
 |---|---|
 | **Claim** | `docs/the-ace.md` (*The DIP switches and the jumpers*, after A80): Rev 1.1 fits a 74HCT00 at U14, "which holds the bus a little longer", and wires the memory chip at U7 "to keep driving the bus until the processor has finished every read"; a fast memory chip "can stop driving the data bus a few nanoseconds before the processor has finished reading it". `data/systems.json`'s Rev 1.1 notes: U14 is a 74HCT00, and the RAM's output enable is inverted `RWB` (`RAEB`), the ROM's `ROEB`. |
 | **Truth** | The ACE Board Rev 1.1, never made and so changed in place, has a 74HC00 at U14 and the RAM's output enable (U7 pin 22) on `RB`, as Rev 1.0 has, and the ROM's enable is `REB` again (owner, 2026-11-28). Both revisions' parts lists order a Hitachi HM62256LP-70 for U7 in place of the Alliance AS6C62256: in the 2 MHz tests of 2026-11-10 and 11 the Alliance misread with one lot of 74HC00 at U14, and the Hitachi read clean with the same lot. Why the Alliance misreads isn't known, so the page no longer gives a cause. |
-| **Source** | 6502-ACE `REVISIONS.md` (ACE Board Rev 1.1), README *Clock* and `BOM.md`, 2026-11-28. |
-| **Check** | SCHEM — 6502-ACE `Tests/check-schematics.mjs` evaluates Rev 1.1 with U7's `/OE` as `RB` in all 524,288 bus states, so nothing drives the data bus while `PHI2` is low, and fails on the schematic with the RAM's `/OE` on inverted `RWB`; the netlist of Rev 1.1 matches the one of 2026-11-22, before the change, apart from U7's and U14's values. |
+| **Source** | AC6502-ACE `REVISIONS.md` (ACE Board Rev 1.1), README *Clock* and `BOM.md`, 2026-11-28. |
+| **Check** | SCHEM — AC6502-ACE `Tests/check-schematics.mjs` evaluates Rev 1.1 with U7's `/OE` as `RB` in all 524,288 bus states, so nothing drives the data bus while `PHI2` is low, and fails on the schematic with the RAM's `/OE` on inverted `RWB`; the netlist of Rev 1.1 matches the one of 2026-11-22, before the change, apart from U7's and U14's values. |
 | **Status** | `fixed` — the ACE chapter's 2 MHz paragraph says which RAM misread at 2 MHz in testing and which read clean, with no cause; `data/systems.json` drops the 74HCT00 and `RAEB`. |
 | **Consequence** | A Rev 1.1 builder would have bought a 74HCT00 the parts list no longer orders, and a reader would have taken an unproven cause for a known one. |
 
@@ -1200,7 +1200,7 @@ serial are false at the machine itself.
 - **`BREAK IN n` names whichever line was executing.** Breaking the two-line
   `GOTO` loop lands on line 10 or line 20 depending on where the check fired;
   the number is not fixed and the docs should not imply it is.
-- **`6502-ASSETS/README.md:132` does mention the sector buffer** ("of which
+- **`AC6502-ASSETS/README.md:132` does mention the sector buffer** ("of which
   `$0600-$07FF` doubles as the CompactFlash sector buffer"), so PLAN.md
   Appendix C #5 slightly overstates that finding. The real problem with that
   line is A8 above.

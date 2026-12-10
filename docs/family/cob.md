@@ -77,7 +77,7 @@ Everything else is an upgrade.
 
 Schematics, board files, bills of materials and the keyboard controller
 firmware are all in the
-[6502-COB repository](https://github.com/AC6502/AC6502-COB). The printable
+[AC6502-COB repository](https://github.com/AC6502/AC6502-COB). The printable
 reference sheet is [here](/cards/cob.html).
 
 The COB's cards are also what you'd use to build a
@@ -85,7 +85,7 @@ The COB's cards are also what you'd use to build a
 
 <div class="card-link">
 
-📄 **[6502-COB card](/cards/cob.html)** — the machine on two printable
+📄 **[AC6502-COB card](/cards/cob.html)** — the machine on two printable
 pages. The [card index](/reference/) has the rest.
 
 </div>

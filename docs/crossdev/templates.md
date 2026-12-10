@@ -6,11 +6,11 @@ them carrying the file you would otherwise spend an evening writing by hand.
 
 | Template | What it makes | Runs |
 |---|---|---|
-| [`6502-PRG`](https://github.com/AC6502/AC6502-PRG) | A program in RAM, loaded from BASIC | Alongside BASIC, the Kernal, everything |
-| [`6502-CRT`](https://github.com/AC6502/AC6502-CRT) | A cartridge ROM, or a banked Flash Cart | Instead of BASIC — it owns the machine |
-| [`6502-BIN`](https://github.com/AC6502/AC6502-BIN) | Raw machine code, with no BASIC stub in front of it | Alongside BASIC, but started by hand |
+| [`AC6502-PRG`](https://github.com/AC6502/AC6502-PRG) | A program in RAM, loaded from BASIC | Alongside BASIC, the Kernal, everything |
+| [`AC6502-CRT`](https://github.com/AC6502/AC6502-CRT) | A cartridge ROM, or a banked Flash Cart | Instead of BASIC — it owns the machine |
+| [`AC6502-BIN`](https://github.com/AC6502/AC6502-BIN) | Raw machine code, with no BASIC stub in front of it | Alongside BASIC, but started by hand |
 
-Start with `6502-PRG`. A cartridge is the right answer for a finished game you
+Start with `AC6502-PRG`. A cartridge is the right answer for a finished game you
 want to plug in, and the wrong answer for anything you are still writing. A raw
 binary is the answer when BASIC is in the way rather than in the picture — when
 the only cable you have is a serial one, or when the program means to take the
@@ -163,7 +163,7 @@ and your loops get measurably quicker.
 
 ## The cartridge template
 
-`6502-CRT` is a different shape, because a cartridge replaces the top of the
+`AC6502-CRT` is a different shape, because a cartridge replaces the top of the
 address space:
 
 | Range | What's there |
@@ -196,7 +196,7 @@ written any interrupt code for.
 
 ### The same source builds a Flash Cart
 
-`6502-CRT` builds both kinds of cartridge from one `Cart.asm`:
+`AC6502-CRT` builds both kinds of cartridge from one `Cart.asm`:
 
 ```sh
 make                # Cart.crt, a 32 KB ROM cart
@@ -213,11 +213,11 @@ chapter explains every part of it.
 
 ## The raw binary template
 
-`6502-BIN` drops the twelve-byte BASIC stub entirely. A `.bin` is machine code
+`AC6502-BIN` drops the twelve-byte BASIC stub entirely. A `.bin` is machine code
 from its very first byte, that first byte *is* the entry point, and BASIC is
 never involved:
 
-| | `.prg`, from `6502-PRG` | `.bin`, from `6502-BIN` |
+| | `.prg`, from `AC6502-PRG` | `.bin`, from `AC6502-BIN` |
 |---|---|---|
 | First bytes | The `10 SYS 2060` stub | Your code |
 | Entry point | `$080C` | `$0800` |
@@ -283,9 +283,9 @@ that works — a directory each, with its own build and its own README:
 
 | | |
 |---|---|
-| [`6502-ASM`](https://github.com/AC6502/AC6502-ASM) | Assembly programs, including worked examples of all three templates |
-| [`6502-BAS`](https://github.com/AC6502/AC6502-BAS) | BASIC listings, kept as text the way [BASIC from your editor](/crossdev/basic) describes |
-| [`6502-C`](https://github.com/AC6502/AC6502-C) | C programs, compiled with the cc65 you already installed |
+| [`AC6502-ASM`](https://github.com/AC6502/AC6502-ASM) | Assembly programs, including worked examples of all three templates |
+| [`AC6502-BAS`](https://github.com/AC6502/AC6502-BAS) | BASIC listings, kept as text the way [BASIC from your editor](/crossdev/basic) describes |
+| [`AC6502-C`](https://github.com/AC6502/AC6502-C) | C programs, compiled with the cc65 you already installed |
 
 Each of those says what a new directory needs. Anything with a life of its own
 — a game, an application, something with releases and issues of its own — wants

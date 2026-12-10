@@ -135,7 +135,7 @@ same `make`.
 
 ## Where listings live
 
-[`6502-BAS`](https://github.com/AC6502/AC6502-BAS) is a collection of short
+[`AC6502-BAS`](https://github.com/AC6502/AC6502-BAS) is a collection of short
 listings kept exactly this way: the text committed, the program file built from
 it, one directory each. It is somewhere to put a listing worth keeping that
 isn't big enough to want a repository of its own, and somewhere to read a few

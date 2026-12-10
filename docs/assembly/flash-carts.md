@@ -294,7 +294,7 @@ disagree, the byte count is the one to trust.
 
 ## Building one
 
-The [6502-CRT template](https://github.com/AC6502/AC6502-CRT) builds both from
+The [AC6502-CRT template](https://github.com/AC6502/AC6502-CRT) builds both from
 one source:
 
 ```sh

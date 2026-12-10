@@ -116,7 +116,7 @@ somebody else seeing.
 Not everything wants one. A demo, a test, one screen of something that works —
 three repositories collect those a directory at a time, and each says in its
 README what a new directory needs:
-[`6502-ASM`](https://github.com/AC6502/AC6502-ASM) for assembly,
-[`6502-BAS`](https://github.com/AC6502/AC6502-BAS) for BASIC listings, and
-[`6502-C`](https://github.com/AC6502/AC6502-C) for C. Send a pull request there
+[`AC6502-ASM`](https://github.com/AC6502/AC6502-ASM) for assembly,
+[`AC6502-BAS`](https://github.com/AC6502/AC6502-BAS) for BASIC listings, and
+[`AC6502-C`](https://github.com/AC6502/AC6502-C) for C. Send a pull request there
 rather than an issue here.

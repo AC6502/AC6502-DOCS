@@ -2,7 +2,7 @@
 ; region and the string it prints is in bank $01.
 ;
 ; Build it with the Flash Cart config rather than the 16 KB one —
-; `make FLASH=512K` in a 6502-CRT or 6502-ASM project — and what comes out is
+; `make FLASH=512K` in an AC6502-CRT or AC6502-ASM project — and what comes out is
 ; a 524,288-byte .crt, a byte-exact image of the chip on the cart.
 
 .setcpu "65C02"

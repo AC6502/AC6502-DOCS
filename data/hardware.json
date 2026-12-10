@@ -7,7 +7,7 @@
     "sources": [
       {
         "file": "BIOS.inc",
-        "sha256": "9d00acde7eb3a96519d9b21a39439f9c0be73213422ee418e1c107292db6be91"
+        "sha256": "5c446fb74a1eb93c55493e56c9fc23f70bd1addb93c76b7202be0088a4378139"
       }
     ],
     "warning": "Generated file — edit the BIOS source and re-run the extractor, not this."
@@ -638,7 +638,7 @@
       "mask": "%10000000",
       "maskHex": "$80",
       "slot": 8,
-      "chip": "6502-PICOVDP",
+      "chip": "AC6502-PICOVDP",
       "card": "Video Card / VGA Card",
       "description": "Video card (IO 8): a PICOVDP with the built-in font",
       "source": "BIOS.inc:77",
@@ -834,7 +834,7 @@
         "hex": "#FFFFFF"
       }
     ],
-    "source": "AC6502-ASM/6502-VDP.inc (names); AC6502-EMULATOR/src/core/IO/Video.ts DEFAULT_PALETTE row 0 and 6502-PICOVDP SPEC.md §11 (RGB)",
+    "source": "AC6502-ASM/6502-VDP.inc (names); AC6502-EMULATOR/src/core/IO/Video.ts DEFAULT_PALETTE row 0 and AC6502-PICOVDP SPEC.md §11 (RGB)",
     "check": "INSPECT"
   }
 }

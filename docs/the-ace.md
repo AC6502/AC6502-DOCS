@@ -30,7 +30,7 @@ well, reached a slice at a time when a program needs more room than BASIC's
 32 KB.
 
 **The little black module** near the video connector is the video card: a
-**PICO9918 PRO** running **6502-PICOVDP** firmware, a video chip written for this
+**PICO9918 PRO** running **AC6502-PICOVDP** firmware, a video chip written for this
 family and driving a plain VGA monitor. That's where the 40×24 text screen
 comes from, with a color of its own for every character. Underneath the text it
 has four screen layouts up to 320×240, 256 colors on screen out of 4,096, two

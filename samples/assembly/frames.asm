@@ -19,7 +19,7 @@ Start:
   jsr KernalVersion             ; A = major version
   cmp #2
   bcc NoCard
-  jsr VdpInfo                   ; carry set: no 6502-PICOVDP
+  jsr VdpInfo                   ; carry set: no AC6502-PICOVDP
   bcs NoCard
 
   ; Print first. The screen comes up on the first thing printed, and setting it
@@ -89,7 +89,7 @@ FrameIrq:
 
 Counting:  .byte "COUNTING PICTURES FOR ONE SECOND", CHAR_CR, CHAR_LF, $00
 Pictures:  .byte " PICTURES", CHAR_CR, CHAR_LF, $00
-NeedsCard: .byte "NEEDS BIOS 2 AND A 6502-PICOVDP", CHAR_CR, CHAR_LF, $00
+NeedsCard: .byte "NEEDS BIOS 2 AND AN AC6502-PICOVDP", CHAR_CR, CHAR_LF, $00
 
 OldIrq:    .word $0000
 Frames:    .byte $00

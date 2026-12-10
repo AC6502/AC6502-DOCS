@@ -9,7 +9,7 @@ Published at **<https://docs.ac6502.org/>**.
 
 Built with [VitePress](https://vitepress.dev/), deployed to GitHub Pages.
 
-**The site describes BIOS v2.0 on the 6502-PICOVDP, and every sample, screenshot
+**The site describes BIOS v2.0 on the AC6502-PICOVDP, and every sample, screenshot
 and embedded program in it was produced by emulator 3.2.0 with that card.** Those are the two versions that
 move, and both are now gates rather than notes: `npm run check:voice` fails on a
 page stating a BIOS version the firmware disagrees with, and `npm run preflight`
@@ -111,7 +111,7 @@ npm run facts:check   # fail if either is stale (run before committing)
 | `hardware.json` | `HW_PRESENT` bits, the eight I/O slots and their registers — `BIOS.inc` |
 | `basic-keywords.json` | Every keyword, token and dispatch target — `BASIC.asm` |
 | `errors.json` | BASIC's message strings, verbatim — `BASIC.asm` |
-| `charset.json` | The 256 glyphs of PICOVDP font `$00` — `tests/fixtures/cp437-font.hex`, checked against the SHA-256 in 6502-PICOVDP's SPEC; names from `scripts/lib/cp437-names.mjs` (v1.6's `Chars.asm`) |
+| `charset.json` | The 256 glyphs of PICOVDP font `$00` — `tests/fixtures/cp437-font.hex`, checked against the SHA-256 in AC6502-PICOVDP's SPEC; names from `scripts/lib/cp437-names.mjs` (v1.6's `Chars.asm`) |
 | `systems.json` | The five machines. **Hand-maintained** from the KiCad READMEs, confirmed against the schematics. The ACE record describes the machine as shipped — banked RAM and storage included — with build-time caveats in `builderNotes`. |
 | `basic-examples.json` | Syntax, summary and a worked example for all 100 BASIC keywords. **Hand-authored, machine-checked** — see below. |
 
@@ -259,7 +259,7 @@ inlined into the page by `<Diagram>` rather than linked as an `<img>` — an
 in `docs/.vitepress/theme/style.css`, under the `.dg-*` classes.
 
 **Photographs** (`docs/public/images/photos/`) are imported from the `Images/`
-directory of each KiCad repo — plus `6502-PICOCALC/images/`, since that machine
+directory of each KiCad repo — plus `AC6502-PICOCALC/images/`, since that machine
 is firmware rather than a board — by `scripts/import-photos.mjs`, which records
 the crop and the resize so the same command produces the same picture. The
 sources live in sibling repos, so the import runs on a machine that has them and
@@ -634,7 +634,7 @@ to `v1` runs its `redeploy.yml`, which starts this workflow on `main`; the
 |---|---|
 | [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS) | Shared BIOS — Kernal, BASIC, Monitor. Source of truth for software behavior. |
 | [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) | Desktop/browser emulator and CLI used to verify every sample in these docs. |
-| [6502-PICOCALC](https://github.com/AC6502/AC6502-PICOCALC) | The same machine as firmware for a ClockworkPi PicoCalc — documented in `docs/using/picocalc.md`. |
+| [AC6502-PICOCALC](https://github.com/AC6502/AC6502-PICOCALC) | The same machine as firmware for a ClockworkPi PicoCalc — documented in `docs/using/picocalc.md`. |
 | [AC6502-ACE](https://github.com/AC6502/AC6502-ACE) | **The machine this site documents.** All-in-one single-board computer. |
 | [AC6502-COB](https://github.com/AC6502/AC6502-COB) | Backplane and card-based system. Builder-facing. |
 | [AC6502-DEV](https://github.com/AC6502/AC6502-DEV) | Teensy-emulated CPU development vehicle. Builder-facing. |

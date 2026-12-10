@@ -7,7 +7,7 @@
     "sources": [
       {
         "file": "Kernal.asm",
-        "sha256": "22873b0a9eca23c10c82b33b1c64797f05e698721354b7825fabdfc0a6a990b4"
+        "sha256": "428bff18db26aa98a07e230f8e81bab77fd1ee08c66b05cd94f0c17038968bf6"
       }
     ],
     "warning": "Generated file — edit the BIOS source and re-run the extractor, not this."

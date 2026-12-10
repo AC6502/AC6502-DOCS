@@ -31,7 +31,7 @@ The third line of the header lists the cards the machine found, and a missing
 `VDP` means it didn't count the video card as a screen. So it did the next best
 thing and sent the whole console down the serial port.
 
-The machine only takes a video card that identifies itself as a 6502-PICOVDP
+The machine only takes a video card that identifies itself as an AC6502-PICOVDP
 *and* carries its own character set, because the ROM has none: the letters on
 the screen come from the card. Three things fail that test:
 
@@ -39,7 +39,7 @@ the screen come from the card. Three things fail that test:
 - **It's still running the Pico9918's original firmware,** which behaves as a
   TMS9918A. That card is for BIOS 1.8 — see
   [Setting up](/getting-started/setup).
-- **Its 6502-PICOVDP firmware is older than the built-in character set.**
+- **Its AC6502-PICOVDP firmware is older than the built-in character set.**
   Update the firmware.
 
 

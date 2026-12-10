@@ -23,7 +23,7 @@ Start:
   jsr KernalVersion             ; A = major version
   cmp #2
   bcc NoCard                    ; before 2.0 there is no palette to change
-  jsr VdpInfo                   ; carry set: no 6502-PICOVDP
+  jsr VdpInfo                   ; carry set: no AC6502-PICOVDP
   bcs NoCard
 
   lda #(TMS_WHITE << 4) | TMS_BLACK
@@ -107,4 +107,4 @@ Gray:      .byte "14 GRAY", CHAR_CR, CHAR_LF, $00
 White:     .byte "15 WHITE", CHAR_CR, CHAR_LF, $00
 Change:    .byte CHAR_CR, CHAR_LF, "PRESS A KEY TO CHANGE COLOR 13", CHAR_CR, CHAR_LF, $00
 Restore:   .byte "PRESS A KEY TO PUT IT BACK", CHAR_CR, CHAR_LF, $00
-NeedsCard: .byte "NEEDS BIOS 2 AND A 6502-PICOVDP", CHAR_CR, CHAR_LF, $00
+NeedsCard: .byte "NEEDS BIOS 2 AND AN AC6502-PICOVDP", CHAR_CR, CHAR_LF, $00

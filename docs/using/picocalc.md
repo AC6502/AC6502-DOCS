@@ -9,7 +9,7 @@ cards answering in the same slots.
 ::: info The PicoCalc runs BIOS 1.6
 The ACE this firmware turns the handheld into is the one with a TMS9918A video
 card, running BIOS 1.6: the splash, the Monitor, and the screen modes of that
-chip, rather than the 6502-PICOVDP and BIOS 2.1 the rest of this guide
+chip, rather than the AC6502-PICOVDP and BIOS 2.1 the rest of this guide
 describes. For programming it, the reference is the
 [BIOS 1.6 edition](https://docs.ac6502.org/v1/using/picocalc) of
 this guide. This page is about the handheld, and holds either way.
@@ -33,7 +33,7 @@ and the sound.
 - **An SD card**, formatted FAT32. This is where programs, cartridges and the
   memory card live.
 - **The firmware**, from the
-  [6502-PICOCALC releases page](https://github.com/AC6502/AC6502-PICOCALC/releases).
+  [AC6502-PICOCALC releases page](https://github.com/AC6502/AC6502-PICOCALC/releases).
   There's one file per board; take the one that matches yours.
 
 ## Putting it on
@@ -201,6 +201,6 @@ either.
 ## Where it comes from
 
 The firmware, the source and the build instructions are in the
-[6502-PICOCALC repository](https://github.com/AC6502/AC6502-PICOCALC). It's the
+[AC6502-PICOCALC repository](https://github.com/AC6502/AC6502-PICOCALC). It's the
 same machine as [the emulator](/using/emulator) — the cards were written against
 it — so a program that runs in one runs in the other.

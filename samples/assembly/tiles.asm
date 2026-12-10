@@ -36,7 +36,7 @@ Start:
   jsr KernalVersion             ; A = major version
   cmp #2
   bcc NoCard
-  jsr VdpInfo                   ; carry set: no 6502-PICOVDP
+  jsr VdpInfo                   ; carry set: no AC6502-PICOVDP
   bcc Setup
 NoCard:
   lda #<NeedsCard
@@ -227,4 +227,4 @@ Tiles:
   .byte $33, $3F, $F3, $33
   .byte $33, $33, $33, $33
 
-NeedsCard: .byte "NEEDS BIOS 2 AND A 6502-PICOVDP", CHAR_CR, CHAR_LF, $00
+NeedsCard: .byte "NEEDS BIOS 2 AND AN AC6502-PICOVDP", CHAR_CR, CHAR_LF, $00

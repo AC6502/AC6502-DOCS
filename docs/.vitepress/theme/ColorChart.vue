@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The sixteen text-mode colors: row 0 of the 6502-PICOVDP's default palette,
+// The sixteen text-mode colors: row 0 of the AC6502-PICOVDP's default palette,
 // which puts the TMS9918's colors at their old numbers. `data/hardware.json`'s
 // `colors` field, with the `TMS_*` names `6502-VDP.inc` gives assembly programs
 // and the 12-bit RGB the card draws each one as.

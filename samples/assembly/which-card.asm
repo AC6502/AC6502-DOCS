@@ -30,7 +30,7 @@ Start:
   jsr VdpInfo                   ; A = firmware, X = features, Y = $AC
   bcc @found
   cpy #VC_ID                    ; carry set, but the card answered:
-  beq @noFont                   ;   a 6502-PICOVDP too old to have a font
+  beq @noFont                   ;   an AC6502-PICOVDP too old to have a font
   lda #<NoCard
   ldy #>NoCard
   jmp PrintStr
@@ -92,7 +92,7 @@ Start:
 Names:
   .word TwoLayers, Deep, Flip, Scroll, Scanline, Memory, 0, Font
 
-Heading:   .byte "6502-PICOVDP, FIRMWARE ", $00
+Heading:   .byte "AC6502-PICOVDP, FIRMWARE ", $00
 TwoLayers: .byte "TWO LAYERS         ", $00
 Deep:      .byte "256-COLOR TILES    ", $00
 Flip:      .byte "FLIPPED SPRITES    ", $00
@@ -103,5 +103,5 @@ Font:      .byte "CHARACTER SET      ", $00
 Yes:       .byte "YES", CHAR_CR, CHAR_LF, $00
 No:        .byte "NO", CHAR_CR, CHAR_LF, $00
 OldRom:    .byte "THIS ROM IS OLDER THAN BIOS 2", CHAR_CR, CHAR_LF, $00
-NoCard:    .byte "NO 6502-PICOVDP", CHAR_CR, CHAR_LF, $00
-NoFont:    .byte "A 6502-PICOVDP WITHOUT A CHARACTER SET", CHAR_CR, CHAR_LF, $00
+NoCard:    .byte "NO AC6502-PICOVDP", CHAR_CR, CHAR_LF, $00
+NoFont:    .byte "AN AC6502-PICOVDP WITHOUT A CHARACTER SET", CHAR_CR, CHAR_LF, $00

@@ -54,7 +54,7 @@ clean:
 The block at the top is what makes one source two programs. With `VDP=1` on the
 command line, every output gets `-VDP` in its name, the assembler is told
 `--asm-define VDP` — which is what makes `Program.asm` include `6502-VDP.inc` —
-and `make run` starts the emulator with the 6502-PICOVDP card, `--vdp picovdp`.
+and `make run` starts the emulator with the AC6502-PICOVDP card, `--vdp picovdp`.
 Without it you get the build for the older machine with a TMS9918A.
 
 This guide's machine is the `VDP=1` one, so that is the build to type:
@@ -143,7 +143,7 @@ for you rather than something the machine relies on.
 | `make …` | What happens |
 |---|---|
 | *(nothing)* | `build`, `woz` and `cf` — every shippable form of the program |
-| `VDP=1` | Added to any of these: the build for the 6502-PICOVDP, named `-VDP` |
+| `VDP=1` | Added to any of these: the build for the AC6502-PICOVDP, named `-VDP` |
 | `build` | Assemble and link. This is the one you run all day. |
 | `view` | Hexdump of the image, for when you want to see the actual bytes |
 | `run` | Open the emulator with the program loaded |

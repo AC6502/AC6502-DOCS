@@ -11,7 +11,7 @@
       },
       {
         "file": "BIOS.inc",
-        "sha256": "9d00acde7eb3a96519d9b21a39439f9c0be73213422ee418e1c107292db6be91"
+        "sha256": "5c446fb74a1eb93c55493e56c9fc23f70bd1addb93c76b7202be0088a4378139"
       }
     ],
     "warning": "Generated file — edit the BIOS source and re-run the extractor, not this."

@@ -38,7 +38,7 @@ Start:
   jsr KernalVersion             ; A = major version
   cmp #2
   bcc NoCard
-  jsr VdpInfo                   ; carry set: no 6502-PICOVDP
+  jsr VdpInfo                   ; carry set: no AC6502-PICOVDP
   bcc Setup
 NoCard:
   lda #<NeedsCard
@@ -292,4 +292,4 @@ SpriteXHi: .byte 0, 0, 0, 0
 
 Title:     .byte "LAYERS AND SPRITES", 0
 Hint:      .byte "PRESS A KEY TO SET THEM MOVING", 0
-NeedsCard: .byte "NEEDS BIOS 2 AND A 6502-PICOVDP", CHAR_CR, CHAR_LF, $00
+NeedsCard: .byte "NEEDS BIOS 2 AND AN AC6502-PICOVDP", CHAR_CR, CHAR_LF, $00

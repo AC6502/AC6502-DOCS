@@ -7,11 +7,11 @@
     "sources": [
       {
         "file": "BIOS.inc",
-        "sha256": "9d00acde7eb3a96519d9b21a39439f9c0be73213422ee418e1c107292db6be91"
+        "sha256": "5c446fb74a1eb93c55493e56c9fc23f70bd1addb93c76b7202be0088a4378139"
       },
       {
         "file": "Kernal.asm",
-        "sha256": "22873b0a9eca23c10c82b33b1c64797f05e698721354b7825fabdfc0a6a990b4"
+        "sha256": "428bff18db26aa98a07e230f8e81bab77fd1ee08c66b05cd94f0c17038968bf6"
       },
       {
         "file": "BASIC.asm",

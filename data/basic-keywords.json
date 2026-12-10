@@ -11,7 +11,7 @@
       },
       {
         "file": "README.md",
-        "sha256": "5aae8055108fda028a85f2a1d63744215a5ccf4c924435a6d9a5715660d35a7b"
+        "sha256": "77b35fb31c6af0aa355da5374ab312eafea9a20cdf9c2e0aa2b1a4a41cdca606"
       }
     ],
     "warning": "Generated file — edit the BIOS source and re-run the extractor, not this."

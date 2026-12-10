@@ -415,7 +415,7 @@ const SLOT_CHIPS = {
   HW_SC: { slot: 5, chip: 'R6551AP ACIA', card: 'Serial Card' },
   HW_GPIO: { slot: 6, chip: 'W65C22 VIA', card: 'GPIO Card / Input Board' },
   HW_SID: { slot: 7, chip: 'ARMSID (SID)', card: 'Sound Card' },
-  HW_VID: { slot: 8, chip: '6502-PICOVDP', card: 'Video Card / VGA Card' }
+  HW_VID: { slot: 8, chip: 'AC6502-PICOVDP', card: 'Video Card / VGA Card' }
 }
 
 // The sixteen colors a program names with the `TMS_*` symbols: index, the
@@ -512,7 +512,7 @@ function extractHardware(src) {
       })),
       source:
         'AC6502-ASM/6502-VDP.inc (names); AC6502-EMULATOR/src/core/IO/Video.ts DEFAULT_PALETTE ' +
-        'row 0 and 6502-PICOVDP SPEC.md §11 (RGB)',
+        'row 0 and AC6502-PICOVDP SPEC.md §11 (RGB)',
       check: 'INSPECT'
     }
   }
@@ -885,7 +885,7 @@ function parseBasicMessages(basic) {
 // Character set  (PICOVDP font $00)
 // ---------------------------------------------------------------------------
 
-// The font's SHA-256 as 6502-PICOVDP SPEC.md §7 states it. "The hash is
+// The font's SHA-256 as AC6502-PICOVDP SPEC.md §7 states it. "The hash is
 // normative": a fixture that hashes differently is not the card's font.
 const FONT_00_SHA256 = 'b2adc19efd10870196bad05d84eae51500599935c80f13d608a4f62278260577'
 

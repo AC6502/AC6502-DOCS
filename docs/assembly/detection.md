@@ -120,7 +120,7 @@ line below it is a name rather than a second release number, and doesn't move.
 ## Which video card?
 
 `HW_VID` set means more than "there is a video card". The machine only counts a
-card that answers as a **6502-PICOVDP** and carries its own character set, since
+card that answers as a **AC6502-PICOVDP** and carries its own character set, since
 the ROM has none; anything else — an empty slot, a TMS9918A, a card whose
 firmware is too old — leaves the bit clear and the console on the serial port.
 
@@ -130,7 +130,7 @@ A, as two decimal digits, and in X a byte of features, one bit each.
 <<< @/../samples/assembly/which-card.asm{asm}
 
 ```
-6502-PICOVDP, FIRMWARE 0.5
+AC6502-PICOVDP, FIRMWARE 0.5
 
 TWO LAYERS         YES
 256-COLOR TILES    YES
@@ -146,9 +146,9 @@ CHARACTER SET      YES
   caption="The video card, asked what it is and what it can do."
 />
 
-The carry is the part to test. Clear, and there is a 6502-PICOVDP with its
+The carry is the part to test. Clear, and there is an AC6502-PICOVDP with its
 character set. Set, and there isn't — unless Y came back `$AC`, the card's
-identifying byte, which means a 6502-PICOVDP answered but its firmware is older
+identifying byte, which means an AC6502-PICOVDP answered but its firmware is older
 than the character set.
 
 The version check comes first, and it matters. A ROM older than 2.0 has no
@@ -163,18 +163,18 @@ Start:
   cmp #2
   bcc NoCard                    ; older than 2.0
   jsr VdpInfo
-  bcs NoCard                    ; no 6502-PICOVDP
+  bcs NoCard                    ; no AC6502-PICOVDP
   ; ... the card is there
 NoCard:
   lda #<NeedsCard
   ldy #>NeedsCard
   jmp PrintStr
 
-NeedsCard: .byte "NEEDS BIOS 2 AND A 6502-PICOVDP", CHAR_CR, CHAR_LF, $00
+NeedsCard: .byte "NEEDS BIOS 2 AND AN AC6502-PICOVDP", CHAR_CR, CHAR_LF, $00
 ```
 
 The status registers say the same things directly, for a program that talks to
-the card itself: status register 4 reads `$AC` on a 6502-PICOVDP, 5 is the
+the card itself: status register 4 reads `$AC` on an AC6502-PICOVDP, 5 is the
 firmware version, and 6 is the feature byte, with bit 7 the character set.
 
 ::: tip The DIP switches turn cards off

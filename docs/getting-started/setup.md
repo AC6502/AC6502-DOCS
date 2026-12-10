@@ -21,7 +21,7 @@ window in the middle, or stretched, depending on the monitor's own settings.
 
 ::: tip Which video card
 Everything in this guide is written for an ACE whose video card is a
-**PICO9918 PRO v2.0** running the **6502-PICOVDP** firmware. The firmware for the
+**PICO9918 PRO v2.0** running the **AC6502-PICOVDP** firmware. The firmware for the
 real board hasn't been released yet — until it is, the
 [emulator](/using/emulator) is where that card runs. The earlier Pico9918 boards
 can't run it at all, and an ACE fitted with one has the BIOS 1.6 edition of this

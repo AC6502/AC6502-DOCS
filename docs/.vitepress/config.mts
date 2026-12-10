@@ -208,7 +208,7 @@ export default defineConfig({
       {
         text: `BIOS ${BIOS_VERSION}`,
         items: [
-          { text: `BIOS ${BIOS_VERSION} · 6502-PICOVDP`, link: '/' },
+          { text: `BIOS ${BIOS_VERSION} · AC6502-PICOVDP`, link: '/' },
           { text: 'BIOS v1.6 · TMS9918A', link: V1, target: '_self' }
         ]
       }

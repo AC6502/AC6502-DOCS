@@ -24,7 +24,7 @@ cd countdown
 make
 ```
 
-That's a build for the machine this guide describes, with its 6502-PICOVDP video
+That's a build for the machine this guide describes, with its AC6502-PICOVDP video
 card. Several files came out; `Program-VDP.prg` is the one the machine loads,
 and [the next chapter](/crossdev/makefile) explains the rest.
 
@@ -41,7 +41,7 @@ everything below assumes it.
 | File | What it's for |
 |---|---|
 | `Program.asm` | The source. Yours to replace. |
-| `6502-VDP.inc` | Every Kernal routine, hardware register and constant, by name, for BIOS 2.2 and the 6502-PICOVDP |
+| `6502-VDP.inc` | Every Kernal routine, hardware register and constant, by name, for BIOS 2.2 and the AC6502-PICOVDP |
 | `6502.inc` | The same for the older ACE with a TMS9918A and BIOS 1.8 |
 | `6502.cfg` | The linker configuration — where things go in memory |
 | `Makefile` | The build |
@@ -92,7 +92,7 @@ Start:
 @Bios2:
 ```
 
-— with the message `NEEDS BIOS 2 AND A 6502-PICOVDP`. A program that needs the
+— with the message `NEEDS BIOS 2 AND AN AC6502-PICOVDP`. A program that needs the
 video card itself adds `VdpInfo` to that, as
 [What's fitted](/assembly/detection#which-video-card) shows.
 

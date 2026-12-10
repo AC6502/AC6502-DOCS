@@ -11,10 +11,10 @@
 //
 // Both modes also hold samples/lib/6502-VDP.inc, a verbatim copy of 6502-ASM's
 // include, to the fact base (`checkInclude`).
-//   node scripts/extract-facts.mjs --bios ../6502-BIOS
+//   node scripts/extract-facts.mjs --bios ../AC6502-BIOS
 //
 // The BIOS checkout is found via `--bios`, then `$BIOS_SRC`, then
-// `~/Developer/Assembly/6502-BIOS`. The generated JSON is committed, so the
+// `~/Developer/Assembly/AC6502-BIOS`. The generated JSON is committed, so the
 // docs build (and CI) never need the BIOS source — only regeneration does.
 //
 // Every record carries its provenance: `source` names the file and line it was
@@ -50,7 +50,7 @@ import {
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const DATA_DIR = join(ROOT, 'data')
 
-const DEFAULT_BIOS = join(homedir(), 'Developer', 'Assembly', '6502-BIOS')
+const DEFAULT_BIOS = join(homedir(), 'Developer', 'Assembly', 'AC6502-BIOS')
 
 // ---------------------------------------------------------------------------
 // Spelling

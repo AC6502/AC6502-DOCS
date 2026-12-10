@@ -116,7 +116,7 @@ npm run facts:check   # fail if either is stale (run before committing)
 | `basic-examples.json` | Syntax, summary and a worked example for all 100 BASIC keywords. **Hand-authored, machine-checked** — see below. |
 
 The extractor needs a `6502-BIOS` source tree (`--bios <path>`, `$BIOS_SRC`, or
-`~/Developer/Assembly/6502-BIOS`). The generated files are committed, so
+`~/Developer/Assembly/AC6502-BIOS`). The generated files are committed, so
 building the site and running CI need only this repo.
 
 The committed files were extracted from **tag `v2.2.0`** (`1603ed1`), which
@@ -425,7 +425,7 @@ it somewhere out of the way, which leaves the BIOS repository alone. Each one
 either prints `ok` or tells you what moved.
 
 ```sh
-mkdir -p /tmp/bios-v2.2.0 && git -C ../6502-BIOS archive v2.2.0 | tar -x -C /tmp/bios-v2.2.0
+mkdir -p /tmp/bios-v2.2.0 && git -C ../AC6502-BIOS archive v2.2.0 | tar -x -C /tmp/bios-v2.2.0
 npm run facts -- --bios /tmp/bios-v2.2.0 # re-extract data/ from the BIOS source
 git diff data/        # read this — it is the release notes, mechanically derived
 npm run cards         # the five generated cards follow the fact base

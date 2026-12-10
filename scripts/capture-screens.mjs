@@ -17,7 +17,7 @@
  * the manifest points at the file under `samples/`, so a picture cannot drift
  * from the listing printed beside it.
  *
- * The method is the one in 6502-EMULATOR/docs/AGENTS.md, with one difference
+ * The method is the one in AC6502-EMULATOR/docs/AGENTS.md, with one difference
  * from the sample harness: a shot gets its own machine rather than a restore
  * from a shared snapshot. Some of these want the screen *mid-run* — the splash
  * before it clears, a graphics demo before it hands text mode back — and that is

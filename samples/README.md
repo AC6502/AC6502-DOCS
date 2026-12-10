@@ -62,7 +62,7 @@ listing. What is left is whether the page works, which needs a browser:
    checks those parameters against the release the site is pinned to.
 
 Repeat 1 whenever the frame's contract moves — that is,
-`6502-EMULATOR/docs/EMBEDDING.md`.
+`AC6502-EMULATOR/docs/EMBEDDING.md`.
 
 ## The two cases that assert the branch you are not writing for
 
@@ -178,7 +178,7 @@ real directory line.
 ## How it runs
 
 The method is the one in
-[`6502-EMULATOR/docs/AGENTS.md`](https://github.com/acwright/6502-EMULATOR/blob/main/docs/AGENTS.md):
+[`AC6502-EMULATOR/docs/AGENTS.md`](https://github.com/AC6502/AC6502-EMULATOR/blob/main/docs/AGENTS.md):
 
 - **Boot once.** One emulator per console mode, clock pinned with
   `--rtc 2026-01-01T00:00:00`, snapshotted at the `OK` prompt.

@@ -400,7 +400,7 @@ const SLOT_CHIPS = {
 // The TMS9918's sixteen text-mode colors: index, the `TMS_*` symbol every
 // assembly sample uses (`6502-PRG/6502.inc`, and `renderInclude` below), a
 // name a reader can say out loud, and the RGB the emulator renders it as
-// (`6502-EMULATOR/src/core/IO/Video.ts`, `TMS_PALETTE` — the chip's own output
+// (`AC6502-EMULATOR/src/core/IO/Video.ts`, `TMS_PALETTE` — the chip's own output
 // varies with the display it's wired to, so this is "what an ACE shows on a
 // VGA monitor", not a hardware constant). Indices 0, 1, 4 and 15 are
 // screenshot-verified against a running machine (`ACCURACY.md` A45); the rest
@@ -488,7 +488,7 @@ function extractHardware(src) {
         name,
         hex
       })),
-      source: '6502-PRG/6502.inc (names); 6502-EMULATOR/src/core/IO/Video.ts (RGB)',
+      source: '6502-PRG/6502.inc (names); AC6502-EMULATOR/src/core/IO/Video.ts (RGB)',
       check: 'INSPECT'
     }
   }

@@ -11,7 +11,7 @@
 //   npm run verify -- basic/hello     # cases whose path contains this
 //   npm run verify -- --verbose       # print console output for passing cases too
 //
-// The method is the one in 6502-EMULATOR/docs/AGENTS.md: boot once, snapshot at
+// The method is the one in AC6502-EMULATOR/docs/AGENTS.md: boot once, snapshot at
 // the prompt, restore per case, wait rather than sleep, bound everything, and
 // branch on exit codes.
 

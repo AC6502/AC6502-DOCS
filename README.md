@@ -1,4 +1,4 @@
-# 6502-DOCS
+# AC6502-DOCS
 
 The user's and programmer's guide for the **ACE** — the flagship of the AC6502
 family of homebrew 65C02 computers. A friendly, tutorial-first manual in the
@@ -363,7 +363,7 @@ and masks the register writes those chapters are about.
 
 The KIM chapter carries a machine too, and it is a different machine: different
 firmware, a keypad and a two-line display in place of the video and the
-keyboard, and its own emulator at `6502-KIMULATOR`, pinned in
+keyboard, and its own emulator at `AC6502-KIMULATOR`, pinned in
 `data/kimulator.json`.
 
 ```
@@ -569,7 +569,7 @@ publishes both as one Pages artifact.
 | Repo | Purpose |
 |---|---|
 | [6502-BIOS](https://github.com/acwright/6502-BIOS) | Shared BIOS — Kernal, BASIC, Monitor. Source of truth for software behavior. |
-| [6502-EMULATOR](https://github.com/acwright/6502-EMULATOR) | Desktop/browser emulator and CLI used to verify every sample in these docs. |
+| [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) | Desktop/browser emulator and CLI used to verify every sample in these docs. |
 | [6502-PICOCALC](https://github.com/acwright/6502-PICOCALC) | The same machine as firmware for a ClockworkPi PicoCalc — documented in `docs/using/picocalc.md`. |
 | [6502-ACE](https://github.com/acwright/6502-ACE) | **The machine this site documents.** All-in-one single-board computer. |
 | [6502-COB](https://github.com/acwright/6502-COB) | Backplane and card-based system. Builder-facing. |

@@ -1,18 +1,18 @@
 {
   "$meta": {
     "title": "The KIMulator this site is written against",
-    "description": "The KIM's own emulator, a sibling repository like 6502-EMULATOR and pinned the same way. Separate from emulator.json on purpose: they are two machines, with two embed contracts and two postMessage prefixes, and a file that merged them would let a page reach for a parameter the other one answers to. Carries the release the KIM chapter's frame was written against, and the shape of that contract, so the link checker fails on a parameter this release has never heard of.",
+    "description": "The KIM's own emulator, a sibling repository like AC6502-EMULATOR and pinned the same way. Separate from emulator.json on purpose: they are two machines, with two embed contracts and two postMessage prefixes, and a file that merged them would let a page reach for a parameter the other one answers to. Carries the release the KIM chapter's frame was written against, and the shape of that contract, so the link checker fails on a parameter this release has never heard of.",
     "sources": [
       {
-        "file": "6502-KIMULATOR/package.json",
+        "file": "AC6502-KIMULATOR/package.json",
         "authority": "The release number itself."
       },
       {
-        "file": "6502-KIMULATOR/docs/EMBEDDING.md",
+        "file": "AC6502-KIMULATOR/docs/EMBEDDING.md",
         "authority": "The embed contract — the parameter table, the panel names, the pad's key names, the documented frame sizes."
       },
       {
-        "file": "6502-KIMULATOR/assets/roms/README.md",
+        "file": "AC6502-KIMULATOR/assets/roms/README.md",
         "authority": "The KC Monitor build bundled with the release, and what changed in it. The contract is not the only thing a bump moves: the ROM travels with it, so a release that leaves EMBEDDING.md untouched can still change what the machine on the page does. Read it as well as the contract. v1.0.8 is the case that proves it — serial `R` became a call, and nothing about the frame moved at all."
       }
     ],
@@ -24,7 +24,7 @@
   "web": {
     "app": "https://kimulator.ac6502.org/",
     "frame": "https://kimulator.ac6502.org/embed.html",
-    "contract": "https://github.com/acwright/6502-KIMULATOR/blob/main/docs/EMBEDDING.md"
+    "contract": "https://github.com/AC6502/AC6502-KIMULATOR/blob/main/docs/EMBEDDING.md"
   },
 
   "frame": {

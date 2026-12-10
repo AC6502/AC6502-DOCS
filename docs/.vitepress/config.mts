@@ -329,7 +329,7 @@ export default defineConfig({
       }
     ],
 
-    socialLinks: [{ icon: 'github', link: 'https://github.com/acwright/6502-DOCS' }],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/AC6502/AC6502-DOCS' }],
 
     search: {
       provider: 'local'

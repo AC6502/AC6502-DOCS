@@ -4,11 +4,11 @@
     "description": "Hand-authored, like basic-examples.json and f18a.json, because the emulator is a sibling repository rather than a source file this one can read. It carries the release every sample, screenshot and embedded program on this site was produced by, and the shape of the embed contract, so both are checked rather than remembered: `npm run preflight` fails on a machine running something else, and the link checker fails on a frame parameter this release has never heard of.",
     "sources": [
       {
-        "file": "6502-EMULATOR/package.json",
+        "file": "AC6502-EMULATOR/package.json",
         "authority": "The release number itself."
       },
       {
-        "file": "6502-EMULATOR/docs/EMBEDDING.md",
+        "file": "AC6502-EMULATOR/docs/EMBEDDING.md",
         "authority": "The embed contract — the parameter table, the flag spellings, the documented frame size. Rank 2 for anything on this page, the way AGENTS.md is for the harness."
       }
     ],
@@ -20,7 +20,7 @@
   "web": {
     "app": "https://emulator.ac6502.org/v2/",
     "frame": "https://emulator.ac6502.org/v2/embed.html",
-    "contract": "https://github.com/acwright/6502-EMULATOR/blob/v2.7.0/docs/EMBEDDING.md"
+    "contract": "https://github.com/AC6502/AC6502-EMULATOR/blob/v2.7.0/docs/EMBEDDING.md"
   },
 
   "frame": {

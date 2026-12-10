@@ -501,7 +501,7 @@
             "contents": "CPU vectors — the cartridge's own"
           }
         ],
-        "source": "AC6502-KIM/README.md#keypad-card",
+        "source": "AC6502-KIM/Hardware/README.md#keypad-card",
         "verified": true,
         "check": "SCHEM — Keypad Card's 74HC138 U1 decodes A13-A15; its Y6 output ($C000-$DFFF, 8 KB granularity) drives net PEB into the 65C21's CS2B, and net REB (from the same decode stage) gates both the AT28C64's CE and OE, consistent with a contiguous ROM block at the top of the map. The precise $E000-$FFF9 vs $FFFA-$FFFF vector split could not be traced to a single decoder output pin-for-pin (likely additional glue logic), so that exact boundary remains sourced from the README rather than fully pin-traced."
       },

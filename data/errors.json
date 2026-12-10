@@ -7,7 +7,7 @@
     "sources": [
       {
         "file": "BASIC.asm",
-        "sha256": "bdb6c556faee0ea1076dea1676bf284e6a36d1436988776011af1fe05f1cbe80"
+        "sha256": "a2daf92e32007642801eb66c6aec88e56435116ac48bc7dc42c660833d5fbd0c"
       }
     ],
     "warning": "Generated file — edit the BIOS source and re-run the extractor, not this."

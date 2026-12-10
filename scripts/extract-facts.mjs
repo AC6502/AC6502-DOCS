@@ -720,7 +720,7 @@ function parseExtendedDispatchTable(sources) {
  * keeps the table it came from so the docs can group them.
  */
 function readmeBasicForms(readme) {
-  const basic = section(readme.lines, '### BASIC')
+  const basic = section(readme.lines, '# BASIC')
   const forms = new Map()
 
   const add = (name, form) => {
@@ -753,7 +753,7 @@ function readmeBasicForms(readme) {
           syntax: syntaxFor(index),
           description,
           verified: false,
-          source: 'AC6502-BIOS/README.md',
+          source: 'AC6502-BIOS/docs/BASIC.md',
           check: 'pending RUN (Phase 4)'
         })
       })
@@ -764,7 +764,7 @@ function readmeBasicForms(readme) {
 }
 
 function readmeLimits(readme) {
-  const basic = section(readme.lines, '### BASIC')
+  const basic = section(readme.lines, '# BASIC')
   const quotes = basic
     .filter((l) => l.trim().startsWith('>'))
     .map((l) => l.replace(/^\s*>\s?/, '').trim())
@@ -791,14 +791,14 @@ function readmeLimits(readme) {
     floatBytes: 5,
     significantDigits: 9,
     printZoneWidth: 14,
-    source: 'AC6502-BIOS/README.md',
+    source: 'AC6502-BIOS/docs/BASIC.md',
     check: 'RUN (Phase 4, re-measured Phase 9)',
     verified: true
   }
 }
 
 function readmePrecedence(readme) {
-  const basic = section(readme.lines, '### BASIC')
+  const basic = section(readme.lines, '# BASIC')
   const table = tableStartingWith(basic, 'Level')
   if (!table) return []
 
@@ -806,7 +806,7 @@ function readmePrecedence(readme) {
     rank: i + 1,
     level: row[0],
     operators: [...row[1].matchAll(/`([^`]+)`/g)].map((m) => m[1]),
-    source: 'AC6502-BIOS/README.md',
+    source: 'AC6502-BIOS/docs/BASIC.md',
     verified: false
   }))
 }
@@ -1179,7 +1179,7 @@ function main() {
     kernal: readSource(biosDir, 'Kernal.asm'),
     basic: readSource(biosDir, 'BASIC.asm'),
     font: readSource(biosDir, 'tests/fixtures/cp437-font.hex'),
-    biosReadme: readSource(biosDir, 'README.md')
+    biosReadme: readSource(biosDir, 'docs/BASIC.md')
   }
 
   BIOS_VERSION = `${versionEquate(src.inc, 'BIOS_VERSION_MAJOR')}.${versionEquate(src.inc, 'BIOS_VERSION_MINOR')}`

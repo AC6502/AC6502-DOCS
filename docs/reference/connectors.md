@@ -201,7 +201,7 @@ The `VCC` header joins the supply after the power switch, so nothing on the
 board protects it. The supply on the case must be a regulated 5 V, wired the
 right way around.
 
-The [AC6502-ACE repository](https://github.com/AC6502/AC6502-ACE#off-board-headers)
+The [AC6502-ACE repository](https://github.com/AC6502/AC6502-ACE/blob/main/Hardware/README.md#off-board-headers)
 gives each header's reference on the board, and the same headers on the other
 AC6502 boards.
 

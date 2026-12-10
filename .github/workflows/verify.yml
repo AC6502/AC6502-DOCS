@@ -164,7 +164,7 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       # --- cc65 -------------------------------------------------------------
-      # The recipe from AC6502-BIOS/README.md: `bin` builds the tools, `none`
+      # The recipe from AC6502-BIOS/docs/BUILDING.md: `bin` builds the tools, `none`
       # builds the single target library `cl65 -t none` hands to the linker.
       # Skipping cc65's thirty-odd other targets is what keeps this to a minute.
       - name: Cache cc65

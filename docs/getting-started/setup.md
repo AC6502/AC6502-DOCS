@@ -25,7 +25,7 @@ Everything in this guide is written for an ACE whose video card is a
 real board hasn't been released yet — until it is, the
 [emulator](/using/emulator) is where that card runs. The earlier Pico9918 boards
 can't run it at all, and an ACE fitted with one has the BIOS 1.6 edition of this
-guide instead: [acwright.github.io/6502-DOCS/v1](https://acwright.github.io/6502-DOCS/v1/).
+guide instead: [docs.ac6502.org/v1](https://docs.ac6502.org/v1/).
 :::
 
 ## 2. The keyboard

@@ -11,7 +11,7 @@ The ACE this firmware turns the handheld into is the one with a TMS9918A video
 card, running BIOS 1.6: the splash, the Monitor, and the screen modes of that
 chip, rather than the 6502-PICOVDP and BIOS 2.1 the rest of this guide
 describes. For programming it, the reference is the
-[BIOS 1.6 edition](https://acwright.github.io/6502-DOCS/v1/using/picocalc) of
+[BIOS 1.6 edition](https://docs.ac6502.org/v1/using/picocalc) of
 this guide. This page is about the handheld, and holds either way.
 :::
 

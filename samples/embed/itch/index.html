@@ -43,7 +43,7 @@
       // `autostart=1` boots the machine as the page opens, and `autotype=RUN\r`
       // types RUN once BASIC is up, so a visitor gets a game rather than an OK
       // prompt and a puzzle. Drop `autotype` if your program starts itself.
-      const machine = new URL('https://acwright.github.io/6502-EMULATOR/embed.html')
+      const machine = new URL('https://emulator.ac6502.org/embed.html')
       machine.searchParams.set('vdp', 'picovdp')
       machine.searchParams.set('prg', program)
       machine.searchParams.set('autostart', '1')

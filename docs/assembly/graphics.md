@@ -31,7 +31,7 @@ Once the text screen is up, `VMODE` is 1, and a program that wants the old
 modes writes 0 there first. Graphics II and Multicolor aren't there at all — a
 program that uses either draws the wrong picture — and the old chip is
 documented in the
-[BIOS 1.6 edition](https://acwright.github.io/6502-DOCS/v1/assembly/graphics) of
+[BIOS 1.6 edition](https://docs.ac6502.org/v1/assembly/graphics) of
 this guide.
 :::
 

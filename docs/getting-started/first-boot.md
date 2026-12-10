@@ -33,7 +33,7 @@ Click it before you type, or your keys go to this page instead.
 ::: tip A splash screen and a countdown instead?
 Then the machine has the older video card and BIOS 1.8, which boot into a menu
 rather than straight into BASIC. That machine has a guide of its own: the
-[BIOS 1.6 edition](https://acwright.github.io/6502-DOCS/v1/).
+[BIOS 1.6 edition](https://docs.ac6502.org/v1/).
 :::
 
 ## The three lines

@@ -16,7 +16,7 @@ worth having.
 The KC Monitor was written for an ACE running BIOS 1.x, and the KIM and the
 KIMulator on this page run BIOS 1.8 under it. The Kernal
 calls, memory map and character set a keyed-in program works with are 1.6's,
-with nothing moved, and the [BIOS 1.6 edition](https://acwright.github.io/6502-DOCS/v1/addons/kim)
+with nothing moved, and the [BIOS 1.6 edition](https://docs.ac6502.org/v1/addons/kim)
 of this guide is their reference. What this page says about the keypad itself
 holds either way.
 :::
@@ -158,7 +158,7 @@ there goes down the serial line rather than to the pad — it is
 the cable, Shift and Ctrl sticky so a finger can reach them. The pad needs none
 of that: it is drawn at every size and takes a finger as it is.
 
-There's a full version at <https://acwright.github.io/6502-KIMULATOR/>, wide
+There's a full version at <https://kimulator.ac6502.org/>, wide
 enough on a desktop to stand all four panels beside each other with no switch,
 and a desktop application on
 [its releases page](https://github.com/acwright/6502-KIMULATOR) that can load

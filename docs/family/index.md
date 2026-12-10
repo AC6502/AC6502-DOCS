@@ -50,7 +50,7 @@ VCS were built around the TMS9918A, and they run BIOS 1.8, which drives that
 chip, has a machine-code Monitor, and boots through a splash screen and a menu.
 This guide describes BIOS 2.2 and the ACE's newer video card, so for
 programming one of those three, the reference is the
-[BIOS 1.6 edition](https://acwright.github.io/6502-DOCS/v1/) of this guide, which holds for 1.8.
+[BIOS 1.6 edition](https://docs.ac6502.org/v1/) of this guide, which holds for 1.8.
 
 The KIM is the exception in a different way. Its Keypad Card brings its own ROM
 and takes the top of the memory map, so there's no BASIC while it's fitted — but

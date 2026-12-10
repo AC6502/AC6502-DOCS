@@ -178,7 +178,7 @@ readability, so use it where the two halves belong together.
 ## Listings from an older ACE
 
 A listing printed for an older ACE — in a magazine, on a web page, in the
-[BIOS 1.6 edition](https://acwright.github.io/6502-DOCS/v1/basic/) of this
+[BIOS 1.6 edition](https://docs.ac6502.org/v1/basic/) of this
 guide — types in and runs here, with two exceptions.
 
 - **`BRK` is gone.** An old line with `BRK` on it stops with `?SYNTAX ERROR`.

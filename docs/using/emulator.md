@@ -13,7 +13,7 @@ CompactFlash card.
 
 ## In the browser
 
-<https://acwright.github.io/6502-EMULATOR/?vdp=picovdp>
+<https://emulator.ac6502.org/?vdp=picovdp>
 
 Nothing to install. Open it, and you get the AC6502 logo, the header and the
 `OK` prompt in a tab. Everything in this guide works there. That address opens
@@ -54,7 +54,7 @@ fits decides which BIOS it boots:
 | Settings → VIDEO CARD | Boots | Documented in |
 |---|---|---|
 | **6502-PICOVDP (BIOS 2.x)** | `AC6502 BIOS v2.2`, straight to BASIC | This guide |
-| **TMS9918A (BIOS 1.8)** | The older ACE, with its splash and Monitor | [The BIOS 1.6 edition](https://acwright.github.io/6502-DOCS/v1/using/emulator) |
+| **TMS9918A (BIOS 1.8)** | The older ACE, with its splash and Monitor | [The BIOS 1.6 edition](https://docs.ac6502.org/v1/using/emulator) |
 
 An ACE in this guide is always the 6502-PICOVDP. If the machine greets you with
 a splash and a countdown instead of the logo and `AC6502 BIOS v2.2`, it has the
@@ -102,7 +102,7 @@ Fit the [KIM keypad](/addons/kim) and you aren't running an ACE any more: the
 Keypad Card's ROM replaces BASIC, and the video and keyboard
 give way to a two-line display and twenty-four keys. That's a different machine,
 so it gets a different emulator — the **KIMulator**, at
-<https://acwright.github.io/6502-KIMULATOR/>, with desktop builds on
+<https://kimulator.ac6502.org/>, with desktop builds on
 [its releases page](https://github.com/acwright/6502-KIMULATOR).
 
 Everything below is about this one. The KIMulator has the same shape — a
@@ -330,7 +330,7 @@ inside a page of yours:
 
 ```html
 <iframe
-  src="https://acwright.github.io/6502-EMULATOR/embed.html?vdp=picovdp&prg=https://your-site.example/game.prg&autostart=1&autotype=RUN%5Cr"
+  src="https://emulator.ac6502.org/embed.html?vdp=picovdp&prg=https://your-site.example/game.prg&autostart=1&autotype=RUN%5Cr"
   width="640" height="520"
   allow="autoplay; gamepad; fullscreen"
   style="border: 0"

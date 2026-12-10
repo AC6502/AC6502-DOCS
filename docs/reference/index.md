@@ -69,7 +69,7 @@ The BASIC and Monitor cards for **v1.0 through v1.4** are kept under
 [`/cards/archive/`](/cards/archive/bios-v1.4-basic-reference.html). They
 describe machines whose ROMs are no longer current and are there for anyone
 running one, not as a second opinion about this one. The cards for BIOS 1.6,
-Monitor included, are in the [BIOS 1.6 edition](https://acwright.github.io/6502-DOCS/v1/reference/) of this guide.
+Monitor included, are in the [BIOS 1.6 edition](https://docs.ac6502.org/v1/reference/) of this guide.
 
 ## Other reference pages
 

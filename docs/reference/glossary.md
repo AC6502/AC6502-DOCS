@@ -90,7 +90,7 @@ own. See [The screen](/assembly/video).
 **PICO9918 PRO** — the board the video card is built on: a Raspberry Pi RP2354
 with a VGA socket, running the *PICOVDP* firmware. The earlier Pico9918 boards,
 built on the RP2040, behave as a TMS9918A and belong to the
-[BIOS 1.6 edition](https://acwright.github.io/6502-DOCS/v1/) of this guide.
+[BIOS 1.6 edition](https://docs.ac6502.org/v1/) of this guide.
 
 **PICOVDP** — the video chip: firmware written for this family, giving text with
 a color per character, four screen layouts up to 320 × 240, two layers, 256

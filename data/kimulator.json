@@ -22,8 +22,8 @@
   "version": "1.5.0",
 
   "web": {
-    "app": "https://acwright.github.io/6502-KIMULATOR/",
-    "frame": "https://acwright.github.io/6502-KIMULATOR/embed.html",
+    "app": "https://kimulator.ac6502.org/",
+    "frame": "https://kimulator.ac6502.org/embed.html",
     "contract": "https://github.com/acwright/6502-KIMULATOR/blob/main/docs/EMBEDDING.md"
   },
 

@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Thanks for writing something. The list lives at
-        [Software](https://acwright.github.io/6502-DOCS/software/), and it links
+        [Software](https://docs.ac6502.org/software/), and it links
         to your repository rather than carrying a copy of the program — so
         whatever you fix after this issue is what people get.
 

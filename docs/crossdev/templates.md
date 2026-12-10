@@ -31,7 +31,7 @@ and [the next chapter](/crossdev/makefile) explains the rest.
 ::: tip `make VDP=1`, every time
 Written as plain `make`, the template builds for the older ACE with a TMS9918A
 video card and BIOS 1.8 — the machine the
-[BIOS 1.6 edition](https://acwright.github.io/6502-DOCS/v1/crossdev/templates)
+[BIOS 1.6 edition](https://docs.ac6502.org/v1/crossdev/templates)
 of this guide describes. Everything in this guide wants `make VDP=1`, and
 everything below assumes it.
 :::

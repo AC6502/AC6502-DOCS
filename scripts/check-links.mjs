@@ -25,8 +25,8 @@ import { fileURLToPath } from 'node:url'
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const DIST = join(REPO, 'docs/.vitepress/dist')
-const BASE = '/6502-DOCS/'
-const SITE = `https://acwright.github.io${BASE}`
+const BASE = '/'
+const SITE = `https://docs.ac6502.org${BASE}`
 
 /**
  * The two emulator frames, and every parameter each one answers to.

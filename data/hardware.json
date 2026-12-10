@@ -816,7 +816,7 @@
         "hex": "#FFFFFF"
       }
     ],
-    "source": "6502-PRG/6502.inc (names); AC6502-EMULATOR/src/core/IO/Video.ts (RGB)",
+    "source": "AC6502-PRG/6502.inc (names); AC6502-EMULATOR/src/core/IO/Video.ts (RGB)",
     "check": "INSPECT"
   }
 }

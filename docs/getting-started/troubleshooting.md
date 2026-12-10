@@ -124,5 +124,5 @@ a machine being driven over a serial cable with no monitor attached. And
 ## Still stuck
 
 The hardware itself — schematics, board revisions, bill of materials — is all
-in the [6502-ACE repository](https://github.com/acwright/6502-ACE). If you're
+in the [AC6502-ACE repository](https://github.com/AC6502/AC6502-ACE). If you're
 chasing something at the board level, that's where to look.

@@ -82,6 +82,6 @@ typing forty lines by hand.
 The [emulator](/using/emulator) has a paste button that does the same job
 without any cable at all.
 
-For anything bigger, [`bastok`](https://github.com/acwright/bastok) converts a
+For anything bigger, [`bastok`](https://github.com/AC6502/AC6502-BASTOK) converts a
 text listing into the compact form `LOAD` expects, so it transfers in a moment
 rather than a line at a time.

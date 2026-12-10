@@ -85,7 +85,7 @@ graphics program would have to be verified on hardware and recorded here the way
 ## The three cases that assert less than they look like they do
 
 `assembly/graphics-1`, `assembly/graphics-2` and `assembly/multicolor` are the
-TMS demos, ported from `6502-ASM`. Each takes the screen off the machine, draws
+TMS demos, ported from `AC6502-ASM`. Each takes the screen off the machine, draws
 into a mode where the name table holds pixels rather than characters, waits for
 a key, restores text mode and returns.
 
@@ -201,7 +201,7 @@ assemble against a stale address. Do not edit it; change the BIOS and
 regenerate.
 
 Reader-facing projects use the equivalent file shipped with the
-[`6502-PRG`](https://github.com/acwright/6502-PRG) and
-[`6502-CRT`](https://github.com/acwright/6502-CRT) templates. The two are
+[`AC6502-PRG`](https://github.com/AC6502/AC6502-PRG) and
+[`AC6502-CRT`](https://github.com/AC6502/AC6502-CRT) templates. The two are
 derived from the same machine; diffing them is tracked in
 [`ACCURACY.md`](../ACCURACY.md).

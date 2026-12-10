@@ -60,7 +60,7 @@ sources builds the same game for the VIC-20 and the Commodore 64 as well.
 A program loads into memory and runs there, leaving BASIC and the Monitor where
 they are.
 
-**[Bit Rally](https://github.com/acwright/6502-ASM/tree/main/BitRally)** by
+**[Bit Rally](https://github.com/AC6502/AC6502-ASM/tree/main/BitRally)** by
 A.C. Wright. A two-ended *Kill the Bit* for the keypad. One bit runs back and
 forth across eight LEDs, and each end of the row belongs to a player: press `◄`
 the instant the bit reaches the far left, `►` the instant it reaches the far
@@ -90,7 +90,7 @@ somebody else seeing.
 Not everything wants one. A demo, a test, one screen of something that works —
 three repositories collect those a directory at a time, and each says in its
 README what a new directory needs:
-[`6502-ASM`](https://github.com/acwright/6502-ASM) for assembly,
-[`6502-BAS`](https://github.com/acwright/6502-BAS) for BASIC listings, and
-[`6502-C`](https://github.com/acwright/6502-C) for C. Send a pull request there
+[`AC6502-ASM`](https://github.com/AC6502/AC6502-ASM) for assembly,
+[`AC6502-BAS`](https://github.com/AC6502/AC6502-BAS) for BASIC listings, and
+[`AC6502-C`](https://github.com/AC6502/AC6502-C) for C. Send a pull request there
 rather than an issue here.

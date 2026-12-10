@@ -121,8 +121,8 @@ npm run facts:check   # fail if either is stale (run before committing)
 | `systems.json` | The five machines. **Hand-maintained** from the KiCad READMEs, confirmed against the schematics. The ACE record describes the machine as shipped — banked RAM and storage included — with build-time caveats in `builderNotes`. |
 | `basic-examples.json` | Syntax, summary and a worked example for all 85 BASIC keywords. **Hand-authored, machine-checked** — see below. |
 
-The extractor needs a `6502-BIOS` checkout (`--bios <path>`, `$BIOS_SRC`, or
-`~/Developer/Assembly/6502-BIOS`). The generated files are committed, so
+The extractor needs a `AC6502-BIOS` checkout (`--bios <path>`, `$BIOS_SRC`, or
+`~/Developer/Assembly/AC6502-BIOS`). The generated files are committed, so
 building the site and running CI need only this repo.
 
 Each record carries its provenance: `source` names the file and line it came
@@ -214,11 +214,11 @@ fact to one, add it to a chapter too.
 two KIM LED walk-throughs. They are kept as the record of what each firmware
 release documented, not as current documentation.
 
-Everything under `assets/` moved out of `6502-ASSETS`, and the migration is
+Everything under `assets/` moved out of `AC6502-ASSETS`, and the migration is
 re-walked rather than remembered:
 
 ```sh
-npm run migrate         # re-run the migration from a 6502-ASSETS checkout
+npm run migrate         # re-run the migration from an AC6502-ASSETS checkout
 npm run migrate:check   # fail if that repo holds anything this one doesn't
 ```
 
@@ -255,7 +255,7 @@ inlined into the page by `<Diagram>` rather than linked as an `<img>` — an
 in `docs/.vitepress/theme/style.css`, under the `.dg-*` classes.
 
 **Photographs** (`docs/public/images/photos/`) are imported from the `Images/`
-directory of each KiCad repo — plus `6502-PICOCALC/images/`, since that machine
+directory of each KiCad repo — plus `AC6502-PICOCALC/images/`, since that machine
 is firmware rather than a board — by `scripts/import-photos.mjs`, which records
 the crop and the resize so the same command produces the same picture. The
 sources live in sibling repos, so the import runs on a machine that has them and
@@ -305,7 +305,7 @@ a Mac system font, so the outputs are committed and CI only checks they are
 there at the size the manifest promises.
 
 `docs/public/favicon.ico` is not written by this script. It is copied
-byte-for-byte out of `6502-ASSETS` by the migration, which fails if the two ever
+byte-for-byte out of `AC6502-ASSETS` by the migration, which fails if the two ever
 differ, so it stays the 16×16 original and the PNGs carry the sizes it lacks.
 
 ## Running machines on a page
@@ -420,7 +420,7 @@ so before a reader does.
 ### After a BIOS release
 
 On this branch there are no more: v1.6 is the last 1.x release. A fix from
-6502-BIOS `v1.x` is the only reason to re-run the steps below here. Every other
+AC6502-BIOS `v1.x` is the only reason to re-run the steps below here. Every other
 release is documented on `main`.
 
 Run these in order from a checkout with the new firmware built. Each one either
@@ -568,22 +568,22 @@ publishes both as one Pages artifact.
 
 | Repo | Purpose |
 |---|---|
-| [6502-BIOS](https://github.com/acwright/6502-BIOS) | Shared BIOS — Kernal, BASIC, Monitor. Source of truth for software behavior. |
+| [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS) | Shared BIOS — Kernal, BASIC, Monitor. Source of truth for software behavior. |
 | [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) | Desktop/browser emulator and CLI used to verify every sample in these docs. |
-| [6502-PICOCALC](https://github.com/acwright/6502-PICOCALC) | The same machine as firmware for a ClockworkPi PicoCalc — documented in `docs/using/picocalc.md`. |
-| [6502-ACE](https://github.com/acwright/6502-ACE) | **The machine this site documents.** All-in-one single-board computer. |
-| [6502-COB](https://github.com/acwright/6502-COB) | Backplane and card-based system. Builder-facing. |
-| [6502-DEV](https://github.com/acwright/6502-DEV) | Teensy-emulated CPU development vehicle. Builder-facing. |
-| [6502-KIM](https://github.com/acwright/6502-KIM) | Keypad/LCD boards — an ACE add-on, and a standalone build. |
-| [6502-VCS](https://github.com/acwright/6502-VCS) | Cartridge-based console. Builder-facing. |
-| [6502-PRG](https://github.com/acwright/6502-PRG) | Cross-dev template for RAM programs. |
-| [6502-CRT](https://github.com/acwright/6502-CRT) | Cross-dev template for cartridges and banked Flash Carts. |
-| [6502-BIN](https://github.com/acwright/6502-BIN) | Cross-dev template for raw binaries with no BASIC stub. |
-| [6502-ASM](https://github.com/acwright/6502-ASM) | Small assembly programs — demos, samples, scratchpads and tests, one directory each. Games and applications live in repositories of their own. |
-| [6502-BAS](https://github.com/acwright/6502-BAS) | The same, in BASIC: short listings, one directory each. |
-| [6502-C](https://github.com/acwright/6502-C) | The same, in C: short programs built with cc65, plus `6502.h` and the `6502.lib` they link against. |
-| [bastok](https://github.com/acwright/bastok) | BASIC tokenizer (`.bas` text → `.prg`). |
-| [cffs](https://github.com/acwright/cffs) | CompactFlash disk image tool. |
+| [AC6502-PICOCALC](https://github.com/AC6502/AC6502-PICOCALC) | The same machine as firmware for a ClockworkPi PicoCalc — documented in `docs/using/picocalc.md`. |
+| [AC6502-ACE](https://github.com/AC6502/AC6502-ACE) | **The machine this site documents.** All-in-one single-board computer. |
+| [AC6502-COB](https://github.com/AC6502/AC6502-COB) | Backplane and card-based system. Builder-facing. |
+| [AC6502-DEV](https://github.com/AC6502/AC6502-DEV) | Teensy-emulated CPU development vehicle. Builder-facing. |
+| [AC6502-KIM](https://github.com/AC6502/AC6502-KIM) | Keypad/LCD boards — an ACE add-on, and a standalone build. |
+| [AC6502-VCS](https://github.com/AC6502/AC6502-VCS) | Cartridge-based console. Builder-facing. |
+| [AC6502-PRG](https://github.com/AC6502/AC6502-PRG) | Cross-dev template for RAM programs. |
+| [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) | Cross-dev template for cartridges and banked Flash Carts. |
+| [AC6502-BIN](https://github.com/AC6502/AC6502-BIN) | Cross-dev template for raw binaries with no BASIC stub. |
+| [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) | Small assembly programs — demos, samples, scratchpads and tests, one directory each. Games and applications live in repositories of their own. |
+| [AC6502-BAS](https://github.com/AC6502/AC6502-BAS) | The same, in BASIC: short listings, one directory each. |
+| [AC6502-C](https://github.com/AC6502/AC6502-C) | The same, in C: short programs built with cc65, plus `6502.h` and the `6502.lib` they link against. |
+| [bastok](https://github.com/AC6502/AC6502-BASTOK) | BASIC tokenizer (`.bas` text → `.prg`). |
+| [cffs](https://github.com/AC6502/AC6502-CFFS) | CompactFlash disk image tool. |
 | [bin2woz](https://github.com/acwright/bin2woz) | Binary → Wozmon paste-able upload helper. |
 | [TMS9918-EDITOR](https://github.com/acwright/TMS9918-EDITOR) | Character/screen/sprite editor. |
 

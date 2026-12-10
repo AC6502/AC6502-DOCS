@@ -1,6 +1,6 @@
 // Minimal GitHub-flavoured markdown table reader.
 //
-// Used to lift the curated reference tables out of `6502-BIOS/README.md`. The
+// Used to lift the curated reference tables out of `AC6502-BIOS/README.md`. The
 // README is a rank-4 source (PLAN.md "Sources of Truth") — a claim to verify,
 // not a fact — so everything read through here is tagged `verified: false` and
 // carries its provenance.

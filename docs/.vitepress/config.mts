@@ -44,7 +44,7 @@ export default defineConfig({
   // next visit, via the usual `vitepress-theme-appearance` localStorage key.
   appearance: { initialValue: 'light' } as any,
 
-  // Branding migrated from 6502-ASSETS in Phase 2, sized out by
+  // Branding migrated from AC6502-ASSETS in Phase 2, sized out by
   // `scripts/build-icons.mjs`. Entries in `head` are emitted verbatim, so they
   // carry `base` by hand; `themeConfig.logo` does not.
   head: [
@@ -163,7 +163,7 @@ export default defineConfig({
         text: `BIOS ${BIOS_VERSION}`,
         items: [
           { text: `BIOS ${BIOS_VERSION} · TMS9918A`, link: '/' },
-          { text: 'BIOS 2.0 · 6502-PICOVDP', link: CURRENT, target: '_self' }
+          { text: 'BIOS 2.0 · AC6502-PICOVDP', link: CURRENT, target: '_self' }
         ]
       }
     ],

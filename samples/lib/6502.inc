@@ -10,8 +10,8 @@
 ;   change the BIOS and re-run `npm run facts`.
 ;
 ;   This is the docs' own copy, used to assemble the samples under samples/.
-;   Reader-facing projects use the equivalent file shipped with the 6502-PRG
-;   and 6502-CRT templates.
+;   Reader-facing projects use the equivalent file shipped with the AC6502-PRG
+;   and AC6502-CRT templates.
 ; ===========================================================================
 
 ; ===========================================================================

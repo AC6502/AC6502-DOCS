@@ -30,7 +30,7 @@ rather than sliding in from the front. There's no CompactFlash slot and no
 serial port on a VCS: the cartridge is the storage.
 
 Two cartridge revisions exist, differing in which memory parts they accept.
-[6502-CRT](https://github.com/acwright/6502-CRT) is the template project for
+[AC6502-CRT](https://github.com/AC6502/AC6502-CRT) is the template project for
 writing one.
 
 ### The Flash Cart
@@ -60,15 +60,15 @@ Cart is what you reach for when a game has outgrown one, and `6502-flash
 layout` puts an existing 16 KB game onto one unchanged.
 
 Neither board has a repository of its own: both are part of the
-[6502-VCS project](https://github.com/acwright/6502-VCS), alongside the three
+[AC6502-VCS project](https://github.com/AC6502/AC6502-VCS), alongside the three
 machine boards. The cart is under
-[`Hardware/Flash Cart/`](https://github.com/acwright/6502-VCS/tree/main/Hardware/Flash%20Cart),
+[`Hardware/Flash Cart/`](https://github.com/AC6502/AC6502-VCS/tree/main/Hardware/Flash%20Cart),
 whose `DESIGN.md` covers the mapper and the programming sequences in full; the
 Flash Helper is under
-[`Hardware/Flash Helper/`](https://github.com/acwright/6502-VCS/tree/main/Hardware/Flash%20Helper),
+[`Hardware/Flash Helper/`](https://github.com/AC6502/AC6502-VCS/tree/main/Hardware/Flash%20Helper),
 and the sketch it runs together with the `6502-flash` command that drives it
 are under
-[`Firmware/FH Programmer/`](https://github.com/acwright/6502-VCS/tree/main/Firmware/FH%20Programmer).
+[`Firmware/FH Programmer/`](https://github.com/AC6502/AC6502-VCS/tree/main/Firmware/FH%20Programmer).
 
 ::: tip The ACE takes the same cartridges
 The ACE has a cartridge slot too, so anything built for the VCS runs there —
@@ -83,7 +83,7 @@ encoder, rather than giving them connectors of their own — they come in on the
 
 ## Where to get it
 
-[6502-VCS repository](https://github.com/acwright/6502-VCS) — the three
+[AC6502-VCS repository](https://github.com/AC6502/AC6502-VCS) — the three
 machine boards, both kinds of cartridge, the Flash Helper that programs one of
 them, the input firmware and the bills of materials for all of it. The
 printable reference sheet is [here](/cards/vcs.html).
@@ -93,7 +93,7 @@ The Main Board is also one of the two ways to build a
 
 <div class="card-link">
 
-📄 **[6502-VCS card](/cards/vcs.html)** — the machine on two printable
+📄 **[AC6502-VCS card](/cards/vcs.html)** — the machine on two printable
 pages. The [card index](/reference/) has the rest.
 
 </div>

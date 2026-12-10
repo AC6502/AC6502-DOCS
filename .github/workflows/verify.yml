@@ -68,14 +68,14 @@ jobs:
       - name: Check every icon is present
         run: npm run icons:check
 
-      # The migration is only evidence for retiring 6502-ASSETS if it is still
+      # The migration is only evidence for retiring AC6502-ASSETS if it is still
       # true. This re-walks that repo and fails if it holds a path this repo does
-      # not account for. Drop the step once 6502-ASSETS is deleted (Phase 10
+      # not account for. Drop the step once AC6502-ASSETS is deleted (Phase 10
       # archives it first, and an archived repo still checks out).
-      - name: Checkout 6502-ASSETS
+      - name: Checkout AC6502-ASSETS
         uses: actions/checkout@v7
         with:
-          repository: acwright/6502-ASSETS
+          repository: AC6502/AC6502-ASSETS
           path: .assets
 
       - name: Check migration coverage
@@ -124,7 +124,7 @@ jobs:
       - name: Checkout cffs
         uses: actions/checkout@v7
         with:
-          repository: acwright/cffs
+          repository: AC6502/AC6502-CFFS
           ref: ${{ env.CFFS_REF }}
           path: .cffs
 
@@ -149,7 +149,7 @@ jobs:
       - name: Checkout bastok
         uses: actions/checkout@v7
         with:
-          repository: acwright/bastok
+          repository: AC6502/AC6502-BASTOK
           ref: ${{ env.BASTOK_REF }}
           path: .bastok
 
@@ -167,7 +167,7 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       # --- cc65 -------------------------------------------------------------
-      # The recipe from 6502-BIOS/README.md: `bin` builds the tools, `none`
+      # The recipe from AC6502-BIOS/README.md: `bin` builds the tools, `none`
       # builds the single target library `cl65 -t none` hands to the linker.
       # Skipping cc65's thirty-odd other targets is what keeps this to a minute.
       - name: Cache cc65

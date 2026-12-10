@@ -38,7 +38,7 @@
     "floatBytes": 5,
     "significantDigits": 9,
     "printZoneWidth": 14,
-    "source": "6502-BIOS/README.md",
+    "source": "AC6502-BIOS/README.md",
     "check": "RUN (Phase 4, re-measured Phase 9)",
     "verified": true
   },
@@ -49,7 +49,7 @@
       "operators": [
         "^"
       ],
-      "source": "6502-BIOS/README.md",
+      "source": "AC6502-BIOS/README.md",
       "verified": false
     },
     {
@@ -59,7 +59,7 @@
         "-",
         "+"
       ],
-      "source": "6502-BIOS/README.md",
+      "source": "AC6502-BIOS/README.md",
       "verified": false
     },
     {
@@ -69,7 +69,7 @@
         "*",
         "/"
       ],
-      "source": "6502-BIOS/README.md",
+      "source": "AC6502-BIOS/README.md",
       "verified": false
     },
     {
@@ -79,7 +79,7 @@
         "+",
         "-"
       ],
-      "source": "6502-BIOS/README.md",
+      "source": "AC6502-BIOS/README.md",
       "verified": false
     },
     {
@@ -93,7 +93,7 @@
         "<=",
         ">="
       ],
-      "source": "6502-BIOS/README.md",
+      "source": "AC6502-BIOS/README.md",
       "verified": false
     },
     {
@@ -102,7 +102,7 @@
       "operators": [
         "NOT"
       ],
-      "source": "6502-BIOS/README.md",
+      "source": "AC6502-BIOS/README.md",
       "verified": false
     },
     {
@@ -111,7 +111,7 @@
       "operators": [
         "AND"
       ],
-      "source": "6502-BIOS/README.md",
+      "source": "AC6502-BIOS/README.md",
       "verified": false
     },
     {
@@ -120,7 +120,7 @@
       "operators": [
         "OR"
       ],
-      "source": "6502-BIOS/README.md",
+      "source": "AC6502-BIOS/README.md",
       "verified": false
     }
   ],
@@ -138,7 +138,7 @@
           "syntax": "END",
           "description": "Stop execution and return to `OK`. Variables preserved",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -159,7 +159,7 @@
           "syntax": "FOR var = init TO limit [STEP step]",
           "description": "Counted loop. Default step is `1`. Nests 14 deep — see **Stack limits** below. The limit is tested at `NEXT`, as in Microsoft 6502 BASIC, so the body always runs at least once — `FOR I = 5 TO 1` runs once and leaves `I` at 6",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -180,7 +180,7 @@
           "syntax": "NEXT [var]",
           "description": "Increment loop variable and branch back to matching `FOR` if condition holds. **One variable only** — the comma form `NEXT J, I` is not accepted and fails at runtime with `?NEXT WITHOUT FOR ERROR` at the comma",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -201,7 +201,7 @@
           "syntax": "DATA v1,v2,...",
           "description": "Inline data for `READ` (numeric or string literals). Skipped during normal execution",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -222,7 +222,7 @@
           "syntax": "INPUT [\"prompt\"{;|,}] var [, var ...]",
           "description": "Read value(s) from the user. Numeric or string vars supported. Re-prompts with `?REDO FROM START` on bad numeric input; `?EXTRA IGNORED` if too many comma-separated values",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -243,7 +243,7 @@
           "syntax": "DIM var(size) [, var(size) ...]",
           "description": "Dimension a 1-D array (numeric or string), valid indices `0..size`. `REDIM'D ARRAY` if already dimensioned. Only one dimension is supported",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -264,7 +264,7 @@
           "syntax": "READ var [,var ...]",
           "description": "Read next value(s) from `DATA` into variables. `OUT OF DATA` if exhausted",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -285,7 +285,7 @@
           "syntax": "[LET] var = expr",
           "description": "Assign expression to variable. `LET` keyword is optional",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -306,7 +306,7 @@
           "syntax": "GOTO linenum",
           "description": "Jump unconditionally to line `linenum`",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -327,7 +327,7 @@
           "syntax": "RUN [linenum]",
           "description": "Clear variables and run the program (optionally from `linenum`)",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -348,7 +348,7 @@
           "syntax": "IF expr THEN stmt [ELSE stmt]",
           "description": "Execute THEN branch if `expr` non-zero, else (if present) the ELSE branch. `THEN linenum` is shorthand for `THEN GOTO linenum`, and `ELSE linenum` for `ELSE GOTO linenum`",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -369,7 +369,7 @@
           "syntax": "RESTORE",
           "description": "Reset `DATA` pointer to start of program",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -390,7 +390,7 @@
           "syntax": "GOSUB linenum",
           "description": "Push current position and jump. Nesting is bounded by the 6502 stack, which the frames share with the interpreter's own working space — at least 20 levels are available whatever the subroutine does, and about 27 for a simple one. Exceeding the space raises `OUT OF MEMORY`",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -411,7 +411,7 @@
           "syntax": "RETURN",
           "description": "Pop the GOSUB stack and resume after the calling `GOSUB`",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -432,7 +432,7 @@
           "syntax": "REM [text]",
           "description": "Comment — rest of line is ignored",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -453,7 +453,7 @@
           "syntax": "STOP",
           "description": "Stop and print `BREAK IN nnnn`. Resume with `CONT`",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -474,7 +474,7 @@
           "syntax": "ON expr GOTO l1,l2,... / ON expr GOSUB l1,l2,...",
           "description": "Evaluate `expr`, branch to nth target. Out-of-range index silently continues",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -495,7 +495,7 @@
           "syntax": "WAIT <addr>, <mask>",
           "description": "Spin until `(addr) AND mask` is non-zero; Ctrl+C aborts",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -516,21 +516,21 @@
           "syntax": "LOAD \"name\"",
           "description": "Load a named file from CompactFlash to `$0800`",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         },
         {
           "syntax": "LOAD",
           "description": "Receive a program via XModem on the serial port",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         },
         {
           "syntax": "LOAD \"name\"",
           "description": "Programs. Loads at `$0800` and readies BASIC to `RUN` it",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -551,21 +551,21 @@
           "syntax": "SAVE \"name\"",
           "description": "Save the current program to CompactFlash",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         },
         {
           "syntax": "SAVE",
           "description": "Transmit the current program via XModem",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         },
         {
           "syntax": "SAVE \"name\"",
           "description": "Programs. Loads at `$0800` and readies BASIC to `RUN` it",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -586,7 +586,7 @@
           "syntax": "DEF FN A(X) = expr",
           "description": "Define a single-argument numeric user function. Call with `FN A(value)`",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -607,7 +607,7 @@
           "syntax": "POKE addr, value",
           "description": "Write byte `value` to memory address `addr`",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -628,7 +628,7 @@
           "syntax": "PRINT [item [sep item ...]]",
           "description": "Output items to console. Items may be string or numeric expressions. `;` = no separator (trailing `;` suppresses CRLF); `,` = advance to next 14-column print zone. Bare `PRINT` prints only CRLF",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -649,7 +649,7 @@
           "syntax": "CONT",
           "description": "Continue after `STOP`, `END` or a Ctrl+C break (immediate mode only), including from inside a `FOR` loop or a subroutine — the loop and `GOSUB` frames survive the break, so `NEXT` and `RETURN` still find them. `CAN'T CONTINUE` after an error, a `NEW`, a `CLR` or a `RUN`, all of which reset the stack those frames live on",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -670,7 +670,7 @@
           "syntax": "LIST",
           "description": "Print the program in detokenized form. Ctrl+C interrupts",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -691,7 +691,7 @@
           "syntax": "CLR",
           "description": "Clear variables and arrays; reset GOSUB/FOR stacks. Program is kept",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -712,7 +712,7 @@
           "syntax": "NEW",
           "description": "Erase the program and clear variables",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -733,7 +733,7 @@
           "syntax": "TAB(n)",
           "description": "In `PRINT`, advance cursor to column `n` (no-op if already past)",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -780,7 +780,7 @@
           "syntax": "SPC(n)",
           "description": "In `PRINT`, emit `n` spaces",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -879,7 +879,7 @@
           "syntax": "SYS <addr>",
           "description": "Call a machine-code routine; `RTS` returns to BASIC",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -900,7 +900,7 @@
           "syntax": "DIR",
           "description": "List current disk's directory (prints `DISK n` header)",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -921,7 +921,7 @@
           "syntax": "DEL \"name\"",
           "description": "Delete a named file from the current disk",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -942,7 +942,7 @@
           "syntax": "CLS",
           "description": "Clear the screen and reset cursor to (0, 0)",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -963,7 +963,7 @@
           "syntax": "LOCATE <row>, <col>",
           "description": "Move cursor to row 0–23, column 0–39",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -984,7 +984,7 @@
           "syntax": "COLOR <fg>, <bg>",
           "description": "Set TMS9918 text foreground/background colors (0–15 each)",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1005,7 +1005,7 @@
           "syntax": "SOUND <voice>, <freq>, <dur>",
           "description": "Play a tone on voice 1–3 at `freq` Hz for `dur` centiseconds, then silence. Numbered from 1 as in Commodore BASIC V3.5; the `SidPlayNote` Kernal slot indexes the same three voices from 0",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1026,7 +1026,7 @@
           "syntax": "VOL <n>",
           "description": "Set SID master volume (0–15)",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1047,7 +1047,7 @@
           "syntax": "TIME",
           "description": "Print current RTC time as `HH:MM:SS`",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1068,7 +1068,7 @@
           "syntax": "DATE",
           "description": "Print current RTC date as `CCYY-MM-DD`",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1089,7 +1089,7 @@
           "syntax": "SETTIME <hh>, <mm>, <ss>",
           "description": "Set the RTC time",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1110,7 +1110,7 @@
           "syntax": "SETDATE <cc>, <yy>, <mm>, <dd>",
           "description": "Set the RTC date",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1131,14 +1131,14 @@
           "syntax": "NVRAM <addr>, <value>",
           "description": "Write a byte to RTC NVRAM at address 0–255",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         },
         {
           "syntax": "NVRAM(addr)",
           "description": "Read byte from RTC NVRAM (returns 0 if RTC absent)",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1159,7 +1159,7 @@
           "syntax": "PAUSE <n>",
           "description": "Pause for `n` centiseconds (~10 ms each)",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1180,7 +1180,7 @@
           "syntax": "BANK <n>",
           "description": "Select 1KB RAM bank `n` at `$8000–$83FE`",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1201,7 +1201,7 @@
           "syntax": "BRK",
           "description": "Drop into the machine-code monitor. Return to BASIC with `X`",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1222,7 +1222,7 @@
           "syntax": "MEM",
           "description": "Print free bytes, `HW=$xx`, and `DISK n`",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1241,7 +1241,7 @@
           "syntax": "SGN(x)",
           "description": "Sign of `x`: `1`, `0`, or `-1`",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1260,7 +1260,7 @@
           "syntax": "INT(x)",
           "description": "Largest integer ≤ `x` (floor)",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1279,7 +1279,7 @@
           "syntax": "ABS(x)",
           "description": "Absolute value of `x`",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1298,7 +1298,7 @@
           "syntax": "FRE(x)",
           "description": "Free bytes between top of variable space and bottom of string heap (argument ignored)",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1317,7 +1317,7 @@
           "syntax": "POS(x)",
           "description": "Current print column (argument ignored)",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1336,7 +1336,7 @@
           "syntax": "SQR(x)",
           "description": "Square root of `x` (error if negative)",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1355,7 +1355,7 @@
           "syntax": "RND(x)",
           "description": "Pseudo-random float in `[0, 1)` for `x > 0`; repeats last value for `x = 0`; reseeds for `x < 0`",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1374,7 +1374,7 @@
           "syntax": "LOG(x)",
           "description": "Natural logarithm (error if `x ≤ 0`)",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1393,7 +1393,7 @@
           "syntax": "EXP(x)",
           "description": "e raised to `x`",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1412,7 +1412,7 @@
           "syntax": "COS(x)",
           "description": "Trig functions, radians",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1431,7 +1431,7 @@
           "syntax": "SIN(x)",
           "description": "Trig functions, radians",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1450,7 +1450,7 @@
           "syntax": "TAN(x)",
           "description": "Trig functions, radians",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1469,7 +1469,7 @@
           "syntax": "ATN(x)",
           "description": "Arctangent, radians",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1488,7 +1488,7 @@
           "syntax": "PEEK(addr)",
           "description": "Byte value at memory address `addr`",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1507,7 +1507,7 @@
           "syntax": "LEN(s$)",
           "description": "String length",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1526,7 +1526,7 @@
           "syntax": "STR$(n)",
           "description": "Numeric value `n` formatted as a string",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1545,7 +1545,7 @@
           "syntax": "VAL(s$)",
           "description": "Parse `s$` as a number; returns 0 if not numeric",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1564,7 +1564,7 @@
           "syntax": "ASC(s$)",
           "description": "ASCII code of first character of `s$`",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1583,7 +1583,7 @@
           "syntax": "CHR$(n)",
           "description": "One-character string with ASCII code `n`",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1602,7 +1602,7 @@
           "syntax": "LEFT$(s$,n)",
           "description": "First / last `n` chars of `s$`",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1621,7 +1621,7 @@
           "syntax": "RIGHT$(s$,n)",
           "description": "First / last `n` chars of `s$`",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1640,7 +1640,7 @@
           "syntax": "MID$(s$,start[,len])",
           "description": "Substring of `s$` starting at 1-based index `start`",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1659,7 +1659,7 @@
           "syntax": "JOY(1) / JOY(2)",
           "description": "Joystick port 1 or 2 bitmask (R-L-D-U-Y-X-B-A). The port is **active low** — each line is pulled up and grounded by its switch — and the value is the port read raw, so a held button is a `0` bit and an untouched stick reads `$FF`. Test a direction with `IF (JOY(1) AND 16) = 0`",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1678,7 +1678,7 @@
           "syntax": "INKEY",
           "description": "Non-blocking key read: ASCII code or `0`. No parentheses",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1697,7 +1697,7 @@
           "syntax": "HEX(n)",
           "description": "In `PRINT`, output `n` as `$xxxx` hex; in expressions, returns `n` unchanged",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1716,7 +1716,7 @@
           "syntax": "MIN(a,b)",
           "description": "Smaller / larger of `a` and `b`",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1735,7 +1735,7 @@
           "syntax": "MAX(a,b)",
           "description": "Smaller / larger of `a` and `b`",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1756,7 +1756,7 @@
           "syntax": "DISK <n>",
           "description": "Select CF disk bank `n` (0–255); resets to 0 on boot. Each disk is 1 MB (2048 sectors) — 256 disks = 256 MB total",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1777,14 +1777,14 @@
           "syntax": "BLOAD <addr>,\"name\"",
           "description": "Load a file's raw bytes from the current disk to address `addr`",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         },
         {
           "syntax": "BLOAD <addr>,\"name\"",
           "description": "Raw bytes at an address you choose — data, graphics, code",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1805,14 +1805,14 @@
           "syntax": "BSAVE <addr>,<len>,\"name\"",
           "description": "Save `len` bytes from address `addr` to a named file on the current disk",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         },
         {
           "syntax": "BSAVE <addr>,<len>,\"name\"",
           "description": "Raw bytes at an address you choose — data, graphics, code",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],
@@ -1833,7 +1833,7 @@
           "syntax": "FORMAT",
           "description": "Erase the current disk's file directory (prompts `ERASE DISK n? (Y/N)`)",
           "verified": false,
-          "source": "6502-BIOS/README.md",
+          "source": "AC6502-BIOS/README.md",
           "check": "pending RUN (Phase 4)"
         }
       ],

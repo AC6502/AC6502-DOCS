@@ -8,10 +8,10 @@
 //
 //   node scripts/extract-facts.mjs            # regenerate data/*.json
 //   node scripts/extract-facts.mjs --check    # fail if data/ is stale
-//   node scripts/extract-facts.mjs --bios ../6502-BIOS
+//   node scripts/extract-facts.mjs --bios ../AC6502-BIOS
 //
 // The BIOS checkout is found via `--bios`, then `$BIOS_SRC`, then
-// `~/Developer/Assembly/6502-BIOS`. The generated JSON is committed, so the
+// `~/Developer/Assembly/AC6502-BIOS`. The generated JSON is committed, so the
 // docs build (and CI) never need the BIOS source — only regeneration does.
 //
 // Every record carries its provenance: `source` names the file and line it was
@@ -46,7 +46,7 @@ import {
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const DATA_DIR = join(ROOT, 'data')
 
-const DEFAULT_BIOS = join(homedir(), 'Developer', 'Assembly', '6502-BIOS')
+const DEFAULT_BIOS = join(homedir(), 'Developer', 'Assembly', 'AC6502-BIOS')
 
 // ---------------------------------------------------------------------------
 // Spelling
@@ -398,7 +398,7 @@ const SLOT_CHIPS = {
 }
 
 // The TMS9918's sixteen text-mode colors: index, the `TMS_*` symbol every
-// assembly sample uses (`6502-PRG/6502.inc`, and `renderInclude` below), a
+// assembly sample uses (`AC6502-PRG/6502.inc`, and `renderInclude` below), a
 // name a reader can say out loud, and the RGB the emulator renders it as
 // (`AC6502-EMULATOR/src/core/IO/Video.ts`, `TMS_PALETTE` — the chip's own output
 // varies with the display it's wired to, so this is "what an ACE shows on a
@@ -488,7 +488,7 @@ function extractHardware(src) {
         name,
         hex
       })),
-      source: '6502-PRG/6502.inc (names); AC6502-EMULATOR/src/core/IO/Video.ts (RGB)',
+      source: 'AC6502-PRG/6502.inc (names); AC6502-EMULATOR/src/core/IO/Video.ts (RGB)',
       check: 'INSPECT'
     }
   }
@@ -694,7 +694,7 @@ function readmeBasicForms(readme) {
           syntax: syntaxFor(index),
           description,
           verified: false,
-          source: '6502-BIOS/README.md',
+          source: 'AC6502-BIOS/README.md',
           check: 'pending RUN (Phase 4)'
         })
       })
@@ -728,7 +728,7 @@ function readmeLimits(readme) {
     floatBytes: 5,
     significantDigits: 9,
     printZoneWidth: 14,
-    source: '6502-BIOS/README.md',
+    source: 'AC6502-BIOS/README.md',
     check: 'RUN (Phase 4, re-measured Phase 9)',
     verified: true
   }
@@ -743,7 +743,7 @@ function readmePrecedence(readme) {
     rank: i + 1,
     level: row[0],
     operators: [...row[1].matchAll(/`([^`]+)`/g)].map((m) => m[1]),
-    source: '6502-BIOS/README.md',
+    source: 'AC6502-BIOS/README.md',
     verified: false
   }))
 }
@@ -1147,7 +1147,7 @@ function versionEquate(inc, symbol) {
 // ---------------------------------------------------------------------------
 
 // The docs' assembly samples assemble against an include generated from the
-// fact base rather than a copy of `6502-PRG/6502.inc`. Both describe the same
+// fact base rather than a copy of `AC6502-PRG/6502.inc`. Both describe the same
 // machine, but this one is derived from the BIOS source directly (rank 1), so a
 // sample can never assemble against a stale address — and any disagreement with
 // the template is an accuracy finding rather than a silent divergence.
@@ -1177,8 +1177,8 @@ function renderInclude(facts) {
     ';   change the BIOS and re-run `npm run facts`.',
     ';',
     ';   This is the docs\' own copy, used to assemble the samples under samples/.',
-    ';   Reader-facing projects use the equivalent file shipped with the 6502-PRG',
-    ';   and 6502-CRT templates.',
+    ';   Reader-facing projects use the equivalent file shipped with the AC6502-PRG',
+    ';   and AC6502-CRT templates.',
     '; ' + '='.repeat(75)
   )
 

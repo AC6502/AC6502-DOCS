@@ -48,32 +48,32 @@ const QUALITY = 82
 const PHOTOS = [
   {
     to: 'ace.jpg',
-    from: join(KICAD, '6502-ACE/Images/6502-ACE.png'),
+    from: join(KICAD, 'AC6502-ACE/Images/6502-ACE.png'),
     subject: 'A complete ACE from above: the board, its 67 keys, and every connector along the back edge.'
   },
   {
     // The tour chapter walks the board part by part, so it wants the board
     // filling the frame rather than a machine sitting in it.
     to: 'ace-board.jpg',
-    from: join(KICAD, '6502-ACE/Images/6502-ACE.png'),
+    from: join(KICAD, 'AC6502-ACE/Images/6502-ACE.png'),
     crop: '3160x1430+95+85',
     subject: 'The top half of the same photograph — the board itself, connectors along the back edge, CPU and ROM in the middle, CF adapter at the right.'
   },
   {
     to: 'ace-keyboard.jpg',
-    from: join(KICAD, '6502-ACE/Images/6502-ACE.png'),
+    from: join(KICAD, 'AC6502-ACE/Images/6502-ACE.png'),
     crop: '3030x950+150+1500',
     subject: 'The bottom half — the 67 keys, soldered to the board, with the reset button above Esc.'
   },
   {
     to: 'kim.jpg',
-    from: join(KICAD, '6502-KIM/Images/6502-KIM.png'),
+    from: join(KICAD, 'AC6502-KIM/Images/6502-KIM.png'),
     subject: 'The keypad add-on: Keypad Card, Keypad Helper and the 16×2 LCD, wired to a Main Board.'
   },
   {
     // The keypad on its own, for the page that maps every key to what it does.
     to: 'kim-keypad.jpg',
-    from: join(KICAD, '6502-KIM/Images/6502-KIM.png'),
+    from: join(KICAD, 'AC6502-KIM/Images/6502-KIM.png'),
     crop: '1620x1700+1900+900',
     subject: 'The 24-key pad close up: 0–F, and the eight command keys down the sides.'
   },
@@ -87,17 +87,17 @@ const PHOTOS = [
   },
   {
     to: 'cob.jpg',
-    from: join(KICAD, '6502-COB/Images/6502-COB.png'),
+    from: join(KICAD, 'AC6502-COB/Images/6502-COB.png'),
     subject: 'A populated COB backplane, side on, a dozen cards standing in their slots.'
   },
   {
     to: 'dev.jpg',
-    from: join(KICAD, '6502-DEV/Images/6502-DEV.png'),
+    from: join(KICAD, 'AC6502-DEV/Images/6502-DEV.png'),
     subject: 'The DEV rig: Teensy-hosted CPU board with its four control buttons, and the output board with its LCD.'
   },
   {
     to: 'vcs.jpg',
-    from: join(KICAD, '6502-VCS/Images/6502-VCS.png'),
+    from: join(KICAD, 'AC6502-VCS/Images/6502-VCS.png'),
     subject: 'A VCS with a ROM cartridge standing in the slot, Main Board and Input Board behind it.'
   },
   {

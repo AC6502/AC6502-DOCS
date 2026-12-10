@@ -115,7 +115,7 @@ npm run facts:check   # fail if either is stale (run before committing)
 | `systems.json` | The five machines. **Hand-maintained** from the KiCad READMEs, confirmed against the schematics. The ACE record describes the machine as shipped — banked RAM and storage included — with build-time caveats in `builderNotes`. |
 | `basic-examples.json` | Syntax, summary and a worked example for all 100 BASIC keywords. **Hand-authored, machine-checked** — see below. |
 
-The extractor needs a `AC6502-BIOS` source tree (`--bios <path>`, `$BIOS_SRC`, or
+The extractor needs an `AC6502-BIOS` source tree (`--bios <path>`, `$BIOS_SRC`, or
 `~/Developer/Assembly/AC6502-BIOS`). The generated files are committed, so
 building the site and running CI need only this repo.
 

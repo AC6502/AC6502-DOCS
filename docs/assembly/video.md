@@ -1,6 +1,6 @@
 # The screen
 
-The video card is a **AC6502-PICOVDP**, and the machine uses it first as a text
+The video card is an **AC6502-PICOVDP**, and the machine uses it first as a text
 screen: 40 columns by 24 rows of 6 × 8 cells, each character with a color pair
 of its own, drawn in a character set the card carries itself. The screen comes
 up the first time anything is printed — BASIC's header, on a normal start — so

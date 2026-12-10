@@ -120,7 +120,7 @@ line below it is a name rather than a second release number, and doesn't move.
 ## Which video card?
 
 `HW_VID` set means more than "there is a video card". The machine only counts a
-card that answers as a **AC6502-PICOVDP** and carries its own character set, since
+card that answers as an **AC6502-PICOVDP** and carries its own character set, since
 the ROM has none; anything else — an empty slot, a TMS9918A, a card whose
 firmware is too old — leaves the bit clear and the console on the serial port.
 

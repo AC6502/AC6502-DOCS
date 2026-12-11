@@ -465,7 +465,7 @@ docs/reference/glossary.md:24  stale BIOS version — "BIOS v1.6"
 
 Links into `cards/archive/` are exempt, since naming an old version is what
 that directory is for, and so is a line that links the BIOS 1.6 edition at
-`/6502-DOCS/v1/`, which is how a page points an owner of an older machine at
+`/v1/`, which is how a page points an owner of an older machine at
 the reference for it. Only the line carrying the link is exempt.
 
 The emulator version is pinned in `data/emulator.json`, hand-authored like
@@ -518,7 +518,7 @@ rules like any other card.
 
 ### Editing the BIOS 1.6 edition
 
-Branch `v1` is the frozen legacy edition published under `/6502-DOCS/v1/` (see
+Branch `v1` is the frozen legacy edition published under `/v1/` (see
 [Deploying](#deploying) for how it gets there). Its own README sets the rule:
 fix mistakes there, put new material on `main`. Frozen means the firmware it
 describes stops moving, not that the pages can never be touched — and a gap
@@ -608,7 +608,7 @@ site and publishes it to GitHub Pages automatically. No manual steps.
 
 The same run builds the frozen legacy edition from branch `v1` (cut from `main`
 at `929524c`, BIOS v1.6 and emulator 2.7.0) and publishes it under
-`/6502-DOCS/v1/`. Pages takes one artifact for the whole site, so both editions
+`/v1/`. Pages takes one artifact for the whole site, so both editions
 always deploy together, and a `v1` that fails to build fails the deploy. A push
 to `v1` runs its `redeploy.yml`, which starts this workflow on `main`; the
 **Run workflow** button on `deploy.yml` does the same by hand.

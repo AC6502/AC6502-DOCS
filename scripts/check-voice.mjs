@@ -109,7 +109,7 @@ const ARCHIVE_LINE = /cards\/archive\//
 // TMS9918A are documented. A line that links it is pointing a reader at an
 // older machine, and may name that machine's versions. Only a line carrying the
 // link is exempt: a version stated anywhere else is still held to the pins.
-const V1_LINE = /https:\/\/acwright\.github\.io\/6502-DOCS\/v1\//
+const V1_LINE = /https:\/\/docs\.ac6502\.org\/v1\//
 
 // The emulator's own version goes stale the same way, and in the same place: a
 // transcript inside a code fence, where nothing can interpolate. The two pages

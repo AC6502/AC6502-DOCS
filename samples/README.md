@@ -217,9 +217,11 @@ The method is the one in
 cannot fail is not testing anything, so that case is reported `ok` when its
 assertions do *not* hold — and goes red if they ever do.
 
-`lib/6502-512K.cfg` is a copy too — of AC6502-ASM's, which is a copy of the one
-AC6502-CRT generates — so a Flash Cart sample here links against the same file a
-reader's own `make FLASH=512K` uses. Same rule: do not edit it here.
+`lib/6502-512K.cfg` is a copy too, byte for byte, of the one AC6502-CRT
+generates, so a Flash Cart sample here links against the same file a reader's own
+`make FLASH=512K` uses. Same rule: do not edit it here. Only the 512K config is
+kept, because that is the size the *Bigger cartridges* chapter works in; the
+other sizes differ from it by their bank count and nothing else.
 
 ## `lib/6502-VDP.inc` is a copy
 

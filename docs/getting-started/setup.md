@@ -21,11 +21,12 @@ window in the middle, or stretched, depending on the monitor's own settings.
 
 ::: tip Which video card
 Everything in this guide is written for an ACE whose video card is a
-**PICO9918 PRO v2.0** running the **AC6502-PICOVDP** firmware. The firmware for the
-real board hasn't been released yet — until it is, the
-[emulator](/using/emulator) is where that card runs. The earlier Pico9918 boards
-can't run it at all, and an ACE fitted with one has the BIOS 1.6 edition of this
-guide instead: [docs.ac6502.org/v1](https://docs.ac6502.org/v1/).
+**PICO9918 PRO v2.0** running the **AC6502-PICOVDP** firmware. The firmware is a
+[free download](https://github.com/AC6502/AC6502-PICOVDP/releases/latest), and
+the ACE's repository says
+[how to put it on the card](https://github.com/AC6502/AC6502-ACE/blob/main/Firmware/README.md#video-card).
+The earlier Pico9918 boards can't run it at all, and an ACE fitted with one has
+the BIOS 1.6 edition of this guide instead: [docs.ac6502.org/v1](https://docs.ac6502.org/v1/).
 :::
 
 ## 2. The keyboard

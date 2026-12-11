@@ -291,11 +291,13 @@ npm run icons:check  # fail if one is missing or the wrong size (in CI)
 
 Two things this fixes, both of which look like a favicon problem and are not:
 
-- **"Add to Dock" showed the wrong icon.** Every site here lives under
-  `acwright.github.io`, and Safari files a site's icon by host rather than by
-  path — so this site, which declared no `site.webmanifest`, inherited the icon
-  of a sibling project that does. `docs/public/site.webmanifest` gives it its
-  own `id`, which is what tells the two apart.
+- **"Add to Dock" showed the wrong icon.** The site used to live under
+  `acwright.github.io`, beside the other projects' sites, and Safari files a
+  site's icon by host rather than by path — so this site, which declared no
+  `site.webmanifest`, inherited the icon of a sibling project that does.
+  `docs/public/site.webmanifest` gives it its own `id`, which is what tells the
+  two apart. Since 2026-12-10 the site has a host of its own,
+  `docs.ac6502.org`, and the manifest stays.
 - **A shared link had no picture.** `og:image` was a root-relative path, which
   Open Graph does not allow and scrapers drop, and it pointed at a square, which
   renders as a thumbnail beside the text. It is now an absolute URL to
@@ -552,11 +554,19 @@ Those three are the gates that matter here, and the build one is not optional:
 fails to build takes the whole site down with it**, both editions at once.
 
 `npm run verify` and `npm run preflight` are a different story. This branch pins
-emulator 2.7.0 and `main` pins 3.7.2, and preflight fails on anything else — so
-whichever edition's emulator you have installed, the other one's sample and
-screenshot checks cannot run on that machine. CI runs both, each against the
-release its branch names. That pin is the reason these are two branches and not
-two directories.
+emulator 2.7.0 and `main` pins 3.7.2, and preflight fails on anything else. But
+on this branch `npm run verify` never calls preflight, and nothing else checks
+the version: it runs whatever `6502` is installed, so with `main`'s emulator
+installed it fails, and the failures are false. To run it here, point it at a
+checkout of AC6502-EMULATOR at `v2.7.0`, built:
+
+```sh
+SIXFIVEOHTWO="node <EMULATOR>/out/cli/index.js" npm run verify
+```
+
+or leave it to CI, which runs both editions, each against the release its
+branch names. That pin is the reason these are two branches and not two
+directories.
 
 Push `v1` first and `main` second when a change touches both. A push to `v1`
 dispatches `main`'s deploy, and a push to `main` builds `v1` from its current

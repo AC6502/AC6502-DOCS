@@ -116,7 +116,7 @@ npm run facts:check   # fail if either is stale (run before committing)
 | `basic-examples.json` | Syntax, summary and a worked example for all 100 BASIC keywords. **Hand-authored, machine-checked** — see below. |
 
 The extractor needs an `AC6502-BIOS` source tree (`--bios <path>`, `$BIOS_SRC`, or
-`~/Developer/Assembly/AC6502-BIOS`). The generated files are committed, so
+`../AC6502-BIOS` beside this repo). The generated files are committed, so
 building the site and running CI need only this repo.
 
 The committed files were extracted from **tag `v2.2.0`** (`1603ed1`), which

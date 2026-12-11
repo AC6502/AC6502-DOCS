@@ -14,7 +14,7 @@
 //   node scripts/extract-facts.mjs --bios ../AC6502-BIOS
 //
 // The BIOS checkout is found via `--bios`, then `$BIOS_SRC`, then
-// `~/Developer/Assembly/AC6502-BIOS`. The generated JSON is committed, so the
+// `../AC6502-BIOS` beside this repo. The generated JSON is committed, so the
 // docs build (and CI) never need the BIOS source — only regeneration does.
 //
 // Every record carries its provenance: `source` names the file and line it was
@@ -24,7 +24,6 @@
 
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { homedir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -50,7 +49,7 @@ import {
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const DATA_DIR = join(ROOT, 'data')
 
-const DEFAULT_BIOS = join(homedir(), 'Developer', 'Assembly', 'AC6502-BIOS')
+const DEFAULT_BIOS = join(ROOT, '..', 'AC6502-BIOS')
 
 // ---------------------------------------------------------------------------
 // Spelling

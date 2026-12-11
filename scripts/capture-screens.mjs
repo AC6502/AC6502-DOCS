@@ -17,7 +17,7 @@
  * the manifest points at the file under `samples/`, so a picture cannot drift
  * from the listing printed beside it.
  *
- * The method is the one in AC6502-EMULATOR/docs/AGENTS.md, with one difference
+ * The method is the one in AC6502-EMULATOR/docs/DRIVING.md, with one difference
  * from the sample harness: a shot gets its own machine rather than a restore
  * from a shared snapshot. A shot can want the screen *mid-run*, which is cleaner
  * to hit from a cold, paused start than from a snapshot taken at the prompt.

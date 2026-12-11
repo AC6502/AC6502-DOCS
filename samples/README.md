@@ -194,7 +194,7 @@ real directory line.
 ## How it runs
 
 The method is the one in
-[`AC6502-EMULATOR/docs/AGENTS.md`](https://github.com/AC6502/AC6502-EMULATOR/blob/main/docs/AGENTS.md):
+[`AC6502-EMULATOR/docs/DRIVING.md`](https://github.com/AC6502/AC6502-EMULATOR/blob/main/docs/DRIVING.md):
 
 - **The site's machine, or none.** Every emulator starts with `--vdp picovdp`
   and nothing said about flow control, which is on unless `--peer-rts ignore`

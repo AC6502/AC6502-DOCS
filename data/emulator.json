@@ -9,7 +9,7 @@
       },
       {
         "file": "AC6502-EMULATOR/docs/EMBEDDING.md",
-        "authority": "The embed contract — the parameter table, the flag spellings, the documented frame size. Rank 2 for anything on this page, the way AGENTS.md is for the harness."
+        "authority": "The embed contract — the parameter table, the flag spellings, the documented frame size. Rank 2 for anything on this page, the way DRIVING.md is for the harness."
       }
     ],
     "warning": "Hand-authored file. Bumping the version here is what moves the whole site to a new release, and nothing will pass until the samples and screenshots have been re-run against it."

@@ -15,7 +15,7 @@ check its work instead of guessing at it.
 ## The short version
 
 Point your agent at
-[**AGENTS.md**](https://github.com/AC6502/AC6502-EMULATOR/blob/main/docs/AGENTS.md)
+[**DRIVING.md**](https://github.com/AC6502/AC6502-EMULATOR/blob/main/docs/DRIVING.md)
 in the emulator's repository. It's written to be copied into your own project's
 agent instructions, and it covers the whole method with runnable examples.
 
@@ -130,7 +130,7 @@ serial console, which has no video card fitted.
 
 If you want an agent working on 6502 code in your project, three things:
 
-1. **`AGENTS.md`** from the emulator, in your project's agent instructions.
+1. **`DRIVING.md`** from the emulator, in your project's agent instructions.
 2. **A test suite** it can run — [Testing your program](/crossdev/testing). An
    agent with a way to check its own work behaves very differently from one
    without.

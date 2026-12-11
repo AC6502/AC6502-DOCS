@@ -9,9 +9,9 @@ Published at **<https://docs.ac6502.org/>**.
 
 Built with [VitePress](https://vitepress.dev/), deployed to GitHub Pages.
 
-**The site describes BIOS v2.0 on the AC6502-PICOVDP, and every sample, screenshot
-and embedded program in it was produced by emulator 3.2.0 with that card.** Those are the two versions that
-move, and both are now gates rather than notes: `npm run check:voice` fails on a
+**The site describes the BIOS the AC6502-PICOVDP boots (2.2), and every sample, screenshot
+and embedded program in it was produced with that card by the emulator pinned in `data/emulator.json`.**
+Those are the two versions that move, and both are now gates rather than notes: `npm run check:voice` fails on a
 page stating a BIOS version the firmware disagrees with, and `npm run preflight`
 fails on an emulator that is not the one in `data/emulator.json`. See
 [Maintenance](#maintenance) for what to do when either moves.

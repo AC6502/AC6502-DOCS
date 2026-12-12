@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6502 Kernal — Jump Table (BIOS 1.x)</title>
+<link rel="stylesheet" href="card.css">
+</head>
+<body class="card" style="--w-addr: 13%; --w-label: 28%">
+
+<!-- For BIOS 1.8. BIOS 1.x no longer changes but for fixes, so this card is kept as it is. -->
+
+<div class="print-hint">To print: letter &middot; 100% scale &middot; margins off &middot; background graphics ON</div>
+
+<!-- ═══════════════════════════════════════════════════ PAGE 1 -->
+<div class="page">
+
+  <div class="pg-header">
+    <h1>Kernal Jump Table</h1>
+    <div class="side-info">AC6502 BIOS<br>Kernal &middot; BIOS v1.8</div>
+  </div>
+
+  <div class="pg-body">
+    <div class="section">
+      <span class="sec-title">The contract</span>
+      <div class="note-box"><strong>Call the slot, never the implementation.</strong> 59 entry points, three bytes each, starting at <code>$A000</code> and in an order that does not change. <code>jsr $A000</code> prints a character on this ROM and on the next one. <code>6502.inc</code> gives every slot its name, so you will write <code>jsr Chrout</code>.</div>
+      <div class="note-box"><strong>Arguments go in registers.</strong> A, X and Y in, A, X, Y or the carry flag out. Nothing is passed on the stack.</div>
+      <div class="note-box"><strong>The tail of the table.</strong> 26 slots from <code>$A0B1</code> to <code>$A0FE</code> are reserved. Each is a real jump to a bare <code>RTS</code>, so calling one is harmless now and may do something later. Do not put your own code there.</div>
+    </div>
+    <div class="section">
+      <span class="sec-title">Console</span>
+      <table>
+        <thead><tr><th style="width:13%">Addr</th><th style="width:28%">Name</th><th>In / out</th></tr></thead>
+        <tbody>
+          <tr><td class="td-addr">$A000</td><td class="td-label">Chrout</td><td class="td-desc">Output char (dispatched by IO_MODE)<br><strong>in</strong> A = character to output</td></tr>
+          <tr><td class="td-addr">$A003</td><td class="td-label">Chrin</td><td class="td-desc">Input char from buffer</td></tr>
+          <tr><td class="td-addr">$A090</td><td class="td-label">PrintStr</td><td class="td-desc">Print NUL-terminated string (A=lo, Y=hi); clobbers A,Y,STR_PTR<br><strong>in</strong> A = string address low, Y = string address high &middot; <strong>out</strong> A, Y clobbered; X preserved; clobbers STR_PTR (Chrout preserves it)</td></tr>
+          <tr><td class="td-addr">$A093</td><td class="td-label">PrintCRLF</td><td class="td-desc">Print CR+LF</td></tr>
+          <tr><td class="td-addr">$A096</td><td class="td-label">PrintDecU16</td><td class="td-desc">Print unsigned 16-bit decimal (A=lo, X=hi), no leading zeros<br><strong>in</strong> A = value low, X = value high</td></tr>
+          <tr><td class="td-addr">$A006</td><td class="td-label">WriteBuffer</td><td class="td-desc">Write byte to input buffer</td></tr>
+          <tr><td class="td-addr">$A009</td><td class="td-label">ReadBuffer</td><td class="td-desc">Read byte from input buffer</td></tr>
+          <tr><td class="td-addr">$A00C</td><td class="td-label">BufferSize</td><td class="td-desc">Get buffer count</td></tr>
+          <tr><td class="td-addr">$A00F</td><td class="td-label">SetIOMode</td><td class="td-desc">Set IO_MODE<br><strong>in</strong> A = mode (bit 0: 0=video, 1=serial; bit 1: mirror video to serial)</td></tr>
+          <tr><td class="td-addr">$A012</td><td class="td-label">GetIOMode</td><td class="td-desc">Get IO_MODE<br><strong>out</strong> A = current IO_MODE</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="section">
+      <span class="sec-title">The screen</span>
+      <table>
+        <thead><tr><th style="width:13%">Addr</th><th style="width:28%">Name</th><th>In / out</th></tr></thead>
+        <tbody>
+          <tr><td class="td-addr">$A015</td><td class="td-label">InitVideo</td><td class="td-desc">Initialize TMS9918 (mode registers + character set)</td></tr>
+          <tr><td class="td-addr">$A018</td><td class="td-label">VideoClear</td><td class="td-desc">Clear video screen</td></tr>
+          <tr><td class="td-addr">$A01B</td><td class="td-label">VideoPutChar</td><td class="td-desc">Write char at cursor<br><strong>in</strong> A = character to write</td></tr>
+          <tr><td class="td-addr">$A02A</td><td class="td-label">VideoChroutRaw</td><td class="td-desc">Output char to video (raw, no control-code handling)<br><strong>in</strong> A = character code (0-255)</td></tr>
+          <tr><td class="td-addr">$A01E</td><td class="td-label">VideoSetCursor</td><td class="td-desc">Set cursor (X=col, Y=row)<br><strong>in</strong> X = column (0-39), Y = row (0-23)</td></tr>
+          <tr><td class="td-addr">$A021</td><td class="td-label">VideoGetCursor</td><td class="td-desc">Get cursor position<br><strong>out</strong> X = column (0-39), Y = row (0-23)</td></tr>
+          <tr><td class="td-addr">$A024</td><td class="td-label">VideoScroll</td><td class="td-desc">Scroll screen up one line</td></tr>
+          <tr><td class="td-addr">$A027</td><td class="td-label">VideoSetColor</td><td class="td-desc">Set TMS9918 text color (A=reg7 byte: hi=fg, lo=bg)<br><strong>in</strong> A = color byte (high nibble = fg color, low nibble = bg color)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="section">
+      <span class="sec-title">Sound</span>
+      <table>
+        <thead><tr><th style="width:13%">Addr</th><th style="width:28%">Name</th><th>In / out</th></tr></thead>
+        <tbody>
+          <tr><td class="td-addr">$A02D</td><td class="td-label">InitSID</td><td class="td-desc">Initialize SID</td></tr>
+          <tr><td class="td-addr">$A030</td><td class="td-label">Beep</td><td class="td-desc">Play beep tone</td></tr>
+          <tr><td class="td-addr">$A033</td><td class="td-label">SidPlayNote</td><td class="td-desc">Play note (A=voice, X=freqLo, Y=freqHi)<br><strong>in</strong> A = voice (0-2), X = frequency low byte, Y = frequency high byte</td></tr>
+          <tr><td class="td-addr">$A036</td><td class="td-label">SidSilence</td><td class="td-desc">Silence all voices</td></tr>
+          <tr><td class="td-addr">$A039</td><td class="td-label">SidSetVolume</td><td class="td-desc">Set SID master volume (A=0-15)<br><strong>in</strong> A = volume (0-15); upper nibble of SID_MODE_VOL is cleared (no filter)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="section">
+      <span class="sec-title">Keyboard and sticks</span>
+      <table>
+        <thead><tr><th style="width:13%">Addr</th><th style="width:28%">Name</th><th>In / out</th></tr></thead>
+        <tbody>
+          <tr><td class="td-addr">$A045</td><td class="td-label">InitKB</td><td class="td-desc">Initialize GPIO/VIA keyboard</td></tr>
+          <tr><td class="td-addr">$A048</td><td class="td-label">ReadJoystick1</td><td class="td-desc">Read joystick 1<br><strong>out</strong> A = joystick bitmask (active-low bits: R-L-D-U-Y-X-B-A)</td></tr>
+          <tr><td class="td-addr">$A04B</td><td class="td-label">ReadJoystick2</td><td class="td-desc">Read joystick 2<br><strong>out</strong> A = joystick bitmask (active-low bits: R-L-D-U-Y-X-B-A)</td></tr>
+          <tr><td class="td-addr">$A099</td><td class="td-label">KBDisable</td><td class="td-desc">Release both encoders and settle; ports free for raw read</td></tr>
+          <tr><td class="td-addr">$A09C</td><td class="td-label">KBEnable</td><td class="td-desc">Re-enable both encoders</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div><!-- /pg-body -->
+
+  <div class="pg-footer">
+    <span>6502 KERNAL — JUMP TABLE</span>
+    <span>A.C. WRIGHT 6502</span>
+    <span class="pg-num">FRONT</span>
+  </div>
+
+</div><!-- /page -->
+
+<!-- ═══════════════════════════════════════════════════ PAGE 2 -->
+<div class="page">
+
+  <div class="pg-header">
+    <h1>Kernal Jump Table</h1>
+    <div class="side-info">AC6502 BIOS<br>Kernal &middot; BIOS v1.8</div>
+  </div>
+
+  <div class="pg-body">
+    <div class="section">
+      <span class="sec-title">Files</span>
+      <table>
+        <thead><tr><th style="width:13%">Addr</th><th style="width:28%">Name</th><th>In / out</th></tr></thead>
+        <tbody>
+          <tr><td class="td-addr">$A07E</td><td class="td-label">FsLoadFileAddr</td><td class="td-desc">Load named file to FS_IO_ADDR<br><strong>in</strong> STR_PTR = filename, FS_IO_ADDR = destination address</td></tr>
+          <tr><td class="td-addr">$A081</td><td class="td-label">FsSaveFileAddr</td><td class="td-desc">Save FS_FILE_SIZE bytes from FS_IO_ADDR to named file<br><strong>in</strong> STR_PTR = filename, FS_IO_ADDR = source address, FS_FILE_SIZE = byte count</td></tr>
+          <tr><td class="td-addr">$A03C</td><td class="td-label">FsLoadFile</td><td class="td-desc">Load file from CF<br><strong>in</strong> STR_PTR ($02-$03) points to null-terminated filename &middot; <strong>out</strong> Carry clear = success, FS_FILE_SIZE = bytes loaded; Carry set = file not found or read error</td></tr>
+          <tr><td class="td-addr">$A03F</td><td class="td-label">FsSaveFile</td><td class="td-desc">Save file to CF<br><strong>in</strong> STR_PTR ($02-$03) points to null-terminated filename; FS_FILE_SIZE ($034A-$034B) = number of bytes to save &middot; <strong>out</strong> Carry clear = success, Carry set = error (directory full or write error)</td></tr>
+          <tr><td class="td-addr">$A042</td><td class="td-label">FsDeleteFile</td><td class="td-desc">Delete file from CF<br><strong>in</strong> STR_PTR ($02-$03) points to null-terminated filename &middot; <strong>out</strong> Carry clear = success, Carry set = file not found or error</td></tr>
+          <tr><td class="td-addr">$A084</td><td class="td-label">FsFormatDisk</td><td class="td-desc">Zero the current disk's directory sector<br><strong>out</strong> Carry clear = success, Carry set = write error</td></tr>
+          <tr><td class="td-addr">$A087</td><td class="td-label">FsSetDisk</td><td class="td-desc">Select current CF disk (A=0-255)<br><strong>in</strong> A = disk number (0-255)</td></tr>
+          <tr><td class="td-addr">$A08A</td><td class="td-label">FsGetDisk</td><td class="td-desc">Get current CF disk (A=disk)<br><strong>out</strong> A = current disk number</td></tr>
+          <tr><td class="td-addr">$A08D</td><td class="td-label">FsPrintDisk</td><td class="td-desc">Print "DISK n" + CRLF via Chrout</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="section">
+      <span class="sec-title">The card itself</span>
+      <table>
+        <thead><tr><th style="width:13%">Addr</th><th style="width:28%">Name</th><th>In / out</th></tr></thead>
+        <tbody>
+          <tr><td class="td-addr">$A06C</td><td class="td-label">StReadSector</td><td class="td-desc">Read CF sector<br><strong>in</strong> CF_LBA ($26-$29) = LBA address, CF_BUF_PTR ($24-$25) = destination pointer &middot; <strong>out</strong> Carry clear = success, Carry set = error; CF_BUF_PTR advanced by 512 bytes on success</td></tr>
+          <tr><td class="td-addr">$A06F</td><td class="td-label">StWriteSector</td><td class="td-desc">Write CF sector<br><strong>in</strong> CF_LBA ($26-$29) = LBA address, CF_BUF_PTR ($24-$25) = source pointer &middot; <strong>out</strong> Carry clear = success, Carry set = error; CF_BUF_PTR advanced by 512 bytes on success</td></tr>
+          <tr><td class="td-addr">$A072</td><td class="td-label">StWaitReady</td><td class="td-desc">Wait CF ready<br><strong>out</strong> Carry clear = ready, Carry set = error or timeout</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="section">
+      <span class="sec-title">Serial</span>
+      <table>
+        <thead><tr><th style="width:13%">Addr</th><th style="width:28%">Name</th><th>In / out</th></tr></thead>
+        <tbody>
+          <tr><td class="td-addr">$A04E</td><td class="td-label">InitSC</td><td class="td-desc">Initialize serial 6551</td></tr>
+          <tr><td class="td-addr">$A051</td><td class="td-label">SerialChrout</td><td class="td-desc">Direct serial output (bypass IO_MODE)</td></tr>
+          <tr><td class="td-addr">$A054</td><td class="td-label">XModemLoad</td><td class="td-desc">Receive binary via XModem<br><strong>in</strong> XFER_PTR = destination address (set by caller) &middot; <strong>out</strong> Carry clear = success, XFER_PTR past last byte written; XFER_REMAIN = total bytes received; Carry set = transfer failed</td></tr>
+          <tr><td class="td-addr">$A057</td><td class="td-label">XModemSave</td><td class="td-desc">Send binary via XModem<br><strong>in</strong> XFER_PTR = source address, XFER_REMAIN = byte count (set by caller) &middot; <strong>out</strong> Carry clear = success, Carry set = transfer failed</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="section">
+      <span class="sec-title">Clock and lasting memory</span>
+      <table>
+        <thead><tr><th style="width:13%">Addr</th><th style="width:28%">Name</th><th>In / out</th></tr></thead>
+        <tbody>
+          <tr><td class="td-addr">$A05A</td><td class="td-label">RtcReadTime</td><td class="td-desc">Read RTC time<br><strong>out</strong> A = hours (binary), X = minutes (binary), Y = seconds (binary)</td></tr>
+          <tr><td class="td-addr">$A05D</td><td class="td-label">RtcReadDate</td><td class="td-desc">Read RTC date<br><strong>out</strong> A = day of month (binary), X = month (binary), Y = year (binary); RTC_BUF_CENT = century (binary)</td></tr>
+          <tr><td class="td-addr">$A060</td><td class="td-label">RtcWriteTime</td><td class="td-desc">Set RTC time<br><strong>in</strong> A = hours (binary), X = minutes (binary), Y = seconds (binary)</td></tr>
+          <tr><td class="td-addr">$A063</td><td class="td-label">RtcWriteDate</td><td class="td-desc">Set RTC date<br><strong>in</strong> A = day of month (binary), X = month (binary), Y = year (binary); RTC_BUF_CENT = century (binary)</td></tr>
+          <tr><td class="td-addr">$A066</td><td class="td-label">RtcReadNVRAM</td><td class="td-desc">Read NVRAM byte<br><strong>in</strong> X = NVRAM address ($00-$FF) &middot; <strong>out</strong> A = data byte</td></tr>
+          <tr><td class="td-addr">$A069</td><td class="td-label">RtcWriteNVRAM</td><td class="td-desc">Write NVRAM byte<br><strong>in</strong> X = NVRAM address ($00-$FF), A = data byte</td></tr>
+          <tr><td class="td-addr">$A09F</td><td class="td-label">NvStat</td><td class="td-desc">Slot status (X=slot) → A=status, Y=owner ID<br><strong>in</strong> X = slot (0-15) &middot; <strong>out</strong> A = NV_EMPTY / NV_VALID / NV_BAD, Y = owner ID, C clear; C set on no RTC or bad slot (A, Y undefined)</td></tr>
+          <tr><td class="td-addr">$A0A2</td><td class="td-label">NvRead</td><td class="td-desc">Copy a valid slot's payload (X=slot, A/Y=dest lo/hi)<br><strong>in</strong> X = slot (0-15), A/Y = destination lo/hi &middot; <strong>out</strong> A = status, Y = owner ID; C clear and the buffer written only if A = NV_VALID; C set on no RTC or bad slot (A, Y undefined), or a slot that is not valid (A = its status, Y = its owner ID) — the buffer is untouched</td></tr>
+          <tr><td class="td-addr">$A0A5</td><td class="td-label">NvWrite</td><td class="td-desc">Write a slot (X=slot, A/Y=src lo/hi, NV_ID=owner ID)<br><strong>in</strong> X = slot (0-15), A/Y = source lo/hi, NV_ID = owner ID ($01-$FF) &middot; <strong>out</strong> C clear; C set on no RTC, bad slot, or NV_ID = 0 (nothing written)</td></tr>
+          <tr><td class="td-addr">$A0A8</td><td class="td-label">NvErase</td><td class="td-desc">Zero all 16 bytes of a slot (X=slot)<br><strong>in</strong> X = slot (0-15) &middot; <strong>out</strong> C clear; C set on no RTC or bad slot</td></tr>
+          <tr><td class="td-addr">$A0AB</td><td class="td-label">NvFind</td><td class="td-desc">Lowest slot owned by A ($00 = first free) → X<br><strong>in</strong> A = owner ID &middot; <strong>out</strong> X = slot, C clear; C set if no slot matched (X undefined)</td></tr>
+          <tr><td class="td-addr">$A0AE</td><td class="td-label">NvFormat</td><td class="td-desc">Erase all 16 slots<br><strong>out</strong> C clear; C set on no RTC</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="section">
+      <span class="sec-title">The machine</span>
+      <table>
+        <thead><tr><th style="width:13%">Addr</th><th style="width:28%">Name</th><th>In / out</th></tr></thead>
+        <tbody>
+          <tr><td class="td-addr">$A075</td><td class="td-label">SysDelay</td><td class="td-desc">Delay A=cnt_lo, X=cnt_hi centiseconds<br><strong>in</strong> A = count low byte, X = count high byte</td></tr>
+          <tr><td class="td-addr">$A078</td><td class="td-label">KernalInit</td><td class="td-desc">Initialize all hardware (caller must reset SP; no cli, no splash); rts when done</td></tr>
+          <tr><td class="td-addr">$A07B</td><td class="td-label">KernalVersion</td><td class="td-desc">Get BIOS version (A=major, X=minor)<br><strong>out</strong> A = major version, X = minor version</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div><!-- /pg-body -->
+
+  <div class="pg-footer">
+    <span>6502 KERNAL — JUMP TABLE</span>
+    <span>A.C. WRIGHT 6502</span>
+    <span class="pg-num">BACK</span>
+  </div>
+
+</div><!-- /page -->
+
+</body>
+</html>

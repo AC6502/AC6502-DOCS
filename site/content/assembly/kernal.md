@@ -89,7 +89,8 @@ Grouped by what it is for, with a link to the chapter that teaches each group.
 
 :::card-link
 **[Kernal Jump Table card](/cards/kernal-jump-table.html)** — every slot
-with its registers, grouped the same way, on two printable pages.
+with its registers, grouped the same way, on two printable pages. There is
+[one for BIOS 1.x](/cards/bios-1-kernal-jump-table.html) too.
 :::
 
 Next: [hello world](/assembly/hello) — the smallest program that uses any of it.

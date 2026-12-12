@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6502 Memory Map (BIOS 1.x)</title>
+<link rel="stylesheet" href="card.css">
+</head>
+<body class="card" style="--w-addr: 26%">
+
+<!-- For BIOS 1.8. BIOS 1.x no longer changes but for fixes, so this card is kept as it is. -->
+
+<div class="print-hint">To print: letter &middot; 100% scale &middot; margins off &middot; background graphics ON</div>
+
+<!-- ═══════════════════════════════════════════════════ PAGE 1 -->
+<div class="page">
+
+  <div class="pg-header">
+    <h1>Memory Map</h1>
+    <div class="side-info">AC6502 BIOS<br>Memory map &middot; BIOS v1.8</div>
+  </div>
+
+  <div class="pg-body">
+    <div class="section">
+      <span class="sec-title">The whole 64 KB</span>
+      <table>
+        <thead><tr><th style="width:26%">Range</th><th>What it is</th></tr></thead>
+        <tbody>
+          <tr><td class="td-addr">$0000&ndash;$00FF</td><td class="td-desc">Zero page &mdash; Kernal, BASIC and Monitor workspace</td></tr>
+          <tr><td class="td-addr">$0100&ndash;$01FF</td><td class="td-desc">The 6502 stack</td></tr>
+          <tr><td class="td-addr">$0200&ndash;$07FF</td><td class="td-desc">Kernal and BASIC buffers &mdash; <strong>not</strong> yours</td></tr>
+          <tr><td class="td-addr">$0800&ndash;$7FFF</td><td class="td-desc">Your program, your variables, your strings</td></tr>
+          <tr><td class="td-addr">$8000&ndash;$9FFF</td><td class="td-desc">The I/O window &mdash; eight cards, 1 KB each</td></tr>
+          <tr><td class="td-addr">$A000&ndash;$B7FF</td><td class="td-desc">Kernal</td></tr>
+          <tr><td class="td-addr">$B800&ndash;$BFFF</td><td class="td-desc">Character set</td></tr>
+          <tr><td class="td-addr">$C000&ndash;$EDFF</td><td class="td-desc">BASIC</td></tr>
+          <tr><td class="td-addr">$EE00&ndash;$FEFF</td><td class="td-desc">Monitor</td></tr>
+          <tr><td class="td-addr">$FF00&ndash;$FFF9</td><td class="td-desc">Wozmon</td></tr>
+          <tr><td class="td-addr">$FFFA&ndash;$FFFF</td><td class="td-desc">NMI, RESET and IRQ vectors</td></tr>
+        </tbody>
+      </table>
+      <div class="note-box"><strong>Where your bytes go.</strong> A BASIC program starts at <code>$0800</code> and grows up; the string heap starts at <code>$8000</code> and grows down. When they meet you get <code>?OUT OF MEMORY ERROR</code>.</div>
+      <div class="note-box"><strong>The 198 bytes that are yours.</strong> Zero page from <code>$003A</code> up is unclaimed by the Kernal &mdash; but only for a program that has taken the machine over. Underneath a running BASIC it is in use, and a <code>POKE</code> there will not stick.</div>
+    </div>
+    <div class="section">
+      <span class="sec-title">RAM, in detail</span>
+      <table>
+        <thead><tr><th style="width:26%">Range</th><th style="width:14%">Size</th><th>What lives there</th></tr></thead>
+        <tbody>
+          <tr><td class="td-addr">$0000&ndash;$00FF</td><td class="td-desc">256 B</td><td class="td-desc">Kernal, BASIC, Monitor and XModem workspace; $003A-$00FF is unclaimed by the Kernal</td></tr>
+          <tr><td class="td-addr">$0100&ndash;$01FF</td><td class="td-desc">256 B</td><td class="td-desc">Hardware stack; BASIC keeps its FOR and GOSUB frames here</td></tr>
+          <tr><td class="td-addr">$0200&ndash;$02FF</td><td class="td-desc">256 B</td><td class="td-desc">256-byte input buffer filled by the encoders, drained by Chrin</td></tr>
+          <tr><td class="td-addr">$0300&ndash;$03FF</td><td class="td-desc">256 B</td><td class="td-desc">Interrupt vectors, cursor, HW_PRESENT, CF_DISK, BOOT_VECTOR, RTC and filesystem state, BASIC runtime pointers, save-slot owner ID</td></tr>
+          <tr><td class="td-addr">$0400&ndash;$05FF</td><td class="td-desc">512 B</td><td class="td-desc">BAS_LINBUF raw input line ($0400) and BAS_TOKBUF tokenized scratch ($0500)</td></tr>
+          <tr><td class="td-addr">$0600&ndash;$07FF</td><td class="td-desc">512 B</td><td class="td-desc">512-byte sector buffer; any filesystem call clobbers it</td></tr>
+          <tr><td class="td-addr">$0800&ndash;$7FFF</td><td class="td-desc">30 KB</td><td class="td-desc">BASIC program text grows up from $0800; variables, then arrays, then the string heap growing down from $8000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="section">
+      <span class="sec-title">ROM segments</span>
+      <table>
+        <thead><tr><th style="width:26%">Range</th><th style="width:14%">Size</th><th>Segment</th></tr></thead>
+        <tbody>
+          <tr><td class="td-addr">$A000&ndash;$B7FF</td><td class="td-desc">6 KB</td><td class="td-desc">KERNAL</td></tr>
+          <tr><td class="td-addr">$B800&ndash;$BFFF</td><td class="td-desc">2 KB</td><td class="td-desc">CHARS</td></tr>
+          <tr><td class="td-addr">$C000&ndash;$EDFF</td><td class="td-desc">11.5 KB</td><td class="td-desc">BASIC</td></tr>
+          <tr><td class="td-addr">$EE00&ndash;$FEFF</td><td class="td-desc">4.3 KB</td><td class="td-desc">MONITOR</td></tr>
+          <tr><td class="td-addr">$FF00&ndash;$FFF9</td><td class="td-desc">250 B</td><td class="td-desc">WOZMON</td></tr>
+          <tr><td class="td-addr">$FFFA&ndash;$FFFF</td><td class="td-desc">6 B</td><td class="td-desc">VECTORS</td></tr>
+        </tbody>
+      </table>
+      <div class="note-box"><strong>One EEPROM, three version numbers.</strong> BIOS v1.8, BASIC V2.0 and Monitor v1.1 all ship in the same 32 KB chip.</div>
+    </div>
+    <div class="section">
+      <span class="sec-title">The I/O window</span>
+      <table>
+        <thead><tr><th style="width:9%">Slot</th><th style="width:24%">Range</th><th style="width:10%">Bit</th><th>Card</th></tr></thead>
+        <tbody>
+          <tr><td class="td-cmd">1</td><td class="td-addr">$8000&ndash;$83FF</td><td class="td-addr">$01</td><td class="td-desc">RAM Card &mdash; AS6C4008 banked SRAM (low)</td></tr>
+          <tr><td class="td-cmd">2</td><td class="td-addr">$8400&ndash;$87FF</td><td class="td-addr">$02</td><td class="td-desc">RAM Card &mdash; AS6C4008 banked SRAM (high)</td></tr>
+          <tr><td class="td-cmd">3</td><td class="td-addr">$8800&ndash;$8BFF</td><td class="td-addr">$04</td><td class="td-desc">RTC Card &mdash; DS1511Y</td></tr>
+          <tr><td class="td-cmd">4</td><td class="td-addr">$8C00&ndash;$8FFF</td><td class="td-addr">$08</td><td class="td-desc">Storage Card &mdash; CompactFlash (8-bit True IDE)</td></tr>
+          <tr><td class="td-cmd">5</td><td class="td-addr">$9000&ndash;$93FF</td><td class="td-addr">$10</td><td class="td-desc">Serial Card &mdash; R65C51 / W65C51 ACIA</td></tr>
+          <tr><td class="td-cmd">6</td><td class="td-addr">$9400&ndash;$97FF</td><td class="td-addr">$20</td><td class="td-desc">GPIO Card / Input Board &mdash; W65C22 VIA</td></tr>
+          <tr><td class="td-cmd">7</td><td class="td-addr">$9800&ndash;$9BFF</td><td class="td-addr">$40</td><td class="td-desc">Sound Card &mdash; MOS 6581 SID / ARMSID</td></tr>
+          <tr><td class="td-cmd">8</td><td class="td-addr">$9C00&ndash;$9FFF</td><td class="td-addr">$80</td><td class="td-desc">Video Card / VGA Card &mdash; TMS9918A / Pico9918</td></tr>
+        </tbody>
+      </table>
+      <div class="note-box"><strong>What the machine found.</strong> <code>$030D</code> holds one bit per slot, written by the probe at reset. <code>MEM</code> prints it as <code>HW=$xx</code>; <code>PEEK(781)</code> reads it from BASIC.</div>
+    </div>
+  </div><!-- /pg-body -->
+
+  <div class="pg-footer">
+    <span>6502 MEMORY MAP</span>
+    <span>A.C. WRIGHT 6502</span>
+    <span class="pg-num">FRONT</span>
+  </div>
+
+</div><!-- /page -->
+
+<!-- ═══════════════════════════════════════════════════ PAGE 2 -->
+<div class="page">
+
+  <div class="pg-header">
+    <h1>Memory Map</h1>
+    <div class="side-info">AC6502 BIOS<br>Memory map &middot; BIOS v1.8</div>
+  </div>
+
+  <div class="pg-body">
+    <div class="section">
+      <span class="sec-title">Sound Card — $9800</span>
+      <table>
+        <thead><tr><th style="width:24%">Address</th><th>Register</th></tr></thead>
+        <tbody>
+          <tr><td class="td-addr">$9800</td><td class="td-desc"><code>SID_V1_FREQ_LO</code> &mdash; Voice 1 Frequency Low</td></tr>
+          <tr><td class="td-addr">$9801</td><td class="td-desc"><code>SID_V1_FREQ_HI</code> &mdash; Voice 1 Frequency High</td></tr>
+          <tr><td class="td-addr">$9802</td><td class="td-desc"><code>SID_V1_PW_LO</code> &mdash; Voice 1 Pulse Width Low</td></tr>
+          <tr><td class="td-addr">$9803</td><td class="td-desc"><code>SID_V1_PW_HI</code> &mdash; Voice 1 Pulse Width High</td></tr>
+          <tr><td class="td-addr">$9804</td><td class="td-desc"><code>SID_V1_CTRL</code> &mdash; Voice 1 Control Register</td></tr>
+          <tr><td class="td-addr">$9805</td><td class="td-desc"><code>SID_V1_AD</code> &mdash; Voice 1 Attack/Decay</td></tr>
+          <tr><td class="td-addr">$9806</td><td class="td-desc"><code>SID_V1_SR</code> &mdash; Voice 1 Sustain/Release</td></tr>
+          <tr><td class="td-addr">$9807</td><td class="td-desc"><code>SID_V2_FREQ_LO</code> &mdash; Voice 2 Frequency Low</td></tr>
+          <tr><td class="td-addr">$9808</td><td class="td-desc"><code>SID_V2_FREQ_HI</code> &mdash; Voice 2 Frequency High</td></tr>
+          <tr><td class="td-addr">$9809</td><td class="td-desc"><code>SID_V2_PW_LO</code> &mdash; Voice 2 Pulse Width Low</td></tr>
+          <tr><td class="td-addr">$980A</td><td class="td-desc"><code>SID_V2_PW_HI</code> &mdash; Voice 2 Pulse Width High</td></tr>
+          <tr><td class="td-addr">$980B</td><td class="td-desc"><code>SID_V2_CTRL</code> &mdash; Voice 2 Control Register</td></tr>
+          <tr><td class="td-addr">$980C</td><td class="td-desc"><code>SID_V2_AD</code> &mdash; Voice 2 Attack/Decay</td></tr>
+          <tr><td class="td-addr">$980D</td><td class="td-desc"><code>SID_V2_SR</code> &mdash; Voice 2 Sustain/Release</td></tr>
+          <tr><td class="td-addr">$980E</td><td class="td-desc"><code>SID_V3_FREQ_LO</code> &mdash; Voice 3 Frequency Low</td></tr>
+          <tr><td class="td-addr">$980F</td><td class="td-desc"><code>SID_V3_FREQ_HI</code> &mdash; Voice 3 Frequency High</td></tr>
+          <tr><td class="td-addr">$9810</td><td class="td-desc"><code>SID_V3_PW_LO</code> &mdash; Voice 3 Pulse Width Low</td></tr>
+          <tr><td class="td-addr">$9811</td><td class="td-desc"><code>SID_V3_PW_HI</code> &mdash; Voice 3 Pulse Width High</td></tr>
+          <tr><td class="td-addr">$9812</td><td class="td-desc"><code>SID_V3_CTRL</code> &mdash; Voice 3 Control Register</td></tr>
+          <tr><td class="td-addr">$9813</td><td class="td-desc"><code>SID_V3_AD</code> &mdash; Voice 3 Attack/Decay</td></tr>
+          <tr><td class="td-addr">$9814</td><td class="td-desc"><code>SID_V3_SR</code> &mdash; Voice 3 Sustain/Release</td></tr>
+          <tr><td class="td-addr">$9815</td><td class="td-desc"><code>SID_FC_LO</code> &mdash; Filter Cutoff Low</td></tr>
+          <tr><td class="td-addr">$9816</td><td class="td-desc"><code>SID_FC_HI</code> &mdash; Filter Cutoff High</td></tr>
+          <tr><td class="td-addr">$9817</td><td class="td-desc"><code>SID_RES_FILT</code> &mdash; Resonance/Filter</td></tr>
+          <tr><td class="td-addr">$9818</td><td class="td-desc"><code>SID_MODE_VOL</code> &mdash; Filter Mode/Volume</td></tr>
+          <tr><td class="td-addr">$9819</td><td class="td-desc"><code>SID_PADDLE_X</code> &mdash; Paddle X (Read-only)</td></tr>
+          <tr><td class="td-addr">$981A</td><td class="td-desc"><code>SID_PADDLE_Y</code> &mdash; Paddle Y (Read-only)</td></tr>
+          <tr><td class="td-addr">$981B</td><td class="td-desc"><code>SID_OSC3</code> &mdash; Oscillator 3 (Read-only)</td></tr>
+          <tr><td class="td-addr">$981C</td><td class="td-desc"><code>SID_ENV3</code> &mdash; Envelope 3 (Read-only)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="section">
+      <span class="sec-title">RTC Card — $8800</span>
+      <table>
+        <thead><tr><th style="width:24%">Address</th><th>Register</th></tr></thead>
+        <tbody>
+          <tr><td class="td-addr">$8800</td><td class="td-desc"><code>RTC_SEC</code></td></tr>
+          <tr><td class="td-addr">$8801</td><td class="td-desc"><code>RTC_MIN</code></td></tr>
+          <tr><td class="td-addr">$8802</td><td class="td-desc"><code>RTC_HR</code></td></tr>
+          <tr><td class="td-addr">$8803</td><td class="td-desc"><code>RTC_DAY</code></td></tr>
+          <tr><td class="td-addr">$8804</td><td class="td-desc"><code>RTC_DATE</code></td></tr>
+          <tr><td class="td-addr">$8805</td><td class="td-desc"><code>RTC_MON</code></td></tr>
+          <tr><td class="td-addr">$8806</td><td class="td-desc"><code>RTC_YR</code></td></tr>
+          <tr><td class="td-addr">$8807</td><td class="td-desc"><code>RTC_CENT</code></td></tr>
+          <tr><td class="td-addr">$8808</td><td class="td-desc"><code>RTC_ALARM_SEC</code></td></tr>
+          <tr><td class="td-addr">$8809</td><td class="td-desc"><code>RTC_ALARM_MIN</code></td></tr>
+          <tr><td class="td-addr">$880A</td><td class="td-desc"><code>RTC_ALARM_HR</code></td></tr>
+          <tr><td class="td-addr">$880B</td><td class="td-desc"><code>RTC_ALARM_DATE</code></td></tr>
+          <tr><td class="td-addr">$880C</td><td class="td-desc"><code>RTC_WD_L</code></td></tr>
+          <tr><td class="td-addr">$880D</td><td class="td-desc"><code>RTC_WD_H</code></td></tr>
+          <tr><td class="td-addr">$880E</td><td class="td-desc"><code>RTC_CTRL_A</code></td></tr>
+          <tr><td class="td-addr">$880F</td><td class="td-desc"><code>RTC_CTRL_B</code></td></tr>
+          <tr><td class="td-addr">$8810</td><td class="td-desc"><code>RTC_RAM_ADDR</code></td></tr>
+          <tr><td class="td-addr">$8813</td><td class="td-desc"><code>RTC_RAM_DATA</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="section">
+      <span class="sec-title">Storage Card — $8C00</span>
+      <table>
+        <thead><tr><th style="width:24%">Address</th><th>Register</th></tr></thead>
+        <tbody>
+          <tr><td class="td-addr">$8C00</td><td class="td-desc"><code>ST_DATA</code> &mdash; R/W</td></tr>
+          <tr><td class="td-addr">$8C01</td><td class="td-desc"><code>ST_ERROR</code> &mdash; Read</td></tr>
+          <tr><td class="td-addr">$8C01</td><td class="td-desc"><code>ST_FEATURE</code> &mdash; Write</td></tr>
+          <tr><td class="td-addr">$8C02</td><td class="td-desc"><code>ST_SECT_CNT</code> &mdash; R/W</td></tr>
+          <tr><td class="td-addr">$8C03</td><td class="td-desc"><code>ST_LBA_0</code> &mdash; R/W</td></tr>
+          <tr><td class="td-addr">$8C04</td><td class="td-desc"><code>ST_LBA_1</code> &mdash; R/W</td></tr>
+          <tr><td class="td-addr">$8C05</td><td class="td-desc"><code>ST_LBA_2</code> &mdash; R/W</td></tr>
+          <tr><td class="td-addr">$8C06</td><td class="td-desc"><code>ST_LBA_3</code> &mdash; R/W</td></tr>
+          <tr><td class="td-addr">$8C07</td><td class="td-desc"><code>ST_STATUS</code> &mdash; Read</td></tr>
+          <tr><td class="td-addr">$8C07</td><td class="td-desc"><code>ST_CMD</code> &mdash; Write</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="section">
+      <span class="sec-title">GPIO Card / Input Board — $9400</span>
+      <table>
+        <thead><tr><th style="width:24%">Address</th><th>Register</th></tr></thead>
+        <tbody>
+          <tr><td class="td-addr">$9400</td><td class="td-desc"><code>GPIO_PORTB</code></td></tr>
+          <tr><td class="td-addr">$9401</td><td class="td-desc"><code>GPIO_PORTA</code></td></tr>
+          <tr><td class="td-addr">$9402</td><td class="td-desc"><code>GPIO_DDRB</code></td></tr>
+          <tr><td class="td-addr">$9403</td><td class="td-desc"><code>GPIO_DDRA</code></td></tr>
+          <tr><td class="td-addr">$9404</td><td class="td-desc"><code>GPIO_T1CL</code></td></tr>
+          <tr><td class="td-addr">$9405</td><td class="td-desc"><code>GPIO_T1CH</code></td></tr>
+          <tr><td class="td-addr">$9406</td><td class="td-desc"><code>GPIO_T1LL</code></td></tr>
+          <tr><td class="td-addr">$9407</td><td class="td-desc"><code>GPIO_T1LH</code></td></tr>
+          <tr><td class="td-addr">$9408</td><td class="td-desc"><code>GPIO_T2CL</code></td></tr>
+          <tr><td class="td-addr">$9409</td><td class="td-desc"><code>GPIO_T2CH</code></td></tr>
+          <tr><td class="td-addr">$940A</td><td class="td-desc"><code>GPIO_SR</code></td></tr>
+          <tr><td class="td-addr">$940B</td><td class="td-desc"><code>GPIO_ACR</code></td></tr>
+          <tr><td class="td-addr">$940C</td><td class="td-desc"><code>GPIO_PCR</code></td></tr>
+          <tr><td class="td-addr">$940D</td><td class="td-desc"><code>GPIO_IFR</code></td></tr>
+          <tr><td class="td-addr">$940E</td><td class="td-desc"><code>GPIO_IER</code></td></tr>
+          <tr><td class="td-addr">$940F</td><td class="td-desc"><code>GPIO_ORA</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="section">
+      <span class="sec-title">Serial Card — $9000</span>
+      <table>
+        <thead><tr><th style="width:24%">Address</th><th>Register</th></tr></thead>
+        <tbody>
+          <tr><td class="td-addr">$9000</td><td class="td-desc"><code>SC_DATA</code> &mdash; R/W</td></tr>
+          <tr><td class="td-addr">$9001</td><td class="td-desc"><code>SC_RESET</code> &mdash; Write</td></tr>
+          <tr><td class="td-addr">$9001</td><td class="td-desc"><code>SC_STATUS</code> &mdash; Read</td></tr>
+          <tr><td class="td-addr">$9002</td><td class="td-desc"><code>SC_CMD</code> &mdash; R/W</td></tr>
+          <tr><td class="td-addr">$9003</td><td class="td-desc"><code>SC_CTRL</code> &mdash; R/W</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="section">
+      <span class="sec-title">Video Card / VGA Card — $9C00</span>
+      <table>
+        <thead><tr><th style="width:24%">Address</th><th>Register</th></tr></thead>
+        <tbody>
+          <tr><td class="td-addr">$9C00</td><td class="td-desc"><code>VC_DATA</code> &mdash; R/W</td></tr>
+          <tr><td class="td-addr">$9C01</td><td class="td-desc"><code>VC_REG</code> &mdash; Write</td></tr>
+          <tr><td class="td-addr">$9C01</td><td class="td-desc"><code>VC_STATUS</code> &mdash; Read</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="section">
+      <span class="sec-title">Banked RAM</span>
+      <table>
+        <thead><tr><th style="width:24%">Address</th><th>Register</th></tr></thead>
+        <tbody>
+          <tr><td class="td-addr">$8000</td><td class="td-desc"><code>RAM_DATA_L</code> &mdash; R/W ($8000-$83FE)</td></tr>
+          <tr><td class="td-addr">$83FF</td><td class="td-desc"><code>RAM_BANK_L</code> &mdash; Write-only RAM bank latch, value ($00-$FF) sets which of 256 ~1K banks of RAM is selected</td></tr>
+          <tr><td class="td-addr">$8400</td><td class="td-desc"><code>RAM_DATA_H</code> &mdash; R/W ($8400-$87FE)</td></tr>
+          <tr><td class="td-addr">$87FF</td><td class="td-desc"><code>RAM_BANK_H</code> &mdash; Write-only RAM bank latch, value ($00-$FF) sets which of 256 ~1K banks of RAM is selected</td></tr>
+        </tbody>
+      </table>
+      <div class="note-box"><strong>256 banks of 1 KB.</strong> Write a bank number to the latch, then read and write the window below it. From BASIC that is <code>BANK n</code>.</div>
+    </div>
+  </div><!-- /pg-body -->
+
+  <div class="pg-footer">
+    <span>6502 MEMORY MAP</span>
+    <span>A.C. WRIGHT 6502</span>
+    <span class="pg-num">BACK</span>
+  </div>
+
+</div><!-- /page -->
+
+</body>
+</html>

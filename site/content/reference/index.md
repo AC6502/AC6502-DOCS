@@ -1,6 +1,6 @@
 # Reference Cards
 
-Fifteen sheets, sized for letter paper, meant to be printed and kept next to
+Eighteen sheets, sized for letter paper, meant to be printed and kept next to
 the keyboard. Each one condenses a chapter, so a card is a shortcut to something
 this guide also explains at length — never the only copy.
 
@@ -54,11 +54,13 @@ Two pages each: what the machine is made of, its memory map, and the first thing
 
 | Card | What it covers | The chapter it condenses |
 |---|---|---|
+| **[BASIC Reference, 1.x](/cards/bios-1-basic-reference.html)** | Every keyword with its syntax, the operators and the error messages | [Every keyword](/basic/reference) |
+| **[Kernal Jump Table, 1.x](/cards/bios-1-kernal-jump-table.html)** | Every entry point with its registers, grouped by job | [The Kernal](/assembly/kernal) |
+| **[Memory Map, 1.x](/cards/bios-1-memory-map.html)** | All 64 KB, with the Monitor and the character set in the ROM | [The memory map](/assembly/memory-map) |
 | **[Monitor Reference](/cards/monitor-reference.html)** | All seventeen commands, and the register display | [The Monitor](/using/monitor) |
 | **[F18A Registers](/cards/f18a-registers.html)** | Every register of the pico9918's F18A mode | [Every register](/f18a/registers) |
 
-The BASIC, Kernal and Memory Map cards above are for BIOS 2.x. Their BASIC has sixteen keywords that 1.x hasn't, and
-[Every Keyword](/basic/reference) marks which.
+The cards above this section that describe the ROM are for BIOS 2.x. The rest are the same for both.
 
 ## Programs to key in on a KIM
 

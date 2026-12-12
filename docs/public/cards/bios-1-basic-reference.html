@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6502 BASIC V2.0 — Reference (BIOS 1.x)</title>
+<link rel="stylesheet" href="card.css">
+</head>
+<body class="card" style="--w-cmd: 22%; --w-syn: 38%; --lh-table: 1.15; --pad-td: 0.5px 3.5px">
+
+<!-- For BIOS 1.8. BIOS 1.x no longer changes but for fixes, so this card is kept as it is. -->
+
+<div class="print-hint">To print: letter &middot; 100% scale &middot; margins off &middot; background graphics ON</div>
+
+<!-- ═══════════════════════════════════════════════════ PAGE 1 -->
+<div class="page">
+
+  <div class="pg-header">
+    <h1>BASIC Reference</h1>
+    <div class="side-info">AC6502 BIOS<br>BASIC V2.0 &middot; BIOS v1.8</div>
+  </div>
+
+  <div class="pg-body">
+    <div class="section">
+      <span class="sec-title">The shape of a program</span>
+      <div class="note-box"><strong>Two modes.</strong> Type a line with a number in front and it is <em>stored</em>; type one without and it runs there and then. <code>RUN</code> runs what is stored, <code>LIST</code> shows it, <code>NEW</code> throws it away. The prompt is <code>OK</code>.</div>
+      <div class="note-box"><strong>Names.</strong> Any length, letters and digits — but only the <strong>first two characters</strong> count, so <code>COUNT</code> and <code>COURSE</code> are the same variable. A name containing a keyword will not parse: <code>SCORE</code> has <code>OR</code> in it.</div>
+      <div class="note-box"><strong>Numbers.</strong> Five-byte floats, about ±1.7&nbsp;×&nbsp;10<sup>38</sup>, nine significant digits. A positive number prints with a leading space where the minus sign would go.</div>
+    </div>
+    <div class="section flow">
+      <span class="sec-title">Control and flow</span>
+      <table>
+        <thead><tr><th style="width:22%">Keyword</th><th style="width:38%">Syntax</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td class="td-cmd">LET</td><td class="td-syn">[LET] var = expr</td><td class="td-desc">Give a variable a value. <code>LET</code> is optional and almost nobody types it.</td></tr>
+          <tr><td class="td-cmd">PRINT</td><td class="td-syn">PRINT [item] [;|, item ...]</td><td class="td-desc">Show numbers and text. <code>;</code> joins items tightly, <code>,</code> moves to the next 14-column zone, and a trailing <code>;</code> or <code>,</code> holds the cursor on the line.</td></tr>
+          <tr><td class="td-cmd">INPUT</td><td class="td-syn">INPUT ["prompt";] var [, var ...]</td><td class="td-desc">Stop and wait for the person at the keyboard to type something. Only works inside a program.</td></tr>
+          <tr><td class="td-cmd">GOTO</td><td class="td-syn">GOTO linenum</td><td class="td-desc">Jump to a line and carry on from there.</td></tr>
+          <tr><td class="td-cmd">GOSUB</td><td class="td-syn">GOSUB linenum</td><td class="td-desc">Jump to a subroutine, remembering where you came from. <code>RETURN</code> comes back.</td></tr>
+          <tr><td class="td-cmd">RETURN</td><td class="td-syn">RETURN</td><td class="td-desc">Go back to the line after the <code>GOSUB</code> that called this subroutine.</td></tr>
+          <tr><td class="td-cmd">ON</td><td class="td-syn">ON expr GOTO l1 [,l2 ...]   |   ON expr GOSUB l1 [,l2 ...]</td><td class="td-desc">Pick a destination by number: 1 takes the first line in the list, 2 the second. Out of range falls through to the next line.</td></tr>
+          <tr><td class="td-cmd">IF</td><td class="td-syn">IF expr THEN stmt|linenum [ELSE stmt|linenum]</td><td class="td-desc">Do something only when a test holds. <code>THEN 100</code> is short for <code>THEN GOTO 100</code>.</td></tr>
+          <tr><td class="td-cmd">THEN</td><td class="td-syn">IF expr THEN stmt|linenum</td><td class="td-desc">The part of <code>IF</code> that says what to do when the test holds.</td></tr>
+          <tr><td class="td-cmd">ELSE</td><td class="td-syn">IF expr THEN stmt ELSE stmt</td><td class="td-desc">What to do when the test does not hold.</td></tr>
+          <tr><td class="td-cmd">FOR</td><td class="td-syn">FOR var = start TO limit [STEP step]</td><td class="td-desc">Count from one number to another, running everything up to <code>NEXT</code> each time through.</td></tr>
+          <tr><td class="td-cmd">TO</td><td class="td-syn">FOR var = start TO limit</td><td class="td-desc">The part of <code>FOR</code> that says where to count to.</td></tr>
+          <tr><td class="td-cmd">STEP</td><td class="td-syn">FOR var = start TO limit STEP step</td><td class="td-desc">How much to add each time through. Negative counts down.</td></tr>
+          <tr><td class="td-cmd">NEXT</td><td class="td-syn">NEXT [var]</td><td class="td-desc">End of a loop: add the step and go around again. One variable only — <code>NEXT J, I</code> is not accepted, so close each loop with its own <code>NEXT</code>.</td></tr>
+          <tr><td class="td-cmd">DEF</td><td class="td-syn">DEF FN name(var) = expr</td><td class="td-desc">Define your own one-line function.</td></tr>
+          <tr><td class="td-cmd">FN</td><td class="td-syn">FN name(expr)</td><td class="td-desc">Call a function you defined with <code>DEF</code>.</td></tr>
+          <tr><td class="td-cmd">END</td><td class="td-syn">END</td><td class="td-desc">Stop the program and return to the prompt. Variables keep their values.</td></tr>
+          <tr><td class="td-cmd">STOP</td><td class="td-syn">STOP</td><td class="td-desc">Pause the program and say where it stopped. <code>CONT</code> picks it up again.</td></tr>
+          <tr><td class="td-cmd">CONT</td><td class="td-syn">CONT</td><td class="td-desc">Carry on from a <code>STOP</code> or a stopped program, at the line after the one it stopped on. Editing any line first makes it impossible.</td></tr>
+          <tr><td class="td-cmd">REM</td><td class="td-syn">REM [text]</td><td class="td-desc">A remark. Everything after <code>REM</code> on the line is for people, not the machine.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="section flow">
+      <span class="sec-title">The program itself</span>
+      <table>
+        <thead><tr><th style="width:22%">Keyword</th><th style="width:38%">Syntax</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td class="td-cmd">RUN</td><td class="td-syn">RUN [linenum]</td><td class="td-desc">Run the program from the top, or from a line number if you give one. Clears the variables first.</td></tr>
+          <tr><td class="td-cmd">LIST</td><td class="td-syn">LIST</td><td class="td-desc">Show the program you have. It takes no line number — <code>LIST</code> lists the lot.</td></tr>
+          <tr><td class="td-cmd">NEW</td><td class="td-syn">NEW</td><td class="td-desc">Throw the program away and clear the variables. There is no undo.</td></tr>
+          <tr><td class="td-cmd">CLR</td><td class="td-syn">CLR</td><td class="td-desc">Clear the variables, arrays and strings but keep the program.</td></tr>
+          <tr><td class="td-cmd">DIM</td><td class="td-syn">DIM var(size) [, var(size) ...]</td><td class="td-desc">Make an array. One dimension only, and you get elements <code>0</code> to <code>size</code> — so <code>DIM S(9)</code> is ten of them.</td></tr>
+          <tr><td class="td-cmd">DATA</td><td class="td-syn">DATA item [, item ...]</td><td class="td-desc">A list of values baked into the program for <code>READ</code> to work through. Skipped when the program runs past it.</td></tr>
+          <tr><td class="td-cmd">READ</td><td class="td-syn">READ var [, var ...]</td><td class="td-desc">Take the next value from the <code>DATA</code> lists and put it in a variable.</td></tr>
+          <tr><td class="td-cmd">RESTORE</td><td class="td-syn">RESTORE</td><td class="td-desc">Go back to the first <code>DATA</code> item, so you can read the list again.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="section flow">
+      <span class="sec-title">Screen, sound and sticks</span>
+      <table>
+        <thead><tr><th style="width:22%">Keyword</th><th style="width:38%">Syntax</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td class="td-cmd">CLS</td><td class="td-syn">CLS</td><td class="td-desc">Clear the screen and put the cursor at the top left.</td></tr>
+          <tr><td class="td-cmd">LOCATE</td><td class="td-syn">LOCATE row, col</td><td class="td-desc">Put the cursor somewhere. Rows are 0 to 23 down the screen, columns 0 to 39 across.</td></tr>
+          <tr><td class="td-cmd">COLOR</td><td class="td-syn">COLOR fg, bg</td><td class="td-desc">Set the text and background colors, each 0 to 15, for everything printed from now on.</td></tr>
+          <tr><td class="td-cmd">SOUND</td><td class="td-syn">SOUND voice, freq, dur</td><td class="td-desc">Play a note: <code>voice</code> 1 to 3, <code>freq</code> in hertz, <code>dur</code> in hundredths of a second. The program waits for the note to finish.</td></tr>
+          <tr><td class="td-cmd">VOL</td><td class="td-syn">VOL n</td><td class="td-desc">Set the overall volume, 0 to 15.</td></tr>
+          <tr><td class="td-cmd">INKEY</td><td class="td-syn">INKEY</td><td class="td-desc">The code of a key being pressed right now, or <code>0</code> if none. Does not wait — put it in a loop.</td></tr>
+          <tr><td class="td-cmd">JOY</td><td class="td-syn">JOY(n)</td><td class="td-desc">Read joystick 1 or 2. The bits are <strong>active low</strong> — a bit that reads <code>0</code> is a direction being pushed, so test with <code>= 0</code>, not with <code>&lt;&gt; 0</code>.</td></tr>
+          <tr><td class="td-cmd">WAIT</td><td class="td-syn">WAIT addr, mask</td><td class="td-desc">Hold the program until reading <code>addr</code> and ANDing it with <code>mask</code> gives something other than zero. Nothing else happens while it waits.</td></tr>
+          <tr><td class="td-cmd">PAUSE</td><td class="td-syn">PAUSE n</td><td class="td-desc">Do nothing for <code>n</code> hundredths of a second.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="section flow">
+      <span class="sec-title">Files on the card</span>
+      <table>
+        <thead><tr><th style="width:22%">Keyword</th><th style="width:38%">Syntax</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td class="td-cmd">LOAD</td><td class="td-syn">LOAD "name"   |   LOAD</td><td class="td-desc">Read a program back off the card, replacing whatever is in memory. Bare <code>LOAD</code> receives one over the serial port by XModem.</td></tr>
+          <tr><td class="td-cmd">SAVE</td><td class="td-syn">SAVE "name"   |   SAVE</td><td class="td-desc">Write the program to the card. Bare <code>SAVE</code> sends it over the serial port instead, by XModem.</td></tr>
+          <tr><td class="td-cmd">DIR</td><td class="td-syn">DIR</td><td class="td-desc">List the files on the current disk, with their sizes in bytes.</td></tr>
+          <tr><td class="td-cmd">DEL</td><td class="td-syn">DEL "name"</td><td class="td-desc">Delete a file from the current disk.</td></tr>
+          <tr><td class="td-cmd">DISK</td><td class="td-syn">DISK n</td><td class="td-desc">Choose which of the card's 256 one-megabyte disks to work with.</td></tr>
+          <tr><td class="td-cmd">FORMAT</td><td class="td-syn">FORMAT</td><td class="td-desc">Erase the current disk and start it fresh. Asks first.</td></tr>
+          <tr><td class="td-cmd">BLOAD</td><td class="td-syn">BLOAD addr, "name"</td><td class="td-desc">Read a file of raw bytes straight back into memory.</td></tr>
+          <tr><td class="td-cmd">BSAVE</td><td class="td-syn">BSAVE addr, len, "name"</td><td class="td-desc">Write raw bytes straight from memory to a file — a high score, a screen, a level.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="section flow">
+      <span class="sec-title">Clock and lasting memory</span>
+      <table>
+        <thead><tr><th style="width:22%">Keyword</th><th style="width:38%">Syntax</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td class="td-cmd">TIME</td><td class="td-syn">TIME</td><td class="td-desc">Print the time of day from the battery-backed clock.</td></tr>
+          <tr><td class="td-cmd">DATE</td><td class="td-syn">DATE</td><td class="td-desc">Print today's date from the battery-backed clock.</td></tr>
+          <tr><td class="td-cmd">SETTIME</td><td class="td-syn">SETTIME hh, mm, ss</td><td class="td-desc">Set the clock. It keeps running with the power off.</td></tr>
+          <tr><td class="td-cmd">SETDATE</td><td class="td-syn">SETDATE cc, yy, mm, dd</td><td class="td-desc">Set the date: century, year within it, month, day. 2026 is <code>20, 26</code>.</td></tr>
+          <tr><td class="td-cmd">NVRAM</td><td class="td-syn">NVRAM addr, value   |   NVRAM(addr)</td><td class="td-desc">256 bytes of memory on the clock card that survive a power cut. A statement to write one, a function to read one.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div><!-- /pg-body -->
+
+  <div class="pg-footer">
+    <span>6502 BASIC — QUICK REFERENCE</span>
+    <span>A.C. WRIGHT 6502</span>
+    <span class="pg-num">FRONT</span>
+  </div>
+
+</div><!-- /page -->
+
+<!-- ═══════════════════════════════════════════════════ PAGE 2 -->
+<div class="page">
+
+  <div class="pg-header">
+    <h1>BASIC Reference</h1>
+    <div class="side-info">AC6502 BIOS<br>BASIC V2.0 &middot; BIOS v1.8</div>
+  </div>
+
+  <div class="pg-body">
+    <div class="section flow">
+      <span class="sec-title">Reaching the machine</span>
+      <table>
+        <thead><tr><th style="width:22%">Keyword</th><th style="width:38%">Syntax</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td class="td-cmd">PEEK</td><td class="td-syn">PEEK(addr)</td><td class="td-desc">Read one byte of memory, 0 to 255.</td></tr>
+          <tr><td class="td-cmd">POKE</td><td class="td-syn">POKE addr, value</td><td class="td-desc">Write one byte of memory. <code>value</code> is 0 to 255.</td></tr>
+          <tr><td class="td-cmd">SYS</td><td class="td-syn">SYS addr</td><td class="td-desc">Call machine code at an address and come back when it returns.</td></tr>
+          <tr><td class="td-cmd">BANK</td><td class="td-syn">BANK n</td><td class="td-desc">Choose which bank of extra RAM appears in the window at 32768.</td></tr>
+          <tr><td class="td-cmd">MEM</td><td class="td-syn">MEM</td><td class="td-desc">Print free memory, which cards the machine found, and the current disk. A statement, not a function — <code>PRINT MEM</code> is a syntax error.</td></tr>
+          <tr><td class="td-cmd">FRE</td><td class="td-syn">FRE(x)</td><td class="td-desc">How many bytes are left for variables, arrays and strings. The argument is ignored.</td></tr>
+          <tr><td class="td-cmd">BRK</td><td class="td-syn">BRK</td><td class="td-desc">Drop into the machine-code Monitor. <code>X</code> at the Monitor's <code>.</code> prompt comes back to BASIC.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="section flow">
+      <span class="sec-title">Functions</span>
+      <table>
+        <thead><tr><th style="width:22%">Keyword</th><th style="width:38%">Syntax</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td class="td-cmd">TAB</td><td class="td-syn">TAB(n)</td><td class="td-desc">Inside <code>PRINT</code>, move to column <code>n</code> of the line.</td></tr>
+          <tr><td class="td-cmd">SPC</td><td class="td-syn">SPC(n)</td><td class="td-desc">Inside <code>PRINT</code>, print <code>n</code> spaces from wherever the cursor is.</td></tr>
+          <tr><td class="td-cmd">NOT</td><td class="td-syn">NOT expr</td><td class="td-desc">Flips every bit, which turns true (<code>-1</code>) into false (<code>0</code>) — but <code>NOT 1</code> is <code>-2</code>, not <code>0</code>, so use it on comparisons rather than on counts.</td></tr>
+          <tr><td class="td-cmd">AND</td><td class="td-syn">a AND b</td><td class="td-desc">True when both sides are true — and, underneath, a bit-by-bit AND of two whole numbers.</td></tr>
+          <tr><td class="td-cmd">OR</td><td class="td-syn">a OR b</td><td class="td-desc">True when either side is true — and, underneath, a bit-by-bit OR.</td></tr>
+          <tr><td class="td-cmd">SGN</td><td class="td-syn">SGN(x)</td><td class="td-desc"><code>-1</code> for a negative number, <code>0</code> for zero, <code>1</code> for a positive one.</td></tr>
+          <tr><td class="td-cmd">INT</td><td class="td-syn">INT(x)</td><td class="td-desc">Round down to a whole number — down towards minus infinity, so <code>INT(-3.7)</code> is <code>-4</code>.</td></tr>
+          <tr><td class="td-cmd">ABS</td><td class="td-syn">ABS(x)</td><td class="td-desc">The size of a number, ignoring its sign.</td></tr>
+          <tr><td class="td-cmd">POS</td><td class="td-syn">POS(x)</td><td class="td-desc">Which column the cursor is on. The argument is ignored; give it <code>0</code>.</td></tr>
+          <tr><td class="td-cmd">SQR</td><td class="td-syn">SQR(x)</td><td class="td-desc">Square root.</td></tr>
+          <tr><td class="td-cmd">RND</td><td class="td-syn">RND(x)</td><td class="td-desc">A random number from 0 up to (but not including) 1. A negative argument reseeds from that number, so the same seed replays the same sequence.</td></tr>
+          <tr><td class="td-cmd">LOG</td><td class="td-syn">LOG(x)</td><td class="td-desc">Natural logarithm.</td></tr>
+          <tr><td class="td-cmd">EXP</td><td class="td-syn">EXP(x)</td><td class="td-desc"><code>e</code> raised to the power <code>x</code>.</td></tr>
+          <tr><td class="td-cmd">COS</td><td class="td-syn">COS(x)</td><td class="td-desc">Cosine of an angle in radians.</td></tr>
+          <tr><td class="td-cmd">SIN</td><td class="td-syn">SIN(x)</td><td class="td-desc">Sine of an angle in radians.</td></tr>
+          <tr><td class="td-cmd">TAN</td><td class="td-syn">TAN(x)</td><td class="td-desc">Tangent of an angle in radians.</td></tr>
+          <tr><td class="td-cmd">ATN</td><td class="td-syn">ATN(x)</td><td class="td-desc">Arctangent, in radians. <code>ATN(1) * 4</code> is a serviceable π.</td></tr>
+          <tr><td class="td-cmd">LEN</td><td class="td-syn">LEN(s$)</td><td class="td-desc">How many characters are in a string.</td></tr>
+          <tr><td class="td-cmd">STR$</td><td class="td-syn">STR$(n)</td><td class="td-desc">A number turned into a string — keeping the leading space that <code>PRINT</code> puts where a minus sign would go.</td></tr>
+          <tr><td class="td-cmd">VAL</td><td class="td-syn">VAL(s$)</td><td class="td-desc">A string turned into a number. Reads as far as it can and gives <code>0</code> if that is nowhere.</td></tr>
+          <tr><td class="td-cmd">ASC</td><td class="td-syn">ASC(s$)</td><td class="td-desc">The code of the first character of a string.</td></tr>
+          <tr><td class="td-cmd">CHR$</td><td class="td-syn">CHR$(n)</td><td class="td-desc">The character with code <code>n</code>.</td></tr>
+          <tr><td class="td-cmd">LEFT$</td><td class="td-syn">LEFT$(s$, n)</td><td class="td-desc">The first <code>n</code> characters of a string.</td></tr>
+          <tr><td class="td-cmd">RIGHT$</td><td class="td-syn">RIGHT$(s$, n)</td><td class="td-desc">The last <code>n</code> characters of a string.</td></tr>
+          <tr><td class="td-cmd">MID$</td><td class="td-syn">MID$(s$, start [, len])</td><td class="td-desc">Characters from the middle of a string, counting from 1. Leave <code>len</code> out to take the rest.</td></tr>
+          <tr><td class="td-cmd">HEX</td><td class="td-syn">HEX(n)</td><td class="td-desc">A number written in hexadecimal, always four digits with a <code>$</code> in front. <code>n</code> is 0 to 65535.</td></tr>
+          <tr><td class="td-cmd">MIN</td><td class="td-syn">MIN(a, b)</td><td class="td-desc">The smaller of two numbers.</td></tr>
+          <tr><td class="td-cmd">MAX</td><td class="td-syn">MAX(a, b)</td><td class="td-desc">The larger of two numbers.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="section">
+      <span class="sec-title">Operator precedence</span>
+      <table>
+        <thead><tr><th style="width:14%">Rank</th><th style="width:38%">Level</th><th>Operators</th></tr></thead>
+        <tbody>
+          <tr><td class="td-cmd">1</td><td class="td-desc">Power</td><td class="td-syn"><code>^</code></td></tr>
+          <tr><td class="td-cmd">2</td><td class="td-desc">Unary</td><td class="td-syn"><code>-</code> <code>+</code></td></tr>
+          <tr><td class="td-cmd">3</td><td class="td-desc">Multiplicative</td><td class="td-syn"><code>*</code> <code>/</code></td></tr>
+          <tr><td class="td-cmd">4</td><td class="td-desc">Additive</td><td class="td-syn"><code>+</code> <code>-</code></td></tr>
+          <tr><td class="td-cmd">5</td><td class="td-desc">Relational</td><td class="td-syn"><code>=</code> <code>&lt;&gt;</code> <code>&lt;</code> <code>&gt;</code> <code>&lt;=</code> <code>&gt;=</code></td></tr>
+          <tr><td class="td-cmd">6</td><td class="td-desc">Logical NOT</td><td class="td-syn"><code>NOT</code></td></tr>
+          <tr><td class="td-cmd">7</td><td class="td-desc">Logical AND</td><td class="td-syn"><code>AND</code></td></tr>
+          <tr><td class="td-cmd">8</td><td class="td-desc">Logical OR</td><td class="td-syn"><code>OR</code></td></tr>
+        </tbody>
+      </table>
+      <div class="note-box"><strong>Truth is −1.</strong> A comparison gives <code>-1</code> for true and <code>0</code> for false, and <code>AND</code>, <code>OR</code> and <code>NOT</code> work <em>bitwise</em> on the integer part — which is exactly why the joystick test is <code>IF (JOY(1) AND 16) = 0</code>.</div>
+    </div>
+    <div class="section">
+      <span class="sec-title">Three things that catch everyone</span>
+      <div class="note-box"><strong>The loop body always runs once.</strong> <code>FOR</code> tests its limit at the <code>NEXT</code>, so <code>FOR N = 1 TO 0</code> still runs the body one time.</div>
+      <div class="note-box"><strong>One NEXT per loop.</strong> <code>NEXT J, I</code> is not accepted, whatever else you may have read — it fails mid-loop with <code>?NEXT WITHOUT FOR ERROR</code>. Close each loop with its own <code>NEXT</code>.</div>
+      <div class="note-box"><strong>The joystick reads backwards.</strong> A direction being <em>held</em> reads <code>0</code>, not 1. An untouched stick is <code>255</code>.</div>
+    </div>
+    <div class="section flow">
+      <span class="sec-title">Every error message</span>
+      <table>
+        <thead><tr><th style="width:46%">The machine prints</th><th>Because</th></tr></thead>
+        <tbody>
+          <tr><td class="td-cmd">?SYNTAX ERROR</td><td class="td-desc">BASIC could not parse the line — a typo, a missing bracket, or a keyword buried in a name</td></tr>
+          <tr><td class="td-cmd">?OVERFLOW ERROR</td><td class="td-desc">A result too big for a five-byte float</td></tr>
+          <tr><td class="td-cmd">?OUT OF MEMORY ERROR</td><td class="td-desc">Program, variables and the GOSUB / FOR stack together filled the space</td></tr>
+          <tr><td class="td-cmd">?UNDEF'D STATEMENT ERROR</td><td class="td-desc">GOTO or GOSUB naming a line number that is not in the program</td></tr>
+          <tr><td class="td-cmd">?BAD SUBSCRIPT ERROR</td><td class="td-desc">An array index outside 0 to the size given to DIM</td></tr>
+          <tr><td class="td-cmd">?REDIM'D ARRAY ERROR</td><td class="td-desc">DIM used twice on the same array</td></tr>
+          <tr><td class="td-cmd">?DIVISION BY ZERO ERROR</td><td class="td-desc">A divide with zero on the bottom</td></tr>
+          <tr><td class="td-cmd">?ILLEGAL DIRECT ERROR</td><td class="td-desc">A statement that only works inside a program, typed at the prompt</td></tr>
+          <tr><td class="td-cmd">?TYPE MISMATCH ERROR</td><td class="td-desc">A string where a number belongs, or the other way around</td></tr>
+          <tr><td class="td-cmd">?STRING TOO LONG ERROR</td><td class="td-desc">A string over 255 characters</td></tr>
+          <tr><td class="td-cmd">?FORMULA TOO COMPLEX ERROR</td><td class="td-desc">An expression nested deeper than the evaluator can hold</td></tr>
+          <tr><td class="td-cmd">?ILLEGAL QUANTITY ERROR</td><td class="td-desc">A number outside what the statement accepts — voice 0, volume 16, color 16</td></tr>
+          <tr><td class="td-cmd">?RETURN WITHOUT GOSUB ERROR</td><td class="td-desc">A RETURN reached without a GOSUB to come back from</td></tr>
+          <tr><td class="td-cmd">?NEXT WITHOUT FOR ERROR</td><td class="td-desc">A NEXT with no FOR open — or a comma list after it, which is not accepted</td></tr>
+          <tr><td class="td-cmd">?OUT OF DATA ERROR</td><td class="td-desc">READ ran past the last DATA item. RESTORE goes back to the start</td></tr>
+          <tr><td class="td-cmd">?NO DEVICE ERROR</td><td class="td-desc">The statement needs a card this machine has not got</td></tr>
+          <tr><td class="td-cmd">?CAN'T CONTINUE ERROR</td><td class="td-desc">CONT after an error, NEW, CLR or RUN — there is nothing to resume</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="section">
+      <span class="sec-title">Getting out of trouble</span>
+      <table>
+        <thead><tr><th style="width:30%">Key</th><th>Does</th></tr></thead>
+        <tbody>
+          <tr><td class="td-cmd">Esc</td><td class="td-desc">Stops a running program. <strong>This is the one to remember.</strong></td></tr>
+          <tr><td class="td-cmd">Ctrl + C</td><td class="td-desc">The same thing, for people used to typing it</td></tr>
+          <tr><td class="td-cmd">CONT</td><td class="td-desc">Carries on from where <code>STOP</code> or Esc left off</td></tr>
+          <tr><td class="td-cmd">Reset button</td><td class="td-desc">Warm start — your program and variables survive</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div><!-- /pg-body -->
+
+  <div class="pg-footer">
+    <span>6502 BASIC — QUICK REFERENCE</span>
+    <span>A.C. WRIGHT 6502</span>
+    <span class="pg-num">BACK</span>
+  </div>
+
+</div><!-- /page -->
+
+</body>
+</html>

@@ -125,7 +125,8 @@ caption: "The whole 64K, bottom to top. The bands are not to scale — at 64K in
 
 :::card-link
 **[Memory Map card](/cards/memory-map.html)** — the whole address space and
-every I/O register on the board, on three printable pages.
+every I/O register on the board, on three printable pages. There is
+[one for BIOS 1.x](/cards/bios-1-memory-map.html) too.
 :::
 
 Next: [the Kernal](/assembly/kernal) — the routines that live in that ROM.

@@ -22,5 +22,6 @@ all of it.
 
 :::card-link
 **[BASIC Reference card](/cards/basic-reference.html)** — every keyword,
-the operator table and every error message, on three printable pages.
+the operator table and every error message, on three printable pages. There is
+[one for BIOS 1.x](/cards/bios-1-basic-reference.html) too.
 :::

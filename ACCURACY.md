@@ -1165,6 +1165,17 @@ serial are false at the machine itself.
 | **Status** | `fixed` — the ACE chapter's 2 MHz paragraph says which RAM misread at 2 MHz in testing and which read clean, with no cause; `data/systems.json` drops the 74HCT00 and `RAEB`. |
 | **Consequence** | A Rev 1.1 builder would have bought a 74HCT00 the parts list no longer orders, and a reader would have taken an unproven cause for a known one. |
 
+### A87 — "The others play with either": Pong and Snake show a black screen on an AC6502-PICOVDP — **fixed**
+
+| | |
+|---|---|
+| **Claim** | The Software page: of the games not marked BIOS 2.x, "The others play with either." *Writing a Cartridge*: a cartridge for BIOS 1.x that "programs the video chip itself, register by register," in text mode or Graphics I runs on 2.x as it always did. AC6502-CRT's README: it "runs unchanged whether it prints through the Kernal or drives the video chip itself". |
+| **Truth** | Not if it prints or calls `InitVideo` first. On BIOS 2.x that brings up the Text console, which sets `VMODE` (`$0D`), and `M1` to `M3` choose the mode only while `VMODE` is 0. Pong and Snake call `InitVideo` and then set up Graphics I, and the screen stays black. Wizards Lab calls only `KernalInit`, and draws on both. |
+| **Source** | AC6502-PICOVDP `SPEC.md` (registers `$00`, `$01` and `$0D`, and §9); AC6502-BIOS `docs/KERNAL.md`, *The console comes up on first use*; `Pong.asm` and `Snake.asm`, 2026-10-14. |
+| **Check** | RUN — emulator 3.7.2. Both `.crt` files as released draw on `--vdp tms9918a` and stay black on `--vdp picovdp`. With the one `jsr InitVideo` replaced by `NOP`s, both draw on both. Every cartridge on the page was run on the card or cards its symbols name, and again with the sound, the VIA, and the clock, storage, serial port and banked RAM left out. |
+| **Status** | `fixed` — both games have the `TMS` symbol and the BIOS 1.x tag, and the chapter and AC6502-CRT's README say what such a cartridge must not do. The games' own fix is AC6502-DOCS #11. |
+| **Consequence** | Somebody with an AC6502-PICOVDP would have burned either game and got a black screen. |
+
 ### O6 — A picture of a moving program cannot be pinned from the harness — **resolved**
 
 | | |

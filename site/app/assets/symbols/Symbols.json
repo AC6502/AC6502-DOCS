@@ -1,0 +1,28 @@
+{
+ "_about": "The cartridge label's symbols, which forge makes here (cad/symbols.py): tiles that say what hardware a program on a cartridge expects. Every length is mm. Solid is needed, outline is used if fitted, and joined is any one of them (owner, 2026-12-02). TMS, VDP and SER joined is a program that needs a console: a screen on either video card, or the serial port. strip is the white band along the label's bottom edge and gap the space between two tiles: the template draws the strip from them, its tiles centered. A symbol's icon is a drawing in cad/symbols.py, or its big text; bios lists the releases that get a tile; joined lists the joined ones.",
+ "tile": 7.2,
+ "gap": 0.6,
+ "strip": 11.2,
+ "symbols": [
+  {"name": "1 MHZ", "big": "1", "word": "MHZ", "means": "Requires 1 MHz", "styles": ["solid"]},
+  {"name": "2 MHZ", "big": "2", "word": "MHZ", "means": "Requires 2 MHz", "styles": ["solid"]},
+  {"name": "TMS", "icon": "screen", "means": "TMS9918A video, BIOS 1.x", "styles": ["solid", "outline"]},
+  {"name": "VDP", "icon": "screen drawn on", "means": "PICOVDP video, BIOS 2.x", "styles": ["solid", "outline"]},
+  {"name": "RAM 256", "big": "256", "word": "RAM", "means": "Banked RAM, low window", "styles": ["solid", "outline"]},
+  {"name": "RAM 512", "big": "512", "word": "RAM", "means": "Banked RAM, both windows", "styles": ["solid", "outline"]},
+  {"name": "RTC", "icon": "clock", "means": "Clock and its NVRAM", "styles": ["solid", "outline"]},
+  {"name": "CF", "icon": "card", "means": "CompactFlash or SD storage", "styles": ["solid", "outline"]},
+  {"name": "SER", "icon": "serial port", "means": "Serial port", "styles": ["solid", "outline"]},
+  {"name": "SID", "icon": "speaker", "means": "Sound", "styles": ["solid", "outline"]},
+  {"name": "JOY", "icon": "joystick", "means": "Joystick", "styles": ["solid", "outline"]},
+  {"name": "KEY", "icon": "key", "means": "Keyboard", "styles": ["solid", "outline"]},
+  {"name": "VIA", "icon": "chip", "means": "Own circuit on the VIA ports", "styles": ["solid", "outline"]}
+ ],
+ "bios": ["1.6", "1.7", "1.8", "2.1", "2.2"],
+ "joined": [
+  {"names": ["1 MHZ", "2 MHZ"], "styles": ["solid"]},
+  {"names": ["TMS", "VDP"], "styles": ["solid", "outline"]},
+  {"names": ["TMS", "VDP", "SER"], "styles": ["solid"]},
+  {"names": ["JOY", "KEY"], "styles": ["solid", "outline"]}
+ ]
+}

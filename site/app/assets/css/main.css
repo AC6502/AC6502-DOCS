@@ -181,6 +181,10 @@
   .program > div > h3 a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .program > div > :last-child { margin-bottom: 0; }
   @media (width >= 40rem) { .program { grid-template-columns: 300px 1fr; align-items: start; } }
+  /* The symbols on a cartridge's label, spaced as they are there: 0.6 mm between tiles of 7.2 mm. */
+  .symbols { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 16px; }
+  .symbols img { display: block; height: 44px; width: auto; max-width: none; }
+  td .symbols { margin: 0; }
   .prose figure img { display: block; width: 100%; height: auto; }
   .prose figcaption { font-size: 14px; line-height: 1.5; color: var(--color-neutral-600); margin-top: 8px; }
   .prose .screen img { image-rendering: pixelated; border: 1px solid var(--color-neutral-200); background: #000; }

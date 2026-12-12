@@ -1,6 +1,6 @@
 # Reference Cards
 
-Eighteen sheets, sized for letter paper, meant to be printed and kept next to
+Nineteen sheets, sized for letter paper, meant to be printed and kept next to
 the keyboard. Each one condenses a chapter, so a card is a shortcut to something
 this guide also explains at length — never the only copy.
 
@@ -41,6 +41,7 @@ Two pages each: what the machine is made of, its memory map, and the first thing
 | **[Keyboard Layout](/cards/keyboard-layout.html)** | The 67 keys as they sit, and the ones that do something out of the ordinary | [The keyboard](/using/keyboard) |
 | **[Keyboard Matrix](/cards/keyboard-matrix.html)** | The 8 × 8 grid behind those keys, with the code each one sends | [The keyboard matrix](/reference/keyboard-matrix) |
 | **[Keypad Matrix](/cards/keypad-mapping.html)** | The KIM's twenty-four keys, with the code each one sends and what the display shows | [The keypad matrix](/reference/keypad-matrix) |
+| **[Cartridge Symbols](/cards/cartridge-symbols.html)** | Every symbol on a cartridge's label, at its real size, and what it stands for | [The cartridge symbols](/reference/cartridge-symbols) |
 
 ## The software
 
@@ -82,6 +83,7 @@ Not cards, but the same job:
 - [Connectors](/reference/connectors) — every pinout
 - [The keyboard matrix](/reference/keyboard-matrix) — the 8 × 8 grid
 - [The keypad matrix](/reference/keypad-matrix) — the KIM's keycodes
+- [The cartridge symbols](/reference/cartridge-symbols) — what the row of symbols on a cartridge's label means
 - [Glossary](/reference/glossary) — the words this guide uses, and what they
   mean here
 - [Every keyword](/basic/reference) and

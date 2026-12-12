@@ -64,6 +64,7 @@ npm run facts:bios1   # BIOS 1.x, into data/bios-1/
 | `charset.json` | The 256 characters |
 | `systems.json` | What is on each machine. Written by hand, from the machines' repositories |
 | `basic-examples.json` | An example for every keyword. Written by hand, and run like any other sample |
+| `cartridge-symbols.json` | What each symbol on a cartridge's label means. Written by hand |
 | `emulator.json`, `kimulator.json` | The emulators' versions, and what their frames accept. Written by hand |
 
 Each made file records the SHA-256 of the sources it was read from.
@@ -92,7 +93,7 @@ full emulator share one store, so it would change what the reader's own emulator
 `site/public/cards/` has the cards, which print on letter paper at 100%, with no margins and with background graphics on. They
 share `card.css`, and none has a style of its own.
 
-`npm run cards` makes the ones that come from `data/`: change `data/` or `scripts/build-cards.mjs`, never the card. The others
+`npm run cards` makes the ones that come from `data/`, and the cartridge symbols: change `data/` or `scripts/build-cards.mjs`, never the card. The others
 are written by hand, and name their source in a comment at the top. `npm run cards:check` holds every card to the same rules.
 `cards/archive/` keeps the cards of BIOS 1.0 to 1.4 as they were.
 

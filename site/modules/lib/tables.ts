@@ -116,6 +116,18 @@ export function tables(repository: string) {
     return table(['Address', 'Name', "What it's for"], all.sort((a, b) => parseInt(a.address.slice(1), 16) - parseInt(b.address.slice(1), 16))
       .map((s: any) => [code(s.address), code(s.symbol), esc(s.description) + (s.only ? ` ${tag(s.only)}` : '')]))
   }
+  // What there is comes from AC6502-VCS's list, copied beside the drawings; the words are data/cartridge-symbols.json.
+  const drawn = (of: string) => `<symbols of="${esc(of)}"></symbols>`
+  const cartridgeSymbols = () => {
+    const made = JSON.parse(readFileSync(join(repository, 'site/app/assets/symbols/Symbols.json'), 'utf8'))
+    const words = read('cartridge-symbols')
+    const joined = made.joined.map((s: any) => ({ name: s.names.join(' or '), styles: s.styles }))
+    sameNames('cartridge symbols', made.symbols.map((s: any) => s.name), Object.keys(words.symbols))
+    sameNames('joined cartridge symbols', joined.map((s: any) => s.name), Object.keys(words.joined))
+    // In the order of the words, which starts with what most cartridges need.
+    const order = (all: any[], names: object) => Object.keys(names).map((name) => all.find((s) => s.name === name))
+    return { words, kinds: order(made.symbols, words.symbols), joined: order(joined, words.joined) }
+  }
   const colors = (constants: boolean) =>
     `<table class="colors"><thead>${row(['#', '', 'Name', ...(constants ? ['Constant'] : [])], 'th')}</thead><tbody>${read('hardware').colors.entries
       .map((c: any) => row([code(c.index), `<span class="swatch" style="background-color:${c.hex}"></span>`, esc(c.name), ...(constants ? [code(c.symbol)] : [])]))
@@ -153,6 +165,21 @@ export function tables(repository: string) {
     'slots': () => table(['Slot', 'From', 'To', "What's there"], read('hardware').slots.map((s: any) => [esc(s.slot), code(s.start), code(s.end), esc(s.chip)])),
     'slot-bits': () => table(['Bit', 'Mask', 'Slot', "What's there"], read('hardware').slots.map((s: any) => [esc(s.bit), code(s.symbol), esc(s.slot), esc(s.chip)])),
     'slot-values': () => table(['Value', 'Part'], [...read('hardware').slots].reverse().map((s: any) => [code(s.maskHex), esc(s.card)])),
+    'cartridge-symbols': () => {
+      const { kinds, words } = cartridgeSymbols()
+      return table(['Needs it', "Uses it if it's fitted", 'What it is'], kinds
+        .map((s: any) => [drawn(s.name), s.styles.includes('outline') ? drawn(`${s.name} outline`) : '', `<strong>${esc(s.name)}</strong><br>${esc(words.symbols[s.name].expects)}`]))
+    },
+    'cartridge-symbols-joined': () => {
+      const { joined, words } = cartridgeSymbols()
+      return table(['Needs one', "Uses one if it's fitted", 'What it is'], joined
+        .map((s: any) => [drawn(s.name), s.styles.includes('outline') ? drawn(`${s.name} outline`) : '', esc(words.joined[s.name])]))
+    },
+    'cartridge-needs': () => {
+      const { kinds, words } = cartridgeSymbols()
+      return table(['On the label', 'In `NEEDS`', 'What it prints'].map(esc), kinds.filter((s: any) => words.symbols[s.name].needs)
+        .map((s: any) => [drawn(s.name), code(words.symbols[s.name].needs), code(`NEEDS ${words.symbols[s.name].prints}`)]))
+    },
     'colors': () => colors(false),
     'colors-constants': () => colors(true),
 

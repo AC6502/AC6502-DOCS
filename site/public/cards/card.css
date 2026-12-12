@@ -492,6 +492,13 @@ body.card {
   color: #888;
 }
 
+/* ── Cartridge symbols ──────────────────────────────────────────────────────
+   AC6502-VCS's drawings, at the size they have on a label.
+   ────────────────────────────────────────────────────────────────────────── */
+.card .td-symbol svg {
+  display: block;
+}
+
 /* ── Keyboard drawing ───────────────────────────────────────────────────────
    Drawn from the KLE layout by scripts/build-cards.mjs, grayscale like
    everything else. Inline rather than an <img> so it takes these rules.

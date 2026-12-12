@@ -1,0 +1,29 @@
+{
+  "$meta": {
+    "title": "What each cartridge symbol means",
+    "description": "The words beside the cartridge label's symbols, on The Cartridge Symbols page and on its card. Hand-written, from the table in AC6502-VCS CAD/README.md and from NEEDS in AC6502-CRT's Cart.asm. The drawings, and the list of what there is, are copies of AC6502-VCS's, in site/app/assets/symbols/: a symbol there with no words here stops the build.",
+    "generator": "hand-maintained (not written by scripts/extract-facts.mjs)"
+  },
+  "symbols": {
+    "TMS": { "expects": "A TMS9918A, or a pico9918 in its place, with BIOS 1.x", "needs": "HW_VID", "prints": "TMS/VDP" },
+    "VDP": { "expects": "An AC6502-PICOVDP, with BIOS 2.x", "needs": "HW_VID", "prints": "VDP" },
+    "SER": { "expects": "The serial port", "needs": "HW_SC", "prints": "SER" },
+    "JOY": { "expects": "A joystick", "needs": "HW_GPIO", "prints": "VIA" },
+    "KEY": { "expects": "A keyboard", "needs": "HW_GPIO", "prints": "VIA" },
+    "SID": { "expects": "Sound", "needs": "HW_SID", "prints": "SID" },
+    "CF": { "expects": "Storage: a CompactFlash card, or an SD card in its place", "needs": "HW_CF", "prints": "CF" },
+    "RTC": { "expects": "The clock, or the memory it keeps with the power off", "needs": "HW_RTC", "prints": "RTC" },
+    "RAM 256": { "expects": "Banked RAM, through the low window", "needs": "HW_RAM_L", "prints": "RAM 256" },
+    "RAM 512": { "expects": "Banked RAM, through both windows", "needs": "HW_RAM_L | HW_RAM_H", "prints": "RAM 512" },
+    "VIA": { "expects": "A circuit of your own on the VIA's ports", "needs": "HW_GPIO", "prints": "VIA" },
+    "1 MHZ": { "expects": "A processor running at 1 MHz" },
+    "2 MHZ": { "expects": "A processor running at 2 MHz" }
+  },
+  "joined": {
+    "TMS or VDP": "Either video card, with the BIOS that goes with it",
+    "TMS or VDP or SER": "A screen on either video card, or a terminal on the serial port",
+    "JOY or KEY": "A joystick or a keyboard",
+    "1 MHZ or 2 MHZ": "Either speed"
+  },
+  "bios": "That BIOS, or a later one with the same first number"
+}

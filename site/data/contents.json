@@ -125,6 +125,7 @@
       { "title": "Connectors", "path": "/reference/connectors", "machines": true },
       { "title": "The Keyboard Matrix", "path": "/reference/keyboard-matrix" },
       { "title": "The Keypad Matrix", "path": "/reference/keypad-matrix" },
+      { "title": "The Cartridge Symbols", "path": "/reference/cartridge-symbols" },
       { "title": "Glossary", "path": "/reference/glossary" }
     ]
   }

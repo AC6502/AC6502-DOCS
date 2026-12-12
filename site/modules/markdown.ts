@@ -115,6 +115,10 @@ export default defineNuxtModule({
           throw new Error(`${page.path}: there is no component for ::${tag}`)
         if (tag === 'emulator' && props.sample && !embeds.programs[props.sample])
           throw new Error(`${page.path}: data/embeds.json has no ${props.sample} (npm run embeds makes it)`)
+        if (tag === 'symbols')
+          for (const name of (props.of ?? '').split(','))
+            if (!existsSync(join(nuxt.options.rootDir, 'app/assets/symbols', `${name.trim()}.svg`)))
+              throw new Error(`${page.path}: there is no cartridge symbol "${name.trim()}"`)
         if (tag === 'tour') {
           const points = tours[props.machine as keyof typeof tours] as { stops: { title: string }[] } | undefined
           const want = points?.stops.map((stop) => stop.title).join(', ')

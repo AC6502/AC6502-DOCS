@@ -5,10 +5,11 @@
  *   npm run cards            # write them
  *   npm run cards:verify     # fail if any is out of date (CI)
  *
- * Six of the cards in `site/public/cards/` are nothing but repo data in a
+ * Seven of the cards in `site/public/cards/` are nothing but repo data in a
  * letter-page layout: the BASIC and Monitor references, the Kernal jump table,
- * the memory map and the character set come from `data/*.json`, and the
- * keyboard layout from the KLE file in `assets/keyboard/`. Hand-maintaining
+ * the memory map and the character set come from `data/*.json`, the keyboard
+ * layout from the KLE file in `assets/keyboard/`, and the cartridge symbols from
+ * AC6502-VCS's drawings, copied to `site/app/assets/symbols/`. Hand-maintaining
  * those is how the originals ended up documenting a v1.0 machine on a v1.5 ROM
  * — so they are generated here, from the same files the chapters render, and
  * CI fails if the checked-in copy has drifted.
@@ -752,6 +753,62 @@ function keyboardLayout() {
 }
 
 // ---------------------------------------------------------------------------
+// Cartridge symbols
+// ---------------------------------------------------------------------------
+
+function cartridgeSymbols() {
+  const folder = join(ROOT, 'site/app/assets/symbols')
+  const made = JSON.parse(readFileSync(join(folder, 'Symbols.json'), 'utf-8'))
+  const words = facts('cartridge-symbols.json')
+  const joined = made.joined.map((s) => ({ name: s.names.join(' or '), styles: s.styles }))
+  for (const [have, worded] of [[made.symbols, words.symbols], [joined, words.joined]]) {
+    const [a, b] = [have.map((s) => s.name), Object.keys(worded)].map((names) => names.toSorted().join(', '))
+    if (a !== b) throw new Error(`data/cartridge-symbols.json has words for ${b}; Symbols.json has ${a}`)
+  }
+  // The drawing itself, at the size it has on a label.
+  const drawn = (name) => ({ cls: 'td-symbol', html: readFileSync(join(folder, `${name}.svg`), 'utf-8').replace(/<!--.*?-->/s, '').trim() })
+  const blank = { cls: 'td-symbol', html: '' }
+  const both = (s) => [drawn(s.name), s.styles.includes('outline') ? drawn(`${s.name} outline`) : blank]
+  const find = (all, name) => all.find((s) => s.name === name)
+
+  return card({
+    file: 'cartridge-symbols.html',
+    title: '6502 Cartridge Symbols',
+    side: 'AC6502<br>What a cartridge needs',
+    subtitle: '6502 CARTRIDGE SYMBOLS',
+    bodyClass: 'placard va-middle',
+    pages: [
+      {
+        heading: 'Cartridge Symbols',
+        sections: [
+          section('How to read them',
+            table([], [
+              [drawn('SID'), desc('<strong>Solid:</strong> the cartridge needs it.')],
+              [drawn('SID outline'), desc("<strong>Outline:</strong> the cartridge uses it if it's fitted, and works without it.")],
+              [drawn('JOY or KEY'), desc('<strong>Joined:</strong> any one of them will do.')]
+            ])),
+          section('Every symbol',
+            table([{ label: 'Needs', width: '17%' }, { label: 'Uses', width: '17%' }, { label: 'What it is' }],
+              Object.entries(words.symbols).map(([name, s]) => [...both(find(made.symbols, name)), desc(`<strong>${esc(name)}</strong><br>${esc(s.expects)}`)]))),
+          '<div class="col-break"></div>',
+          section('Joined',
+            table([{ label: 'Needs one' }, { label: 'Uses one' }, { label: 'What will do' }],
+              Object.entries(words.joined).map(([name, text]) => [...both(find(joined, name)), desc(esc(text))]))),
+          section('A BIOS release',
+            table([], made.bios.map((v) => [drawn(`BIOS ${v}`), desc(`BIOS ${esc(v)}, or a later ${esc(v[0])}.x`)]))),
+          section('No symbol',
+            note('No speed symbol?', 'The cartridge was made for 1 MHz, the standard speed.'),
+            note('No BIOS symbol?', 'Any release of the BIOS that goes with the video card will do.')),
+          section('When something is missing',
+            note(null, 'A cartridge can check for what it needs. If a part is missing, it prints the word on the label, such as ' +
+              '<code>NEEDS SID</code>, and stops. A joystick or a keyboard is <code>NEEDS VIA</code>, after the chip that reads them.'))
+        ]
+      }
+    ]
+  })
+}
+
+// ---------------------------------------------------------------------------
 // Main
 // ---------------------------------------------------------------------------
 
@@ -762,7 +819,8 @@ function main() {
     kernalJumpTable(),
     memoryMap(),
     characterMap(),
-    keyboardLayout()
+    keyboardLayout(),
+    cartridgeSymbols()
   ]
 
   let stale = 0

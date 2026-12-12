@@ -35,8 +35,8 @@ file does on a DEV. Behaves as an 8-bit IDE drive; the BIOS
 divides it into 256 **disks** of 1 MB each. See [Storage](/using/storage).
 
 **cartridge** — a ROM on a small board that drops into a slot
-and takes over `$C000`–`$FFFF`, replacing BASIC and Wozmon. See
-[Writing a cartridge](/assembly/cartridges).
+and takes over `$C000`–`$FFFF`, replacing BASIC and Wozmon. [The symbols on its label](/reference/cartridge-symbols) say what it
+needs. See [Writing a cartridge](/assembly/cartridges).
 
 **COB** — Computer On a Backplane. The AC6502 machine built from cards. See [The COB](/cob/the-machine).
 

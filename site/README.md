@@ -14,7 +14,7 @@ You need Node.js 22.13 or newer. From this folder:
 npm install        # once, and again after package.json changes
 npm run dev        # a live copy at http://localhost:3000 that reloads as you edit
 npm run generate   # writes the site to .output/public/, with the search and a page at every old address
-npm run preview    # serves .output/public/ at http://localhost:3000
+npm run preview    # serves .output/public/ at http://localhost:3000, as GitHub Pages would
 ```
 
 ## Writing a page
@@ -61,12 +61,16 @@ address of the same subject for the other line.
 language, `basic`, `asm` or `sh`, or `output` for what the machine or a terminal shows, or `text`.
 
 **Boxes and pictures** are `::tip{title="…"}`, `::warning`, `::info`, `::danger`, `::details`, `::photo`, `::screen`,
-`::diagram`, `::tour`, `::ports`, `::lcd`, `::card-link`,
+`::diagram`, `::tour`, `::ports`, `::lcd`, `::card-link`, `::program`,
 `::emulator` and `::kim`; the pages here have an example of each. A block inside another needs fewer colons than the
 one around it.
 
 **A drawing that differs with the BIOS** has a second file by the same name in `app/assets/diagrams/bios-1/`, for 1.x, kept by hand.
 The page gives it the same switch as the text.
+
+**A cartridge's symbols** are `:symbols{of="TMS or VDP, JOY or KEY, SID outline"}`, in the order of its label. Each name is a
+file in `app/assets/symbols/`. Give a cartridge on the Software page the symbols for what it does, tried in the emulator with
+each video card and with parts left out (`--empty`).
 
 **The tour** of a machine is `::tour{machine="ace"}` with a `::stop{title="…"}` for each point, in order. The points and
 pictures come from ac6502.org's tour (`data/tours.json`); the text is the page's own.
@@ -101,6 +105,7 @@ npm run links -- --offline  # every link and heading in the built site; without 
 | `data/` | The contents, the machines, and the addresses of the guide this one replaced |
 | `scripts/old-addresses.mjs` | Makes a page at each old address that sends the reader on. The last step of `npm run generate` |
 | `app/assets/diagrams/` | The drawings, which `npm run diagrams` makes in the repository's own folder. `bios-1/` has the ones that differ in 1.x, drawn by hand |
+| `app/assets/symbols/` | The cartridge symbols, exact copies of [AC6502-VCS](https://github.com/AC6502/AC6502-VCS)'s `CAD/Parts/Cart Shell/Symbols/`. Change `Symbols.json` there and make them there, then copy the folder here. What each one means is in `data/cartridge-symbols.json`. |
 | `public/cards/` | The printable cards |
 | `app/components/content/` | What each block is drawn with |
 | `app/assets/css/theme.css` | ac6502.org's stylesheet, an exact copy. Change it in [AC6502-WWW](https://github.com/AC6502/AC6502-WWW), then copy it here. |

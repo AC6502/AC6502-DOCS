@@ -1,7 +1,7 @@
 {
   "$meta": {
     "title": "BASIC keywords",
-    "description": "Every keyword the tokenizer recognizes, with its token and dispatch. Token, name and dispatch are GREP-verified against BASIC.asm; syntax and description are lifted from the BIOS README (rank 4) and stay verified:false until a RUN-backed sample proves them in Phase 4.",
+    "description": "Every keyword the tokenizer recognizes, with its token and dispatch. Token, name and dispatch are GREP-verified against BASIC.asm; syntax and description are lifted from the BIOS README (rank 4) and stay verified:false until a RUN-backed sample proves them.",
     "generator": "scripts/extract-facts.mjs",
     "biosVersion": "2.2",
     "sources": [
@@ -40,7 +40,7 @@
     "significantDigits": 9,
     "printZoneWidth": 14,
     "source": "AC6502-BIOS/docs/BASIC.md",
-    "check": "RUN (Phase 4, re-measured Phase 9)",
+    "check": "RUN",
     "verified": true
   },
   "operatorPrecedence": [
@@ -140,7 +140,7 @@
           "description": "Stop execution and return to `OK`. Variables preserved",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -161,7 +161,7 @@
           "description": "Counted loop. Default step is `1`. Nests 14 deep — see **Stack limits** below. The limit is tested at `NEXT`, as in Microsoft 6502 BASIC, so the body always runs at least once — `FOR I = 5 TO 1` runs once and leaves `I` at 6",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -182,7 +182,7 @@
           "description": "Increment loop variable and branch back to matching `FOR` if condition holds. **One variable only** — the comma form `NEXT J, I` is not accepted and fails at runtime with `?NEXT WITHOUT FOR ERROR` at the comma",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -203,7 +203,7 @@
           "description": "Inline data for `READ` (numeric or string literals). Skipped during normal execution",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -224,7 +224,7 @@
           "description": "Read value(s) from the user. Numeric or string vars supported. Re-prompts with `?REDO FROM START` on bad numeric input; `?EXTRA IGNORED` if too many comma-separated values",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -245,7 +245,7 @@
           "description": "Dimension a 1-D array (numeric or string), valid indices `0..size`. `REDIM'D ARRAY` if already dimensioned. Only one dimension is supported",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -266,7 +266,7 @@
           "description": "Read next value(s) from `DATA` into variables. `OUT OF DATA` if exhausted",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -287,7 +287,7 @@
           "description": "Assign expression to variable. `LET` keyword is optional",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -308,7 +308,7 @@
           "description": "Jump unconditionally to line `linenum`",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -329,7 +329,7 @@
           "description": "Clear variables and run the program (optionally from `linenum`)",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -350,7 +350,7 @@
           "description": "Execute THEN branch if `expr` non-zero, else (if present) the ELSE branch. `THEN linenum` is shorthand for `THEN GOTO linenum`, and `ELSE linenum` for `ELSE GOTO linenum`",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -371,7 +371,7 @@
           "description": "Reset `DATA` pointer to start of program",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -392,7 +392,7 @@
           "description": "Push current position and jump. Nesting is bounded by the 6502 stack, which the frames share with the interpreter's own working space — at least 20 levels are available whatever the subroutine does, and about 27 for a simple one. Exceeding the space raises `OUT OF MEMORY`",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -413,7 +413,7 @@
           "description": "Pop the GOSUB stack and resume after the calling `GOSUB`",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -434,7 +434,7 @@
           "description": "Comment — rest of line is ignored",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -455,7 +455,7 @@
           "description": "Stop and print `BREAK IN nnnn`. Resume with `CONT`",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -476,7 +476,7 @@
           "description": "Evaluate `expr`, branch to nth target. Out-of-range index silently continues",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -497,7 +497,7 @@
           "description": "Spin until `(addr) AND mask` is non-zero; Ctrl+C aborts",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -518,21 +518,21 @@
           "description": "Load a named file from CompactFlash to `$0800`",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         },
         {
           "syntax": "LOAD",
           "description": "Receive a program via XModem on the serial port",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         },
         {
           "syntax": "LOAD \"name\"",
           "description": "Programs. Loads at `$0800` and readies BASIC to `RUN` it",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -553,21 +553,21 @@
           "description": "Save the current program to CompactFlash",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         },
         {
           "syntax": "SAVE",
           "description": "Transmit the current program via XModem",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         },
         {
           "syntax": "SAVE \"name\"",
           "description": "Programs. Loads at `$0800` and readies BASIC to `RUN` it",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -588,7 +588,7 @@
           "description": "Define a single-argument numeric user function. Call with `FN A(value)`",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -609,7 +609,7 @@
           "description": "Write byte `value` to memory address `addr`",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -630,7 +630,7 @@
           "description": "Output items to console. Items may be string or numeric expressions. `;` = no separator (trailing `;` suppresses CRLF); `,` = advance to next 14-column print zone. Bare `PRINT` prints only CRLF",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -651,7 +651,7 @@
           "description": "Continue after `STOP`, `END` or a Ctrl+C break (immediate mode only), including from inside a `FOR` loop or a subroutine — the loop and `GOSUB` frames survive the break, so `NEXT` and `RETURN` still find them. `CAN'T CONTINUE` after an error, a `NEW`, a `CLR` or a `RUN`, all of which reset the stack those frames live on",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -672,7 +672,7 @@
           "description": "Print the program in detokenized form. Ctrl+C interrupts",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -693,7 +693,7 @@
           "description": "Clear variables and arrays; reset GOSUB/FOR stacks. Program is kept",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -714,7 +714,7 @@
           "description": "Erase the program and clear variables",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -735,7 +735,7 @@
           "description": "In `PRINT`, advance cursor to column `n` (no-op if already past)",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -782,7 +782,7 @@
           "description": "In `PRINT`, emit `n` spaces",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -881,7 +881,7 @@
           "description": "Call a machine-code routine with `A`, `X` and `Y` set (0 if omitted), decimal mode and the interrupt mask clear; `RTS` returns to BASIC. Afterwards `PEEK(787)`, `PEEK(788)`, `PEEK(789)` and `PEEK(784)` are the `A`, `X`, `Y` and `P` it returned",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -902,7 +902,7 @@
           "description": "List current disk's directory (prints `DISK n` header)",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -923,7 +923,7 @@
           "description": "Delete a named file from the current disk",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -944,7 +944,7 @@
           "description": "Clear the screen and reset cursor to (0, 0)",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -965,7 +965,7 @@
           "description": "Move cursor to row 0–23, column 0–39",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -986,7 +986,7 @@
           "description": "Set the pen for text printed next (0–15 each); `bg` defaults to the current background. The border follows `bg` unless `border` is given, and is written once — the border asked for is the only one shown, even when the `COLOR` is what brings the console up",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1007,7 +1007,7 @@
           "description": "Play a tone on voice 1–3 at `freq` Hz for `dur` centiseconds, then silence. Numbered from 1 as in Commodore BASIC V3.5; the `SidPlayNote` Kernal slot indexes the same three voices from 0",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1028,7 +1028,7 @@
           "description": "Set SID master volume (0–15)",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1049,7 +1049,7 @@
           "description": "Print current RTC time as `HH:MM:SS`",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1070,7 +1070,7 @@
           "description": "Print current RTC date as `CCYY-MM-DD`",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1091,7 +1091,7 @@
           "description": "Set the RTC time",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1112,7 +1112,7 @@
           "description": "Set the RTC date",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1133,14 +1133,14 @@
           "description": "Write a byte to RTC NVRAM at address 0–255",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         },
         {
           "syntax": "NVRAM(addr)",
           "description": "Read byte from RTC NVRAM (returns 0 if RTC absent)",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1161,7 +1161,7 @@
           "description": "Pause for `n` centiseconds (~10 ms each)",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1182,7 +1182,7 @@
           "description": "Select 1KB RAM bank `n` at `$8000–$83FE`",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1203,7 +1203,7 @@
           "description": "`0` the Text console (`InitVideo` + `CLS`); `1` Compact, `2` Graphics, `3` Full. `1`–`3` share one layout: layer 0 names `$0000`, attributes `$0800`, patterns `$4000` (4bpp, per-cell attributes, on); layer 1 names `$1000`, attributes `$1800`, patterns `$8000` (4bpp, off); sprite attributes `$2000`, patterns `$C000` (64 sprites, 4bpp, all at Y = 240). The tables at `$0000–$1FFF` are cleared",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1224,7 +1224,7 @@
           "description": "Print free bytes, `HW=$xx`, and `DISK n`",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1243,7 +1243,7 @@
           "description": "Sign of `x`: `1`, `0`, or `-1`",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1262,7 +1262,7 @@
           "description": "Largest integer ≤ `x` (floor)",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1281,7 +1281,7 @@
           "description": "Absolute value of `x`",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1300,7 +1300,7 @@
           "description": "Free bytes between top of variable space and bottom of string heap (argument ignored)",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1319,7 +1319,7 @@
           "description": "Current print column (argument ignored)",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1338,7 +1338,7 @@
           "description": "Square root of `x` (error if negative)",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1357,7 +1357,7 @@
           "description": "Pseudo-random float in `[0, 1)` for `x > 0`; repeats last value for `x = 0`; reseeds for `x < 0`",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1376,7 +1376,7 @@
           "description": "Natural logarithm (error if `x ≤ 0`)",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1395,7 +1395,7 @@
           "description": "e raised to `x`",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1414,7 +1414,7 @@
           "description": "Trig functions, radians",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1433,7 +1433,7 @@
           "description": "Trig functions, radians",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1452,7 +1452,7 @@
           "description": "Trig functions, radians",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1471,7 +1471,7 @@
           "description": "Arctangent, radians",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1490,7 +1490,7 @@
           "description": "Byte value at memory address `addr`",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1509,7 +1509,7 @@
           "description": "String length",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1528,7 +1528,7 @@
           "description": "Numeric value `n` formatted as a string",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1547,7 +1547,7 @@
           "description": "Parse `s$` as a number; returns 0 if not numeric",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1566,7 +1566,7 @@
           "description": "ASCII code of first character of `s$`",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1585,7 +1585,7 @@
           "description": "One-character string with ASCII code `n`",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1604,7 +1604,7 @@
           "description": "First / last `n` chars of `s$`",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1623,7 +1623,7 @@
           "description": "First / last `n` chars of `s$`",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1642,7 +1642,7 @@
           "description": "Substring of `s$` starting at 1-based index `start`",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1661,7 +1661,7 @@
           "description": "Joystick port 1 or 2 bitmask (R-L-D-U-Y-X-B-A). The port is **active low** — each line is pulled up and grounded by its switch — and the value is the port read raw, so a held button is a `0` bit and an untouched stick reads `$FF`. Test a direction with `IF (JOY(1) AND 16) = 0`",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1680,7 +1680,7 @@
           "description": "Non-blocking key read: ASCII code or `0`. No parentheses",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1699,7 +1699,7 @@
           "description": "In `PRINT`, output `n` as `$xxxx` hex; in expressions, returns `n` unchanged",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1718,7 +1718,7 @@
           "description": "Smaller / larger of `a` and `b`",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1737,7 +1737,7 @@
           "description": "Smaller / larger of `a` and `b`",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1758,7 +1758,7 @@
           "description": "Select CF disk bank `n` (0–255); resets to 0 on boot. Each disk is 1 MB (2048 sectors) — 256 disks = 256 MB total",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1779,14 +1779,14 @@
           "description": "Load a file's raw bytes from the current disk to address `addr`; with no name, receive them via XModem",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         },
         {
           "syntax": "BLOAD <addr>,\"name\"",
           "description": "Raw bytes at an address you choose — data, graphics, code",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1807,14 +1807,14 @@
           "description": "Save `len` bytes from address `addr` to a named file on the current disk; with no name, send them via XModem",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         },
         {
           "syntax": "BSAVE <addr>,<len>,\"name\"",
           "description": "Raw bytes at an address you choose — data, graphics, code",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1835,7 +1835,7 @@
           "description": "Erase the current disk's file directory (prompts `ERASE DISK n? (Y/N)`)",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1856,7 +1856,7 @@
           "description": "Write a byte to VRAM, `addr` 0–65535",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1877,7 +1877,7 @@
           "description": "Write VDP register `reg` 0–127 (through `VdpWriteReg`)",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1898,7 +1898,7 @@
           "description": "Set palette entry 0–255 (at `$FC00 + 2*index`) to `r`, `g`, `b`, 0–15 each",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1919,7 +1919,7 @@
           "description": "Wait for the start of the next vertical blank",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1940,7 +1940,7 @@
           "description": "Copy a file from the current disk into VRAM at `addr`, exactly its length. `?LOAD ERROR` if it is not there",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1961,7 +1961,7 @@
           "description": "Place sprite 0–63 at `x` 0–511 (384–511 are −128…−1) and `y` 0–255, with `pattern` 0–255 and attributes 0–127 (default 0: b6 priority, b5–b4 flips, b3–b0 sub-palette). Writes the table at `$2000`, where `SCREEN 1`–`3` put it; a program that moves `SPRATTR` uses `VPOKE`",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -1982,7 +1982,7 @@
           "description": "Scroll layer 0–1 to `x` 0–319, `y` 0–255",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -2003,7 +2003,7 @@
           "description": "Hide layer 0–1 (`on` = 0) or show it",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -2024,7 +2024,7 @@
           "description": "Save the 14 bytes at `addr` in save slot 0–15 as owner `id` 1–255 (see [NVRAM Save Slots](KERNAL.md#nvram-save-slots))",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -2045,7 +2045,7 @@
           "description": "Copy a valid slot's 14 bytes to `addr`; `?LOAD ERROR`, copying nothing, if the slot is free or damaged",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -2066,7 +2066,7 @@
           "description": "Zero all 16 bytes of a save slot",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -2085,7 +2085,7 @@
           "description": "Byte at VRAM address `addr`, 0–65535 (0 if no video card)",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -2104,7 +2104,7 @@
           "description": "Status register `n`, 0–15 (0 if no video card). `VSTAT(4)` is 172 on a PICOVDP. Reading `VSTAT(0)` clears its flags, as reading `STAT0` does",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -2123,7 +2123,7 @@
           "description": "Save slot 0–15's state: `0` free, `1` valid, `2` damaged (0 if RTC absent). Its owner ID is `NVRAM(slot*16)`",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,
@@ -2142,7 +2142,7 @@
           "description": "The lowest save slot owned by `id` (`0` finds the lowest free slot), or `-1` if there is none (or no RTC)",
           "verified": false,
           "source": "AC6502-BIOS/docs/BASIC.md",
-          "check": "pending RUN (Phase 4)"
+          "check": "pending RUN"
         }
       ],
       "verified": false,

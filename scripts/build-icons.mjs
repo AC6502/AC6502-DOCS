@@ -20,8 +20,8 @@
  *   node scripts/build-icons.mjs --check    every icon exists at its declared size (no writes)
  *
  * Same arrangement as `import-photos.mjs`: generating needs ImageMagick and a
- * system font, so it runs on a Mac and the *outputs* are committed. CI only
- * runs `--check`, which reads PNG headers directly and needs nothing at all.
+ * system font, so it runs on a Mac and the *outputs* are committed. `npm run verify`
+ * only runs `--check`, which reads PNG headers directly and needs nothing at all.
  *
  * `site/public/favicon.ico` is deliberately not written here. It is copied
  * byte-for-byte out of AC6502-ASSETS once, which fails if the
@@ -54,7 +54,7 @@ const OUT = 'site/public'
  * Every icon the site serves, what draws it, and the size it must come out at.
  *
  * The size is the contract: `--check` re-reads it from the PNG header, so an
- * icon that got regenerated at the wrong dimensions fails CI rather than
+ * icon that got regenerated at the wrong dimensions fails the check rather than
  * quietly shipping blurry.
  */
 const ICONS = [

@@ -3,7 +3,7 @@
  * build-cards.mjs — write the reference cards that come out of the fact base.
  *
  *   npm run cards            # write them
- *   npm run cards:verify     # fail if any is out of date (CI)
+ *   npm run cards:verify     # fail if any is out of date
  *
  * Seven of the cards in `site/public/cards/` are nothing but repo data in a
  * letter-page layout: the BASIC and Monitor references, the Kernal jump table,
@@ -12,7 +12,7 @@
  * AC6502-VCS's drawings, copied to `site/app/assets/symbols/`. Hand-maintaining
  * those is how the originals ended up documenting a v1.0 machine on a v1.5 ROM
  * — so they are generated here, from the same files the chapters render, and
- * CI fails if the checked-in copy has drifted.
+ * `npm run verify` fails if the checked-in copy has drifted.
  *
  * The other eight — the ACE, COB, DEV, VCS and KIM sheets, the connector
  * pinouts, the keyboard matrix and the keypad map — are hand-written, because
@@ -177,8 +177,8 @@ const SIDE = (line) => `AC6502 BIOS<br>${line}`
  * Syntax and one-line summary come from `basic-examples.json`, not from
  * `basic-keywords.json`.
  *
- * The generated keywords file carries the BIOS README's text, and Phase 4
- * found six places where that text is wrong — a `NEXT var, var` form the ROM
+ * The generated keywords file carries the BIOS README's text, and typing
+ * every keyword in found six places where that text is wrong — a `NEXT var, var` form the ROM
  * rejects, seven syntax lines pasted from the neighboring entry (ACCURACY.md
  * A21–A26). The examples file is the hand-authored, machine-run correction,
  * and it is what the chapters print. A card that disagreed with the chapter it

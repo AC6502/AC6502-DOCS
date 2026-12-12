@@ -3,9 +3,9 @@
  * build-diagrams.mjs — draw the site's diagrams.
  *
  *   npm run diagrams          # write them
- *   npm run diagrams:verify   # fail if any is out of date (CI)
+ *   npm run diagrams:verify   # fail if any is out of date
  *
- * Phase 8 of PLAN.md, tier 2: anything the emulator cannot photograph and a
+ * Anything the emulator cannot photograph and a
  * camera should not have to. They are SVG so they stay crisp, diffable and
  * restyleable, and they are written by a script for the same reason the cards
  * are — half of them are `data/` in a different shape, and a hand-drawn memory

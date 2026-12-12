@@ -115,7 +115,7 @@ function linksInMarkdown(md) {
  * here and would ask the network about them. That is the one host whose answer
  * is worth less than the build sitting in `dist`: a page added in this commit
  * has never been deployed, so the network says 404 about a link that is correct
- * and about to be live, and every new page turns CI red on its way in. The
+ * and about to be live, and every new page would fail on its way in. The
  * build is what that URL is going to serve, so ask the build.
  *
  * Returns null for anything else, which is every genuinely external link.
@@ -182,10 +182,8 @@ const externalCache = new Map()
 
 /**
  * A token lifts GitHub's API quota from 60 requests an hour per *address* to
- * 5,000 per token — and an address is exactly the wrong unit on a CI runner,
- * where it is shared with everyone else building anything. CI has one already;
- * locally this is usually unset, which is fine, because sixty an hour is
- * plenty for one person.
+ * 5,000 per token. It is usually unset, which is fine: a run asks about some
+ * thirty repositories, and one that finds the quota gone says what it didn't check.
  */
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN
 
@@ -241,8 +239,7 @@ async function checkExternal(url) {
         const status = await head(`https://api.github.com/repos/${parts[0]}/${parts[1]}`, 'GET')
         if (status === 200) return null
         // The API answers an exhausted quota with 403, not 429. Without a token
-        // that quota is sixty an hour per address, which a CI runner shares
-        // with the whole of GitHub Actions — so this says nothing about whether
+        // that quota is sixty an hour per address, so this says nothing about whether
         // the repository exists, and must not fail the build.
         if (status === 403 || status === 429) {
           return { unreachable: `the GitHub API says ${status} — out of quota, not an answer` }
@@ -266,10 +263,8 @@ async function checkExternal(url) {
       return { unreachable: why }
     }
 
-    // 429 is not an answer about the link. It says "you are asking too often",
-    // and on a shared CI runner that is about every other client on the same
-    // address, not about this site — `itch.io` failed one run this way and
-    // passed the next two. It belongs with the refused connections: the same
+    // 429 is not an answer about the link. It says "you are asking too often":
+    // `itch.io` failed one run this way and passed the next two. It belongs with the refused connections: the same
     // reasoning that keeps `www.analog.com` from failing the build applies, and
     // a check that goes red at random is a check everyone learns to re-run.
     if (status === 429) return { unreachable: 'HTTP 429 — rate-limited, not an answer' }

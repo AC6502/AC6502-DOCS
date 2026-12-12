@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * check-cards.mjs — hold the reference cards to the rules Phase 2 set for them.
+ * check-cards.mjs — hold the reference cards to their rules.
  *
  * The cards are raw HTML under site/public/, so nothing in the site's build
  * so much as opens them. Without this, a card could regrow an inline stylesheet
@@ -10,7 +10,7 @@
  *
  *   node scripts/check-cards.mjs [--verbose]
  *
- * Runs in CI. Needs nothing but this repo.
+ * Part of `npm run verify`. Needs nothing but this repo.
  */
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs'

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 //
-// Fact-base extractor (PLAN.md, Phase 1, task 1).
+// Fact-base extractor.
 //
 // Reads the BIOS source — the rank-1 source of truth — and writes the
 // machine-readable fact base under `data/`, which the docs consume at build
@@ -15,11 +15,11 @@
 //
 // The BIOS checkout is found via `--bios`, then `$BIOS_SRC`, then
 // `../AC6502-BIOS` beside this repo. The generated JSON is committed, so the
-// docs build (and CI) never need the BIOS source — only regeneration does.
+// docs build never needs the BIOS source — only regeneration does.
 //
 // Every record carries its provenance: `source` names the file and line it was
 // read from, and `check` records which verification method backs it (see
-// PLAN.md "Verification Method"). Anything read from a README is rank 4 and is
+// ACCURACY.md). Anything read from a README is rank 4 and is
 // marked `verified: false` until a RUN-backed sample proves it.
 
 import { createHash } from 'node:crypto'
@@ -654,7 +654,7 @@ function extractBasicKeywords(src) {
       'Every keyword the tokenizer recognizes, with its token and dispatch. ' +
         'Token, name and dispatch are GREP-verified against BASIC.asm; syntax and ' +
         'description are lifted from the BIOS README (rank 4) and stay verified:false ' +
-        'until a RUN-backed sample proves them in Phase 4.',
+        'until a RUN-backed sample proves them.',
       [src.basic, src.biosReadme]
     ),
     tokenBase: hex(0x80, 2),
@@ -785,7 +785,7 @@ function readmeBasicForms(readme) {
           description,
           verified: false,
           source: 'AC6502-BIOS/docs/BASIC.md',
-          check: 'pending RUN (Phase 4)'
+          check: 'pending RUN'
         })
       })
     }
@@ -802,7 +802,7 @@ function readmeLimits(readme) {
     .filter(Boolean)
 
   // These were transcribed from the BIOS README and four of them were wrong,
-  // which is what Phase 4 found by typing all 85 keywords in and Phase 9 fixed
+  // which is what typing all 85 keywords in found, and they were fixed
   // upstream. They now carry the measured values, so the fact base and the
   // README agree — and `check` says which method settled each one rather than
   // claiming the README as the source for numbers the README got wrong.
@@ -823,7 +823,7 @@ function readmeLimits(readme) {
     significantDigits: 9,
     printZoneWidth: 14,
     source: 'AC6502-BIOS/docs/BASIC.md',
-    check: 'RUN (Phase 4, re-measured Phase 9)',
+    check: 'RUN',
     verified: true
   }
 }

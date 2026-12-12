@@ -442,7 +442,7 @@ function extractBasicKeywords(src) {
       'Every keyword the tokenizer recognizes, with its token and dispatch. ' +
         'Token, name and dispatch are GREP-verified against BASIC.asm; syntax and ' +
         'description are lifted from the BIOS README (rank 4) and stay verified:false ' +
-        'until a RUN-backed sample proves them in Phase 4.',
+        'until a RUN-backed sample proves them.',
       [src.basic, src.biosReadme]
     ),
     tokenBase: hex(0x80, 2),
@@ -568,7 +568,7 @@ function readmeBasicForms(readme) {
           description,
           verified: false,
           source: 'AC6502-BIOS/README.md',
-          check: 'pending RUN (Phase 4)'
+          check: 'pending RUN'
         })
       })
     }
@@ -585,7 +585,7 @@ function readmeLimits(readme) {
     .filter(Boolean)
 
   // These were transcribed from the BIOS README and four of them were wrong,
-  // which is what Phase 4 found by typing all 85 keywords in and Phase 9 fixed
+  // which is what typing all 85 keywords in found, and they were fixed
   // upstream. They now carry the measured values, so the fact base and the
   // README agree — and `check` says which method settled each one rather than
   // claiming the README as the source for numbers the README got wrong.
@@ -602,7 +602,7 @@ function readmeLimits(readme) {
     significantDigits: 9,
     printZoneWidth: 14,
     source: 'AC6502-BIOS/README.md',
-    check: 'RUN (Phase 4, re-measured Phase 9)',
+    check: 'RUN',
     verified: true
   }
 }
@@ -782,8 +782,6 @@ function versionEquate(inc, symbol) {
 // machine, but this one is derived from the BIOS source directly (rank 1), so a
 // sample can never assemble against a stale address — and any disagreement with
 // the template is an accuracy finding rather than a silent divergence.
-//
-// Phase 5 documents the template's own include; Phase 9 diffs the two.
 
 // ---------------------------------------------------------------------------
 // Driver

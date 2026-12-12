@@ -1,7 +1,7 @@
 // Small parsing helpers shared by the fact-base extractors.
 //
 // Everything here works on ca65 source as plain text. The BIOS is the rank-1
-// source of truth (see PLAN.md), so these parsers deliberately read the source
+// source of truth, so these parsers deliberately read the source
 // rather than the assembled binary or any prose about it.
 
 import { createHash } from 'node:crypto'

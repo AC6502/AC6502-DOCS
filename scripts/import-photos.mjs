@@ -10,7 +10,7 @@
  *   node scripts/import-photos.mjs --check    each one is here (no writes)
  *
  * The cutting runs on a machine that has the renders, and the results are
- * committed. CI only runs `--check`, which needs nothing but this repo.
+ * committed. `npm run verify` only runs `--check`, which needs nothing but this repo.
  *
  * Crops are declared, not eyeballed each time: `crop` is `WxH+X+Y` in the
  * source's own pixels, so the same command produces the same picture

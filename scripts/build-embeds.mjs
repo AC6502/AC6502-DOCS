@@ -3,7 +3,7 @@
  * build-embeds.mjs — the bytes behind every **Run this** button on the site.
  *
  *   npm run embeds          # write data/embeds.json
- *   npm run embeds:verify   # fail if a payload is out of date (CI)
+ *   npm run embeds:verify   # fail if a payload is out of date
  *
  * A chapter that shows a listing can also offer to run it, in a frame around
  * the emulator. The program travels in the URL rather than being fetched, which

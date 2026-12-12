@@ -3,7 +3,7 @@
 This folder is the site that will replace today's guide at `docs.ac6502.org`. It has the look and the menu of
 [ac6502.org](https://ac6502.org), and one guide for all five machines and both BIOS lines. Today's guide is in
 [`docs/`](../docs) and stays the published one until this is finished
-([#2](https://github.com/AC6502/AC6502-DOCS/issues/2)). So far five pages are here; the rest are gray in the contents.
+([#2](https://github.com/AC6502/AC6502-DOCS/issues/2)). So far six pages are here; the rest are gray in the contents.
 
 It is built with [Nuxt](https://nuxt.com), [Nuxt Content](https://content.nuxt.com) and
 [Tailwind CSS](https://tailwindcss.com), which write every page as a finished HTML file.
@@ -23,7 +23,8 @@ npm run preview    # serves .output/public/ at http://localhost:3000
 
 A page is a Markdown file in `content/`, with its line in `data/contents.json`: its title in the contents, its address,
 and `"machines": true` if its text changes with the machine. Those pages have an address for each machine
-(`/kim/setting-up`); every other page has one (`/basic/machine`). Link to either by its address without the machine:
+(`/kim/setting-up`); every other page has one (`/basic/machine`). The Welcome page, `content/index.md`, is at `/kim` and
+so on, and `/` shows the reader's own. Link to either by its address without the machine:
 `[Setting up](/setting-up)` goes to the reader's own.
 
 **Text for one machine, or for all but one.** `{{ name }}` is the machine's name.
@@ -59,7 +60,7 @@ address of the same subject for the other line.
 language, `basic` or `asm`, or `output` for what the machine shows.
 
 **Boxes and pictures** are `::tip{title="…"}`, `::warning`, `::info`, `::danger`, `::details`, `::photo`, `::screen`,
-`::diagram` and `::emulator`; the pages here have an example of each. A block inside another needs fewer colons than the
+`::diagram`, `::emulator` and `::kim`; the pages here have an example of each. A block inside another needs fewer colons than the
 one around it.
 
 The build stops, and says where, when a block is left open or has a name it doesn't know, a switch has one side, a

@@ -2,7 +2,7 @@
 import emulator from '../../../../data/emulator.json'
 
 // A machine on the page. Nothing loads until it is pressed. It runs the BIOS the reader has chosen.
-const props = defineProps<{ sample?: string; label?: string; caption?: string; type?: string; sound?: boolean; run?: boolean }>()
+const props = defineProps<{ sample?: string; cart?: string; label?: string; caption?: string; type?: string; sound?: boolean; run?: boolean }>()
 const { bios } = useChoices()
 const src = ref('')
 const card = computed(() => (bios.value === 1 ? 'tms9918a' : emulator.card))
@@ -13,6 +13,7 @@ async function start() {
     const { default: embeds } = await import('../../../../data/embeds.json')
     query.set('prg64', (embeds.programs as Record<string, { prg64: string }>)[props.sample]!.prg64)
   }
+  if (props.cart) query.set('cart', props.cart)
   const typed = props.type ?? (props.sample && props.run !== false ? 'RUN\r' : '')
   if (typed) query.set('autotype', typed)
   if (props.sound) query.set('muted', '0')

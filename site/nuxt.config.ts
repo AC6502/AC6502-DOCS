@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import { createCssVariablesTheme } from 'shiki/core'
+import { addressFor } from './app/utils/address'
 import contents from './data/contents.json'
 import machines from './data/machines.json'
 
@@ -17,7 +18,7 @@ const grammar = (file: string, name: string) => ({
 const addresses = contents
   .flatMap((section) => section.pages as { path?: string; machines?: boolean }[])
   .filter((page) => page.path)
-  .flatMap((page) => (page.machines ? machines.order.map((id) => `/${id}${page.path}`) : [page.path!]))
+  .flatMap((page) => (page.machines ? machines.order : ['']).map((id) => addressFor(page, id)))
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',

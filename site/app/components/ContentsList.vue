@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import contents from '../../data/contents.json'
 
-type Page = { title: string; path?: string; machines?: boolean; bios?: number }
 const { machine } = useChoices()
 const route = useRoute()
 const sections = contents as { title: string; pages: Page[] }[]
-const address = (page: Page) => (page.machines ? `/${machine.value}${page.path}` : page.path!)
-const here = (page: Page) => !!page.path && (route.path === page.path || route.path === `/${route.path.split('/')[1]}${page.path}`)
+const address = (page: Page) => addressFor(page, machine.value)
+const here = (page: Page) => !!page.path && (route.path === page.path || route.path === addressFor(page, route.path.split('/')[1]!))
 </script>
 
 <template>

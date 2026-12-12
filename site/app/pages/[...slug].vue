@@ -3,8 +3,13 @@ import contents from '../../data/contents.json'
 import machines from '../../data/machines.json'
 import { forMachine, headings, textOf, type Node } from '~/utils/tree'
 
-type Page = { title: string; path: string; machines?: boolean; bios?: number }
-definePageMeta({ key: 'page' })
+definePageMeta({
+  key: 'page',
+  // From inside the site, "/" is the reader's own machine's Welcome page. Arriving there, the early script does this.
+  middleware: (to, from) => {
+    if (import.meta.client && to.path === '/' && to.path !== from.path) return navigateTo(`/${useChoices().machine.value}`, { replace: true })
+  },
+})
 
 const route = useRoute()
 const { machine, setMachine } = useChoices()
@@ -12,6 +17,7 @@ const pages = contents.flatMap((s) => s.pages as Page[]).filter((p) => p.path)
 
 const place = computed(() => {
   const [, first, ...others] = route.path.replace(/\/$/, '').split('/')
+  if (!first) return { id: machines.home as MachineId, path: '/' }
   return isMachine(first) ? { id: first, path: `/${others.join('/')}` } : { id: null, path: route.path.replace(/\/$/, '') }
 })
 
@@ -50,7 +56,7 @@ watch(() => place.value.id, (id) => {
 
 const onThisPage = computed(() => headings(page.value?.body.value ?? []))
 const other = computed(() => pages.find((p) => p.path === page.value?.other))
-const address = (p?: Page) => (p ? (p.machines ? `/${machine.value}${p.path}` : p.path) : '')
+const address = (p?: Page) => (p ? addressFor(p, machine.value) : '')
 const at = computed(() => pages.findIndex((p) => p.path === page.value?.path))
 const previous = computed(() => pages[at.value - 1])
 const next = computed(() => pages[at.value + 1])
@@ -64,7 +70,7 @@ const lede = computed(() => {
   return first ? textOf(first).replace(/\s+/g, ' ').trim() : ''
 })
 useSeoMeta({
-  title: () => `${title.value} · AC6502 Docs`,
+  title: () => (route.path === '/' ? 'AC6502 Docs' : `${title.value} · AC6502 Docs`),
   description: lede,
   ogTitle: title,
   ogDescription: lede,

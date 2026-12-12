@@ -2,6 +2,7 @@
   {
     "title": "Start here",
     "pages": [
+      { "title": "Welcome", "path": "/", "machines": true },
       { "title": "Setting up", "path": "/setting-up", "machines": true },
       { "title": "First power-on", "path": "/first-power-on", "machines": true },
       { "title": "Your first ten minutes" },

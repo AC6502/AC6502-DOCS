@@ -103,22 +103,16 @@
   [data-bios] .prose .bios-choice > button .bios-tag[data-only] { background: none; color: inherit; border-color: currentColor; }
   [data-bios] .prose .bios-choice > button[aria-checked="true"] .bios-tag[data-only] { background: var(--color-neutral-950); color: #fff; border-color: var(--color-neutral-950); }
 
-  /* ---- The page. The header, the columns and the footer share their edges. On a big screen the text column stops
-     at 840px and its type grows, because a line much past 95 characters is hard to follow back to the next one. */
-  .edges { padding-inline: max(5%, (100% - 1600px) / 2); }
+  /* ---- The page. The header, the columns and the footer share their edges. The text column stops at 800px,
+     because a line much past 90 characters is hard to follow back to the next one, and the menus stay close to it. */
+  .edges { padding-inline: max(5%, (100% - 1332px) / 2); }
   .columns {
     display: grid;
-    grid-template-columns: 230px minmax(0, 840px) 190px;
+    grid-template-columns: 230px minmax(0, 800px) 190px;
     gap: 56px;
-    justify-content: space-between;
     padding-block: 44px 90px;
   }
-  @media (width >= 100rem) {
-    .columns { grid-template-columns: 270px minmax(0, 840px) 230px; }
-    .columns > .prose { font-size: 18px; }
-    .columns > .contents-list { font-size: 16px; }
-    .columns > aside { font-size: 15px; }
-  }
+  @media (width >= 92.5rem) { .columns > .prose { font-size: 18px; } }
   .contents-list { font-size: 15px; line-height: 1.4; }
   .contents-list > button { display: none; }
   .contents-list summary { font-size: 22px; line-height: 1.1; padding: 8px 0; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
@@ -140,7 +134,7 @@
   aside a:hover { text-decoration: underline; }
 
   @media (width < 74rem) {
-    .columns { grid-template-columns: 210px minmax(0, 840px); }
+    .columns { grid-template-columns: 210px minmax(0, 800px); }
     aside { display: none; }
   }
   @media (width < 52rem) {
@@ -159,7 +153,7 @@
   .prose h2 code, .prose h3 code { font: inherit; background: none; padding: 0; }
   .prose p { margin: 0 0 16px; }
   .prose .body > p:first-child, .prose .lede { font-weight: 500; }
-  .prose p a, .prose li a, .prose td a, .bios-bar a { text-underline-offset: 3px; text-decoration: underline; }
+  .prose p a, .prose li a, .prose td a, .prose figcaption a, .bios-bar a { text-underline-offset: 3px; text-decoration: underline; }
   .prose p a:hover, .prose li a:hover { color: var(--color-neutral-600); }
   .prose strong, .prose b { font-weight: 600; }
   .prose .body ul { list-style: disc; padding-left: 1.3em; margin: 0 0 16px; }
@@ -185,6 +179,8 @@
   .prose .body summary { font-weight: 600; padding: 12px 18px; cursor: pointer; }
   .prose .body .details-text { padding: 4px 18px 2px; }
   .emulator-frame { display: grid; place-items: center; background: var(--color-neutral-950); }
+  /* The KIM's display and keypad alone: upright on a phone, so the keys are big enough to press. */
+  @media (width < 40rem) { .emulator-frame.upright { aspect-ratio: 360 / 520 !important; } }
   .emulator-frame iframe { width: 100%; height: 100%; border: 0; }
   .onward { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 56px; border-top: 1px solid var(--color-neutral-200); padding-top: 20px; }
   .onward a { text-decoration: none; font-weight: 600; }

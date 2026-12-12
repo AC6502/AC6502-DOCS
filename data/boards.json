@@ -1,0 +1,335 @@
+{
+  "$meta": {
+    "title": "The boards and the stock BIOS",
+    "description": "Which of each machine's boards the stock BIOS finds and uses, at each board's newest revision.",
+    "generator": "scripts/extract-facts.mjs",
+    "sources": [
+      {
+        "file": "AC6502-ACE/Data/bios.json"
+      },
+      {
+        "file": "AC6502-COB/Data/bios.json"
+      },
+      {
+        "file": "AC6502-DEV/Data/bios.json"
+      },
+      {
+        "file": "AC6502-KIM/Data/bios.json"
+      },
+      {
+        "file": "AC6502-VCS/Data/bios.json"
+      }
+    ],
+    "warning": "Generated file: edit the machine's own Data/bios.json and run npm run facts, not this."
+  },
+  "ace": [
+    {
+      "board": "ACE Board",
+      "revision": "1.1",
+      "category": "compatible",
+      "reason": "The BIOS finds everything on the board: the banked RAM in both windows, the RTC, the CompactFlash slot, the serial port, the VIA, the SID and a PICO9918 PRO running AC6502-PICOVDP. Rev 1.1 has the RAM Patch's decode and the `/INT` diode on the board. Not yet built: its label is in [Which revision to make](#which-revision-to-make). The RTC Adapter or a DS1501 at U18 in place of the DS1511Y needs BIOS 2.2.0 or later, which clears the DS1501's Crystal Select bit ([AC6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4)); see [The RTC](#the-rtc)."
+    },
+    {
+      "board": "ACE CF Adapter",
+      "revision": "1.1",
+      "category": "compatible",
+      "reason": "Its CompactFlash card answers in IO 4 (`$8C00`), where the BIOS's storage probe looks, and `LOAD`, `SAVE` and `DIR` use it."
+    },
+    {
+      "board": "ACE Alliance RAM Patch",
+      "revision": "1.0",
+      "category": "nothing to support",
+      "reason": "No registers of its own: it carries the 32 KB RAM at `$0000`–`$7FFF` in U7's socket, which the BIOS uses as it uses a RAM fitted there directly. On an ACE with BIOS 2.2.0 at 2 MHz the BIOS and BASIC run with an Alliance on it."
+    },
+    {
+      "board": "ACE RAM Patch",
+      "revision": "1.1",
+      "category": "nothing to support",
+      "reason": "No registers of its own: it is the ACE Board 1.0's corrected bank decode. With it fitted, the BIOS finds both RAM windows."
+    },
+    {
+      "board": "ACE SD Adapter Bottom",
+      "revision": "1.1",
+      "category": "compatible",
+      "reason": "Designed for it: the board answers in IO 4 (`$8C00`) as the ACE CF Adapter's CompactFlash card does, so the BIOS uses its SD card, or its built-in drive, with no change. On an ACE with BIOS 2.2.0, at 1 and 2 MHz, the BIOS finds it at boot, and `LOAD`, `SAVE`, `DIR` and `FORMAT` work on both."
+    },
+    {
+      "board": "ACE SD Adapter Top",
+      "revision": "1.1",
+      "category": "nothing to support",
+      "reason": "No registers of its own: it carries the ACE SD Adapter Bottom's SD card socket and LEDs, stacked on it."
+    }
+  ],
+  "cob": [
+    {
+      "board": "Backplane",
+      "revision": "1.1",
+      "category": "nothing to support",
+      "reason": "Passive card slots: no registers."
+    },
+    {
+      "board": "Backplane Helper",
+      "revision": "1.1",
+      "category": "nothing to support",
+      "reason": "Passive card slots: no registers."
+    },
+    {
+      "board": "Backplane Pro",
+      "revision": "1.1",
+      "category": "nothing to support",
+      "reason": "Card slots with the clock, reset and power: no registers."
+    },
+    {
+      "board": "Blinkenlights Card",
+      "revision": "1.1",
+      "category": "nothing to support",
+      "reason": "LEDs that show the bus: no registers. Rev 1.0's interrupt LEDs load `IRQB`, `NMIB` and `RESB`; see its build note."
+    },
+    {
+      "board": "Breadboard Helper",
+      "revision": "1.1",
+      "category": "nothing to support",
+      "reason": "Brings the bus to a breadboard: no registers."
+    },
+    {
+      "board": "CPU Card",
+      "revision": "1.1",
+      "category": "compatible",
+      "reason": "The 65C02 that runs the BIOS."
+    },
+    {
+      "board": "CPU Card Pro",
+      "revision": "1.1",
+      "category": "compatible",
+      "reason": "Designed for it: the 65816 starts in its 6502 emulation mode, and BIOS 1.x uses no instruction the 65816 lacks (no `RMB`, `SMB`, `BBR` or `BBS`). Never built: its label is in [Which revision to make](#which-revision-to-make)."
+    },
+    {
+      "board": "Clock Card",
+      "revision": "1.1",
+      "category": "nothing to support",
+      "reason": "The clock, reset and power on a card: no registers."
+    },
+    {
+      "board": "Clock Helper",
+      "revision": "1.1",
+      "category": "nothing to support",
+      "reason": "Single-step and halt for the clock: no registers."
+    },
+    {
+      "board": "DB25 Helper",
+      "revision": "1.1",
+      "category": "nothing to support",
+      "reason": "A helper behind the GPIO Card's ports: no registers of its own."
+    },
+    {
+      "board": "GPIO Breadboard Helper",
+      "revision": "1.1",
+      "category": "nothing to support",
+      "reason": "A helper behind the GPIO Card's ports: no registers of its own."
+    },
+    {
+      "board": "GPIO Helper",
+      "revision": "1.1",
+      "category": "nothing to support",
+      "reason": "A helper behind the GPIO Card's ports: no registers of its own."
+    },
+    {
+      "board": "GPIO Card",
+      "revision": "1.1",
+      "category": "compatible",
+      "reason": "Its 65C22 VIA answers in IO 6 (`$9400`), where the BIOS looks for the keyboard and joystick VIA."
+    },
+    {
+      "board": "Joystick Helper",
+      "revision": "1.1",
+      "category": "nothing to support",
+      "reason": "A helper behind the GPIO Card: BASIC's `JOY()` reads it through the card's VIA."
+    },
+    {
+      "board": "Keyboard Encoder Helper",
+      "revision": "1.1",
+      "category": "nothing to support",
+      "reason": "A helper behind the GPIO Card: the BIOS reads its keys through the card's VIA. Its ATmega1284 runs the [KEH Controller](#keh-controller) firmware."
+    },
+    {
+      "board": "Keyboard Helper",
+      "revision": "1.1",
+      "category": "nothing to support",
+      "reason": "A key matrix behind the Keyboard Encoder Helper: no registers."
+    },
+    {
+      "board": "LCD Card",
+      "revision": "1.1",
+      "category": "not used",
+      "reason": "Your own software drives the LCD: the BIOS has no LCD support. In IO 6 the BIOS finds the card's 65C22 VIA at start-up and takes it for a GPIO Card, setting both its ports to inputs for a keyboard, but it never drives the LCD. The VIA goes in IO 6 (`$9400`), the GPIO window, or in a window no other card uses in a machine with a GPIO Card."
+    },
+    {
+      "board": "Mega Helper",
+      "revision": "1.1",
+      "category": "nothing to support",
+      "reason": "An Arduino Mega on the bus, running its own sketch: no registers."
+    },
+    {
+      "board": "Memory Card",
+      "revision": "1.1",
+      "category": "compatible",
+      "reason": "The RAM, and the ROM that holds the BIOS."
+    },
+    {
+      "board": "PS2 Helper",
+      "revision": "1.1",
+      "category": "nothing to support",
+      "reason": "Feeds a PS/2 keyboard into the Keyboard Encoder Helper's matrix: no registers."
+    },
+    {
+      "board": "Prototype Card",
+      "revision": "1.1",
+      "category": "nothing to support",
+      "reason": "A blank card for a circuit of your own: no registers until you build one."
+    },
+    {
+      "board": "RAM Card",
+      "revision": "1.1",
+      "category": "compatible",
+      "reason": "The BIOS finds both windows, IO 1 (`$8000`) and IO 2 (`$8400`), each with its own bank latch, as on the ACE Board 1.1. Not yet built: its label is in [Which revision to make](#which-revision-to-make)."
+    },
+    {
+      "board": "RTC Adapter",
+      "revision": "1.1",
+      "category": "compatible",
+      "reason": "Its DS1501 is the chip inside the DS1511Y, so the BIOS finds the clock and its battery-backed RAM in the host board's socket, at IO 3 (`$8800`). Use BIOS 1.8 or 2.2.0 or later, which clear the DS1501's Crystal Select bit at every boot ([AC6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4)); an older BIOS leaves it as the chip powered up, and set it runs the clock slow. Not yet built: its label is in [Which revision to make](#which-revision-to-make)."
+    },
+    {
+      "board": "RTC Card",
+      "revision": "1.1",
+      "category": "compatible",
+      "reason": "Its DS1511Y answers in IO 3 (`$8800`), where the BIOS looks for the clock and its battery-backed RAM. Any revision also takes the RTC Adapter, and Rev 1.1 a DS1501 at U1: either needs BIOS 1.8 or 2.2.0 or later, which clears the DS1501's Crystal Select bit ([AC6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4)); see the build notes in [BOM.md](BOM.md#build-notes)."
+    },
+    {
+      "board": "Serial Card",
+      "revision": "1.1",
+      "category": "compatible",
+      "reason": "Its R6551AP answers in IO 5 (`$9000`), where the BIOS looks for the serial port."
+    },
+    {
+      "board": "Serial Card Pro",
+      "revision": "1.1",
+      "category": "compatible",
+      "reason": "Its R6551AP answers in IO 5 (`$9000`), where the BIOS looks for the serial port."
+    },
+    {
+      "board": "Sound Card",
+      "revision": "1.1",
+      "category": "compatible",
+      "reason": "Its ARMSID answers in IO 7 (`$9800`), where the BIOS looks for the SID."
+    },
+    {
+      "board": "Storage Card",
+      "revision": "1.1",
+      "category": "compatible",
+      "reason": "Its CompactFlash card answers in IO 4 (`$8C00`), where the BIOS's storage probe looks, and `LOAD`, `SAVE` and `DIR` use it."
+    },
+    {
+      "board": "Storage Card Pro",
+      "revision": "1.1",
+      "category": "compatible",
+      "reason": "Designed for it: the card answers in IO 4 (`$8C00`) as the Storage Card's CompactFlash card does, so the BIOS uses its SD card, or its built-in drive, with no change. Not yet built: its label is in [Which revision to make](#which-revision-to-make). The ACE SD Adapter 1.1, the same circuit and firmware on the ACE, does this with the stock BIOS 2.2.0 at 1 and 2 MHz."
+    },
+    {
+      "board": "VERA Helper",
+      "revision": "1.1",
+      "category": "not used",
+      "reason": "Your own software drives the VERA module: the BIOS has no VERA support. In IO 8, BIOS 1.x's start-up test for a video card can pass on the VERA's registers and take it for one, but the BIOS can't drive it. The board goes in IO 8 (`$9C00`), the video window, or in a window no other card uses in a machine with a VGA Card or Video Card."
+    },
+    {
+      "board": "VGA Card",
+      "revision": "1.1",
+      "category": "compatible",
+      "reason": "The BIOS finds the pico9918, a TMS9918A to BIOS 1.x, in IO 8 (`$9C00`). JP1 ships open. Rev 1.1 also lets a COB run BIOS 2.x: `A1` reaches the pico9918's `MODE1`, so a PICO9918 PRO running AC6502-PICOVDP answers on both its port pairs, as on the ACE. Not yet built: its label is in [Which revision to make](#which-revision-to-make)."
+    },
+    {
+      "board": "Video Card",
+      "revision": "1.1",
+      "category": "compatible",
+      "reason": "Its TMS9918A answers in IO 8 (`$9C00`), where BIOS 1.x looks for video."
+    }
+  ],
+  "dev": [
+    {
+      "board": "DEV Board",
+      "revision": "1.1",
+      "category": "compatible",
+      "reason": "Its Teensy 4.1 runs `BIOS.bin` from its SD card on its own 65C02 core. The RAM, the ROM and every card the BIOS looks for but the video and sound cards are stand-ins inside the Teensy, in their windows; the video and sound cards are real, on a COB Backplane or the VCS Output Board. Tested with BIOS 1.8."
+    }
+  ],
+  "kim": [
+    {
+      "board": "KIM Board",
+      "revision": "1.1",
+      "category": "compatible",
+      "reason": "Its ROM, U3, holds BIOS 1.x. With KIM ENABLE on `BASIC`, the BIOS finds the serial port in IO 5 (`$9000`) and starts BASIC; on `KIM`, the KC Monitor takes over, as on today's KIM. No KIM Board has been built yet."
+    },
+    {
+      "board": "Keypad Card",
+      "revision": "1.1",
+      "category": "not used",
+      "reason": "Its own ROM, the KC Monitor, takes `$C000`–`$FFFF` and drives the PIA; the BIOS's Kernal stays callable at `$A000`–`$B7FF`."
+    },
+    {
+      "board": "Keypad Helper",
+      "revision": "1.1",
+      "category": "nothing to support",
+      "reason": "The keypad, behind the Keypad Card: no registers."
+    },
+    {
+      "board": "Keypad LCD Helper",
+      "revision": "1.1",
+      "category": "nothing to support",
+      "reason": "The LCD, behind the Keypad Card: no registers."
+    }
+  ],
+  "vcs": [
+    {
+      "board": "Main Board",
+      "revision": "1.1",
+      "category": "compatible",
+      "reason": "The 65C02, RAM and the ROM that holds the BIOS. Rev 1.0 needs its power, clock and `HRDB` jumpers set, as the [Jumpers](#jumpers) table says; Rev 1.1 has them wired."
+    },
+    {
+      "board": "Input Board",
+      "revision": "1.1",
+      "category": "compatible",
+      "reason": "Its 65C22 VIA answers in IO 6 (`$9400`), where the BIOS looks for the keyboard and joystick VIA."
+    },
+    {
+      "board": "Output Board",
+      "revision": "1.1",
+      "category": "compatible",
+      "reason": "The BIOS finds the SID in IO 7 (`$9800`) and the pico9918, a TMS9918A to BIOS 1.x, in IO 8 (`$9C00`). JP1 ships open. Rev 1.1 also lets a VCS run BIOS 2.x: `A1` reaches the pico9918's `MODE1`, so a PICO9918 PRO running AC6502-PICOVDP answers on both its port pairs, as on the ACE."
+    },
+    {
+      "board": "ROM Cart",
+      "revision": "1.1",
+      "category": "compatible",
+      "reason": "A cartridge: with one in, `HRDB` gives it `$C000`–`$FFFF` and the reset vector, and its program calls the BIOS's Kernal, which stays at `$A000`–`$B7FF`."
+    },
+    {
+      "board": "Flash Cart",
+      "revision": "1.1",
+      "category": "compatible",
+      "reason": "A cartridge: with one in, `HRDB` gives it `$C000`–`$FFFF` and the reset vector, and its program calls the BIOS's Kernal, which stays at `$A000`–`$B7FF`."
+    },
+    {
+      "board": "Flash Helper",
+      "revision": "1.1",
+      "category": "nothing to support",
+      "reason": "A programmer for the Flash Cart, on an Arduino Mega: it's never in a machine."
+    },
+    {
+      "board": "VCS Board",
+      "revision": "1.0",
+      "category": "compatible",
+      "reason": "The BIOS finds the 65C22 in IO 6 (`$9400`), the SID in IO 7 (`$9800`) and the pico9918, a TMS9918A to BIOS 1.x, in IO 8 (`$9C00`): the board wires each to its window, so there are no I/O jumpers. `A1` reaches the pico9918's `MODE1`, so it also runs BIOS 2.x with a PICO9918 PRO running AC6502-PICOVDP, as the ACE does. There is no keyboard controller on the board: a keyboard needs the COB's Keyboard Encoder Helper on the port headers. No VCS Board has been built yet."
+    }
+  ]
+}

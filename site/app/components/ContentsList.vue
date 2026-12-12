@@ -14,7 +14,7 @@ const here = (page: Page) => !!page.path && (route.path === page.path || (!!page
     <ul>
       <li v-for="page in section.pages" :key="page.title">
         <NuxtLink v-if="page.path" :to="address(page)" :aria-current="here(page) ? 'page' : undefined" :data-only="page.bios">
-          {{ page.title }} <BiosTag v-if="page.bios" :v="page.bios" />
+          {{ titleFor(page, machine) }} <BiosTag v-if="page.bios" :v="page.bios" />
         </NuxtLink>
         <span v-else class="unwritten">{{ page.title }} <BiosTag v-if="page.bios" :v="page.bios" /></span>
       </li>

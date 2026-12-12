@@ -5,6 +5,7 @@ import htmlTags from '@nuxtjs/mdc/runtime/parser/utils/html-tags-list'
 import { kebabCase } from 'scule'
 import contents from '../data/contents.json'
 import machines from '../data/machines.json'
+import tours from '../data/tours.json'
 import { slugify, textOf, type Node } from '../app/utils/tree'
 import { fact, tables } from './lib/tables'
 
@@ -114,6 +115,13 @@ export default defineNuxtModule({
           throw new Error(`${page.path}: there is no component for ::${tag}`)
         if (tag === 'emulator' && props.sample && !embeds.programs[props.sample])
           throw new Error(`${page.path}: data/embeds.json has no ${props.sample} (npm run embeds makes it)`)
+        if (tag === 'tour') {
+          const points = tours[props.machine as keyof typeof tours] as { stops: { title: string }[] } | undefined
+          const want = points?.stops.map((stop) => stop.title).join(', ')
+          const have = children.flatMap((child) => (typeof child !== 'string' && child[0] === 'stop' ? [child[1].title] : [])).join(', ')
+          if (have !== want) throw new Error(`${page.path}: the ${props.machine} tour's stops are ${want}; the page has ${have}`)
+          for (const stop of points!.stops) used.add(slugify(stop.title))
+        }
         if (tag === 'binding' && props.value !== 'name') throw new Error(`${page.path}: {{ ${props.value} }} isn't anything`)
         if (/^h[2-6]$/.test(tag)) {
           // ## A heading {#its-address} keeps the address it gives.

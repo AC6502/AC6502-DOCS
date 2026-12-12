@@ -5,18 +5,18 @@
       { "title": "Welcome", "path": "/", "machines": true },
       { "title": "Setting Up", "path": "/setting-up", "machines": true },
       { "title": "First Power-On", "path": "/first-power-on", "machines": true },
-      { "title": "Your First Ten Minutes", "path": "/first-ten-minutes" },
-      { "title": "When Something's Wrong", "path": "/troubleshooting" }
+      { "title": "Your First Ten Minutes", "path": "/first-ten-minutes", "machines": true },
+      { "title": "When Something's Wrong", "path": "/troubleshooting", "machines": true }
     ]
   },
   {
     "title": "Using the Machine",
     "pages": [
       { "title": "The Machine", "path": "/the-machine", "machines": true },
-      { "title": "The Keyboard", "path": "/using/keyboard" },
-      { "title": "Sound and Video", "path": "/using/sound-and-video" },
-      { "title": "Storage", "path": "/using/storage" },
-      { "title": "Serial and a Terminal", "path": "/using/serial" },
+      { "title": "The Keyboard", "titles": { "kim": "The Keypad" }, "path": "/using/keyboard", "machines": true },
+      { "title": "Sound and Video", "path": "/using/sound-and-video", "machines": true },
+      { "title": "Storage", "path": "/using/storage", "machines": true },
+      { "title": "Serial and a Terminal", "path": "/using/serial", "machines": true },
       { "title": "The Emulator", "path": "/using/emulator" },
       { "title": "On a PicoCalc", "path": "/using/picocalc" },
       { "title": "Software", "path": "/software" }
@@ -108,7 +108,7 @@
     "pages": [
       { "title": "Printable Cards", "path": "/reference" },
       { "title": "The Character Set", "path": "/reference/character-set" },
-      { "title": "Connectors", "path": "/reference/connectors" },
+      { "title": "Connectors", "path": "/reference/connectors", "machines": true },
       { "title": "The Keyboard Matrix", "path": "/reference/keyboard-matrix" },
       { "title": "The Keypad Map", "path": "/reference/keypad-map" },
       { "title": "Glossary", "path": "/reference/glossary" }

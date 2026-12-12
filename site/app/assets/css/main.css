@@ -183,6 +183,51 @@
   .prose .body summary { font-weight: 600; padding: 12px 18px; cursor: pointer; }
   .prose .body .details-text { padding: 4px 18px 2px; }
   .prose .ports img { width: auto; max-width: 100%; margin-inline: auto; }
+  /* ---- The tour: the machine from above, and the stop that is open below it. */
+  .tour { border: 2px solid var(--color-neutral-950); margin: 26px 0; }
+  .tour-frame { background: #0a0a0a; overflow: hidden; }
+  .tour-zoom { position: relative; }
+  .tour-zoom > img { display: block; width: 100%; height: 100%; }
+  .tour-zoom [role="tab"] {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+    padding-top: 2px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--color-neutral-950);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 21px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .tour-zoom [role="tab"]:hover { background: var(--color-neutral-700); }
+  .js .tour-zoom [aria-selected="true"] { background: #fff; color: var(--color-neutral-950); }
+  .tour-zoom [role="tab"]:focus-visible { outline-color: #fff; }
+  .stop { scroll-margin-top: 88px; }
+  .stop + .stop { border-top: 1px solid var(--color-neutral-300); }
+  .stop-bar { display: flex; align-items: stretch; justify-content: space-between; border-bottom: 2px solid var(--color-neutral-950); }
+  .prose .stop-bar h3 { margin: 0; padding: 12px 20px 8px; font-size: 28px; }
+  .stop-number { color: #737373; margin-right: 6px; }
+  .stop-onward { display: none; }
+  .stop-onward button { width: 48px; border-left: 2px solid var(--color-neutral-950); font-size: 20px; cursor: pointer; }
+  .stop-onward button:hover { background: var(--color-neutral-200); }
+  .stop-onward button:focus-visible { outline-offset: -6px; }
+  .stop-text { display: flow-root; padding: 20px 20px 4px; }
+  .stop-text > img { display: block; width: 100%; height: auto; margin-bottom: 16px; }
+  @media (width >= 40rem) { .stop-text > img { float: right; width: 46%; margin: 4px 0 14px 22px; } }
+  /* With a script one stop shows. Without, or on paper, they all do, one after another. */
+  .js .stop-onward { display: flex; }
+  @media screen { .js .stop:not(.chosen) { display: none; } .js .stop { border-top: 0; } }
+  @media (width < 40rem) {
+    .tour-frame { position: relative; aspect-ratio: var(--crop-ratio); }
+    .tour-zoom { position: absolute; width: var(--crop-w); height: var(--crop-h); left: var(--crop-x); top: var(--crop-y); }
+    .tour-zoom [role="tab"] { width: 32px; height: 32px; margin: -16px 0 0 -16px; font-size: 17px; }
+  }
+
+  .prose .narrow { max-width: 420px; margin-inline: auto; }
   .prose .lcd { max-width: 420px; margin: 24px auto 26px; }
   .lcd svg { display: block; width: 100%; height: auto; }
   .emulator-frame { display: grid; place-items: center; background: var(--color-neutral-950); }

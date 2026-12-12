@@ -32,6 +32,9 @@ const REPOS = resolve(REPO, '..')   // the folder holding the AC6502 repositorie
 // with the code instead of in a KiCad repo's `Images/`.
 const PICOCALC = join(REPOS, 'AC6502-PICOCALC')
 const OUT = 'docs/public/images/photos'
+// The renders' full-size originals: AC6502-WWW makes them, and keeps them out of git (its tools/README.md).
+const STILLS = join(REPOS, 'AC6502-WWW/work/stills')
+const RENDERS = 'site/public/images/renders'
 
 // Wide enough for a full-bleed figure on a retina display, small enough that a
 // chapter with three photographs is still a couple of hundred kilobytes.
@@ -45,6 +48,29 @@ const QUALITY = 82
  * caption, and it is the thing to check when a photo is re-shot.
  */
 const PHOTOS = [
+  {
+    // The keyboards and the keypad, cut from the same top-down renders as ac6502.org's tours. Run this again
+    // after a new render of one of these machines.
+    to: 'ace-keyboard.webp',
+    out: RENDERS,
+    from: join(STILLS, 'ACE/ACE-top.png'),
+    crop: '1730x560+345+978',
+    subject: 'The ACE Board Rev 1.1 from above: its 67 keys, with the reset button above Esc.'
+  },
+  {
+    to: 'cob-keyboard.webp',
+    out: RENDERS,
+    from: join(STILLS, 'COB/COB-top.png'),
+    crop: '1560x595+275+1045',
+    subject: 'The Keyboard Helper Rev 1.1 in its enclosure, from above, with its connectors along the back edge.'
+  },
+  {
+    to: 'kim-keypad.webp',
+    out: RENDERS,
+    from: join(STILLS, 'KIM/KIM-top.png'),
+    crop: '525x738+1487+802',
+    subject: "The KIM Board Rev 1.1's keypad from above: 0-F, and the eight command keys."
+  },
   {
     to: 'ace.jpg',
     from: join(REPOS, 'AC6502-ACE/Images/Photos/Rev 1.0/ACE.png'),
@@ -147,15 +173,16 @@ function magick(args) {
 }
 
 for (const photo of PHOTOS) {
-  const out = join(REPO, OUT, photo.to)
+  const folder = photo.out ?? OUT
+  const out = join(REPO, folder, photo.to)
 
   if (check) {
     if (existsSync(out)) {
       const kb = Math.round(statSync(out).size / 1024)
-      console.log(`ok   ${OUT}/${photo.to}  (${kb} KB)`)
+      console.log(`ok   ${folder}/${photo.to}  (${kb} KB)`)
     } else {
       problems++
-      console.log(`MISS ${OUT}/${photo.to}  — run \`npm run photos\` on a machine with ${relative(REPOS, photo.from)}`)
+      console.log(`MISS ${folder}/${photo.to}  — run \`npm run photos\` on a machine with ${relative(REPOS, photo.from)}`)
     }
     continue
   }
@@ -169,6 +196,8 @@ for (const photo of PHOTOS) {
   mkdirSync(dirname(out), { recursive: true })
   magick([
     photo.from,
+    // a render is on a clear background, and is shown on this one
+    ...(photo.out ? ['-background', '#0a0a0a', '-flatten'] : []),
     ...(photo.crop ? ['-crop', photo.crop, '+repage'] : []),
     // `>` only shrinks: a source smaller than WIDTH is left at its own size
     // rather than upscaled into mush.
@@ -179,7 +208,7 @@ for (const photo of PHOTOS) {
     out
   ])
 
-  console.log(`ok   ${OUT}/${photo.to}  (${Math.round(statSync(out).size / 1024)} KB)`)
+  console.log(`ok   ${folder}/${photo.to}  (${Math.round(statSync(out).size / 1024)} KB)`)
 }
 
 if (problems) {

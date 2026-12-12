@@ -1144,6 +1144,33 @@ function checkInclude(outputs) {
 // Driver
 // ---------------------------------------------------------------------------
 
+// Which boards the stock BIOS finds, from the chart each machine's repository keeps (Data/bios.json). Only a board's
+// newest revision is kept, because that is the one the guide describes. null when those repositories aren't here.
+const MACHINES = ['ACE', 'COB', 'DEV', 'KIM', 'VCS']
+function extractBoards() {
+  const files = MACHINES.map((name) => [name, join(ROOT, '..', `AC6502-${name}`, 'Data', 'bios.json')])
+  if (!files.every(([, file]) => existsSync(file))) return null
+  const boards = files.map(([name, file]) => {
+    const newest = new Map()
+    for (const { board, revs, category, reason } of JSON.parse(readFileSync(file, 'utf-8'))) {
+      const revision = revs.at(-1)
+      if (!newest.has(board) || parseFloat(revision) >= parseFloat(newest.get(board).revision))
+        newest.set(board, { board, revision, category, reason })
+    }
+    return [name.toLowerCase(), [...newest.values()]]
+  })
+  return {
+    $meta: {
+      title: 'The boards and the stock BIOS',
+      description: "Which of each machine's boards the stock BIOS finds and uses, at each board's newest revision.",
+      generator: 'scripts/extract-facts.mjs',
+      sources: MACHINES.map((name) => ({ file: `AC6502-${name}/Data/bios.json` })),
+      warning: "Generated file: edit the machine's own Data/bios.json and run npm run facts, not this."
+    },
+    ...Object.fromEntries(boards)
+  }
+}
+
 function meta(title, description, sources) {
   return {
     title,
@@ -1201,6 +1228,9 @@ function main() {
     content: JSON.stringify(value, null, 2) + '\n',
     note: summarize(name, value)
   }))
+  const boards = extractBoards()
+  if (boards) files.push({ label: 'data/boards.json', path: join(DATA_DIR, 'boards.json'), content: JSON.stringify(boards, null, 2) + '\n', note: `${MACHINES.length} machines` })
+  else console.log("skip data/boards.json  (the machines' repositories aren't beside this one)")
 
 
   let stale = 0

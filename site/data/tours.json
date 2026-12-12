@@ -1,0 +1,697 @@
+{
+ "_about": "Written by tools/build.py tours from tools/tours.json, the tour's one source: edit that and run the tool again, never this file. Each build's tour picture and its stops, each point placed from the boards' data on the picture, in percent across and down it, and its close-up once tools/build.py closeups has rendered it. _sources: the commits it was made from.",
+ "ace": {
+  "image": {
+   "file": "tour/ace",
+   "widths": [
+    800,
+    1600
+   ],
+   "width": 1600,
+   "height": 1200,
+   "alt": "The ACE from above: the board, with its keyboard across the front, on its plate"
+  },
+  "box": [
+   0.0983,
+   0.0906,
+   0.9012,
+   0.9094
+  ],
+  "stops": [
+   {
+    "title": "Processor and memory",
+    "text": "The 65C02 processor runs BASIC from the ROM in the ZIF socket beside it, with 32 KB of memory for your programs and room for another 512 KB when they outgrow it.",
+    "x": 36.59,
+    "y": 32.77,
+    "closeup": {
+     "file": "tour/ace-processor-and-memory",
+     "widths": [
+      600,
+      1200
+     ],
+     "width": 1200,
+     "height": 900,
+     "alt": "The processor and memory chips seen from the front right, with the ROM in its green lever socket beyond them, the video and sound modules beside it, and the first keys of the keyboard in the near corner"
+    }
+   },
+   {
+    "title": "Video",
+    "text": "The video chip drives a VGA monitor: a color text screen, and graphics with sprites and scrolling layers for games. Programs written for the TMS9918A, the graphics chip of the ColecoVision and the MSX, run on it too.",
+    "x": 43.8,
+    "y": 32.5,
+    "closeup": {
+     "file": "tour/ace-video",
+     "widths": [
+      600,
+      1200
+     ],
+     "width": 1200,
+     "height": 900,
+     "alt": "Close-up of the video chip, a black module marked PICO9918 in a socket, beside the green lever socket that holds the ROM"
+    }
+   },
+   {
+    "title": "Sound",
+    "text": "A stand-in for the Commodore 64's SID sound chip: three voices with real filters, out of the RCA jacks to any powered speaker.",
+    "x": 56.61,
+    "y": 30.58,
+    "closeup": {
+     "file": "tour/ace-sound",
+     "widths": [
+      600,
+      1200
+     ],
+     "width": 1200,
+     "height": 900,
+     "alt": "Close-up of the sound chip, a black module marked ARMSID in a socket, with the red and white audio jacks at the back edge of the board"
+    }
+   },
+   {
+    "title": "Storage",
+    "text": "Save your programs to an SD card in the adapter on the right, which the ACE uses as its disk. A CompactFlash adapter fits in the same place.",
+    "x": 82.35,
+    "y": 30.56,
+    "closeup": {
+     "file": "tour/ace-storage",
+     "widths": [
+      600,
+      1200
+     ],
+     "width": 1200,
+     "height": 900,
+     "alt": "Close-up of the SD card adapter, a small black board standing on posts at the right of the ACE, with an SD card in its slot"
+    }
+   },
+   {
+    "title": "Cartridges",
+    "text": "Drop a cartridge into the slot at the left and switch on, and the game or program on it starts. You can write your own in assembly or C and flash it to a cart.",
+    "x": 19.0,
+    "y": 36.41,
+    "closeup": {
+     "file": "tour/ace-cartridges",
+     "widths": [
+      600,
+      1200
+     ],
+     "width": 1200,
+     "height": 900,
+     "alt": "Close-up of the cartridge slot, a long dark slot with gold contacts at the left of the board, and the row of bus pins in front of it"
+    }
+   },
+   {
+    "title": "Keyboard",
+    "text": "A full typing keyboard of 67 mechanical keys, soldered to the board, so the ACE is ready to type on with nothing plugged in. A PS/2 socket at the back takes another keyboard.",
+    "x": 49.23,
+    "y": 68.62,
+    "closeup": {
+     "file": "tour/ace-keyboard",
+     "widths": [
+      600,
+      1200
+     ],
+     "width": 1200,
+     "height": 900,
+     "alt": "Close-up of the left end of the keyboard: white keys from Q, A and Z, beside dark gray Tab, Caps Lock, Shift, Ctrl, Menu and Alt keys"
+    }
+   }
+  ],
+  "_sources": {
+   "AC6502-ACE": {
+    "commit": "d4325354c4539d37be227f6f5c5ad6c7d6c7a373",
+    "changed": false
+   },
+   "AC6502-COB": {
+    "commit": "8263dcb6ada6add3b14954a443b58d47a66fe96a",
+    "changed": false
+   },
+   "AC6502-DEV": {
+    "commit": "f48ee0fd03ed8703aed879bb963acef59c4bd3f4",
+    "changed": false
+   },
+   "AC6502-KIM": {
+    "commit": "0e5f07689567788be97f131b3717bc812706234a",
+    "changed": false
+   },
+   "AC6502-VCS": {
+    "commit": "634dfe3b27a405e9a07dd66d182757adc9a857af",
+    "changed": false
+   },
+   "AC6502-WWW": {
+    "commit": "8b66c9f80ae41bdb5fe9c00b3de74e489ea17eff",
+    "changed": true
+   }
+  }
+ },
+ "cob": {
+  "image": {
+   "file": "tour/cob",
+   "widths": [
+    800,
+    1600
+   ],
+   "width": 1600,
+   "height": 1200,
+   "alt": "The COB from above: two backplanes and a helper full of cards on a plate, and its keyboard in a case in front"
+  },
+  "box": [
+   0.0979,
+   0.0906,
+   0.9021,
+   0.9094
+  ],
+  "stops": [
+   {
+    "title": "Processor and memory",
+    "text": "There's no motherboard: the processor is a card, and so are its memory and the ROM with BASIC, each one you can lift out. The RAM Card beside them adds 512 KB for bigger programs.",
+    "x": 38.25,
+    "y": 25.84,
+    "closeup": {
+     "file": "tour/cob-processor-and-memory",
+     "widths": [
+      600,
+      1200
+     ],
+     "width": 1200,
+     "height": 900,
+     "alt": "Close-up of the CPU Card raised out of its slot: its name and the 65C02 processor in its socket, with a header of expansion pins beside it; the Memory Card and the other cards of the right-hand Backplane stand in front of it, and the Clock, Video and Sound Cards behind"
+    }
+   },
+   {
+    "title": "Video",
+    "text": "The Video Card is a TMS9918A, the graphics chip of the ColecoVision and the MSX, with 16 KB of video memory of its own, for a TV or monitor with a composite input.",
+    "x": 23.9,
+    "y": 26.5,
+    "closeup": {
+     "file": "tour/cob-video",
+     "widths": [
+      600,
+      1200
+     ],
+     "width": 1200,
+     "height": 900,
+     "alt": "Close-up of the Video Card raised out of its slot above the Clock Card in front of it: its name, the long video chip with its memory chip above it, a header of address pins and the yellow VIDEO jack, with the Sound Card and the Serial Card Pro standing behind it"
+    }
+   },
+   {
+    "title": "Sound",
+    "text": "A stand-in for the Commodore 64's SID sound chip: three voices with real filters, out of the RCA jacks to any powered speaker.",
+    "x": 20.83,
+    "y": 14.91,
+    "closeup": {
+     "file": "tour/cob-sound",
+     "widths": [
+      600,
+      1200
+     ],
+     "width": 1200,
+     "height": 900,
+     "alt": "Close-up of the Sound Card raised out of its slot above the Video Card and the Clock Card in front of it: its name, the sound module marked ARMSID in its socket, a header of address pins, the SID VDD connector and the red and white audio jacks, with the Serial Card Pro standing behind it"
+    }
+   },
+   {
+    "title": "Storage",
+    "text": "Save your programs to a CompactFlash card on the Storage Card.",
+    "x": 47.48,
+    "y": 25.84,
+    "closeup": {
+     "file": "tour/cob-storage",
+     "widths": [
+      600,
+      1200
+     ],
+     "width": 1200,
+     "height": 900,
+     "alt": "Close-up of the Storage Card raised out of its slot above the RTC Card in front of it: its name, a CompactFlash card in its socket, a header of address pins with a jumper and its LED connector, with the RAM, Memory and CPU Cards standing behind it"
+    }
+   },
+   {
+    "title": "Keyboard",
+    "text": "The keyboard has a case of its own, on a cable to the encoder at the end of the backplanes. Its back edge has two Atari-style joystick ports.",
+    "x": 43.92,
+    "y": 73.98,
+    "closeup": {
+     "file": "tour/cob-keyboard",
+     "widths": [
+      600,
+      1200
+     ],
+     "width": 1200,
+     "height": 900,
+     "alt": "Close-up of the left end of the keyboard in its case: white keys from Q, A and Z, beside dark gray Tab, Caps Lock, Shift, Ctrl, Menu and Alt keys, with the plug of its cable and two port headers behind them"
+    }
+   },
+   {
+    "title": "Room to grow",
+    "text": "Two backplanes and a helper give this COB twelve slots, with two still free. Fit the cards you want in any slot, and the BIOS finds them when it starts.",
+    "x": 58.59,
+    "y": 28.01,
+    "closeup": {
+     "file": "tour/cob-room-to-grow",
+     "widths": [
+      600,
+      1200
+     ],
+     "width": 1200,
+     "height": 900,
+     "alt": "Close-up of the Backplane Helper: an empty card slot in the middle, the GPIO Card standing in the slot beyond it, the bus ribbon from the Backplane in its header, and the backs of the Backplane's cards at the left"
+    }
+   }
+  ],
+  "_sources": {
+   "AC6502-ACE": {
+    "commit": "d4325354c4539d37be227f6f5c5ad6c7d6c7a373",
+    "changed": false
+   },
+   "AC6502-COB": {
+    "commit": "8263dcb6ada6add3b14954a443b58d47a66fe96a",
+    "changed": false
+   },
+   "AC6502-DEV": {
+    "commit": "f48ee0fd03ed8703aed879bb963acef59c4bd3f4",
+    "changed": false
+   },
+   "AC6502-KIM": {
+    "commit": "0e5f07689567788be97f131b3717bc812706234a",
+    "changed": false
+   },
+   "AC6502-VCS": {
+    "commit": "634dfe3b27a405e9a07dd66d182757adc9a857af",
+    "changed": false
+   },
+   "AC6502-WWW": {
+    "commit": "8b66c9f80ae41bdb5fe9c00b3de74e489ea17eff",
+    "changed": true
+   }
+  }
+ },
+ "dev": {
+  "image": {
+   "file": "tour/dev",
+   "widths": [
+    800,
+    1600
+   ],
+   "width": 1600,
+   "height": 1200,
+   "alt": "The DEV from above: the DEV Board with its Teensy, and beside it a Backplane holding a Sound Card and a VGA Card, on a plate"
+  },
+  "box": [
+   0.09,
+   0.2056,
+   0.9096,
+   0.7944
+  ],
+  "stops": [
+   {
+    "title": "A processor in software",
+    "text": "There's no 65C02 chip here: a Teensy 4.1 runs one in software, cycle by cycle, with the memory and most of the cards inside it. It loads the BIOS, programs and carts from the SD card in its end.",
+    "x": 33.78,
+    "y": 42.29,
+    "closeup": {
+     "file": "tour/dev-a-processor-in-software",
+     "widths": [
+      600,
+      1200
+     ],
+     "width": 1200,
+     "height": 900,
+     "alt": "Close-up of the Teensy 4.1, a small green board with a microSD card in its end, plugged into the DEV Board, with the coin cell holder behind it, the Ethernet socket beside its far end, and a card slot with the ribbon cable at the left"
+    }
+   },
+   {
+    "title": "Run, stop and step",
+    "text": "Four buttons stop the processor mid-program, step it one instruction at a time, change its clock speed and reset it, so you can watch exactly what a program does.",
+    "x": 31.36,
+    "y": 69.89,
+    "closeup": {
+     "file": "tour/dev-run-stop-and-step",
+     "widths": [
+      600,
+      1200
+     ],
+     "width": 1200,
+     "height": 900,
+     "alt": "Close-up of four white buttons in a row along the front edge of the board, labeled Reset, Clock, Step and Run/Stop, each standing on a small switch and rising through the clear top, with the USB-C socket at the end of the row"
+    }
+   },
+   {
+    "title": "On your network",
+    "text": "Plug it into your network and run it from a web page at 6502.local: stop it, step it, set its clock, and load programs and carts from any browser.",
+    "x": 40.87,
+    "y": 32.7,
+    "closeup": {
+     "file": "tour/dev-on-your-network",
+     "widths": [
+      600,
+      1200
+     ],
+     "width": 1200,
+     "height": 900,
+     "alt": "Close-up of the Ethernet socket, a silver metal box at the back edge of the board, beside the end of the Teensy with its USB socket"
+    }
+   },
+   {
+    "title": "Keyboards and controllers",
+    "text": "Plug a USB keyboard or an Xbox controller into its USB socket.",
+    "x": 41.51,
+    "y": 70.52,
+    "closeup": {
+     "file": "tour/dev-keyboards-and-controllers",
+     "widths": [
+      600,
+      1200
+     ],
+     "width": 1200,
+     "height": 900,
+     "alt": "Close-up of the USB-C socket for a keyboard or controller, small and silver, at the front edge of the board, with USB Host printed beside it"
+    }
+   },
+   {
+    "title": "Real cards",
+    "text": "The Teensy drives a real 6502 bus through level shifters. The video and sound cards are real, on the Backplane beside it, and any card you add joins them on a machine you can stop and step.",
+    "x": 70.92,
+    "y": 54.3,
+    "closeup": {
+     "file": "tour/dev-real-cards",
+     "widths": [
+      600,
+      1200
+     ],
+     "width": 1200,
+     "height": 900,
+     "alt": "Close-up of the VGA Card standing in the Backplane, seen from the front right: its name, the module marked PICO9918 and the blue VGA socket at its back edge, the Sound Card behind it with its red and white audio jacks, and empty card slots in front of it"
+    }
+   }
+  ],
+  "_sources": {
+   "AC6502-ACE": {
+    "commit": "d4325354c4539d37be227f6f5c5ad6c7d6c7a373",
+    "changed": false
+   },
+   "AC6502-COB": {
+    "commit": "8263dcb6ada6add3b14954a443b58d47a66fe96a",
+    "changed": false
+   },
+   "AC6502-DEV": {
+    "commit": "f48ee0fd03ed8703aed879bb963acef59c4bd3f4",
+    "changed": false
+   },
+   "AC6502-KIM": {
+    "commit": "0e5f07689567788be97f131b3717bc812706234a",
+    "changed": false
+   },
+   "AC6502-VCS": {
+    "commit": "634dfe3b27a405e9a07dd66d182757adc9a857af",
+    "changed": false
+   },
+   "AC6502-WWW": {
+    "commit": "8b66c9f80ae41bdb5fe9c00b3de74e489ea17eff",
+    "changed": true
+   }
+  }
+ },
+ "kim": {
+  "image": {
+   "file": "tour/kim",
+   "widths": [
+    800,
+    1600
+   ],
+   "width": 1600,
+   "height": 1200,
+   "alt": "The KIM from above: one board with a keypad, a two-line display and two breadboards, on its plate"
+  },
+  "box": [
+   0.1171,
+   0.0906,
+   0.8829,
+   0.9094
+  ],
+  "stops": [
+   {
+    "title": "Processor and memory",
+    "text": "The same 65C02, memory and BIOS as the rest of the family, so BASIC and the family's programs run on it unchanged.",
+    "x": 38.22,
+    "y": 27.84,
+    "closeup": {
+     "file": "tour/kim-processor-and-memory",
+     "widths": [
+      600,
+      1200
+     ],
+     "width": 1200,
+     "height": 900,
+     "alt": "The processor and memory chips, marked W65C02S and HM62256LP-70 on the board, with the ROM in its green lever socket beside them, the bus header and cartridge slot behind them at the left, and the breadboards in front"
+    }
+   },
+   {
+    "title": "Keypad",
+    "text": "Type a program straight into memory in hex, two keys to a byte, the way the KIM-1 was programmed in 1976, then run it with a key.",
+    "x": 71.95,
+    "y": 65.01,
+    "closeup": {
+     "file": "tour/kim-keypad",
+     "widths": [
+      600,
+      1200
+     ],
+     "width": 1200,
+     "height": 900,
+     "alt": "Close-up of the keypad: white keys 0 to 9 and A to F, dark gray ESC, INS, DEL, PGUP, PGDN and arrow keys, the display beyond it and the breadboards at the left"
+    }
+   },
+   {
+    "title": "Display",
+    "text": "The two-line display shows the address you're at and the byte stored there, where the KIM-1 had six LED digits.",
+    "x": 71.95,
+    "y": 24.47,
+    "closeup": {
+     "file": "tour/kim-display",
+     "widths": [
+      600,
+      1200
+     ],
+     "width": 1200,
+     "height": 900,
+     "alt": "Close-up of the two-line display, a blue screen on a green board standing on posts, with a small blue trimmer beside it and the first keys of the keypad in the corner"
+    }
+   },
+   {
+    "title": "Breadboards",
+    "text": "Two breadboards beside the keypad, with the computer's bus on the header strip above them, for building circuits the 65C02 can talk to: a row of LEDs is a good first one.",
+    "x": 37.93,
+    "y": 64.59,
+    "closeup": {
+     "file": "tour/kim-breadboards",
+     "widths": [
+      600,
+      1200
+     ],
+     "width": 1200,
+     "height": 900,
+     "alt": "Close-up of the breadboards, white boards of holes with red and blue rails, and the black header strip along their back edge, with the computer's chips beyond"
+    }
+   },
+   {
+    "title": "Serial port",
+    "text": "Set the KIM ENABLE jumper to BASIC and the KIM starts in BASIC instead, which you use from a terminal on your computer through the serial port.",
+    "x": 55.77,
+    "y": 15.45,
+    "closeup": {
+     "file": "tour/kim-serial-port",
+     "widths": [
+      600,
+      1200
+     ],
+     "width": 1200,
+     "height": 900,
+     "alt": "Close-up of the serial port, a black D-sub socket at the back edge of the board, with the R6551AP serial chip in front of it, the ROM in its green lever socket at the left and a corner of the display at the bottom right"
+    }
+   },
+   {
+    "title": "Expansion",
+    "text": "The whole bus is on the header and the card slot at the left, for more than the breadboards hold.",
+    "x": 19.95,
+    "y": 33.66,
+    "closeup": {
+     "file": "tour/kim-expansion",
+     "widths": [
+      600,
+      1200
+     ],
+     "width": 1200,
+     "height": 900,
+     "alt": "Close-up of the left edge of the board: the bus header, its pins labeled from GND and A0 to VCC, and the cartridge slot beside it, with the power switch and socket behind them, the processor at the right and the end of the breadboards in front"
+    }
+   }
+  ],
+  "_sources": {
+   "AC6502-ACE": {
+    "commit": "d4325354c4539d37be227f6f5c5ad6c7d6c7a373",
+    "changed": false
+   },
+   "AC6502-COB": {
+    "commit": "8263dcb6ada6add3b14954a443b58d47a66fe96a",
+    "changed": false
+   },
+   "AC6502-DEV": {
+    "commit": "f48ee0fd03ed8703aed879bb963acef59c4bd3f4",
+    "changed": false
+   },
+   "AC6502-KIM": {
+    "commit": "0e5f07689567788be97f131b3717bc812706234a",
+    "changed": false
+   },
+   "AC6502-VCS": {
+    "commit": "634dfe3b27a405e9a07dd66d182757adc9a857af",
+    "changed": false
+   },
+   "AC6502-WWW": {
+    "commit": "8b66c9f80ae41bdb5fe9c00b3de74e489ea17eff",
+    "changed": true
+   }
+  }
+ },
+ "vcs": {
+  "image": {
+   "file": "tour/vcs",
+   "widths": [
+    800,
+    1600
+   ],
+   "width": 1600,
+   "height": 1200,
+   "alt": "The VCS from above: the board with a cartridge in its slot on a plate, and two joysticks in their cases in front"
+  },
+  "box": [
+   0.1917,
+   0.0906,
+   0.8083,
+   0.9094
+  ],
+  "stops": [
+   {
+    "title": "Processor and memory",
+    "text": "The 65C02, its 32 KB of memory and the BIOS ROM: the same core as the ACE, so a cartridge written for one plays on the other.",
+    "x": 50.0,
+    "y": 31.27,
+    "closeup": {
+     "file": "tour/vcs-processor-and-memory",
+     "widths": [
+      600,
+      1200
+     ],
+     "width": 1200,
+     "height": 900,
+     "alt": "The processor and memory chips beside the ROM in its green lever socket, with the cartridge standing in its slot beyond them, the joysticks' ribbon cables running over the front edge and the white Reset Button at the left"
+    }
+   },
+   {
+    "title": "Cartridges",
+    "text": "Games come on cartridges that stand in the slot: push one in, switch on, and it plays. You can write your own in assembly or C and flash it to a cart.",
+    "x": 50.0,
+    "y": 22.73,
+    "closeup": {
+     "file": "tour/vcs-cartridges",
+     "widths": [
+      600,
+      1200
+     ],
+     "width": 1200,
+     "height": 900,
+     "alt": "Close-up of a cartridge in a plain dark gray shell, standing in its slot in the middle of the board, with the ROM in its green lever socket at the left, and the video module, marked PICO9918, and the blue VGA socket at the right"
+    }
+   },
+   {
+    "title": "Video",
+    "text": "The video chip drives a VGA monitor, and runs games written for the TMS9918A, the graphics chip of the ColecoVision and the MSX.",
+    "x": 64.43,
+    "y": 30.94,
+    "closeup": {
+     "file": "tour/vcs-video",
+     "widths": [
+      600,
+      1200
+     ],
+     "width": 1200,
+     "height": 900,
+     "alt": "Close-up of the video chip, a black module marked PICO9918 in a socket, with the sound module marked ARMSID beside it and the blue VGA socket at the back edge beyond them"
+    }
+   },
+   {
+    "title": "Sound",
+    "text": "A stand-in for the Commodore 64's SID sound chip: three voices for music and effects, out of the RCA jacks to any powered speaker.",
+    "x": 76.39,
+    "y": 21.81,
+    "closeup": {
+     "file": "tour/vcs-sound",
+     "widths": [
+      600,
+      1200
+     ],
+     "width": 1200,
+     "height": 900,
+     "alt": "Close-up of the sound chip, a black module marked ARMSID in a socket, with the red and white audio jacks at the back edge of the board and the video module beside it"
+    }
+   },
+   {
+    "title": "Joysticks",
+    "text": "Each player has a joystick in its own case, a D-pad and four buttons, on a ribbon cable to a port at the front of the board.",
+    "x": 34.09,
+    "y": 83.06,
+    "closeup": {
+     "file": "tour/vcs-joysticks",
+     "widths": [
+      600,
+      1200
+     ],
+     "width": 1200,
+     "height": 900,
+     "alt": "Close-up of one joystick board in its case under a clear top: a white cross-shaped D-pad at the left, four round white buttons in a row at the right, red LEDs behind them, and the ribbon cable in its port at the back"
+    }
+   },
+   {
+    "title": "Your own experiments",
+    "text": "The other half of each joystick board, eight LEDs and a second port, is for your own experiments with the 65C22 chip that reads the sticks.",
+    "x": 68.7,
+    "y": 78.33,
+    "closeup": {
+     "file": "tour/vcs-your-own-experiments",
+     "widths": [
+      600,
+      1200
+     ],
+     "width": 1200,
+     "height": 900,
+     "alt": "Close-up of the joystick board's row of eight red LEDs, the second port behind them in its opening in the clear top, and the joystick's round white buttons in front"
+    }
+   }
+  ],
+  "_sources": {
+   "AC6502-ACE": {
+    "commit": "d4325354c4539d37be227f6f5c5ad6c7d6c7a373",
+    "changed": false
+   },
+   "AC6502-COB": {
+    "commit": "8263dcb6ada6add3b14954a443b58d47a66fe96a",
+    "changed": false
+   },
+   "AC6502-DEV": {
+    "commit": "f48ee0fd03ed8703aed879bb963acef59c4bd3f4",
+    "changed": false
+   },
+   "AC6502-KIM": {
+    "commit": "0e5f07689567788be97f131b3717bc812706234a",
+    "changed": false
+   },
+   "AC6502-VCS": {
+    "commit": "634dfe3b27a405e9a07dd66d182757adc9a857af",
+    "changed": false
+   },
+   "AC6502-WWW": {
+    "commit": "8b66c9f80ae41bdb5fe9c00b3de74e489ea17eff",
+    "changed": true
+   }
+  }
+ }
+}

@@ -33,7 +33,7 @@ const { data: found } = await useAsyncData(
     // the template has the title
     const value = (doc.body as unknown as { value: Node[] }).value.filter((node) => node[0] !== 'h1')
     return {
-      title: doc.title,
+      title: titleFor({ title: doc.title, titles: entry.titles }, id ?? ''),
       bios: doc.bios,
       other: doc.other,
       path,
@@ -62,6 +62,8 @@ const address = (p?: Page) => (p ? addressFor(p, machine.value) : '')
 const at = computed(() => pages.findIndex((p) => p.path === page.value?.path))
 const previous = computed(() => pages[at.value - 1])
 const next = computed(() => pages[at.value + 1])
+
+const name = (p: Page) => titleFor(p, machine.value)
 
 const day = (date: string) => new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })
 
@@ -108,13 +110,13 @@ useHead({ link: [{ rel: 'canonical', href: () => `https://docs.ac6502.org${route
         <h1><span data-pagefind-meta="title">{{ page.title }}</span> <BiosTag v-if="page.bios" :v="page.bios" :data-pagefind-meta="`bios:${page.bios}`" data-pagefind-ignore /></h1>
         <p v-if="page.bios && other" data-pagefind-ignore class="other" :data-not="page.bios">
           This page is for <strong>BIOS {{ page.bios }}.x</strong>. The same subject for
-          <strong>BIOS {{ 3 - page.bios }}.x</strong>: <NuxtLink :to="address(other)">{{ other.title }}</NuxtLink>.
+          <strong>BIOS {{ 3 - page.bios }}.x</strong>: <NuxtLink :to="address(other)">{{ name(other) }}</NuxtLink>.
         </p>
         <ContentRenderer :key="`${machine}${page.path}`" :value="page" :components="blocks" :prose="false" class="body" />
         <p v-if="page.updated" data-pagefind-ignore class="updated">Last updated <time :datetime="page.updated">{{ day(page.updated) }}</time></p>
         <nav aria-label="Next and previous" data-pagefind-ignore class="onward">
-          <NuxtLink v-if="previous" :to="address(previous)" rel="prev"><small>Previous</small>{{ previous.title }}</NuxtLink>
-          <NuxtLink v-if="next" :to="address(next)" rel="next"><small>Next</small>{{ next.title }}</NuxtLink>
+          <NuxtLink v-if="previous" :to="address(previous)" rel="prev"><small>Previous</small>{{ name(previous) }}</NuxtLink>
+          <NuxtLink v-if="next" :to="address(next)" rel="next"><small>Next</small>{{ name(next) }}</NuxtLink>
         </nav>
       </template>
     </main>

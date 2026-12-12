@@ -64,12 +64,18 @@ address of the same subject for the other line.
 language, `basic`, `asm` or `sh`, or `output` for what the machine or a terminal shows, or `text`.
 
 **Boxes and pictures** are `::tip{title="…"}`, `::warning`, `::info`, `::danger`, `::details`, `::photo`, `::screen`,
-`::diagram`, `::ports`, `::lcd`, `::card-link`,
+`::diagram`, `::tour`, `::ports`, `::lcd`, `::card-link`,
 `::emulator` and `::kim`; the pages here have an example of each. A block inside another needs fewer colons than the
 one around it.
 
+**The tour** of a machine is `::tour{machine="ace"}` with a `::stop{title="…"}` for each point, in order. The points and
+pictures come from ac6502.org's tour (`data/tours.json`); the text is the page's own.
+
+**A title of its own for one machine,** such as *The Keypad* for the KIM: `"titles": { "kim": "The Keypad" }` in
+`data/contents.json`.
+
 The build stops, and says where, when a block is left open or has a name it doesn't know, a switch has one side, a
-listing's file or a table is missing, or a link goes nowhere.
+tour's stops aren't ac6502.org's, a listing's file or a table is missing, or a link goes nowhere.
 
 ## Checking it
 
@@ -91,7 +97,8 @@ The other checks (cards, diagrams, samples, screens) test files both sites use.
 | `data/` | The contents and the machines |
 | `app/components/content/` | What each block is drawn with |
 | `app/assets/css/theme.css` | ac6502.org's stylesheet, an exact copy. Change it in [AC6502-WWW](https://github.com/AC6502/AC6502-WWW), then copy it here. |
-| `public/images/renders/`, `public/images/ports/` | ac6502.org's renders and port drawings, exact copies. AC6502-WWW's tools make them; copy them here. |
+| `public/images/renders/*-render-1280.webp`, `public/images/ports/`, `public/images/tour/`, `data/tours.json` | ac6502.org's renders, port drawings and tours, exact copies. AC6502-WWW's tools make them; copy them here. |
+| `public/images/renders/*-keyboard.webp`, `kim-keypad.webp` | The keyboards and the keypad, cut from the full-size renders by `npm run photos` in the repository's own folder |
 | `modules/updated.ts` | When each page last changed, from git |
 | `modules/markdown.ts` | Listings, tables, heading addresses, the switch, and the errors above |
 | `scripts/from-vitepress.mjs` | Does the mechanical part of moving a page here from `docs/` |

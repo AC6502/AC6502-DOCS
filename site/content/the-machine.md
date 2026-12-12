@@ -1,569 +1,554 @@
 # The Machine
 
-::::machine{name="ace"}
-One board, one computer, everything on it — **including the keyboard**. The ACE
-is a big board, about as tall as a Commodore 128 and a little narrower, and the
-front two-thirds of it is a full mechanical keyboard soldered straight to the
-PCB. No cards to fit, no expansion decisions to make.
+:::::machine{name="ace"}
+The ACE is a whole computer on one board, with its keyboard along the front. It is about as tall as a Commodore 128 and
+a little narrower. There are no cards to choose and nothing to add.
 
-::photo
----
-src: "/images/photos/ace-board.jpg"
-alt: "The ACE board from above, without the keyboard: connectors along the back edge, the processor and ROM in the middle, and the CompactFlash adapter at the right."
-caption: "An ACE Board Rev 1.0, front to back. Power and the connectors run along the top edge, the processor and the ROM sit in the middle, and the CompactFlash adapter is the small board on the right."
----
-::
+Press a number to see that part of the board.
 
-## The tour
+::::tour{machine="ace"}
+:::stop{title="Processor and memory"}
+The long chip in the middle is the **65C02**, the processor: a design from the 1970s that is still made today, running at
+1 MHz. That is slow, and it's the point. Nothing happens in here that you can't follow.
 
-**The big chip in the middle** is a **W65C02S** — the processor. It's a 1970s
-design still in production today, running here at 1 MHz. That sounds slow.
-It is slow. It's also completely comprehensible, which is the point: there is
-nothing happening inside the ACE that you can't eventually understand.
+The two chips beside it hold 32 KB each. One is **RAM**, where your program lives while it runs. The other, in the
+socket with the lever, is the **ROM**, which holds [the Kernal](/assembly/kernal), BASIC and Wozmon.
 
-**Next to it, two 32 KB chips.** One is RAM (what your programs live in while
-they run); one is ROM, holding the BIOS — BASIC, the Kernal routines that drive
-everything else, and a copy of the Apple I's Wozmon. There's another half a megabyte of RAM on board as
-well, reached a slice at a time when a program needs more room than BASIC's
-32 KB.
-
-**The little black module** near the video connector is the video card: a
-**PICO9918 PRO** running **AC6502-PICOVDP** firmware, a video chip written for this
-family and driving a plain VGA monitor. That's where the 40×24 text screen
-comes from, with a color of its own for every character. Underneath the text it
-has four screen layouts up to 320×240, 256 colors on screen out of 4,096, two
-layers that scroll independently and 64 sprites — and a program written for the
-text and simplest graphics modes of the TMS9918A, the ColecoVision and MSX chip
-it grew out of, still runs on it.
-
-**The socketed 28-pin chip** is an **ARMSID** — a drop-in replacement for the
-MOS 6581, the sound chip from the Commodore 64. Three voices, real filters, RCA
-output to any powered speaker.
-
-**The keys** are 67 Cherry MX switches in a proper typing layout, wired as a
-matrix straight into the board. This is your keyboard; nothing needs plugging
-in. See [The keyboard](/using/keyboard) for the handful of keys that do
-something out of the ordinary.
-
-**The card edge behind the keyboard**, standing up rather than facing out, is
-the **cartridge slot**. Cartridges drop into it from above. It's also where the
-[KIM keypad](/kim/the-machine) boards go.
-
-**Round the edges:** a VGA connector, RCA audio, two joystick ports, a DB9
-serial port, a CompactFlash slot on its own little adapter board, a PS/2 socket,
-and a 5 V barrel jack.
-
-**Two switches worth knowing.** The **power switch** does what it says. The
-**reset button** sits just above the <kbd>Esc</kbd> key, where you can reach it
-without looking — and it is *not* the same as switching off:
-
-- **Reset** restarts BASIC but keeps your program. The header comes back, the
-  variables start from nothing, and `LIST` shows the program still there. Use it
-  to get out of anything.
-- **Power off, then on** is the clean slate. Memory is cleared and BASIC starts
-  from scratch.
-
-:::details{title="What the other chips do"}
-A **65C22 VIA** handles the joysticks and general-purpose I/O. A **R6551AP ACIA**
-with a MAX238 next to it drives the serial port. A **DS1511Y** keeps the time
-and date when the power's off, and hangs on to 256 bytes of memory for you.
-An **ATmega1284** scans the keyboard and hands keystrokes to the 65C02 — it
-also holds the CPU in reset for a quarter of a second at power-on, which is why
-the machine comes up cleanly instead of mid-thought.
+Another 512 KB of RAM is on the board too. A program reaches it 1 KB at a time: see [Banked RAM](/assembly/banking).
 :::
 
-## The DIP switches and the jumpers
+:::stop{title="Video"}
+The black module in a socket is the video card: a **PICO9918 PRO** running **AC6502-PICOVDP**, a video chip written for
+this family. It drives an ordinary VGA monitor.
 
-The ACE runs at **1 MHz**, the speed every AC6502 is built and tested at. A
-jumper, `J1 PHI2 SELECT`, sets the clock. Leave it on 1 MHz, which is pins 1
-and 2.
+Text is 40 columns by 24 rows, with a color for every character. Under the text are screens of up to 320 × 240, with
+256 colors at once, two layers that scroll on their own and 64 sprites. Programs written for the TMS9918A, the graphics
+chip of the ColecoVision and the MSX, run on it too.
 
-On a **Rev 1.1** board, pins 2 and 3 run the whole machine at 2 MHz: the
-processor, the I/O chips and the sound chip together. That hasn't been tested
-the way 1 MHz has, so it's at your own risk. At 2 MHz some memory chips
-misread. In testing, an Alliance AS6C62256 at U7, the memory chip the ACE was
-first built with, now and then returned a wrong byte at 2 MHz, and the Hitachi
-HM62256LP-70 that the ACE is built with now read clean. From version 2.1 on, the
-BIOS finds the CompactFlash card at start-up at 2 MHz and reads and writes it
-clean there. Versions before 2.1 miss the card at start-up at 2 MHz.
+[Sound and Video](/using/sound-and-video) starts you off, and [Graphics](/basic/graphics) goes further.
+:::
 
-On a **Rev 1.0** board, keep the jumper on 1 MHz. Its sound chip runs at 1 MHz
-whatever the jumper says, so at 2 MHz it hears only every other thing the
-processor says to it: music loses notes, and the BIOS finds the sound chip on
-some starts and not on others.
+:::stop{title="Sound"}
+The **ARMSID** takes the place of a Commodore 64's SID chip: three voices, with real filters. The two RCA jacks behind it
+carry the same sound, for any powered speaker.
 
-A Rev 1.1 board also has two solder jumpers beside the serial chip, `JP1` and
-`JP2`. Leave them open: the R6551AP the ACE is built with doesn't need them.
-They're for a Rockwell R65C51P1 or R65C51P2 in its place, which needs both
-closed before its clock will start.
+`SOUND` and `VOL` play it from [BASIC](/using/sound-and-video#making-a-noise).
+:::
 
-The eight-way DIP switch marked **IO ENABLE** has one position for each of the
-machine's eight I/O sections — banked RAM, clock, storage, serial, joysticks,
-sound, video. Leave them all on. They're there for fault-finding: switch a
-section off and the ACE boots without it, which is a quick way to work out
-which part is misbehaving.
+:::stop{title="Storage"}
+The small board at the right takes an **SD card**, and the ACE uses it as its disk. The ACE CF Adapter fits in the same
+place, and takes a CompactFlash card instead. Everything in this guide works the same with either.
+
+[Storage](/using/storage) is how to save your programs on it.
+:::
+
+:::stop{title="Cartridges"}
+The slot at the left stands up from the board, and a cartridge drops into it from above. Put one in with the power off,
+switch on, and it starts in place of BASIC.
+
+[Software](/software) lists some to play. [Writing a Cartridge](/assembly/cartridges) is how to make your own.
+
+The pins beside the slot are the **6502 bus**, for circuits of your own.
+:::
+
+:::stop{title="Keyboard"}
+Sixty-seven mechanical keys, soldered to the board. They work from the moment the ACE is on, with nothing to plug in.
+
+The **reset button** is just above <kbd>Esc</kbd>. It starts BASIC again and keeps your program.
+
+[The Keyboard](/using/keyboard) has the keys that do something out of the ordinary.
+:::
+::::
+
+## Reset, and switching off
+
+The **reset button** and the **power switch** do different things:
+
+- **Reset** starts BASIC again and keeps your program. Your variables are cleared, and `LIST` shows the program still
+  there. Use it to get out of anything.
+- **Switching off and on** clears the memory, so save your program first.
+
+## The switches and the jumpers
+
+**Leave the eight IO ENABLE switches on.** Each one connects a part of the machine: the banked RAM (two switches), the
+clock, the storage, the serial port, the joysticks and keyboard, the sound and the video. They are for finding faults.
+Switch one off, and the ACE starts as if that part weren't there.
+
+**Leave the `PHI2 SELECT` jumper on 1 MHz,** which is pins 1 and 2. Pins 2 and 3 run the whole machine at 2 MHz. Every
+AC6502 is tested at 1 MHz, so 2 MHz is at your own risk.
+
+**Leave the two jumpers by the serial port on ground.** [Connectors](/reference/connectors#serial) says what they do.
 
 ## What's on the board
 
 <<< table ace-parts
 
-:::details{title="Building one yourself"}
-The ACE is open hardware — the KiCad project, the bill of materials and the
-production files are all in the
-[AC6502-ACE repository](https://github.com/AC6502/AC6502-ACE). A few things worth
-knowing before you order boards:
+<<< table boards-ace
 
-<<< table ace-notes
+## Get one, or change one
 
-Board revisions to date:
-
-<<< table ace-revisions
-:::
+The ACE is open hardware. [Its repository](https://github.com/AC6502/AC6502-ACE) has the boards, the parts list, the
+build guide and the schematics. [The bare boards](https://www.tindie.com/stores/acwrightdesign/) are on Tindie.
 
 :::card-link
-**[AC6502-ACE card](/cards/ace.html)** — this chapter, the memory map and
-the first things to type, on two printable pages. The
-[card index](/reference) has the rest.
+**[The ACE on two printable pages](/cards/ace.html)**: the board, the memory map and the first things to type.
+[Printable Cards](/reference) has the rest.
+:::
+:::::
+
+:::::machine{name="cob"}
+The COB has no motherboard. Each part of the computer is a card: the processor, the memory, the video, the sound, the
+storage and the rest. The Backplanes they stand in only join them together. You choose the cards.
+
+This is a COB with ten of them, on two Backplanes and a Backplane Helper. Press a number to see that part.
+
+::::tour{machine="cob"}
+:::stop{title="Processor and memory"}
+The **CPU Card** has the 65C02, the processor, running at 1 MHz. The **Memory Card** has 32 KB of RAM, and the ROM that
+holds [the Kernal](/assembly/kernal) and BASIC. Every COB needs both.
+
+The **RAM Card** beside them adds 512 KB, which a program reaches 1 KB at a time: see
+[Banked RAM](/assembly/banking).
 :::
 
-## Next
+:::stop{title="Video"}
+There are two video cards, and you fit one.
 
-[Setting up](/setting-up) — what to plug in, and in what order.
+- The **Video Card** has a real TMS9918A, the graphics chip of the ColecoVision and the MSX, with 16 KB of memory of its
+  own. Its yellow jack is composite video, for a TV or a monitor with that input.
+- The **VGA Card** has a pico9918, which does the same job for a VGA monitor. With a PICO9918 PRO running
+  AC6502-PICOVDP in its place, the COB runs BIOS 2.x.
+
+A COB needs no video card at all, if it has a serial card. BASIC then runs in a terminal on your computer.
+:::
+
+:::stop{title="Sound"}
+The **Sound Card** has an ARMSID, which takes the place of a Commodore 64's SID chip: three voices, with real filters.
+Its two RCA jacks carry the same sound, for any powered speaker.
+
+`SOUND` and `VOL` play it from [BASIC](/using/sound-and-video#making-a-noise).
+:::
+
+:::stop{title="Storage"}
+The **Storage Card** takes a CompactFlash card, and BASIC saves your programs on it: see [Storage](/using/storage).
+
+The **RTC Card** in front of it keeps the time and the date with the power off, and 256 bytes of memory for programs that
+want to remember something: see [Time and Memory That Lasts](/basic/clock).
+:::
+
+:::stop{title="Keyboard"}
+The **Keyboard Helper** is the keyboard, in a case of its own on a cable. Two joystick ports are on its back edge.
+
+The cable goes to the **Keyboard Encoder Helper**, at the end of the Backplanes. That reads the keys, and hands them to
+the **GPIO Card**. A PS/2 keyboard plugs into the Keyboard Encoder Helper too, beside this one or in its place.
+
+[The Keyboard](/using/keyboard) has the keys that do something out of the ordinary.
+:::
+
+:::stop{title="Room to grow"}
+Each Backplane has five slots, and the **Backplane Helper** has two. A ribbon cable joins them, so a COB can have up to
+twelve. Any card works in any slot, because the bus is the same in all of them.
+
+Two slots are free here. The **Prototype Card** fits one, for [a card of your own](#design-your-own-card).
+:::
 ::::
 
-::::machine{name="cob"}
-The first machine in the family, and still the best one to build if you want to
-*see* how a 6502 computer works.
+## Start with four cards
 
-::photo
----
-src: "/images/photos/cob.jpg"
-alt: "A backplane seen from the side with about a dozen cards standing upright in its slots, each labeled along its top edge."
-caption: "A COB Rev 1.0 with its cards in, on a Backplane Pro. Every card is one job — processor, memory, video, sound, storage — and every card comes out."
----
-::
+You don't have to build all of it. A **Clock Card**, a **CPU Card**, a **Memory Card** and a **Serial Card**, on one
+Backplane, are a working computer, with BASIC in a terminal. Every other card adds something to that.
 
-There is no motherboard here. A passive backplane carries the bus across five
-slots and nothing else; every function is a card you choose to fit. Want video?
-Fit the VGA card. Don't need sound? Leave the slot empty. The machine boots
-either way — the BIOS looks around at startup, notes what it found, and does
-without whatever isn't there.
+The **Clock Card** gives the cards their clock, their power and the reset button. A **Backplane Pro** has all three built
+in, so with one of those you don't need it.
 
-Five slots not enough? A Backplane Helper chains another backplane onto the
-first, and you can keep chaining. Nothing in the design caps it — the limit is
-how far the bus will carry before the signals give up.
+The BIOS looks for the cards each time it starts, and uses the ones it finds. So switch off, lift a card out, and switch
+on again to see what it did. Never move a card with the power on.
 
-Building it one card at a time is how the whole architecture got proved, and
-it's why the rest of the family works the way it does. If you're laying out your
-own 6502 board, this is the reference design to read.
-
-## The backplanes
-
-<<< table cob-boards
-
-Power comes in on a DC barrel jack; the Backplane Pro Rev 1.1 adds an on-board
-power switch and moves to all through-hole parts, which makes it a much
-friendlier first build.
-
-## The card catalog
+## The cards
 
 <<< table cob-cards
 
-Several come in a **Pro** variant, which is generally the later, better-behaved
-revision. The **Blinkenlights Card** does nothing useful and is worth fitting
-anyway.
+<<< table boards-cob
 
-## A minimum machine
+## The jumpers that choose a card's window
 
-CPU Card, Memory Card, and either a VGA Card or a Serial Card so there's
-somewhere to put the prompt. That's a working computer with BASIC on it.
-Everything else is an upgrade.
+Every card answers in a 1 KB window of the memory, and the BIOS looks for each in one place. On most cards a shunt
+chooses the window, so fit it beside the address the BIOS expects:
 
-## Where to get it
-
-Schematics, board files, bills of materials and the keyboard controller
-firmware are all in the
-[AC6502-COB repository](https://github.com/AC6502/AC6502-COB). The printable
-reference sheet is [here](/cards/cob.html).
-
-The COB's cards are also what you'd use to build a
-[standalone KIM](/kim/the-machine#building-a-kim-on-its-own).
-
-:::card-link
-**[AC6502-COB card](/cards/cob.html)** — the machine on two printable
-pages. The [card index](/reference) has the rest.
-:::
-::::
-
-::::machine{name="dev"}
-The machine with no processor chip in it.
-
-::photo
----
-src: "/images/photos/dev.jpg"
-alt: "Two boards side by side on a plate: one with a Teensy module and a row of four buttons, the other carrying a small color LCD."
-caption: "The first DEV: a DEV Board Rev 1.0, with the buttons, beside the DEV Output Board Rev 1.0, since retired. A DEV now drives a Backplane and real cards."
----
-::
-
-Where the CPU socket would be, the DEV Board has a **Teensy 4.1** running a
-65C02 core of its own, one clock cycle at a time, wired to a real bus through
-level shifters. The ROM, the RAM and most of the cards are inside the Teensy.
-The video card, the sound card and any card you add are real, on a Backplane
-from the [COB](/cob/the-machine), and each bus cycle to one of them goes out at its
-proper time, with a steady `PHI2`, as a real CPU's would.
-
-A program that keeps to the Teensy's own memory and cards runs at 1 MHz. A
-program busy on the video or sound card runs a little slower, because each of
-those bus cycles costs the Teensy nearly two clock periods: a game runs at about
-85% of 1 MHz. Every cycle still comes out right.
-
-What you gain is control. Four buttons on the board:
-
-- **Run/Stop**: halt the processor mid-program, with the bus frozen where it is
-- **Step**: advance one instruction at a time and watch what changes
-- **Clock**: slow the clock down a step at a time, from 1 MHz to 1 Hz, then back to 1 MHz
-- **Reset**
-
-Real silicon won't let you do any of that. It is the quickest way to find out
-why a program, or a card, isn't working.
-
-## The machine on your network
-
-Plug the DEV into your network and it answers as `6502.local`, with a control
-page: run, stop and step, the registers and the last bus cycles, memory, the
-files on its SD card, uploads, and a switch for each card it stands in for. The
-same commands go over its USB ports and over the network as one line each, for
-your own scripts.
-
-## What else is on it
-
-An SD card slot for ROMs, cartridges, programs and the Storage Card's disk, a
-USB host port for a keyboard or an Xbox controller, and a clock kept by a
-battery. A bus connector takes the Backplane's ribbon, and a card slot on the
-board takes one more card. Each card the Teensy stands in for can be switched
-off, so that a real one takes its window.
-
-The [VCS](/vcs/the-machine)'s Output Board, its video and sound chips on one board,
-works on the bus connector in the Backplane's place.
-
-## Where to get it
-
-[AC6502-DEV repository](https://github.com/AC6502/AC6502-DEV) — schematics, board
-files, build guides, and the Teensy firmware. The printable reference sheet is
-[here](/cards/dev.html).
-
-The CPU core is the DEV's own, a W65C02S written for it, and tested cycle by
-cycle against Tom Harte's `wdc65c02` suite.
-
-:::card-link
-**[AC6502-DEV card](/cards/dev.html)** — the machine on two printable
-pages. The [card index](/reference) has the rest.
-:::
-::::
-
-::::machine{name="kim"}
-Three small boards turn an ACE into a machine built in the likeness of the
-**KIM-1** — the 1976 single-board computer that taught a generation what a
-microprocessor was. Twenty-four keys, a two-line display, and nothing between
-you and the bytes.
-
-A cousin, not a clone. It works the way a KIM-1 works — key an address, key the
-bytes, press run — but the ROM on the Keypad Card is the **KC Monitor**,
-written for this board, and not MOS Technology's. A listing out of a 1976 KIM-1
-manual will not run here, and the keys are not where that manual says they are.
-What carries over is the way you program the thing, which is the part that was
-worth having.
-
-::photo
----
-src: "/images/photos/kim.jpg"
-alt: "A KIM from above: a 6502 Main Board with its cards, a two-line LCD showing the KIM Monitor banner above a keypad of 24 keys, and a breadboard wired with a row of LEDs."
-caption: "Twenty-four keys and a two-line display. That is the whole add-on, here on a KIM Rev 1.0 built from separate boards, with a breadboard on the bus."
----
-::
-
-## What you need
-
-| Board | What it does |
+| Card | Address |
 |---|---|
-| **Keypad Card** | Plugs into the ACE's cartridge slot. Carries the ROM and the chip that talks to the other two. |
-| **Keypad LCD Helper** | The 16×2 display. Sits on the Keypad Card. |
-| **Keypad Helper** | The 24 keys. Sits on the LCD Helper, or straight on the Keypad Card if you'd rather have no display. |
+| RAM Card | `$8000`, and `$8400` for its second window |
+| RTC Card | `$8800` |
+| Storage Card | `$8C00` |
+| Serial Card, Serial Card Pro | `$9000` |
+| GPIO Card | `$9400` |
+| Sound Card | `$9800` |
+| VGA Card, Video Card | `$9C00` |
 
-They stack. All three are in the
-[AC6502-KIM repository](https://github.com/AC6502/AC6502-KIM) with schematics,
-board files and a bill of materials.
+**To use cartridges,** fit the two `HRDB` shunts on the Memory Card. They let a cartridge take the ROM's place.
 
-## Plugging it in
+Three cards have a second jumper, which picks an interrupt line: the VGA Card, the Video Card and the RTC Card. Put that
+shunt on `IRQB`.
 
-Power off. Keypad Card into the cartridge slot, LCD Helper onto the Keypad
-Card, keypad onto the LCD Helper. Power on.
+[The COB's repository](https://github.com/AC6502/AC6502-COB/blob/main/Hardware/README.md#jumpers) has every jumper on
+every card.
 
-You won't get BASIC. The display comes up on `--ESC TO START--` and holds there
-until you press `ESC`, which is the only key it takes. Then you're in the **KC
-Monitor** — an address on the left of the display, the byte at that address on
-the right, and a keypad that edits it. That's the whole interface, and it's the
-point.
+## Design your own card
 
-To go back to being an ACE, pull the card out.
+The bus is simple enough to build for. [Connectors](/reference/connectors#the-bus-and-the-cartridge-edge) has its forty
+pins, and [The Memory Map](/assembly/memory-map) the eight windows a card can answer in.
 
-:::details{title="Why BASIC disappears"}
-The Keypad Card doesn't sit politely in an I/O slot the way everything else in
-the family does — it takes over the top of the memory map. Its own ROM replaces
-BASIC, the Monitor and Wozmon, and it installs its own startup vectors, so the
-machine boots into the KC Monitor rather than into BASIC.
+1. **Try the circuit** on a **Prototype Card**, which has a breadboard and every line of the bus, or on a breadboard of
+   your own with a **Breadboard Helper**.
+2. **Choose a window** that none of your cards uses. A card may answer only while its own window is selected.
+3. **Read and write it from BASIC** with [`PEEK` and `POKE`](/basic/machine), before you write any machine code.
+4. **Draw the card.** [The COB's repository](https://github.com/AC6502/AC6502-COB) has the KiCad files of every card
+   here, and one of those is a good place to begin.
 
-What it *doesn't* replace is the BIOS Kernal underneath, which stays exactly
-where it is and stays callable. Programs you write on the keypad can still ask
-the Kernal to print a character, read the clock, or talk to the serial port.
+A card may pull the bus's interrupt and reset lines low, and must never drive them high, because all the cards share
+them.
 
-This takeover is also why the KIM has an emulator of its own rather than a
-setting in the ACE's. From the CPU's point of view it is a different machine,
-running different firmware, with a keypad and a two-line display where the
-video and the keyboard used to be.
-:::
+## See it running
 
-## Using the keypad
+The **Blinkenlights Card** has an LED for every address, data and control line. The **Clock Helper** stops the clock and
+steps it, so you can read them.
 
-Sixteen of the keys are the hex digits `0`–`F`. The other eight move you around
-and do things:
+## Get one, or change one
 
-- **`◄` and `►`** step back and forward one address. **`PGUP`** and **`PGDN`**
-  do the same thing in jumps of 256.
-- **`INS`** switches between *reading* memory and *editing* it. In edit mode,
-  keying two hex digits writes a byte and `►` moves on.
-- **`DEL`** writes `$00` at the address you're on.
-- **`▲`** runs the code at the address on the display.
-- **`ESC`** starts the machine at the splash, and afterwards stops a running
-  program and comes back to the monitor.
-
-The hex keys do double duty: while you're navigating, each one you press shifts
-into the address a nibble at a time, KIM-1 style — key `0`, `8`, `0`, `0` and
-you're looking at `$0800`.
-
-So the loop is: key in an address, press `INS`, type your program two hex
-digits at a time, key the start address back in, press `▲`. That's how
-programming worked in 1976, and doing it once will change how you think about
-the machine.
-
-`▲` runs your code as a subroutine, so an `RTS` at the end lands you back at
-the monitor with everything intact.
-
-## Two programs to type in
-
-Both of these want eight LEDs at `$9400` — the traditional first thing to
-build, and a row on a breadboard is perfect for it. The LEDs can't hang off the
-bus by themselves, though: something has to notice the write and hold the byte
-afterwards. That is all the demo circuit does. A `74HC138` picks `$9400` out of
-the eight I/O slots, a couple of gates turn a write to it into a latch pulse,
-and a `74HC373` holds the byte on eight LEDs behind 330 Ω resistors. Four
-chips, jumper wires from the bus, and an evening.
+The COB is open hardware. [Its repository](https://github.com/AC6502/AC6502-COB) has the cards, the parts lists, the
+build guide and the schematics. [The bare boards](https://www.tindie.com/stores/acwrightdesign/) are on Tindie.
 
 :::card-link
-**[LED demo schematic (PDF)](/schematics/kim-demo.pdf)** — one page, every
-part and every bus pin. The KiCad project it was drawn in is
-[in this site's repository](https://github.com/AC6502/AC6502-DOCS/tree/main/assets/kim-demo)
-if you'd rather change it than copy it.
+**[The COB on two printable pages](/cards/cob.html)**. [Printable Cards](/reference) has the rest.
+:::
+:::::
+
+:::::machine{name="dev"}
+The DEV has no processor chip. A **Teensy 4.1** runs a 65C02 in software, one clock cycle at a time, and drives a real
+bus with real cards on it. So you can do to it what you can't do to a chip: stop it in the middle of a program, look
+around, and go on one instruction at a time.
+
+Press a number to see that part.
+
+::::tour{machine="dev"}
+:::stop{title="A processor in software"}
+The green board is the **Teensy 4.1**. The 65C02 runs inside it, and so do the ROM, the RAM and most of the cards.
+
+Its microSD card holds the BIOS, your programs and cartridge images, so there is no chip to program: copy a file onto the
+card and load it. [What's on the SD card](#the-sd-card) says where each goes.
 :::
 
-**Binary counter** — counts 0 to 255 in binary on the LEDs, about twice a
-second, then rolls over and starts again. Eighteen bytes.
-[Type-in card →](/cards/archive/kim-led-binary-counter.html)
+:::stop{title="Run, stop and step"}
+- **Run/Stop** stops the processor wherever it is, and starts it again.
+- **Step** runs one instruction.
+- **Clock** slows the clock by a step at each press, from 1 MHz down to 1 Hz, then goes back to 1 MHz.
+- **Reset** starts the machine again.
+:::
 
-**KITT scanner** — one lit LED sweeps left and right across the row, like the
-front of the car in *Knight Rider*. Thirty-eight bytes, fourteen of which are a
-table of patterns rather than code. [Type-in card →](/cards/archive/kim-led-kitt-scanner.html)
+:::stop{title="On your network"}
+Plug in an Ethernet cable, and open `http://6502.local/` in a browser.
 
-Each card has the bytes laid out in a grid to key in, the assembly source they
-came from, and the steps to run them.
+The page shows the registers, the last bus cycles and the memory, and it has the same controls as the buttons. Load
+programs and cartridges from it, and send files to the SD card. [The control page](#the-control-page) has more.
+:::
 
-## A KIM to key them into
+:::stop{title="Keyboards and controllers"}
+The **USB-C socket** at the front takes a USB keyboard, or an Xbox One or Xbox 360 controller as the joystick. To use both,
+plug them into a USB hub.
 
-You don't need the boards to try this, and you don't need the breadboard
-either. Here is a KIM with the LED circuit already on the bus at `$9400`:
+[The Keyboard](/using/keyboard) has the keys that do something out of the ordinary.
+:::
+
+:::stop{title="Real cards"}
+The video and the sound are real cards, a **VGA Card** and a **Sound Card**, on a Backplane from the COB. The ribbon cable
+carries the bus to them.
+
+The other slots are for more cards, and one more card fits on the DEV Board itself. Each part that runs in the Teensy can
+be [switched off](#test-a-card), so that a real card does its job.
+:::
+::::
+
+## The SD card
+
+The DEV starts from its SD card. Format the card as FAT32, and make these folders on it:
+
+| Folder | What goes in it |
+|---|---|
+| `ROMs` | The BIOS, `BIOS.bin` |
+| `Carts` | Cartridge images, `.crt` and `.bin` |
+| `Programs` | Programs, `.prg` |
+| `Snapshots` | Nothing: the DEV saves copies of its memory here when you ask for one |
+
+The first time it starts, the DEV adds one more file, `Storage.bin`, which takes about half a minute. That is the
+machine's disk, where BASIC's `SAVE` and `LOAD` keep their files: see [Storage](/using/storage).
+
+A real cartridge doesn't work in the DEV's slots. Load its image from the SD card instead.
+
+## The control page
+
+Everything on the page at `http://6502.local/` is also a command you can send yourself, over the network or the Teensy's
+USB port:
+
+```sh
+curl -d step http://6502.local/
+```
+
+That runs one instruction, and answers with each of its bus cycles and the registers.
+[The firmware's guide](https://github.com/AC6502/AC6502-DEV/blob/main/Firmware/DB%20Controller/README.md#controlling-it)
+lists every command.
+
+The USB cable to your computer shows up there as three serial ports: a menu for a person at a terminal, the machine's own
+[serial port](/using/serial), and the commands.
+
+## Test a card
+
+The RAM, the ROM, and the stand-ins for the RAM, RTC, Storage, Serial and GPIO Cards can each be switched off on the
+control page. Put the real card on the Backplane, switch off the stand-in that does its job, and your card takes its
+place. Then stop the machine and step through the code that uses it.
+
+Use the plain **Backplane**, never the Backplane Pro. A few of the COB's cards don't work on a DEV, because the DEV Board
+already does their job: the Clock Card, the RTC Card, the Clock Helper, the Mega Helper and the Blinkenlights Card.
+
+## How fast it is
+
+A program that keeps to the Teensy's own memory and cards runs at 1 MHz. One that is busy with the video or sound card
+runs a little slower, because each trip over the real bus takes longer: a game runs at about 85% of that. Every cycle
+still happens in its proper order.
+
+## What's on the board
+
+<<< table boards-dev
+
+A DEV has these parts as well: five level shifters between the Teensy and the bus, a battery for the clock, and a card
+slot beside the bus connector. An 8 MB memory chip under the Teensy is optional. With it the banked RAM is the full
+512 KB, and the biggest cartridge images fit. Without it there are 32 KB.
+
+## Get one, or change one
+
+The DEV is open hardware. [Its repository](https://github.com/AC6502/AC6502-DEV) has the board, the parts list, the build
+guide, the firmware and the schematics. The Backplane and its cards are in
+[the COB's](https://github.com/AC6502/AC6502-COB). [The bare boards](https://www.tindie.com/stores/acwrightdesign/) are on
+Tindie.
+
+:::card-link
+**[The DEV on two printable pages](/cards/dev.html)**. [Printable Cards](/reference) has the rest.
+:::
+:::::
+
+:::::machine{name="kim"}
+The KIM is made in the likeness of the **KIM-1** of 1976, the board that taught many people what a microprocessor was:
+twenty-four keys, a small display, and nothing between you and the bytes.
+
+It works the way a KIM-1 works, and it doesn't run a KIM-1's programs. Its monitor, the **KC Monitor**, was written for it,
+and its keys are laid out differently.
+
+Press a number to see that part.
+
+::::tour{machine="kim"}
+:::stop{title="Processor and memory"}
+The **65C02** is the processor, running at 1 MHz. Beside it are 32 KB of **RAM**, and the **ROM**, in the socket with the
+lever. The ROM holds [the Kernal](/assembly/kernal) and BASIC, the same ones the other AC6502 machines have.
+
+The KC Monitor has a ROM of its own, next to the display.
+:::
+
+:::stop{title="Keypad"}
+Sixteen keys are the hex digits, `0` to `F`. The other eight move you around the memory, change it, and run what you have
+typed.
+
+[The Keypad](/using/keyboard) says what each key does, with a program to key in.
+:::
+
+:::stop{title="Display"}
+Two lines of sixteen characters. The top line is the address you're at and the byte that is stored there. The bottom line
+shows `INS` while you are changing it.
+
+The little blue trimmer beside it sets the contrast. If the display is lit and blank, turn that first.
+:::
+
+:::stop{title="Breadboards"}
+Two breadboards, for circuits the processor can talk to. The strip of sockets above them has every line of the bus, and
+eight select lines. [Build a circuit](#build-a-circuit) starts with a row of LEDs.
+:::
+
+:::stop{title="Serial port"}
+A cable from here to your computer gives you a terminal: a second way into the KC Monitor, or BASIC. The `KIM ENABLE`
+jumper says which: see [BASIC, or the keypad](#basic-or-the-keypad).
+
+[Serial and a Terminal](/using/serial) is how to set it up.
+:::
+
+:::stop{title="Expansion"}
+The slot at the left takes one card from the COB. The pins beside it take a ribbon cable to a whole Backplane of them, for
+video, sound or storage. See [Add to it](#add-to-it).
+:::
+::::
+
+## BASIC, or the keypad
+
+The `KIM ENABLE` jumper chooses what the KIM does when it starts. Change it with the power off.
+
+| Jumper | What starts |
+|---|---|
+| `KIM` | The KC Monitor, on the keypad and the display, and in a terminal if there is one |
+| `BASIC` | BASIC, in a terminal. The keypad and the display do nothing |
+
+With the jumper on `KIM`, the KC Monitor takes the part of the memory that holds BASIC. The Kernal is still there, so a
+program you key in can call it.
+
+## Build a circuit
+
+Eight LEDs are the traditional first thing to build, and the breadboards have room. The LEDs can't hang off the bus by
+themselves: something has to notice when the processor writes to them, and hold the byte afterwards. That takes four
+chips. A `74HC138` picks out the address `$9400`, a couple of gates turn a write there into a pulse, and a `74HC373`
+holds the byte on the LEDs, each behind a 330 Ω resistor.
+
+:::card-link
+**[The LED circuit's schematic (PDF)](/schematics/kim-demo.pdf)**: one page, with every part and every bus pin.
+[The KiCad project](https://github.com/AC6502/AC6502-DOCS/tree/main/assets/kim-demo) is there too, if you'd like to change
+it.
+:::
+
+Two programs for it, each on a card with the bytes in a grid to key in:
+
+- **[Binary counter](/cards/archive/kim-led-binary-counter.html)** counts from 0 to 255 in binary, about twice a second.
+  Eighteen bytes.
+- **[KITT scanner](/cards/archive/kim-led-kitt-scanner.html)** sweeps one light left and right along the row. Thirty-eight
+  bytes.
+
+Here is a KIM with that circuit already built. Open a card in another tab and key one in. [The
+Keypad](/using/keyboard#key-in-a-program) says how.
 
 ::kim
 ---
 breadboard: "led-latch"
-caption: "A KIM, with eight LEDs on the bus. Click the pad once to give it the keyboard, then key a program in."
+caption: "A KIM, with eight LEDs on its breadboards. Click the pad once, then key a program in."
 keys: ESC
 ---
 ::
 
-Open a card in another tab and work down its grid: key `0800`, press `INS`, then
-each byte followed by `►`. `INS` again at the end, `0800` once more, and `▲`.
-`ESC` brings you back.
+**For a circuit of your own,** use the select line marked `IO6`. It goes low whenever the processor reads or writes
+`$9400` to `$97FF`, and nothing else on the KIM uses those addresses. Your circuit may drive the data lines only while its
+select is low, `PHI2` is high and `RWB` is high.
 
-Click the pad and your own keyboard works too — the number and letter keys are
-the hex digits, <kbd>Esc</kbd>, <kbd>Insert</kbd>, <kbd>Delete</kbd>,
-<kbd>PgUp</kbd> and <kbd>PgDn</kbd> are the keys they're named after, and the
-left, right and up arrows are `◄`, `►` and `▲`. Eighteen bytes go in faster
-than you'd think.
+The eight **IO ENABLE** switches connect the select lines. Leave number 5 on, because that is the serial port, and number
+6 on for your circuit.
 
-The **TERM / BREADBOARD** switch in the bar underneath chooses what is beside the
-display and the pad. **TERM** is the serial monitor described in the next section, on
-the same machine at the same time. **BREADBOARD** is whatever is on the bus, which here
-is the eight LEDs. On a phone there's room for one of the three at a time, and the
-switch has **KIM**, for the display and the pad, as well. Switching only changes what you are looking at: a program counting
-on the LEDs goes on counting while you watch the terminal.
+## Add to it
 
-The **⌨** button puts a keyboard on the screen for the terminal, and on a phone
-or tablet it opens by itself. A KIM has no keyboard of its own, so what you type
-there goes down the serial line rather than to the pad — it is
-[the ACE's 67 keys](/using/keyboard) standing in for a board on the other end of
-the cable, Shift and Ctrl sticky so a finger can reach them. The pad needs none
-of that: it is drawn at every size and takes a finger as it is.
+- **A card from the COB** goes in the slot. Choose an address for it that nothing else uses. The serial port is at
+  `$9000`, and the LED circuit at `$9400`.
+- **A Backplane** on a ribbon cable takes several. With `KIM ENABLE` on `BASIC`, a video card and a keyboard, the KIM is a
+  computer with a screen.
+- **A cartridge** goes in the slot too. Set `KIM ENABLE` to `BASIC` first, always: on `KIM`, the cartridge and the KC
+  Monitor would both answer at the same addresses.
 
-There's a full version at <https://kimulator.ac6502.org/>, wide
-enough on a desktop to stand all four panels beside each other with no switch,
-and a desktop application on
-[its releases page](https://github.com/AC6502/AC6502-KIMULATOR) that can load
-your own `KC Monitor.bin` and attach a real serial port.
+## The two builds
 
-Both run the KIM at 1 MHz, and both have a **CPU CLOCK** setting that offers
-2 MHz as well. Its note says why to leave it alone: "1 MHz is the AC6502
-standard, and the KIM is tested at it. 2 MHz is untested on the KIM."
+The **KIM Board** is the one in the pictures, with everything on it. The KIM was first made as four boards, and you can
+still build it that way: a **Keypad Card**, a **Keypad LCD Helper** and a **Keypad Helper**, with the processor, the memory
+and the serial port on the COB's cards or the VCS's Main Board.
 
-## The serial monitor
+They work the same, except that the four-board build has no `KIM ENABLE` jumper. Take the Keypad Card out of its slot to
+have BASIC, and put it back for the keypad.
 
-Fit a serial cable ([Serial and a terminal](/using/serial)) and the KC Monitor
-gives you a Wozmon-compatible monitor over it at the same time as the keypad —
-so you can examine and change memory from a laptop and from the keys at once.
-Handy when you're typing in something longer than a few bytes.
+<<< table boards-kim
 
-The commands are Wozmon's: `0800` shows the byte at an address, `0800.0810` a
-range, `0800: A9 41` deposits, and `0800 R` runs the program there. That last
-one is a subroutine call, exactly as `▲` is on the pad, so a program ending in
-`RTS` comes back to a fresh `>` prompt with the machine still yours. The two
-consoles agree about what running a program means.
+## Get one, or change one
 
-The terminal gets the same `--ESC TO START--` splash, and <kbd>Esc</kbd> typed
-there does what `ESC` on the pad does: either one starts the machine, and both
-consoles come up together. The `>` prompt follows, so a prompt in the terminal
-means the monitor is reading you. Anything sent before that press is thrown
-away, so start the machine first and paste afterwards.
-
-## Building a KIM on its own
-
-You don't have to start from an ACE. The KIM predates it, and the original
-recipe is a stack of COB cards:
-
-- **Backplane** (or Backplane Pro) + **CPU Card** + **Memory Card**, or the
-  **Main Board** from the VCS project in place of all three
-- **Backplane Helper** and, usually, a **Serial Card**
-- The same three keypad boards above
-
-That build is a KIM and nothing else — no video, no sound, no BASIC. It's a
-lovely object and a genuinely good way to learn the 65C02. The full parts list
-and the wiring are in the
-[AC6502-KIM repository](https://github.com/AC6502/AC6502-KIM); the cards it needs
-come from [COB](/cob/the-machine).
+The KIM is open hardware. [Its repository](https://github.com/AC6502/AC6502-KIM) has the boards, the parts lists, the
+build guide and the schematics. [The bare boards](https://www.tindie.com/stores/acwrightdesign/) are on Tindie.
 
 :::card-link
-**[AC6502-KIM card](/cards/kim.html)** — the boards, the overlay and the pad,
-on two printable pages. The **[Keypad Mapping card](/cards/keypad-mapping.html)**
-has all twenty-four keycodes; [the keypad map](/reference/keypad-map) explains
-them.
+**[The KIM on two printable pages](/cards/kim.html)**, and **[the keypad on one](/cards/keypad-mapping.html)**.
+[Printable Cards](/reference) has the rest.
+:::
+:::::
+
+:::::machine{name="vcs"}
+The VCS is a games console. Put a cartridge in the slot, plug in the joysticks, switch on, and it plays. With no
+cartridge it is a computer, and starts BASIC.
+
+Press a number to see that part.
+
+::::tour{machine="vcs"}
+:::stop{title="Processor and memory"}
+The **65C02** is the processor, running at 1 MHz, with 32 KB of **RAM** for the game to use. The **ROM**, in the socket
+with the lever, holds [the Kernal](/assembly/kernal), which games call to do the everyday jobs, and BASIC.
+
+The white button at the left is **Reset**. It starts the cartridge again from the beginning.
+:::
+
+:::stop{title="Cartridges"}
+A cartridge stands in the slot, with its label to the front. Change it only with the power off.
+
+There are two kinds, and both go in the same slot: see [The cartridges](#the-cartridges).
+:::
+
+:::stop{title="Video"}
+The black module in a socket is a **pico9918**, which does the job of a TMS9918A, the graphics chip of the ColecoVision
+and the MSX. Its picture is VGA, and other adapters give HDMI or SCART.
+
+With a PICO9918 PRO running AC6502-PICOVDP in its place, the VCS runs BIOS 2.x, and the games written for it.
+:::
+
+:::stop{title="Sound"}
+The **ARMSID** takes the place of a Commodore 64's SID chip: three voices, with real filters. The two RCA jacks carry the
+same sound, for any powered speaker.
+:::
+
+:::stop{title="Joysticks"}
+Each player has a **GPIO Helper**: a D-pad and four buttons, in a case of its own. A ribbon cable takes it to a port on the
+front edge.
+
+The port marked `PORT B` is joystick 1, and `PORT A` is joystick 2. An Atari-style stick plugs in through the COB's
+Joystick Helper instead.
+:::
+
+:::stop{title="Your own experiments"}
+The other half of each GPIO Helper has eight LEDs and a port of its own, for trying out the chip that reads the joysticks.
+Games don't use them.
+
+[The Keyboard and the Sticks](/assembly/input) explains that chip.
 :::
 ::::
 
-::::machine{name="vcs"}
-A games console. Cartridge in the slot, joysticks plugged in, no disk and no
-serial port — you switch it on and it plays.
+## The cartridges
 
-::photo
----
-src: "/images/photos/vcs.jpg"
-alt: "Three boards on a plate with a ROM cartridge standing upright in a slot at the front, its label reading EhBASIC."
-caption: "A VCS Rev 1.0, as three boards, with a cartridge in the slot. Push it in, switch on, and whatever is on the ROM is what the machine runs."
----
-::
+**The ROM Cart** holds one 16 KB program, on a chip you program yourself and push into its socket.
 
-The VCS is where the family first stopped being a stack of cards. Three boards
-instead of nine:
+**The Flash Cart** holds from 128 KB to 1 MB, for bigger games. Its memory is soldered on, and a **Flash Helper** programs
+it: a board on an Arduino Mega, with a slot for the cartridge. A game can write to its own Flash Cart too, so a high score
+is still there after the power goes off.
 
-- **Main Board** — 65C02, 32 KB of RAM, 32 KB of ROM, clock and reset. Powered
-  over USB-C. It carries the bus for the other two.
-- **Input Board** — matrix keyboard, PS/2 keyboard and both joysticks, through a
-  65C22 VIA with an ATmega1284 doing the scanning.
-- **Output Board** — VGA video and SID audio.
+Both also work in an ACE, and in a COB whose Memory Card has its two `HRDB` shunts fitted.
 
-That consolidation is the direct ancestor of the ACE, which does the same job
-with one board instead of three.
+- [Software](/software) lists games to play.
+- [Writing a Cartridge](/assembly/cartridges) and [Bigger Cartridges](/assembly/flash-carts) are how to make your own.
+- [Onto Real Hardware](/crossdev/to-hardware) is how to program each kind.
 
-## Cartridges
+## Add a keyboard
 
-Programs arrive on **ROM Carts** — a small board with an EEPROM on it that
-overlays the top of the memory map and takes over at reset. The slot is a card
-edge on the board itself, facing up, so a cartridge stands vertically in it
-rather than sliding in from the front. There's no CompactFlash slot and no
-serial port on a VCS: the cartridge is the storage.
+To use BASIC, the VCS needs a keyboard. On the VCS Board, add the COB's **Keyboard Encoder Helper**, which plugs into both
+port headers, and takes the COB's keyboard or a PS/2 one. On the three-board build, the Input Board has it already.
 
-Two cartridge revisions exist, differing in which memory parts they accept.
-[AC6502-CRT](https://github.com/AC6502/AC6502-CRT) is the template project for
-writing one.
+A VCS has no disk and no serial port. The programs you type are gone when you switch off, so for longer ones [write them on
+your computer](/crossdev/basic) and put them on a cartridge.
 
-### The Flash Cart
+## The two builds
 
-There is a second kind of cartridge, for when 16 KB is not enough. The **Flash
-Cart** is one board built in four sizes from 128 KB to 1 MB, and it holds all
-of it in the same 16 KB of address space by switching an 8 KB window at
-`$C000–$DFFF` between banks, with a fixed 8 KB at `$E000–$FFFF` that the
-vectors live in.
+The **VCS Board** is the one in the pictures, with the whole console on one board. The **three-board build** has the same
+parts on a Main Board, an Input Board and an Output Board, joined by ribbon cable. It takes its power from USB-C, and it
+has the keyboard controller. They play the same cartridges.
 
-It is all surface mount — the flash is soldered down, not socketed — so it is
-programmed two ways, neither of which involves taking a chip out:
+<<< table boards-vcs
 
-- **In circuit**, through the card edge, by the **Flash Helper**: an Arduino
-  Mega 2560 with a shield on it carrying the same card-edge connector the Main
-  Board uses. [Onto real hardware](/crossdev/to-hardware#programming-a-flash-cart)
-  is the procedure.
-- **By the 6502 itself.** The chip takes command sequences over the same bus
-  the machine reads it with, so a game can erase a sector and program a byte
-  while it runs. That is how a cartridge keeps a high score table with no
-  memory card anywhere. [Bigger cartridges](/assembly/flash-carts#saving) has
-  the routine.
+## Get one, or change one
 
-**The ROM Cart is not replaced.** Every 32 KB image that works today still
-works, still builds the same way, and still goes in the same slot. A Flash Cart
-is what you reach for when a game has outgrown one, and `6502-flash layout`
-puts an existing 16 KB game onto one unchanged.
-
-Neither board has a repository of its own: both are part of the
-[AC6502-VCS project](https://github.com/AC6502/AC6502-VCS), alongside the three
-machine boards. The cart is under
-[`Hardware/Flash Cart/`](https://github.com/AC6502/AC6502-VCS/tree/main/Hardware/Flash%20Cart),
-whose `DESIGN.md` covers the mapper and the programming sequences in full; the
-Flash Helper is under
-[`Hardware/Flash Helper/`](https://github.com/AC6502/AC6502-VCS/tree/main/Hardware/Flash%20Helper),
-and the sketch it runs together with the `6502-flash` command that drives it
-are under
-[`Firmware/FH Programmer/`](https://github.com/AC6502/AC6502-VCS/tree/main/Firmware/FH%20Programmer).
-
-:::tip{title="The ACE takes the same cartridges"}
-The ACE has a cartridge slot too, so anything built for the VCS runs there —
-and the same slot is what the [KIM keypad](/kim/the-machine) plugs into.
-:::
-
-## Joysticks
-
-The VCS reads its two sticks through the same VIA ports as the keyboard
-encoder, rather than giving them connectors of their own — they come in on the
-`J1` and `J2` port headers. `J1` reads as `JOY(1)` and `J2` as `JOY(2)`.
-
-## Where to get it
-
-[AC6502-VCS repository](https://github.com/AC6502/AC6502-VCS) — the three
-machine boards, both kinds of cartridge, the Flash Helper that programs one of
-them, the input firmware and the bills of materials for all of it. The
-printable reference sheet is [here](/cards/vcs.html).
-
-The Main Board is also one of the two ways to build a
-[standalone KIM](/kim/the-machine#building-a-kim-on-its-own).
+The VCS is open hardware. [Its repository](https://github.com/AC6502/AC6502-VCS) has the boards, the cartridges, the parts
+lists, the build guide and the schematics. [The bare boards](https://www.tindie.com/stores/acwrightdesign/) are on Tindie.
 
 :::card-link
-**[AC6502-VCS card](/cards/vcs.html)** — the machine on two printable
-pages. The [card index](/reference) has the rest.
+**[The VCS on two printable pages](/cards/vcs.html)**. [Printable Cards](/reference) has the rest.
 :::
-::::
+:::::

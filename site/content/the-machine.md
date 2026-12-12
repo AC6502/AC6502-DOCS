@@ -74,8 +74,8 @@ The **reset button** and the **power switch** do different things:
 clock, the storage, the serial port, the joysticks and keyboard, the sound and the video. They are for finding faults.
 Switch one off, and the ACE starts as if that part weren't there.
 
-**Leave the `PHI2 SELECT` jumper on 1 MHz,** which is pins 1 and 2. Pins 2 and 3 run the whole machine at 2 MHz. Every
-AC6502 is tested at 1 MHz, so 2 MHz is at your own risk.
+**Leave the `PHI2 SELECT` jumper on 1 MHz,** which is pins 1 and 2. That is the AC6502 standard. Pins 2 and 3 run the whole
+machine at 2 MHz, at your own risk.
 
 **Leave the two jumpers by the serial port on ground.** [Connectors](/reference/connectors#serial) says what they do.
 

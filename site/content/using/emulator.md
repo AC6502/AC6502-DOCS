@@ -71,12 +71,8 @@ only the built-in BIOS follows the card.
 
 ## The clock
 
-The emulated machine runs at 1 MHz, as a real one does. **Settings → CPU
-CLOCK** offers 2 MHz as well, under this note:
-
-> 1 MHz is the AC6502 standard, and every machine is tested at it. 2 MHz is
-> untested on most machines. At 2 MHz the SID, which runs on the CPU's clock,
-> plays an octave higher.
+The emulated machine runs at 1 MHz, the AC6502 standard, as a real one does. **Settings → CPU
+CLOCK** offers 2 MHz as well. There the SID, which runs on the CPU's clock, plays an octave higher.
 
 Leave it at 1 MHz. 2 MHz is there for trying a program on an ACE whose
 builder has moved [the clock jumper](/ace/the-machine#the-switches-and-the-jumpers), and every program, listing and timing in this guide is written for
@@ -497,7 +493,7 @@ Install**). It's how you'd fold the emulator into a build:
 | `--cart-save Game.sav` | Where a flash cart's writes go. The default is the image's name with `.sav` |
 | `--no-cart-save` | Discard a flash cart's writes when it stops |
 | `--console video` | Use the video screen instead of the serial console |
-| `--freq 2` | Run the CPU at 2 MHz instead of 1 MHz. Every machine is tested at 1 MHz; see [The clock](#the-clock) |
+| `--freq 2` | Run the CPU at 2 MHz instead of 1 MHz. 1 MHz is the standard; see [The clock](#the-clock) |
 | `--screenshot shot.png` | Save the last picture on the screen when it stops (with `--console video`) |
 | `--timeout 30s` | Stop after a while, whatever happens |
 

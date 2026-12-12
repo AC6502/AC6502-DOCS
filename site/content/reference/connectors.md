@@ -36,7 +36,7 @@ Every socket, plug and header on the VCS, and what is on each pin.
 ::machine{name="cob"}
 | What | Connector | Where it is |
 |---|---|---|
-| **Power** | Barrel jack, 5 V DC, center positive | The Clock Card, or the Backplane Pro |
+| **Power** | Barrel jack, 5 V DC, 2 A or more, center positive | The Clock Card, or the Backplane Pro |
 | **Video** | RCA jack, yellow: composite | The Video Card |
 | **Video** | VGA | The VGA Card |
 | **Audio** | Two RCA jacks, with the same sound on both | The Sound Card |
@@ -66,7 +66,7 @@ Every socket, plug and header on the VCS, and what is on each pin.
 ::machine{name="kim"}
 | What | Connector | Where it goes |
 |---|---|---|
-| **Power** | 5 V barrel jack | 5 V DC, center positive |
+| **Power** | 5 V barrel jack | 5 V DC, 2 A or more. Center positive |
 | **Serial** | DB-9 female | A laptop, through a straight-through cable |
 | **Breadboard headers** | A strip of sockets: 20, 20 and 10 | Your circuits |
 | **Cartridge** | 2 × 20 card edge | One card from the COB, or a cartridge |
@@ -76,7 +76,7 @@ Every socket, plug and header on the VCS, and what is on each pin.
 ::machine{name="vcs"}
 | What | Connector | Where it goes |
 |---|---|---|
-| **Power** | 5 V barrel jack | 5 V DC, center positive. The three-board build has USB-C |
+| **Power** | 5 V barrel jack | 5 V DC, 2 A or more. Center positive. The three-board build has USB-C |
 | **Cartridge** | 2 × 20 card edge, standing up | Cartridges |
 | **Video** | VGA | Any monitor that takes VGA. 640 × 480 |
 | **Audio L / R** | Two RCA jacks, with the same sound on both | Powered speakers, or a hi-fi input |

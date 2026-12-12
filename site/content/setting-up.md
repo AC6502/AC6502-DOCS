@@ -110,7 +110,7 @@ A **CompactFlash card** in the Storage Card, pushed in with the power off. [Stor
 
 ## Power
 
-**5 V DC**, center positive, into the Clock Card or the Backplane Pro, whichever you have. Do this last. Nothing protects
+**5 V DC**, center positive, 2 A or more, into the Clock Card or the Backplane Pro, whichever you have. Do this last. Nothing protects
 the cards from a supply that is wired the other way around, so check the label first.
 :::
 
@@ -123,7 +123,8 @@ the cards from a supply that is wired the other way around, so check the label f
 The DEV starts from a microSD card in the Teensy, so make that first. Format it as FAT32, make a folder on it called
 `ROMs`, and copy the BIOS into that as `BIOS.bin`. [The SD card](/the-machine#the-sd-card) has the other folders.
 
-[BIOS 1.8](https://github.com/AC6502/AC6502-BIOS/releases/tag/v1.8) is the one the DEV is tested with.
+[The BIOS's releases](https://github.com/AC6502/AC6502-BIOS/releases) have the file. [Your video
+card](#which-video-card-do-you-have) decides which one: the newest 1.x, or the newest 2.x.
 
 ## The cards
 
@@ -177,7 +178,7 @@ the rest.
 
 ## Power
 
-**5 V DC** into the barrel jack, center positive. Nothing on the board protects it from a supply that is wired the other way
+**5 V DC** into the barrel jack, center positive, 2 A or more. Nothing on the board protects it from a supply that is wired the other way
 around, so check the label first.
 :::
 
@@ -216,7 +217,7 @@ headers. On the three-board build, it plugs into the Input Board.
 
 ## Power
 
-**5 V DC**. The VCS Board takes it at the barrel jack, center positive, and nothing protects the board from a supply that is
+**5 V DC**, 2 A or more. The VCS Board takes it at the barrel jack, center positive, and nothing protects the board from a supply that is
 wired the other way around, so check the label first. The three-board build takes USB-C.
 :::
 
@@ -263,7 +264,7 @@ On a VGA Card Rev 1.1, or a Rev 1.0 with one wire added.
 It stands in for a TMS9918A. The BIOS is the `BIOS.bin` on the SD card.
 :::
 :::bios-card{v="2" title="A PICO9918 PRO running AC6502-PICOVDP"}
-On a VGA Card Rev 1.1, with BIOS 2.x on the SD card. Nobody has tried this on a DEV yet.
+On a VGA Card Rev 1.1, with BIOS 2.x as the `BIOS.bin` on the SD card.
 :::
 ::::
 :::::

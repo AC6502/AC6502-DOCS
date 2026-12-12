@@ -304,7 +304,7 @@ The first scan line the bitmap is drawn on. Nothing above it.
 
 Width of one bitmap row, in bytes. Every byte is four pixels wide whichever pixel format is selected.
 
-**The sources disagree.** The pico9918 reference states the encoding as "0 = 64 bytes, otherwise VR35 >> 2". Hagerty's sheets call the register plain "bitmap width". Untested here either way.
+**The sources disagree.** The pico9918 reference states the encoding as "0 = 64 bytes, otherwise VR35 >> 2". Hagerty's sheets call the register plain "bitmap width".
 
 ### Register 36: Bitmap layer height {#vr36}
 

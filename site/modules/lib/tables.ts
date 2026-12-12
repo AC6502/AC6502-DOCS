@@ -98,6 +98,23 @@ const repositoryLinks = (id: string, text: string) => {
   })
 }
 
+// How far a board is proven is in its repository's README, and not in the guide. What a machine's chart says of it is left
+// out, and the build stops if some of it is still there.
+function withoutProof(board: string, reason: string) {
+  const text = reason
+    .replace(/(^|\. )(?:Not yet|Never) built: its label is in \[[^\]]+\]\([^)]+\)/g, '$1')
+    .replace(/ No \w+ Board has been built yet\./g, '')
+    .replace(/ Tested with BIOS [\d.]+\./g, '')
+    .replace(/ The ACE SD Adapter 1\.1, the same circuit.*?1 and 2 MHz\./g, '')
+    .replace(/ On an ACE with BIOS [\d.]+, at 1 and 2 MHz, the BIOS finds it at boot, and/g, ' The BIOS finds it at boot, and')
+    .replace(", as on today's KIM", '')
+    .replace(/^Designed for it: (.)/, (_all, first) => first.toUpperCase())
+    .replace(/\. \.(?= |$)/g, '.')
+    .trim()
+  if (/\buntested|\btested\b|\bnot yet\b|\bbuilt yet|\bnever built|today's/i.test(text)) throw new Error(`modules/lib/tables.ts: ${board}'s chart says how far it is proven, which the guide leaves to the README: ${text}`)
+  return text
+}
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export function tables(repository: string) {
   const read = (file: string): any => JSON.parse(readFileSync(join(repository, 'data', `${file}.json`), 'utf8'))
@@ -140,7 +157,7 @@ export function tables(repository: string) {
     'ace-notes': () => list(machine('ace').builderNotes.map(esc)),
     'ace-revisions': () => list(machine('ace').revisions.map((r: any) => `<strong>${esc(r.board)} Rev ${esc(r.revision)}</strong>: ${esc(r.notes)}`)),
     'cob-boards': () => list(machine('cob').boards.map((b: any) => `<strong>${esc(b.name)}</strong>${b.detail ? `: ${esc(b.detail)}` : ''}`)),
-    'cob-cards': () => table(['Card', 'What it adds'], machine('cob').optional.map((c: any) => [esc(c.part), esc(c.role) + (c.detail ? `: ${esc(c.detail)}` : '') + (c.status ? '. Not made yet' : '')])),
+    'cob-cards': () => table(['Card', 'What it adds'], machine('cob').optional.map((c: any) => [esc(c.part), esc(c.role) + (c.detail ? `: ${esc(c.detail)}` : '')])),
 
     // Which of a machine's boards the stock BIOS uses: <<< table boards-cob
     ...Object.fromEntries(['ace', 'cob', 'dev', 'kim', 'vcs'].map((id) => [`boards-${id}`, () => {
@@ -151,7 +168,7 @@ export function tables(repository: string) {
       const passive = boards.filter((b) => b.category === 'nothing to support').map((b) => esc(b.board)).sort()
       const names = passive.length > 1 ? `${passive.slice(0, -1).join(', ')} and ${passive.at(-1)}` : passive[0]
       return table(['Board', 'Does the BIOS use it?', 'How'], boards.filter((b) => said[b.category])
-        .map((b) => [`${esc(b.board)} ${esc(b.revision)}`, said[b.category]!, repositoryLinks(id, b.reason)]))
+        .map((b) => [`${esc(b.board)} ${esc(b.revision)}`, said[b.category]!, repositoryLinks(id, withoutProof(b.board, b.reason))]))
         + (names ? `\n\nThere is nothing for the BIOS to find on the ${names}${passive.length > 1 ? ', so they work with any' : ', so it works with any'}.` : '')
     }])),
 

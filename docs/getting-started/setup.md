@@ -92,7 +92,7 @@ the monitor at all.
 
 ## 7. Power
 
-**5 V DC** into the barrel jack, center positive, 1 A or better. A 5 V 2 A
+**5 V DC** into the barrel jack, center positive, 2 A or more. A 5 V 2 A
 supply with a barrel-jack lead is the comfortable choice. There's a power
 switch on the board, next to the jack.
 

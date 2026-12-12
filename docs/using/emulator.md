@@ -309,7 +309,7 @@ DCD and DSR. There is nothing to set on the port itself.
   which is how the boards are built, unless you are testing the handshake. At
   *Cable*, a far end that doesn't assert CTS makes the machine look dead: no
   banner, no echo, until it does.
-- **Terminal honours RTS**: whether the emulator's own console and paste hold
+- **Terminal honors RTS**: whether the emulator's own console and paste hold
   their input while the machine raises RTS. It is on, and it is what lets a
   long paste arrive whole while BASIC stores each line. Turn it off and a long
   paste loses lines.

@@ -160,7 +160,7 @@ at `$0800`, started with `800R` where it sits. That is what
 
 ## Burning a cartridge
 
-This is the ROM cart: one 28C256 EEPROM in a socket, pulled out to be burnt and
+This is the ROM cart: one 28C256 EEPROM in a socket, pulled out to be burned and
 put back. A [Flash Cart](/assembly/flash-carts) is programmed differently and
 [has its own section below](#programming-a-flash-cart).
 
@@ -203,7 +203,7 @@ up.
 
 ## Programming a Flash Cart
 
-A [Flash Cart](/assembly/flash-carts) cannot be burnt the way a ROM cart is.
+A [Flash Cart](/assembly/flash-carts) cannot be burned the way a ROM cart is.
 There is no chip to take out — the flash is a surface-mount part soldered to
 the board — so it is programmed **in circuit** instead, through the card edge.
 

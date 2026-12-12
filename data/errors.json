@@ -7,7 +7,7 @@
     "sources": [
       {
         "file": "BASIC.asm",
-        "sha256": "a2daf92e32007642801eb66c6aec88e56435116ac48bc7dc42c660833d5fbd0c"
+        "sha256": "97ec1e668588608b45c7984f940c8049397d5a49fda9163ab3291bfda5bc9f87"
       }
     ],
     "warning": "Generated file — edit the BIOS source and re-run the extractor, not this."
@@ -21,7 +21,7 @@
         "symbol": "ERR_SYNTAX",
         "text": "SYNTAX",
         "printed": "?SYNTAX ERROR",
-        "source": "BASIC.asm:9532",
+        "source": "BASIC.asm:9530",
         "check": "GREP"
       },
       {
@@ -29,7 +29,7 @@
         "symbol": "ERR_OVERFLOW",
         "text": "OVERFLOW",
         "printed": "?OVERFLOW ERROR",
-        "source": "BASIC.asm:9533",
+        "source": "BASIC.asm:9531",
         "check": "GREP"
       },
       {
@@ -37,7 +37,7 @@
         "symbol": "ERR_OUTOFMEM",
         "text": "OUT OF MEMORY",
         "printed": "?OUT OF MEMORY ERROR",
-        "source": "BASIC.asm:9534",
+        "source": "BASIC.asm:9532",
         "check": "GREP"
       },
       {
@@ -45,7 +45,7 @@
         "symbol": "ERR_UNDEFSTMT",
         "text": "UNDEF'D STATEMENT",
         "printed": "?UNDEF'D STATEMENT ERROR",
-        "source": "BASIC.asm:9535",
+        "source": "BASIC.asm:9533",
         "check": "GREP"
       },
       {
@@ -53,7 +53,7 @@
         "symbol": "ERR_BADSUBSCR",
         "text": "BAD SUBSCRIPT",
         "printed": "?BAD SUBSCRIPT ERROR",
-        "source": "BASIC.asm:9536",
+        "source": "BASIC.asm:9534",
         "check": "GREP"
       },
       {
@@ -61,7 +61,7 @@
         "symbol": "ERR_REDIM",
         "text": "REDIM'D ARRAY",
         "printed": "?REDIM'D ARRAY ERROR",
-        "source": "BASIC.asm:9537",
+        "source": "BASIC.asm:9535",
         "check": "GREP"
       },
       {
@@ -69,7 +69,7 @@
         "symbol": "ERR_DIVZERO",
         "text": "DIVISION BY ZERO",
         "printed": "?DIVISION BY ZERO ERROR",
-        "source": "BASIC.asm:9538",
+        "source": "BASIC.asm:9536",
         "check": "GREP"
       },
       {
@@ -77,7 +77,7 @@
         "symbol": "ERR_ILLDIRECT",
         "text": "ILLEGAL DIRECT",
         "printed": "?ILLEGAL DIRECT ERROR",
-        "source": "BASIC.asm:9539",
+        "source": "BASIC.asm:9537",
         "check": "GREP"
       },
       {
@@ -85,7 +85,7 @@
         "symbol": "ERR_TYPEMISM",
         "text": "TYPE MISMATCH",
         "printed": "?TYPE MISMATCH ERROR",
-        "source": "BASIC.asm:9540",
+        "source": "BASIC.asm:9538",
         "check": "GREP"
       },
       {
@@ -93,7 +93,7 @@
         "symbol": "ERR_LONGSTR",
         "text": "STRING TOO LONG",
         "printed": "?STRING TOO LONG ERROR",
-        "source": "BASIC.asm:9541",
+        "source": "BASIC.asm:9539",
         "check": "GREP"
       },
       {
@@ -101,7 +101,7 @@
         "symbol": "ERR_FORMULA",
         "text": "FORMULA TOO COMPLEX",
         "printed": "?FORMULA TOO COMPLEX ERROR",
-        "source": "BASIC.asm:9542",
+        "source": "BASIC.asm:9540",
         "check": "GREP"
       },
       {
@@ -109,7 +109,7 @@
         "symbol": "ERR_ILLQUAN",
         "text": "ILLEGAL QUANTITY",
         "printed": "?ILLEGAL QUANTITY ERROR",
-        "source": "BASIC.asm:9543",
+        "source": "BASIC.asm:9541",
         "check": "GREP"
       },
       {
@@ -117,7 +117,7 @@
         "symbol": "ERR_RG",
         "text": "RETURN WITHOUT GOSUB",
         "printed": "?RETURN WITHOUT GOSUB ERROR",
-        "source": "BASIC.asm:9544",
+        "source": "BASIC.asm:9542",
         "check": "GREP"
       },
       {
@@ -125,7 +125,7 @@
         "symbol": "ERR_NF",
         "text": "NEXT WITHOUT FOR",
         "printed": "?NEXT WITHOUT FOR ERROR",
-        "source": "BASIC.asm:9545",
+        "source": "BASIC.asm:9543",
         "check": "GREP"
       },
       {
@@ -133,7 +133,7 @@
         "symbol": "ERR_OD",
         "text": "OUT OF DATA",
         "printed": "?OUT OF DATA ERROR",
-        "source": "BASIC.asm:9546",
+        "source": "BASIC.asm:9544",
         "check": "GREP"
       },
       {
@@ -141,7 +141,7 @@
         "symbol": "ERR_NODEV",
         "text": "NO DEVICE",
         "printed": "?NO DEVICE ERROR",
-        "source": "BASIC.asm:9547",
+        "source": "BASIC.asm:9545",
         "check": "GREP"
       },
       {
@@ -149,7 +149,7 @@
         "symbol": "ERR_CANTCONT",
         "text": "CAN'T CONTINUE",
         "printed": "?CAN'T CONTINUE ERROR",
-        "source": "BASIC.asm:9548",
+        "source": "BASIC.asm:9546",
         "check": "GREP"
       }
     ]
@@ -158,79 +158,79 @@
     {
       "symbol": "MsgBreak",
       "text": "BREAK",
-      "source": "BASIC.asm:6876",
+      "source": "BASIC.asm:6874",
       "check": "GREP"
     },
     {
       "symbol": "MsgRedo",
       "text": "?REDO FROM START\\r\\n",
-      "source": "BASIC.asm:7541",
+      "source": "BASIC.asm:7539",
       "check": "GREP"
     },
     {
       "symbol": "MsgExtra",
       "text": "?EXTRA IGNORED\\r\\n",
-      "source": "BASIC.asm:7543",
+      "source": "BASIC.asm:7541",
       "check": "GREP"
     },
     {
       "symbol": "MsgFree",
       "text": " BYTES FREE  HW=",
-      "source": "BASIC.asm:9314",
+      "source": "BASIC.asm:9312",
       "check": "GREP"
     },
     {
       "symbol": "MsgLoadErr",
       "text": "?LOAD ERROR\\r\\n",
-      "source": "BASIC.asm:9315",
+      "source": "BASIC.asm:9313",
       "check": "GREP"
     },
     {
       "symbol": "MsgSaveErr",
       "text": "?SAVE ERROR\\r\\n",
-      "source": "BASIC.asm:9316",
+      "source": "BASIC.asm:9314",
       "check": "GREP"
     },
     {
       "symbol": "MsgDelErr",
       "text": "?DEL ERROR\\r\\n",
-      "source": "BASIC.asm:9317",
+      "source": "BASIC.asm:9315",
       "check": "GREP"
     },
     {
       "symbol": "MsgEraseDisk",
       "text": "ERASE DISK ",
-      "source": "BASIC.asm:9318",
+      "source": "BASIC.asm:9316",
       "check": "GREP"
     },
     {
       "symbol": "MsgConfirm",
       "text": "? (Y/N) ",
-      "source": "BASIC.asm:9319",
+      "source": "BASIC.asm:9317",
       "check": "GREP"
     },
     {
       "symbol": "MsgBytesFreeNL",
       "text": " BYTES FREE\\r\\n",
-      "source": "BASIC.asm:9565",
+      "source": "BASIC.asm:9563",
       "check": "GREP"
     },
     {
       "symbol": "MsgOK",
       "text": "OK\\r\\n",
-      "source": "BASIC.asm:9568",
+      "source": "BASIC.asm:9566",
       "check": "GREP"
     },
     {
       "symbol": "MsgErrorWord",
       "text": " ERROR",
-      "source": "BASIC.asm:9571",
+      "source": "BASIC.asm:9569",
       "check": "GREP"
     },
     {
       "symbol": "MsgInWord",
       "text": " IN ",
-      "source": "BASIC.asm:9574",
+      "source": "BASIC.asm:9572",
       "check": "GREP"
     }
   ]

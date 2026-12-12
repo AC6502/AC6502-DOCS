@@ -11,11 +11,11 @@
       },
       {
         "file": "Kernal.asm",
-        "sha256": "90fb26cf549e5f520c200b745acf72730b57d10a36b5a1fa9fb909b8e6c5509e"
+        "sha256": "cc30012b34bbc2dc2204d3ffaad6453a578f355aae9e8da575ba335ba77f1b19"
       },
       {
         "file": "BASIC.asm",
-        "sha256": "a2daf92e32007642801eb66c6aec88e56435116ac48bc7dc42c660833d5fbd0c"
+        "sha256": "97ec1e668588608b45c7984f940c8049397d5a49fda9163ab3291bfda5bc9f87"
       }
     ],
     "warning": "Generated file — edit the BIOS source and re-run the extractor, not this."
@@ -38,19 +38,19 @@
       "symbol": "MsgHeader",
       "text": "AC6502 BIOS v2.2",
       "derivedFrom": "BIOS_VERSION_MAJOR/MINOR",
-      "source": "BASIC.asm:9557",
+      "source": "BASIC.asm:9555",
       "check": "GREP"
     },
     {
       "symbol": "MsgBasicV2",
       "text": "BASIC v2.0 ",
-      "source": "BASIC.asm:9562",
+      "source": "BASIC.asm:9560",
       "check": "GREP"
     },
     {
       "symbol": "MsgBytesFreeNL",
       "text": " BYTES FREE",
-      "source": "BASIC.asm:9565",
+      "source": "BASIC.asm:9563",
       "check": "GREP"
     }
   ],

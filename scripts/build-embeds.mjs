@@ -157,9 +157,12 @@ function program(rel, scratch) {
 
 function build(rel, scratch) {
   const { bytes, built } = program(rel, scratch)
+  // A program its .expect runs on one BIOS line only gets that line's video card, whichever the reader has chosen.
+  const line = readFileSync(join(SAMPLES, rel.replace(/\.\w+$/, '.expect')), 'utf-8').match(/^bios ([12])$/m)
 
   return {
     source: `samples/${rel}`,
+    ...(line && { bios: Number(line[1]) }),
     built,
     bytes: bytes.length,
     // The frame accepts both alphabets; this is the one that needs no escaping.

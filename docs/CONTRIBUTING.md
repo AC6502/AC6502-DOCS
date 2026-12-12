@@ -88,6 +88,7 @@ Every listing in the guide is a file in `samples/`, and runs on the emulator bef
 
 **A program to run on the page:** add the sample to `EMBEDS` in `scripts/build-embeds.mjs`, run `npm run embeds`, and write
 `::emulator{sample="basic/times-table"}`. The program is in the address of the frame, so it is always the one printed above it.
+It starts by itself, unless the page says `run: false`, and runs on the reader's BIOS, unless its `.expect` says `bios 1` or `bios 2`.
 A sample that reads a disk can't be one, because the frame's disk is blank. Never give a frame `persist`: every frame and the
 full emulator share one store, so it would change what the reader's own emulator starts with.
 

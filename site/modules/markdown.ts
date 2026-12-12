@@ -115,6 +115,9 @@ export default defineNuxtModule({
           throw new Error(`${page.path}: there is no component for ::${tag}`)
         if (tag === 'emulator' && props.sample && !embeds.programs[props.sample])
           throw new Error(`${page.path}: data/embeds.json has no ${props.sample} (npm run embeds makes it)`)
+        // A program for one BIOS line runs on it, and so does any machine on a page for one line. Elsewhere the reader chooses.
+        const line = tag === 'emulator' && (embeds.programs[props.sample ?? '']?.bios ?? page.bios)
+        if (line) props.bios = String(line)
         if (tag === 'symbols')
           for (const name of (props.of ?? '').split(','))
             if (!existsSync(join(nuxt.options.rootDir, 'app/assets/symbols', `${name.trim()}.svg`)))

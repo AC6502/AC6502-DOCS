@@ -17,6 +17,7 @@
       { "title": "Sound and Video", "path": "/using/sound-and-video", "machines": true },
       { "title": "Storage", "path": "/using/storage", "machines": true },
       { "title": "Serial and a Terminal", "path": "/using/serial", "machines": true },
+      { "title": "The Monitor", "path": "/using/monitor", "bios": 1 },
       { "title": "The Emulator", "path": "/using/emulator" },
       { "title": "On a PicoCalc", "path": "/using/picocalc" },
       { "title": "Software", "path": "/software" }
@@ -38,7 +39,7 @@
       { "title": "Lists in the Program", "path": "/basic/data" },
       { "title": "Your Own Functions", "path": "/basic/functions" },
       { "title": "Sound and Video", "path": "/basic/sound-and-video" },
-      { "title": "Graphics", "path": "/basic/graphics" },
+      { "title": "Graphics", "path": "/basic/graphics", "bios": 2 },
       { "title": "Sticks and Keys", "path": "/basic/controls" },
       { "title": "Saving Your Work", "path": "/basic/files" },
       { "title": "Time and Memory That Lasts", "path": "/basic/clock" },
@@ -83,6 +84,19 @@
       { "title": "Banked RAM", "path": "/assembly/banking" },
       { "title": "Idioms and Speed", "path": "/assembly/idioms" },
       { "title": "Worked Projects", "path": "/assembly/projects" }
+    ]
+  },
+  {
+    "title": "The F18A Mode",
+    "pages": [
+      { "title": "What F18A Mode Is", "path": "/f18a", "bios": 1 },
+      { "title": "Turning It On", "path": "/f18a/unlocking", "bios": 1 },
+      { "title": "Colors", "path": "/f18a/color", "bios": 1 },
+      { "title": "Sprites", "path": "/f18a/sprites", "bios": 1 },
+      { "title": "Scrolling and Layers", "path": "/f18a/scrolling", "bios": 1 },
+      { "title": "The Bitmap Layer", "path": "/f18a/bitmap", "bios": 1 },
+      { "title": "The GPU", "path": "/f18a/gpu", "bios": 1 },
+      { "title": "Every Register", "path": "/f18a/registers", "bios": 1 }
     ]
   },
   {

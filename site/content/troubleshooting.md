@@ -2,51 +2,165 @@
 
 Symptom first. Find yours below.
 
+:::::::machine{name="kim"}
+## The display is lit, and blank
+
+1. **Turn the contrast trimmer,** the small blue one beside the display, a little at a time. A row of solid blocks means the
+   same thing.
+2. **Check the `KIM ENABLE` jumper.** On `BASIC`, the display and the keypad do nothing. The KIM is running, but in a
+   terminal.
+3. **Press the reset button.** `--ESC TO START--` should come up.
+
+## The display isn't lit
+
+There is no power. Check that the supply is center-positive, that it really gives 5 V, and that the power switch is on.
+
+## The keypad does nothing
+
+- **The display says `--ESC TO START--`:** <kbd>ESC</kbd> is the only key it takes until you press it.
+- **A program is running:** press <kbd>ESC</kbd>.
+- **It stopped after you changed some memory:** you may have written over the monitor's own notes, below `$0500`. Press the
+  reset button.
+
+## A program won't stop
+
+Press <kbd>ESC</kbd>. If that doesn't do it, press the reset button. Your program is still in memory after either.
+
+## Your program doesn't do what it should
+
+Go back to its first address and step through it with <kbd>►</kbd>, checking each byte against your list. Nearly always, one
+byte is wrong, or one is missing and everything after it has moved.
+
+## Your circuit stops the KIM
+
+Switch off, take the circuit's power wires off the breadboard, and switch on again. If the KIM is well without it:
+
+- A chip on the data lines must be quiet unless your circuit is selected **and** `PHI2` is high **and** `RWB` is high.
+- Nothing may hold `RESB`, `IRQB` or `NMIB` high. A circuit may only pull them low.
+- Look for a wire one hole out.
+
+## Nothing in the terminal
+
+- **The right cable.** The KIM takes a straight-through cable, not a null-modem one.
+- **The right speed.** 19200 baud, 8-N-1.
+- **The `CTS EN` jumper** on ground. On the cable's side, a cable that doesn't carry that line stops the KIM from sending.
+- **Press <kbd>Esc</kbd>.** With `KIM ENABLE` on `KIM`, the terminal shows the splash and waits for that.
+
+## Asking BASIC what it found
+
+With `KIM ENABLE` on `BASIC`, type `MEM` in the terminal:
+
+```output
+MEM
+ 30718 BYTES FREE  HW=$10
+DISK 0
+
+OK
+```
+
+`HW=$10` is the serial port, which is all that a KIM starts with. Each card you add puts its own value on:
+
+<<< table slot-values
+:::::::
+
+:::::::machine{not="kim"}
 ## Nothing on the screen at all
 
 Work through these in order:
 
+::machine{name="ace"}
 1. **Is the power light on?** No light means no 5 V. Check the supply is
    center-positive and actually delivering 5 V.
 2. **Is the monitor on the right input?** VGA monitors are cheerfully silent
    about being on the wrong channel.
-3. **Try the serial port.** If you have a USB-to-serial adapter, plug it in,
-   open a terminal at 19200 8-N-1, and press reset. If the header appears
-   there, the computer is fine and the problem is the video path — cable,
-   monitor, or the video card. The next section is about the card.
-4. **Press reset and listen.** A beep means the machine got as far as booting.
+3. **Press reset and listen.** A beep means the machine got as far as booting, and
+   the fault is in the picture: the cable, the monitor or the video card.
+4. **Try the serial port.** With the video card out of its socket and
+   [a terminal](/using/serial) on your computer, press reset. If the header
+   appears there, the computer is fine.
+::
 
-If there is genuinely nothing — no picture, no beep, no serial output — the
-machine may have stopped before the header because it couldn't find *any*
-console. Get a serial cable on it; that's the fastest way to find out what it
-thinks is going on.
+::machine{name="cob"}
+1. **Is there power?** Check the supply is center-positive, that it really gives 5 V, and that the power switch is on.
+2. **Are the cards all the way in?** Switch off, take each one out, and press it home again.
+3. **Is there a clock?** The Clock Card and the Backplane Pro each have a solder jumper, `JP1`, that has to be bridged.
+   Without it nothing runs.
+4. **Press reset and listen.** A beep means the machine got as far as booting, and the fault is in the picture: the cable,
+   the monitor, or the video card's jumper, which goes beside `$9C00`.
+5. **Start with less.** Switch off and take out everything but the Clock Card, the CPU Card, the Memory Card and a Serial
+   Card, then look in [a terminal](/using/serial). If BASIC comes up there, add one card at a time.
+::
 
-## The header comes out on serial, and `VDP` isn't in it
+::machine{name="dev"}
+1. **Is the Teensy running?** Its USB cable is the DEV's power. On the first of the three serial ports your computer sees,
+   press `F`: the DEV says what it is doing.
+2. **Is there a BIOS on the SD card?** It has to be `BIOS.bin`, in a folder called `ROMs`, on a card formatted as FAT32.
+3. **Is it stopped?** Press **Run/Stop** once. If somebody pressed it, or the clock is at 1 Hz, the DEV looks dead.
+   **Clock** goes back around to 1 MHz.
+4. **Is the VGA Card in, and set?** Its jumper goes beside `$9C00`. Check the ribbon cable, pin 1 to pin 1.
+5. **Is the monitor on the right input?**
+::
+
+::machine{name="vcs"}
+1. **Is there power?** On the VCS Board, check that the supply is center-positive, that it really gives 5 V, and that the
+   power switch is on.
+2. **Try it without the cartridge.** Switch off, take it out, and switch on. If BASIC comes up, the VCS is fine, and the
+   cartridge is the problem: see below.
+3. **Is the monitor on the right input?** VGA monitors say nothing about being on the wrong one.
+4. **Press reset and listen.** A beep means the machine got as far as booting, and the fault is in the picture: the cable,
+   the monitor or the video card.
+::
+
+::machine{not="vcs"}
+If there is genuinely nothing — no picture, no beep, nothing in a terminal — the machine may have stopped because it
+couldn't find *any* way to talk to you. It needs a video card or a serial port that it can see.
+::
+
+:::machine{name="vcs"}
+## A cartridge doesn't start
+
+- **Switch off, take it out, and push it in again,** evenly and all the way.
+- **Is it facing the right way?** The label goes to the front.
+- **Which BIOS does it need?** A game for BIOS 2.x needs a PICO9918 PRO running AC6502-PICOVDP. [Software](/software) says
+  what each one needs.
+- **A cartridge you made:** [Onto Real Hardware](/crossdev/to-hardware) has the things to check.
+
+## A joystick doesn't work
+
+- **Try the other port.** `PORT B` is player 1, and `PORT A` is player 2.
+- **At the joystick's end,** the cable goes in the port marked `PORT A`. The other one is for experiments, and games don't
+  read it.
+:::
+
+## The header comes out on serial, and `VDP` isn't in it :bios-tag{v="2"}
 
 The third line of the header lists the cards the machine found, and a missing
 `VDP` means it didn't count the video card as a screen. So it did the next best
-thing and sent the whole console down the serial port.
+thing and sent everything down the serial port.
 
-The machine only takes a video card that identifies itself as an AC6502-PICOVDP
+BIOS 2.x only takes a video card that identifies itself as an AC6502-PICOVDP
 *and* carries its own character set, because the ROM has none: the letters on
 the screen come from the card. Three things fail that test:
 
-- **The card isn't seated,** or its IO ENABLE switch is off.
-- **It's still running the Pico9918's original firmware,** which behaves as a
-  TMS9918A. That card is for BIOS 1.8 — see
-  [Setting up](/setting-up).
+- **The card isn't seated,** or its jumper or switch is off.
+- **It's running the pico9918's original firmware,** which behaves as a
+  TMS9918A. That card is for BIOS 1.x — see
+  [Setting Up](/setting-up).
 - **Its AC6502-PICOVDP firmware is older than the built-in character set.**
   Update the firmware.
 
-
 ## No sound
 
-- Is the RCA lead going to something **powered**? The ACE puts out line level,
+- Is the RCA lead going to something **powered**? The machine puts out line level,
   not enough to drive a bare speaker.
 - Have you set the volume? `VOL 15` at the prompt, then `SOUND 1, 440, 50`.
   You should get a beep.
 - If the startup beep is missing too, the sound chip isn't being seen — check
   it's seated properly in its socket, and the right way around.
+
+::machine{name="cob dev"}
+- The Sound Card's jumper goes beside `$9800`.
+::
 
 ## No beep at startup, but everything else works
 
@@ -54,21 +168,37 @@ Same cause as above, and it's harmless: the machine skips the beep when it
 can't find a sound chip rather than complaining about it. Everything else works
 normally.
 
-## The memory card isn't found
+:::machine{not="vcs"}
+## `?NO DEVICE ERROR` from `DIR`
 
-`DIR` says `?NO DEVICE ERROR` instead of listing files.
+The machine couldn't find its disk when it started.
 
-- Reseat the card. It should click in without force.
-- Try a different card. Very large and very new CF cards sometimes don't
-  support the 8-bit True IDE mode the ACE uses; anything from about 128 MB to
-  8 GB is a safe bet.
-- Check the CF adapter board is fully seated on the Storage header.
+::machine{name="ace"}
+- Switch off, push the card home, and switch on again.
+- Check that the adapter board is fully seated on the Storage header.
+- With a CompactFlash card, try another one. Very large and very new ones sometimes don't have the 8-bit mode the ACE uses.
+  Anything from about 128 MB to 8 GB is a safe bet.
+::
 
-If `DIR` lists nothing but doesn't error, the card is fine and just empty —
+::machine{name="cob"}
+- Switch off, push the card home, and switch on again.
+- Check the Storage Card's jumper, which goes beside `$8C00`.
+- Try another CompactFlash card. Very large and very new ones sometimes don't have the 8-bit mode the COB uses. Anything from
+  about 128 MB to 8 GB is a safe bet.
+::
+
+::machine{name="dev"}
+- Is the SD card full? The disk is a 256 MB file, and the DEV makes it the first time it starts.
+- Is the Storage Card's stand-in switched off, on the [control page](/the-machine#the-control-page)?
+::
+
+If `DIR` lists nothing but doesn't error, the disk is fine and just empty —
 `FORMAT` it and you're away. See [Storage](/using/storage).
+:::
 
 ## Keys repeating, or keys getting missed
 
+::machine{not="dev"}
 Press reset first: the keyboard controller sets itself up at power-on and very
 occasionally gets it wrong, and a reset makes it start over. Your program
 survives, so this costs you nothing.
@@ -76,9 +206,13 @@ survives, so this costs you nothing.
 If one particular key is unreliable, it's the switch rather than the computer —
 mechanical switches can be cleaned or replaced.
 
-If you're using a PS/2 keyboard in place of the built-in one, try a different
-keyboard: some USB keyboards with passive PS/2 adapters are only half-hearted
-about supporting it.
+With a PS/2 keyboard, try a different one: some USB keyboards with passive PS/2
+adapters are only half-hearted about supporting it.
+::
+
+::machine{name="dev"}
+Try another USB keyboard, and plug it straight into the DEV Board and not through a hub.
+::
 
 ## A program won't stop
 
@@ -98,13 +232,14 @@ OK
 ```
 
 The other time, it's a keyword that doesn't exist in this BASIC. `LIST` and
-look at the line carefully.
+look at the line carefully. [Every Keyword](/basic/reference) has them all, and says which need BIOS 2.x.
 
 ## Asking the machine what it found
 
-One command tells you what the ACE found when it looked itself over at startup.
+One command tells you what the machine found when it looked itself over at startup.
 Type `MEM`:
 
+::machine{name="ace"}
 ```output
 MEM
  30718 BYTES FREE  HW=$FF
@@ -113,8 +248,45 @@ DISK 0
 OK
 ```
 
-`HW=$FF` is a full house — everything present and accounted for. Anything less
-means one of the pieces wasn't found, and the number tells you which:
+`HW=$FF` is a full house. Anything less means a part of the ACE wasn't found, and the number tells you which:
+::
+
+::machine{name="cob"}
+```output
+MEM
+ 30718 BYTES FREE  HW=$FF
+DISK 0
+
+OK
+```
+
+`HW=$FF` is a COB with every card the BIOS uses. Yours is lower if you have left some out. The number says which it found:
+::
+
+::machine{name="dev"}
+```output
+MEM
+ 30718 BYTES FREE  HW=$FF
+DISK 0
+
+OK
+```
+
+`HW=$FF` is everything: the stand-ins in the Teensy, and the VGA Card and the Sound Card on the Backplane. The number says
+which the BIOS found:
+::
+
+::machine{name="vcs"}
+```output
+MEM
+ 30718 BYTES FREE  HW=$E0
+DISK 0
+
+OK
+```
+
+`HW=$E0` is all a VCS has: the joysticks' chip, the sound and the video. The number says which the BIOS found:
+::
 
 :::details{title="Reading the HW number"}
 It's a hexadecimal number, and each bit stands for one part of the machine. Add
@@ -122,12 +294,33 @@ up the values for everything that's there:
 
 <<< table slot-values
 
-So `HW=$7F` is everything except video — which is what you'd see on a machine
-with no video card, driven over a serial cable. And `HW=$FF` is everything.
+So `HW=$7F` is everything except video, and `HW=$E0` is only the last three.
 :::
+:::::::
 
 ## Still stuck
 
-The hardware itself — schematics, board revisions, bill of materials — is all
-in the [AC6502-ACE repository](https://github.com/AC6502/AC6502-ACE). If you're
-chasing something at the board level, that's where to look.
+::machine{name="ace"}
+[The ACE's repository](https://github.com/AC6502/AC6502-ACE) has the schematics, the parts, and the known issues of
+every board. The build guide there has a page of checks for a new board.
+::
+
+::machine{name="cob"}
+[The COB's repository](https://github.com/AC6502/AC6502-COB) has the schematics, the parts, and the known issues of
+every board. The build guide there has a page of checks for a new board.
+::
+
+::machine{name="dev"}
+[The DEV's repository](https://github.com/AC6502/AC6502-DEV) has the schematics, the parts, and the known issues of
+every board. The build guide there has a page of checks for a new board.
+::
+
+::machine{name="kim"}
+[The KIM's repository](https://github.com/AC6502/AC6502-KIM) has the schematics, the parts, and the known issues of
+every board. The build guide there has a page of checks for a new board.
+::
+
+::machine{name="vcs"}
+[The VCS's repository](https://github.com/AC6502/AC6502-VCS) has the schematics, the parts, and the known issues of
+every board. The build guide there has a page of checks for a new board.
+::

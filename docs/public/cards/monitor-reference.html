@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6502 Monitor — Reference</title>
+<link rel="stylesheet" href="card.css">
+</head>
+<body class="card" style="--w-cmd: 12%; --w-syn: 34%">
+
+<!-- The Monitor is only in BIOS 1.x, which no longer changes but for fixes, so this card is kept as it is. -->
+
+<div class="print-hint">To print: letter &middot; 100% scale &middot; margins off &middot; background graphics ON</div>
+
+<!-- ═══════════════════════════════════════════════════ PAGE 1 -->
+<div class="page">
+
+  <div class="pg-header">
+    <h1>Monitor Reference</h1>
+    <div class="side-info">AC6502 BIOS<br>Monitor v1.1 &middot; BIOS v1.8</div>
+  </div>
+
+  <div class="pg-body">
+    <div class="section">
+      <span class="sec-title">Getting in and out</span>
+      <div class="note-box"><strong>Three ways in.</strong> ESC at the boot splash; the BRK statement in BASIC; any BRK opcode in user code. The prompt is a single <code>.</code>.</div>
+      <div class="note-box"><strong>One way out.</strong> Type <code>X</code>. BASIC comes back warm — your program and variables are still there.</div>
+      <table>
+        <thead><tr><th style="width:30%">Entry</th><th style="width:18%">Address</th><th>Used by</th></tr></thead>
+        <tbody>
+          <tr><td class="td-cmd">MonitorEntry</td><td class="td-addr">$EE00</td><td class="td-desc">Cold entry from the boot menu, or X back from BASIC</td></tr>
+          <tr><td class="td-cmd">MonitorBrkEntry</td><td class="td-addr">$EE03</td><td class="td-desc">BRK entry with the register display</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="section">
+      <span class="sec-title">Every command</span>
+      <table>
+        <thead><tr><th style="width:12%">Cmd</th><th style="width:34%">Syntax</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td class="td-cmd">X</td><td class="td-syn">X</td><td class="td-desc">Exit to BASIC</td></tr>
+          <tr><td class="td-cmd">R</td><td class="td-syn">R</td><td class="td-desc">Display CPU registers</td></tr>
+          <tr><td class="td-cmd">M</td><td class="td-syn">M [addr] [addr]</td><td class="td-desc">Memory dump (hex + ASCII, 8 bytes/row) <em>Default: 8 lines (64 bytes). Remembers position for continuation.</em></td></tr>
+          <tr><td class="td-cmd">D</td><td class="td-syn">D [addr] [addr]</td><td class="td-desc">Disassemble 65C02 instructions <em>Default: 20 lines. Remembers position for continuation.</em></td></tr>
+          <tr><td class="td-cmd">&gt;</td><td class="td-syn">&gt; ADDR XX [XX XX ...]</td><td class="td-desc">Deposit (write) bytes to memory</td></tr>
+          <tr><td class="td-cmd">F</td><td class="td-syn">F ADDR1 ADDR2 XX</td><td class="td-desc">Fill memory range with a byte value</td></tr>
+          <tr><td class="td-cmd">T</td><td class="td-syn">T SRC_START SRC_END DEST</td><td class="td-desc">Copy memory block (handles overlapping regions)</td></tr>
+          <tr><td class="td-cmd">H</td><td class="td-syn">H ADDR1 ADDR2 XX [XX XX ...]</td><td class="td-desc">Search for byte pattern in memory range <em>Prints address of each match on its own line.</em></td></tr>
+          <tr><td class="td-cmd">C</td><td class="td-syn">C ADDR1 ADDR2 ADDR3</td><td class="td-desc">Compare two memory regions <em>Compares [addr1,addr2] with block at addr3, prints differing addresses.</em></td></tr>
+          <tr><td class="td-cmd">G</td><td class="td-syn">G [addr]</td><td class="td-desc">Go (JMP to address with full register restore via RTI) <em>If addr given, sets BRK_PCL/PCH. Restores A, X, Y, P, SP via RTI. Program runs until BRK returns to monitor or forever.</em></td></tr>
+          <tr><td class="td-cmd">J</td><td class="td-syn">J [addr]</td><td class="td-desc">Call subroutine and return to monitor on RTS <em>Pushes monitor return address, restores A/X/Y, JMPs to target. When target does RTS, saves registers and re-enters monitor.</em></td></tr>
+          <tr><td class="td-cmd">;</td><td class="td-syn">; PC xxxx A xx X xx Y xx SP xx P xx</td><td class="td-desc">Modify saved CPU registers <em>Any subset, any order. Labels: PC, A, X, Y, SP, P</em></td></tr>
+          <tr><td class="td-cmd">L</td><td class="td-syn">L ["FILE"] [ADDR]</td><td class="td-desc">Load from CF (with quoted filename) or XModem (without) <em>CF path:     L "FILENAME" [ADDR] — load file to addr (default $0800) Serial path: L [ADDR]            — receive via XModem to addr (default $0800)</em></td></tr>
+          <tr><td class="td-cmd">S</td><td class="td-syn">S ["FILE"] ADDR1 ADDR2</td><td class="td-desc">Save to CF (with quoted filename) or XModem (without) <em>CF path:     S "FILENAME" ADDR1 ADDR2 — save [addr1,addr2) to file Serial path: S ADDR1 ADDR2            — send [addr1,addr2) via XModem</em></td></tr>
+          <tr><td class="td-cmd">@</td><td class="td-syn">@</td><td class="td-desc">Display CF directory listing</td></tr>
+          <tr><td class="td-cmd">N</td><td class="td-syn">N $XXXX | +DDDDD | %BBBB</td><td class="td-desc">Number base conversion <em>Output: $XXXX  +DDDDD  %BBBBBBBBBBBBBBBB</em></td></tr>
+          <tr><td class="td-cmd">#</td><td class="td-syn"># [NN]</td><td class="td-desc">Select / report the current CF disk bank</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="section">
+      <span class="sec-title">Reading the register line</span>
+      <div class="reg-display">PC=E9D3 A=00 X=FF Y=68 SP=FA NV-BDIZC</div>
+      <div class="note-box">The flag legend printed above the P byte by R and the BRK entry. A flag letter shown means the bit is set; a dash means it is clear. <code>;</code> writes the same fields back.</div>
+    </div>
+    <div class="section">
+      <span class="sec-title">Numbers</span>
+      <div class="note-box">Addresses are typed as bare hex — <code>M 0800</code>, not <code>M $0800</code>. The <code>N</code> command is the exception and wants a prefix: <code>$</code> hex, <code>+</code> decimal, <code>%</code> binary. It answers in all three.</div>
+      <div class="reg-display">. N $FF00
+      $FF00  +65280  %1111111100000000</div>
+    </div>
+    <div class="section">
+      <span class="sec-title">Go versus Jump</span>
+      <div class="note-box"><strong>Use J.</strong> <code>J FF00</code> calls the code at an address and comes back to the monitor when it hits <code>RTS</code>. <code>G</code> hands the machine over for good — and it turns interrupts off on the way, so anything that waits for a keypress will sit there for ever.</div>
+      <div class="note-box"><strong>The Wozmon easter egg.</strong> <code>J FF00</code> from here, or <code>SYS 65280</code> from BASIC, lands you in a copy of the original Apple I monitor. Its prompt is a backslash. <code>FF00.FF07</code> reads eight bytes; <code>0800: A9 41</code> writes two.</div>
+    </div>
+    <div class="section">
+      <span class="sec-title">The messages it prints</span>
+      <table>
+        <thead><tr><th style="width:40%">Message</th><th>When</th></tr></thead>
+        <tbody>
+          <tr><td class="td-cmd">6502 MONITOR v1.1</td><td class="td-desc">On the way in, whichever route you came by</td></tr>
+          <tr><td class="td-cmd">BRK AT $</td><td class="td-desc">A <code>BRK</code> was hit — the address that follows is where</td></tr>
+          <tr><td class="td-cmd">FILE NOT FOUND</td><td class="td-desc"><code>L "NAME"</code> and there is no such file on the current disk</td></tr>
+          <tr><td class="td-cmd">DIRECTORY FULL</td><td class="td-desc"><code>S "NAME"</code> on a disk that already holds sixteen files</td></tr>
+          <tr><td class="td-cmd">LOADED</td><td class="td-desc">A load finished — the byte count and address follow</td></tr>
+          <tr><td class="td-cmd">SAVED</td><td class="td-desc">A save finished</td></tr>
+          <tr><td class="td-cmd">BYTES AT $</td><td class="td-desc">Tail of the load and save reports</td></tr>
+          <tr><td class="td-cmd">BYTES</td><td class="td-desc">Tail of a report that has no address to give</td></tr>
+          <tr><td class="td-cmd">I/O ERROR</td><td class="td-desc">The CompactFlash card did not answer</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div><!-- /pg-body -->
+
+  <div class="pg-footer">
+    <span>6502 MONITOR — QUICK REFERENCE</span>
+    <span>A.C. WRIGHT 6502</span>
+    <span class="pg-num">FRONT</span>
+  </div>
+
+</div><!-- /page -->
+
+</body>
+</html>

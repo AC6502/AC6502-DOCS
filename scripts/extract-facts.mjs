@@ -414,7 +414,7 @@ const SLOT_CHIPS = {
   HW_SC: { slot: 5, chip: 'R6551AP ACIA', card: 'Serial Card' },
   HW_GPIO: { slot: 6, chip: 'W65C22 VIA', card: 'GPIO Card / Input Board' },
   HW_SID: { slot: 7, chip: 'ARMSID (SID)', card: 'Sound Card' },
-  HW_VID: { slot: 8, chip: 'AC6502-PICOVDP', card: 'Video Card / VGA Card' }
+  HW_VID: { slot: 8, chip: 'AC6502-PICOVDP or TMS9918A', card: 'Video Card / VGA Card' }
 }
 
 // The sixteen colors a program names with the `TMS_*` symbols: index, the

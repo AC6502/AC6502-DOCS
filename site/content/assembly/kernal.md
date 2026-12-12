@@ -32,7 +32,8 @@ caption: "Two jumps instead of one, and the second one is free of your program. 
 ---
 ::
 
-You will not type `$A000` either, because `6502-VDP.inc` gives every slot a name:
+You will not type `$A000` either, because the include file gives every slot a name. This is the one for BIOS 2.x. For 1.x it
+is `6502.inc`:
 
 ```asm
 .include "6502-VDP.inc"

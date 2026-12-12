@@ -59,7 +59,7 @@
         {
           "role": "CPU",
           "part": "W65C02S",
-          "detail": "1 MHz, the tested speed, set by the PHI2 SELECT jumper (J1). It offers 2 MHz: on Rev 1.1 an option at your own risk; on Rev 1.0 keep it on 1 MHz, because that board's SID always runs at 1 MHz"
+          "detail": "1 MHz, the tested speed, set by the PHI2 SELECT jumper (J1)"
         },
         {
           "role": "RAM",
@@ -82,8 +82,8 @@
         },
         {
           "role": "Storage",
-          "part": "ACE CF Adapter",
-          "detail": "CompactFlash in 8-bit True IDE mode, via the ACE CF Adapter on the Storage header",
+          "part": "ACE SD Adapter or ACE CF Adapter",
+          "detail": "An SD card on the ACE SD Adapter, with a 16 MB drive built in, or a CompactFlash card on the ACE CF Adapter",
           "slot": 4
         },
         {
@@ -166,12 +166,12 @@
         {
           "name": "ACE SD Adapter Bottom",
           "path": "Hardware/ACE SD Adapter Bottom/",
-          "detail": "SD card adapter for the Storage header, which the stock BIOS takes for CompactFlash, with a 16 MB built-in drive; untested, not yet made"
+          "detail": "SD card adapter for the Storage header, which the stock BIOS takes for CompactFlash, with a 16 MB built-in drive"
         },
         {
           "name": "ACE SD Adapter Top",
           "path": "Hardware/ACE SD Adapter Top/",
-          "detail": "The SD Adapter's top board, with the SD card socket, stacked on the Bottom; untested, not yet made"
+          "detail": "The SD Adapter's top board, with the SD card socket, stacked on the Bottom"
         }
       ],
       "revisions": [

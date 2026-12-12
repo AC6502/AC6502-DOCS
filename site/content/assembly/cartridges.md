@@ -13,8 +13,8 @@ The ROM in the cartridge overlays `$C000–$FFFF`:
 
 | | |
 |---|---|
-| `$A000–$BFFF` | The Kernal — **still there**, still callable |
-| `$C000–$FFF9` | **Yours**, in place of BASIC and Wozmon |
+| `$A000–$BFFF` | The Kernal — **still there**, still callable. With BIOS 1.x, the character set is here too, from `$B800` |
+| `$C000–$FFF9` | **Yours**, in place of BASIC, Wozmon and, with BIOS 1.x, the Monitor |
 | `$FFFA–$FFFF` | The processor's NMI, reset and interrupt vectors — now yours to supply |
 
 <small>On a [Flash Cart](/assembly/flash-carts) the middle row splits in two:
@@ -58,15 +58,21 @@ CartReset:
 
 `KernalInit` does everything the normal power-on does **except** three things,
 which it deliberately leaves to you: it does not reset the stack pointer, it
-does not enable interrupts, and it puts nothing on the screen — no logo, no
-header. The first two are the two lines above. The third is the point of
+does not enable interrupts, and it prints nothing. The first two are the two lines above. The third is the point of
 writing a cartridge.
 
+::bios{v="2"}
 It does not even bring the text screen up. The video card is left exactly as it
 comes out of its own reset, and the console appears the first time anything is
 printed — `Chrout`, `PrintStr`, `VideoClear` or `VideoSetCursor` all do it, and
 clear the screen as they go. A cartridge that draws its own title screen can
 program the card before that ever happens.
+::
+
+::bios{v="1"}
+It does leave the video card in text mode, with the character set loaded and an empty screen, ready for the first thing you
+print.
+::
 
 A friendlier variant adds the noise the machine normally makes, so a player
 knows it is alive:
@@ -105,8 +111,8 @@ when you want the interrupt yourself — [Interrupts](/assembly/interrupts) has
 the rules.
 
 :::warning{title="Catch your own `BRK`"}
-`KernalInit` points `BRK_PTR` at the break report, and the report finishes by
-starting BASIC — which a cartridge has replaced. If your cartridge can ever reach
+`KernalInit` points `BRK_PTR` at the ROM's own routine. That ends in BASIC with BIOS 2.x, and in the Monitor with 1.x,
+and a cartridge has replaced both. If your cartridge can ever reach
 a `BRK`, point `BRK_PTR` at a handler of your own after `KernalInit`.
 :::
 
@@ -135,18 +141,18 @@ is what makes it useful for a loader on the memory card, rather than for a
 cartridge that owns the reset vector anyway.
 :::
 
-## A cartridge written for the older video card
+## A cartridge written for BIOS 1.x :bios-tag{v="2"}
 
-The machine keeps a promise to cartridges built before this video card existed.
-A cartridge that only calls the Kernal runs as it always did. So does one that
+Most cartridges written for BIOS 1.x run on 2.x too.
+One that only calls the Kernal runs as it always did. So does one that
 programs the video chip itself, register by register, in its text mode or its
 first graphics mode: that is exactly how `KernalInit` leaves the card, and the
 card still answers to those registers — text mode and Graphics I. The chip's
 other two modes, Graphics II and Multicolor, are gone, and a cartridge that uses
 either will draw the wrong picture.
 
-The one thing an old cartridge must not do is copy the character set out of
-ROM. It used to sit at `$B800`; that space is Kernal now, and the letters live
+The one thing such a cartridge must not do is copy the character set out of
+ROM. BIOS 1.x has it at `$B800`. In 2.x that space is Kernal, and the letters live
 in the video card. `InitVideo` puts the card's own set back in place, which is
 the way to get text on the screen again after drawing over it.
 

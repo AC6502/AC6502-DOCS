@@ -34,7 +34,7 @@ const KEYWORD_JOBS: [string, string[]][] = [
   ['The video card', ['SCREEN', 'VPOKE', 'VPEEK', 'VREG', 'VSTAT', 'PALETTE', 'VSYNC', 'VLOAD', 'SPRITE', 'SCROLL', 'LAYER']],
   ['The memory card', ['DIR', 'LOAD', 'SAVE', 'DEL', 'DISK', 'FORMAT', 'BLOAD', 'BSAVE']],
   ['Clock and lasting memory', ['TIME', 'DATE', 'SETTIME', 'SETDATE', 'NVRAM', 'NVSAVE', 'NVLOAD', 'NVERASE', 'NVSTAT', 'NVFIND']],
-  ['The machine underneath', ['PEEK', 'POKE', 'SYS', 'BANK', 'MEM', 'FRE', 'WAIT', 'PAUSE']]
+  ['The machine underneath', ['PEEK', 'POKE', 'SYS', 'BRK', 'BANK', 'MEM', 'FRE', 'WAIT', 'PAUSE']]
 ]
 
 // BASIC's own messages come from data/errors.json; what each means, and its usual cause, are written here.
@@ -67,6 +67,18 @@ const list = (items: string[]) => `<ul>${items.map((item) => `<li>${item}</li>`)
 const lines = (items?: string[]) => (items ?? []).map(esc).join('<br>')
 const fence = (language: string, text: string[]) => `\`\`\`${language}\n${text.join('\n')}\n\`\`\``
 
+// The two BIOS lines. What only one has gets its tag; where a call's text differs, the page has both.
+const tag = (line: number) => `<bios-tag v="${line}"></bios-tag>`
+// What BIOS 1.x's source says of these two is how they were fitted into its ROM, and the callers see no difference.
+const SAME_CALLS = ['Chrout', 'WriteBuffer', 'KernalInit']
+// A keyword both lines have, with less to it in 1.x.
+const SYNTAX_1: Record<string, [string, string]> = {
+  SYS: ['SYS addr', 'It takes the address alone, and no registers.'],
+  COLOR: ['COLOR fg, bg', 'It takes both numbers, and sets the colors of the whole screen, with the border following the background.'],
+  BLOAD: ['BLOAD addr, "name"', 'It needs the name: it loads from the disk only.'],
+  BSAVE: ['BSAVE addr, length, "name"', 'It needs the name: it saves to the disk only.'],
+}
+
 // A group that leaves something out, or names something the machine doesn't have, stops the build.
 function sameNames(what: string, have: string[], grouped: string[]) {
   const missing = have.filter((name) => !grouped.includes(name))
@@ -92,8 +104,11 @@ export function tables(repository: string) {
   const machine = (id: string) => read('systems').systems.find((m: any) => m.id === id)
   const keywords = () => {
     const examples = read('basic-examples').keywords
-    const all = read('basic-keywords').keywords.map((kw: any) => ({
+    const [two, one] = [read('basic-keywords').keywords, read('bios-1/basic-keywords').keywords]
+    const has = (list: any[], name: string) => list.some((kw: any) => kw.name === name)
+    const all = [...two, ...one.filter((kw: any) => !has(two, kw.name))].map((kw: any) => ({
       name: kw.name,
+      only: !has(one, kw.name) ? 2 : !has(two, kw.name) ? 1 : undefined,
       syntax: kw.forms?.[0]?.syntax ?? kw.name,
       summary: kw.forms?.[0]?.description ?? '',
       ...examples[kw.name],
@@ -102,10 +117,17 @@ export function tables(repository: string) {
     return all.sort((a: any, b: any) => a.name.localeCompare(b.name))
   }
   const keywordLink = (name: string) => `<a href="#${keywordId(name)}">${code(name)}</a>`
+  // The same, marked when only one BIOS line has it.
+  const marked = (kw: any) => (kw.only ? `<span class="only">${keywordLink(kw.name)} ${tag(kw.only)}</span>` : keywordLink(kw.name))
   const keywordId = (name: string) => `kw-${name.toLowerCase().replace('$', '-string')}`
-  const symbols = (region: string) =>
-    table(['Address', 'Name', "What it's for"], read('memory-map').ram.find((r: any) => r.name === region).symbols
-      .map((s: any) => [code(s.address), code(s.symbol), esc(s.description)]))
+  // Both lines keep their variables at the same addresses, and each has a few of its own.
+  const symbols = (region: string) => {
+    const [two, one] = [read('memory-map'), read('bios-1/memory-map')].map((map) => map.ram.find((r: any) => r.name === region).symbols)
+    const has = (list: any[], symbol: string) => list.some((s: any) => s.symbol === symbol)
+    const all = [...two.map((s: any) => ({ ...s, only: has(one, s.symbol) ? 0 : 2 })), ...one.filter((s: any) => !has(two, s.symbol)).map((s: any) => ({ ...s, only: 1 }))]
+    return table(['Address', 'Name', "What it's for"], all.sort((a, b) => parseInt(a.address.slice(1), 16) - parseInt(b.address.slice(1), 16))
+      .map((s: any) => [code(s.address), code(s.symbol), esc(s.description) + (s.only ? ` ${tag(s.only)}` : '')]))
+  }
   const colors = (constants: boolean) =>
     `<table class="colors"><thead>${row(['#', '', 'Name', ...(constants ? ['Constant'] : [])], 'th')}</thead><tbody>${read('hardware').colors.entries
       .map((c: any) => row([code(c.index), `<span class="swatch" style="background-color:${c.hex}"></span>`, esc(c.name), ...(constants ? [code(c.symbol)] : [])]))
@@ -118,11 +140,11 @@ export function tables(repository: string) {
     'ace-notes': () => list(machine('ace').builderNotes.map(esc)),
     'ace-revisions': () => list(machine('ace').revisions.map((r: any) => `<strong>${esc(r.board)} Rev ${esc(r.revision)}</strong>: ${esc(r.notes)}`)),
     'cob-boards': () => list(machine('cob').boards.map((b: any) => `<strong>${esc(b.name)}</strong>${b.detail ? `: ${esc(b.detail)}` : ''}`)),
-    'cob-cards': () => table(['Card', 'What it adds'], machine('cob').optional.map((c: any) => [esc(c.part), esc(c.role) + (c.detail ? `: ${esc(c.detail)}` : '')])),
+    'cob-cards': () => table(['Card', 'What it adds'], machine('cob').optional.map((c: any) => [esc(c.part), esc(c.role) + (c.detail ? `: ${esc(c.detail)}` : '') + (c.status ? '. Not made yet' : '')])),
 
     // Which of a machine's boards the stock BIOS uses: <<< table boards-cob
     ...Object.fromEntries(['ace', 'cob', 'dev', 'kim', 'vcs'].map((id) => [`boards-${id}`, () => {
-      const said: Record<string, string> = { compatible: 'Yes', 'after a step': 'After a step', 'not used': 'No: your own software drives it' }
+      const said: Record<string, string> = { compatible: 'Yes', 'after a step': 'After a step', 'not used': 'No' }
       const boards = read('boards')[id] as { board: string; revision: string; category: string; reason: string }[]
       const unknown = boards.filter((b) => !said[b.category] && b.category !== 'nothing to support')
       if (unknown.length) throw new Error(`modules/lib/tables.ts, boards-${id}: ${unknown.map((b) => b.category).join(', ')}`)
@@ -130,14 +152,16 @@ export function tables(repository: string) {
       const names = passive.length > 1 ? `${passive.slice(0, -1).join(', ')} and ${passive.at(-1)}` : passive[0]
       return table(['Board', 'Does the BIOS use it?', 'How'], boards.filter((b) => said[b.category])
         .map((b) => [`${esc(b.board)} ${esc(b.revision)}`, said[b.category]!, repositoryLinks(id, b.reason)]))
-        + (names ? `\n\nThe BIOS has nothing to look for on these, and they work with any: the ${names}.` : '')
+        + (names ? `\n\nThere is nothing for the BIOS to find on the ${names}${passive.length > 1 ? ', so they work with any' : ', so it works with any'}.` : '')
     }])),
 
-    'memory-map': () => {
-      const map = read('memory-map')
+    ...Object.fromEntries([['memory-map', 'memory-map'], ['memory-map-1', 'bios-1/memory-map']].map(([name, file]) => [name!, () => {
+      const map = read(file!)
       const names: Record<string, string> = {
         KERNAL: 'The Kernal: the jump table, then the routines behind it',
+        CHARS: 'The character set',
         BASIC: 'BASIC',
+        MONITOR: 'The Monitor',
         WOZMON: 'Wozmon',
         VECTORS: "The processor's NMI, reset and interrupt vectors",
       }
@@ -146,9 +170,11 @@ export function tables(repository: string) {
         [code(map.io.start), code(map.io.end), 'The eight hardware slots'],
         ...map.rom.filter((r: any) => r.name !== 'ROM').map((r: any) => [code(r.start), code(r.end), esc(names[r.name] ?? r.name)]),
       ])
-    },
+    }])),
     'zero-page': () => symbols('Zero page'),
     'kernal-variables': () => symbols('Kernal variables'),
+    'monitor-commands': () => table(['Type', 'What it does'], read('bios-1/monitor-commands').commands
+      .map((c: any) => [code(c.readmeSyntax ?? c.command), esc(c.readmeDescription ?? c.summary)])),
     'slots': () => table(['Slot', 'From', 'To', "What's there"], read('hardware').slots.map((s: any) => [esc(s.slot), code(s.start), code(s.end), esc(s.chip)])),
     'slot-bits': () => table(['Bit', 'Mask', 'Slot', "What's there"], read('hardware').slots.map((s: any) => [esc(s.bit), code(s.symbol), esc(s.slot), esc(s.chip)])),
     'slot-values': () => table(['Value', 'Part'], [...read('hardware').slots].reverse().map((s: any) => [code(s.maskHex), esc(s.card)])),
@@ -157,18 +183,27 @@ export function tables(repository: string) {
 
     'kernal-calls': () => {
       const slots = read('kernal').slots
+      const old = new Map(read('bios-1/kernal').slots.map((s: any) => [s.name, s]))
+      const gone = [...old.keys()].filter((name) => !slots.some((s: any) => s.name === name))
+      if (gone.length) throw new Error(`modules/lib/tables.ts: only BIOS 1.x has ${gone.join(', ')}; kernal-calls has no place for it`)
       sameNames('KERNAL_JOBS', slots.map((s: any) => s.name), KERNAL_JOBS.flatMap(([, names]) => names))
       return KERNAL_JOBS.map(([title, names, chapter]) => [
         `### ${title}`,
         `[The chapter](${chapter})`,
         ...names.map((name) => {
           const s = slots.find((slot: any) => slot.name === name)
-          const rows = ([['In', lines(s.input)], ['Out', lines(s.output)], ['Clobbers', esc(s.modifies?.join(', '))], ['Notes', lines(s.notes)]] as const)
-            .filter(([, text]) => text)
-            .map(([label, text]) => `<tr><th>${label}</th><td>${text}</td></tr>`)
+          const s1: any = old.get(name)
+          const parts = (c: any) => ({ '': esc(c.summary), In: lines(c.input), Out: lines(c.output), Clobbers: esc(c.modifies?.join(', ')), Notes: lines(c.notes) }) as Record<string, string>
+          const [now, before] = [parts(s), s1 && !SAME_CALLS.includes(name) ? parts(s1) : null]
+          const rows = ['In', 'Out', 'Clobbers', 'Notes'].flatMap((label) => {
+            const two = now[label] ? [`<tr><th>${label}</th><td>${now[label]}</td></tr>`] : []
+            if (!before || before[label] === now[label]) return two
+            return [now, before].map((c, n) => `<tr><th>${label} ${tag(2 - n)}</th><td>${c[label] || 'None'}</td></tr>`)
+          })
+          if (s1 && s1.address !== s.address) throw new Error(`modules/lib/tables.ts: ${name} is at two addresses`)
           return [
-            `<h4 class="call" data-pagefind-weight="10"><code>${name}</code> <span>${s.address}</span>{#k-${name.toLowerCase()}}</h4>`,
-            `<p>${esc(s.summary)}</p>`,
+            `<h4 class="call" data-pagefind-weight="10"><code>${name}</code>${s1 ? '' : ` ${tag(2)}`} <span>${s.address}</span>{#k-${name.toLowerCase()}}</h4>`,
+            before && before[''] !== now[''] ? `<p>${tag(2)} ${now['']}</p><p>${tag(1)} ${before['']}</p>` : `<p>${now['']}</p>`,
             rows.length ? `<table class="call-table"><tbody>${rows.join('')}</tbody></table>` : '',
           ].join('\n\n')
         }),
@@ -180,13 +215,21 @@ export function tables(repository: string) {
       return table(['Entry', 'In', 'Out'], slots.map((s: any) => [code(s.name), lines(s.input ?? ['nothing']), lines(s.output)]))
     },
 
-    'keyword-index': () => `<p class="chips">${keywords().map((kw: any) => keywordLink(kw.name)).join(' ')}</p>`,
-    'keyword-jobs': () => (keywords(), table(['Job', 'Keywords'], KEYWORD_JOBS.map(([title, names]) => [esc(title), names.map(keywordLink).join(', ')]))),
+    'keyword-index': () => `<p class="chips">${keywords().map(marked).join(' ')}</p>`,
+    'keyword-jobs': () => {
+      const all = new Map(keywords().map((kw: any) => [kw.name, kw]))
+      return table(['Job', 'Keywords'], KEYWORD_JOBS.map(([title, names]) => {
+        const lines = new Set(names.map((name) => all.get(name).only))
+        const whole = lines.size === 1 && [...lines][0]
+        return [esc(title) + (whole ? ` ${tag(whole)}` : ''), names.map((name) => (whole ? keywordLink(name) : marked(all.get(name)))).join(', ')]
+      }))
+    },
     'precedence': () => table(['Level', 'Operators'], read('basic-keywords').operatorPrecedence.map((l: any) => [esc(l.level), l.operators.map(code).join(' ')])),
     'keywords': () => keywords().map((kw: any) => [
-      `<h3 data-pagefind-weight="10">${esc(kw.name)}{#${keywordId(kw.name)}}</h3>`,
+      `<h3 data-pagefind-weight="10">${esc(kw.name)}${kw.only ? ` ${tag(kw.only)}` : ''}{#${keywordId(kw.name)}}</h3>`,
       `<p>${code(kw.syntax)}</p>`,
       `<p>${esc(kw.summary)}</p>`,
+      SYNTAX_1[kw.name] ? `<p>${tag(1)} ${code(SYNTAX_1[kw.name]![0])}</p><p>${SYNTAX_1[kw.name]![1]}</p>` : '',
       kw.example ? fence('basic', kw.example) : '',
       kw.output ? fence('output', kw.output) : '',
       kw.result ? `<p>${esc(kw.result)}</p>` : '',

@@ -1,6 +1,6 @@
 # Why Cross-Develop
 
-You can write a program at the ACE's own keyboard, and for a lot of programs
+You can write a program at the machine's own keyboard, and for a lot of programs
 that is exactly the right thing to do. Type it, run it, fix the line that was
 wrong, run it again. Nothing to install, nothing between you and the machine.
 
@@ -10,7 +10,7 @@ eleven places.
 ## What you get
 
 **Your own editor.** Search and replace, multiple files, undo that goes back
-further than the last line. The ACE's line editor is fine for four lines and
+further than the last line. The machine's line editor is fine for four lines and
 tiring for forty.
 
 **Version control.** A program in a folder on your computer is a program you can
@@ -18,7 +18,7 @@ put in git, diff, branch, and get back after you break it. This matters more
 than it sounds: on the machine, the only copy of your work is the one in memory
 until you `SAVE` it.
 
-**An assembler.** Machine code is where the ACE gets fast, and hand-assembling
+**An assembler.** Machine code is where the machine gets fast, and hand-assembling
 it is miserable. `cl65` turns labels and mnemonics into bytes and tells you
 which line was wrong.
 
@@ -48,20 +48,20 @@ in the loop.
 pattern you name. No window, no waiting, output you can pipe into something
 else.
 
-Neither is a simulation of the ACE's behavior. It is the same ROM the hardware
+Neither is a simulation of the machine's behavior. It is the same ROM the hardware
 runs, the same BASIC, the same Kernal, the same 65C02.
 
 ## What you still go to the machine for
 
-Cross-development does not replace the ACE; it feeds it.
+Cross-development does not replace the machine; it feeds it.
 
 - **Feel.** Whether a game is fun, whether a key repeat rate is right, whether
   the sound is annoying after two minutes. No terminal tells you.
 - **The real screen.** Color on a CRT or a VGA panel is not color in a
   screenshot.
 - **Real peripherals.** Your joysticks, your card, your cable.
-- **The last mile.** A program that works in the emulator and not on the ACE is
-  rare, but when it happens, only the ACE can tell you.
+- **The last mile.** A program that works in the emulator and not on the hardware is
+  rare, but when it happens, only the hardware can tell you.
 
 The habit that works: build and test on your computer, and put it on the real
 machine often enough that "often enough" never becomes "the day before you

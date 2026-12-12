@@ -1,6 +1,6 @@
 # Typing It In
 
-There are two ways to give the ACE an instruction, and the difference between
+There are two ways to give the machine an instruction, and the difference between
 them is one small thing: a number at the front.
 
 ## Do it now
@@ -160,9 +160,8 @@ prompt too, and comes back to the rest of the line you typed:
 `DONE`. `IF A > 5 THEN 10` and `ON N GOTO 10, 20` typed at the prompt jump the
 same way.
 
-A BIOS older than 2.2, or older than 1.8 on a machine with the older video
-card, prints `OK` for a `GOTO` or `GOSUB` typed at the prompt and runs nothing.
-Use `RUN 10` there.
+This needs BIOS 2.2 or 1.8, or newer. An older one prints `OK` for a `GOTO` or
+`GOSUB` typed at the prompt and runs nothing. Use `RUN 10` there.
 
 ## More than one thing on a line
 
@@ -175,25 +174,32 @@ A colon joins statements together on a single line:
 Both run, left to right. It saves memory and typing, and it costs you
 readability, so use it where the two halves belong together.
 
-## Listings from an older ACE
+## Listings from the other BIOS
 
-A listing printed for an older ACE — in a magazine, on a web page, in the
-[BIOS 1.6 edition](https://docs.ac6502.org/v1/basic/) of this
-guide — types in and runs here, with two exceptions.
+BASIC is nearly the same on BIOS 2.x and 1.x, and a listing written for one
+usually runs on the other. Two things to look out for:
 
-- **`BRK` is gone.** An old line with `BRK` on it stops with `?SYNTAX ERROR`.
+::bios{v="2"}
+- **`BRK` is a 1.x keyword.** A line with `BRK` on it stops with `?SYNTAX ERROR` here.
   To stop a program where it stands, use `STOP`.
-- **Names that start with a new keyword.** This BASIC has keywords the old one
-  didn't — `SCREEN`, `SCROLL`, `LAYER`, `SPRITE`, `PALETTE`, `VPOKE` and the rest
+- **Names that start with a 2.x keyword.** BIOS 2.x has keywords that 1.x hasn't:
+  `SCREEN`, `SCROLL`, `LAYER`, `SPRITE`, `PALETTE`, `VPOKE` and the rest
   of [the graphics](/basic/graphics), and `NVSAVE`, `NVLOAD`, `NVERASE`,
-  `NVSTAT` and `NVFIND` for [save slots](/basic/clock#save-slots). A variable
-  whose name begins with one of those, like `LAYERS` or `NVSAVED`, now reads as
+  `NVSTAT` and `NVFIND` for [save slots](/basic/clock#save-slots). In a listing from 1.x, a variable
+  whose name begins with one of those, like `LAYERS` or `NVSAVED`, reads as
   the keyword and gives `?SYNTAX ERROR`. Shorten the name: only the first two
   letters count anyway.
 
-A program that was saved on an older ACE, rather than typed in, is kept with
-its names already sorted out, so only the first of those applies: it loads and
-runs, and stops with `?SYNTAX ERROR` at a `BRK` if it has one.
+A program that was saved on a 1.x machine, rather than typed in, is kept with
+its names already sorted out, so only the first of those applies.
+::
+
+::bios{v="1"}
+- **The 2.x keywords aren't here.** A line with `SCREEN`, `VPOKE`, `SPRITE`, `PALETTE` or the rest of
+  [the graphics](/basic/graphics), or with `NVSAVE`, `NVLOAD`, `NVERASE`, `NVSTAT` or `NVFIND`, stops with
+  `?SYNTAX ERROR`. [Every Keyword](/basic/reference) marks them.
+- **`SYS` takes only the address,** and `COLOR` only two numbers.
+::
 
 ## Try this
 

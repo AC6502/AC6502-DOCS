@@ -32,7 +32,7 @@ These print and carry on. Nothing is wrong.
 
 | | |
 |---|---|
-| `?LOAD ERROR` | The file isn't there, or isn't readable. Check `DIR` and check which `DISK` you're on. `VLOAD` says it for the same reasons, and `NVLOAD` says it when the save slot is free or damaged. |
+| `?LOAD ERROR` | The file isn't there, or isn't readable. Check `DIR` and check which `DISK` you're on. With BIOS 2.x, `VLOAD` says it for the same reasons, and `NVLOAD` says it when the save slot is free or damaged. |
 | `?SAVE ERROR` | It couldn't be written. Usually a full disk. |
 | `?DEL ERROR` | The file couldn't be removed. Usually it wasn't there. |
 

@@ -20,6 +20,8 @@ holds — a Flash Cart boots the same way, calls the same Kernal, and owns the
 same vectors — and everything below assumes you have written a 16 KB cart or
 at least read how one works.
 
+A Flash Cart is hardware, so everything here is the same with BIOS 2.x and 1.x, and both programs below run on either.
+
 ## The window and the fixed bank
 
 The cartridge still overlays `$C000–$FFFF`. That 16 KB is now two halves that
@@ -279,7 +281,7 @@ size of the file is the size of the part, and the name carries it:
 |---|---|
 | `Game.crt` | 32,768 bytes — a ROM cart |
 | `Game-512K.crt` | 524,288 bytes — a Flash Cart |
-| `Game-VDP-512K.crt` | the same, built for the newer video card |
+| `Game-VDP-512K.crt` | the same, built for BIOS 2.x and its video card |
 
 The `-VDP` comes before the size, always.
 

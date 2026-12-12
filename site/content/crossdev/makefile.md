@@ -55,9 +55,9 @@ The block at the top is what makes one source two programs. With `VDP=1` on the
 command line, every output gets `-VDP` in its name, the assembler is told
 `--asm-define VDP` — which is what makes `Program.asm` include `6502-VDP.inc` —
 and `make run` starts the emulator with the AC6502-PICOVDP card, `--vdp picovdp`.
-Without it you get the build for the older machine with a TMS9918A.
+Without it you get the build for BIOS 1.x, and `make run` starts the emulator with a TMS9918A.
 
-This guide's machine is the `VDP=1` one, so that is the build to type:
+So for BIOS 2.x, this is the build to type:
 
 ```sh
 make VDP=1

@@ -1,3 +1,8 @@
+---
+bios: 2
+other: /assembly/tms9918a-modes
+---
+
 # Graphics
 
 The text screen is one of four pictures the video card can draw. The other
@@ -186,7 +191,7 @@ fit.
 `VSTAT(n)` reads one of the card's sixteen status registers. Two are worth
 knowing:
 
-- **`VSTAT(4)` is 172** on the ACE's video card. It's how a program can check
+- **`VSTAT(4)` is 172** on an AC6502-PICOVDP. It's how a program can check
   that the graphics are there before it uses them.
 - **`VSTAT(0)` has 32 added** when two sprites have touched since the last time
   it was read — collision detection, done by the card. Test it with
@@ -249,7 +254,7 @@ you made out of color 1 is black again.
 ## Programs from before
 
 Every keyword BASIC had before these arrived still has the same number inside a
-saved program, so a program saved on an older ACE loads and runs. Two things
+saved program, so a program saved on a machine with BIOS 1.x loads and runs. Two things
 changed:
 
 - **`BRK` is gone.** Its number is `SCREEN`'s now, so an old program that used
@@ -257,7 +262,7 @@ changed:
 - **A variable name can't start with a new keyword.** `SCROLLX`, `LAYERS` or
   `NVSAVED` now read as the keyword followed by something else, which is a
   `?SYNTAX ERROR` in a listing typed in. See
-  [listings from an older ACE](/basic/typing-it-in#listings-from-an-older-ace).
+  [listings from the other BIOS](/basic/typing-it-in#listings-from-the-other-bios).
 
 Next: [reading the joysticks and the keyboard while a program
 runs](/basic/controls).

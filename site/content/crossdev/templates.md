@@ -21,32 +21,37 @@ machine over. [It has a section below](#the-raw-binary-template).
 ```sh
 git clone https://github.com/AC6502/AC6502-PRG.git countdown
 cd countdown
+```
+
+::bios{v="2"}
+```sh
+make VDP=1
+```
+
+That's a build for BIOS 2.x. Several files came out; `Program-VDP.prg` is the one the machine loads,
+and [the next chapter](/crossdev/makefile) explains the rest. Say `VDP=1` every time: without it you get the build for BIOS 1.x.
+::
+
+::bios{v="1"}
+```sh
 make
 ```
 
-That's a build for the machine this guide describes, with its AC6502-PICOVDP video
-card. Several files came out; `Program-VDP.prg` is the one the machine loads,
+That's a build for BIOS 1.x. Several files came out; `Program.prg` is the one the machine loads,
 and [the next chapter](/crossdev/makefile) explains the rest.
-
-:::tip{title="`make VDP=1`, every time"}
-Written as plain `make`, the template builds for the older ACE with a TMS9918A
-video card and BIOS 1.8 — the machine the
-[BIOS 1.6 edition](https://docs.ac6502.org/v1/crossdev/templates)
-of this guide describes. Everything in this guide wants `make VDP=1`, and
-everything below assumes it.
-:::
+::
 
 ## What's in the box
 
 | File | What it's for |
 |---|---|
 | `Program.asm` | The source. Yours to replace. |
-| `6502-VDP.inc` | Every Kernal routine, hardware register and constant, by name, for BIOS 2.2 and the AC6502-PICOVDP |
-| `6502.inc` | The same for the older ACE with a TMS9918A and BIOS 1.8 |
+| `6502-VDP.inc` | Every Kernal routine, hardware register and constant, by name, for BIOS 2.x and the AC6502-PICOVDP |
+| `6502.inc` | The same for BIOS 1.x, with a TMS9918A or a pico9918 |
 | `6502.cfg` | The linker configuration — where things go in memory |
 | `Makefile` | The build |
 
-`6502-VDP.inc` is the one to open first. It's the reason your program can say
+The include file for your BIOS is the one to open first. It's the reason your program can say
 
 ```asm
 jsr PrintStr
@@ -72,9 +77,9 @@ value the video card defines.
 with `-VDP` on the end, so both builds can sit side by side. Don't include both
 files: every name they share would be defined twice.
 
-A program written only for this machine can drop the choice and include
-`6502-VDP.inc` on its own, which is what every listing in this guide does. What
-it must not do is run on the older machine by accident. BIOS 1.x's jump table
+A program written only for BIOS 2.x can drop the choice and include
+`6502-VDP.inc` on its own, which is what the listings in this guide do. What
+it must not do is run on a 1.x machine by accident. BIOS 1.x's jump table
 stops just short of `$A0B1`, where the video card's calls begin, and every slot
 from there on is a bare return — so a program that calls one there does nothing
 and carries on as though it had. The
@@ -234,18 +239,21 @@ at `$080C`, and puts its first variable there — on top of the machine code. A
 and it runs.
 
 It is also the shape for a program that is taking the machine over rather than
-borrowing it. The programs for [the KIM keypad](/kim/the-machine) are `.bin` files of
-exactly this kind.
+borrowing it, and for anything you start from [the Monitor](/using/monitor) in BIOS 1.x. The programs for
+[the KIM](/kim/the-machine) are `.bin` files of exactly this kind.
 
 ### Choose an ending that matches the start
 
-A `.bin` cannot tell how it was reached, and the two ways of reaching it leave
+A `.bin` cannot tell how it was reached, and the ways of reaching it leave
 the stack in different states:
 
 | Launch | What it does | How to end |
 |---|---|---|
 | `SYS 2048` at BASIC's prompt | `JSR` — there is a return address waiting | `rts`, back to the `OK` prompt |
 | `800R` in Wozmon | `JMP` — there is not | Loop forever, `BRK`, or `JMP ($FFFC)` to reboot |
+| `▲`, or `0800 R`, on a KIM | `JSR` — there is | `rts`, back to the KC Monitor |
+| `J 0800` in BIOS 1.x's Monitor | `JSR` — there is | `rts`, back to the `.` prompt |
+| `G 0800` in BIOS 1.x's Monitor | A jump, with interrupts off | `BRK`, which lands back in the Monitor |
 
 The template ends in `rts`, with the alternatives sitting commented out beside
 it. It also carries a commented-out block at the top of `Start:` that resets the
@@ -271,7 +279,7 @@ EIGHTTHREE = PROGRAM
 ```
 
 Change both, rename `Program.asm` to match, and everything downstream follows —
-`Program-VDP.prg` becomes `Countdown-VDP.prg`.
+`Program.prg` becomes `Countdown.prg`, and `Program-VDP.prg` becomes `Countdown-VDP.prg`.
 `EIGHTTHREE` is the name the file gets on the memory card, where names are
 eight characters plus a three-character extension.
 

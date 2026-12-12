@@ -1,6 +1,6 @@
 # Software
 
-Games and other programs written for the ACE and the machines around it. Each
+Games and other programs written for the AC6502 machines. Each
 one lives in a repository of its own — follow the link for the source, for how
 to build it, and for anything the author has changed since. Everything here is
 listed alphabetically.
@@ -13,11 +13,13 @@ cartridge](/assembly/cartridges) is the chapter to read if you want to make one
 yourself.
 
 To play one, download its `.crt` and load it as a cartridge in
-[the emulator](/using/emulator), or burn it to a 28C256 and plug it into the
-cartridge slot on the board. A game that says it is a [Flash
+[the emulator](/using/emulator), or put it on a [ROM Cart](/crossdev/to-hardware#burning-a-cartridge) for an ACE, a COB or
+a VCS. A DEV plays it straight from [its SD card](/dev/the-machine#the-sd-card). A game that says it is a [Flash
 Cart](/assembly/flash-carts) is bigger than a 28C256 holds, so it goes onto a
 Flash Cart instead. The games all need a video card, and all of them are better
 with a joystick.
+
+A game that needs BIOS 2.x says so. The others play with either BIOS.
 
 **[HexFleet](https://github.com/jayrdeaton/6502-HexFleet)** by Jay Deaton. A
 fleet battle on a hex map for up to four ships, people and the computer in any
@@ -88,11 +90,11 @@ forth across eight LEDs, and each end of the row belongs to a player: press `◄
 the instant the bit reaches the far left, `►` the instant it reaches the far
 right, and nothing else counts. First side to fifteen takes it, and `ESC`
 quits. It needs the pad and the eight-LED circuit from
-[The KIM keypad](/kim/the-machine), schematic and all. The program loads at `$0800`.
+[the KIM's chapter](/kim/the-machine#build-a-circuit), schematic and all. The program loads at `$0800`.
 
 ## Adding to this list
 
-Written something for the ACE, or for any machine in the family? It belongs
+Written something for an AC6502? It belongs
 here. **[Open an issue](https://github.com/AC6502/AC6502-DOCS/issues/new/choose)**
 on this site's repository and say:
 

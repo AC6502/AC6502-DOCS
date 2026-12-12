@@ -1,6 +1,6 @@
 # Reaching the Machine
 
-BASIC is a program running on a 65C02, and it doesn't hide the fact. Six
+BASIC is a program running on a 65C02, and it doesn't hide the fact. A few
 keywords let you reach past it.
 
 ## Looking at memory
@@ -45,8 +45,7 @@ found in one byte, at address 781. Each bit is one card:
 
 <<< samples/basic/whats-fitted.bas
 
-On an ACE, that program prints everything on the list — an ACE has the lot.
-It earns its keep on a machine you built yourself, and as the polite way for a
+On an ACE that program prints everything on the list, and on a KIM only one line. It is the polite way for a
 program to check before it uses something:
 
 ```basic
@@ -136,7 +135,7 @@ is kept, for `PEEK` to read:
 | The flags | — | `PEEK(784)` |
 
 That's enough to call the machine's own routines straight from BASIC. The
-Kernal at address 40960 prints the character whose code is
+[Kernal](/assembly/kernal) at address 40960 prints the character whose code is
 in A, and the one at 41083 answers with the ROM's version, major number in A
 and minor in X:
 
@@ -153,6 +152,21 @@ OK
 
 Mostly, though, what's on the other side of the door is machine code you wrote
 yourself, and `SYS` is how BASIC hands over to it.
+
+## Into the Monitor :bios-tag{v="1"}
+
+`BRK` leaves BASIC for the machine-code Monitor:
+
+```output
+BRK
+6502 MONITOR v1.1
+BRK AT $E9D8
+PC=E9DA A=00 X=FF Y=68 SP=FA ---B--ZC
+.
+```
+
+The `.` is the Monitor's prompt. `X` there brings you back to BASIC with your
+program still in memory. [The Monitor](/using/monitor) is the tour.
 
 ## When machine code stops
 
@@ -196,7 +210,7 @@ PC=0A06 A=2A X=03 Y=00 SP=FA ---B---C
 .
 ```
 
-The `.` is the Monitor's prompt. `2A` is the 42 in A, and X holds the 3. Type `X` there and you're back in BASIC, with
+The `.` is [the Monitor](/using/monitor)'s prompt. `2A` is the 42 in A, and X holds the 3. Type `X` there and you're back in BASIC, with
 your program still in memory.
 ::
 
@@ -252,7 +266,7 @@ caption: "Wozmon, reached from BASIC, showing its own first eight bytes."
 ::
 
 It's a lovely thing to have, and it's genuinely useful for a quick look at
-memory. Onto real hardware uses it to
+memory. [Onto real hardware](/crossdev/to-hardware#the-wozmon-paste) uses it to
 paste machine code in over the serial cable.
 
-Next: what to do when none of this works.
+Next: [what to do when none of this works](/basic/debugging).

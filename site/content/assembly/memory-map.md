@@ -5,7 +5,13 @@ for. Here is who owns what.
 
 ## The whole thing at a glance
 
+::bios{v="2"}
 <<< table memory-map
+::
+
+::bios{v="1"}
+<<< table memory-map-1
+::
 
 The bottom 32 KB is RAM, the top 24 KB is ROM, and the eight kilobytes between
 them are where the cards live — one kilobyte each.
@@ -23,7 +29,7 @@ The first 256 bytes, where every access is a byte shorter and a cycle faster.
 
 | From | To | Whose |
 |---|---|---|
-| `$00` | `$39` | The Kernal's and BASIC's — pointers, the interpreter's working space, card and transfer state |
+| `$00` | `$39` | The ROM's: the Kernal's pointers and transfer state, and BASIC's working space |
 | `$3A` | `$FF` | **Yours.** 198 bytes. |
 
 Which means it is yours *once your program is the thing running*. Underneath a
@@ -87,13 +93,23 @@ caption: "One kilobyte per slot, in the order the detection bits come in. A card
 ## The ROM
 
 The first 256 bytes of the Kernal are the jump table — the only addresses in
-the whole ROM you should ever write down. The Kernal runs on from there to
-`$BFFF`, and BASIC takes everything from `$C000` to just below Wozmon.
+the whole ROM you should ever write down.
+
+::bios{v="2"}
+The Kernal runs on from there to `$BFFF`, and BASIC takes everything from `$C000` to just below Wozmon.
 
 What the ROM does *not* hold is a character set. The letters on the screen are
 the video card's own, loaded into the card's memory when the console starts, so
 changing how a character looks is a job for the card rather than for ROM
 ([The screen](/assembly/video)).
+::
+
+::bios{v="1"}
+The Kernal runs on from there to `$B7FF`. `$B800` upwards is the character set,
+which is worth knowing about because you can read it, copy it, and change it
+([The screen](/assembly/video)). BASIC is from `$C000`, and [the Monitor](/using/monitor) from `$EE00` to just below
+Wozmon.
+::
 
 `$FF00` is Wozmon, Steve Wozniak's 250-byte monitor from the Apple I, kept
 because it fits and because it is a lovely thing to have. `SYS 65280` from

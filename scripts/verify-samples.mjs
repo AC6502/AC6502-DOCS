@@ -10,6 +10,10 @@
 //   npm run verify                    # every case
 //   npm run verify -- basic/hello     # cases whose path contains this
 //   npm run verify -- --verbose       # print console output for passing cases too
+//   npm run verify -- --bios 1        # only on BIOS 1.x; without it, each case runs on both lines
+//
+// A case runs on BIOS 2.x and on BIOS 1.x, unless its .expect says `bios 2` or `bios 1`. A picture is compared on 2.x
+// only, because the two video cards draw their colors differently. samples/bios-1/ holds the programs only 1.x runs.
 //
 // The method is the one in AC6502-EMULATOR/docs/DRIVING.md: boot once, snapshot at
 // the prompt, restore per case, wait rather than sleep, bound everything, and
@@ -20,7 +24,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { dirname, extname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { MACHINE_FLAGS, assertBooted, assertMachine, emulatorCommand } from './preflight.mjs'
+import { BIOS1, MACHINE_FLAGS, assertBooted, assertMachine, emulatorCommand } from './preflight.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const SAMPLES = join(ROOT, 'samples')
@@ -30,6 +34,9 @@ const BUILD = join(SAMPLES, 'build')
 // typed into the machine here, and the output the reference prints is the output
 // the machine gave.
 const EXAMPLES = join(ROOT, 'data', 'basic-examples.json')
+const KEYWORDS_1 = new Set(
+  JSON.parse(readFileSync(join(ROOT, 'data/bios-1/basic-keywords.json'), 'utf-8')).keywords.map((kw) => kw.name)
+)
 // A prepared CompactFlash image for `console storage` cases, built fresh by
 // `buildStorageFixture()` before any machine boots — not checked into git,
 // same treatment as the assembled .prg files below.
@@ -156,6 +163,7 @@ function discoverExamples() {
       // under these, and the digest is what holds the prose to the machine.
       picture: entry.picture ? { hash: entry.picture, where } : null,
       expectFailure: false,
+      bios: entry.bios ? [entry.bios] : KEYWORDS_1.has(keyword) ? [2, 1] : [2],
       file: where
     }
 
@@ -227,6 +235,7 @@ function parseExpect(path) {
     picture: null,
     cart: null,
     expectFailure: false,
+    bios: [2, 1],
     file: relative(ROOT, path)
   }
 
@@ -287,6 +296,10 @@ function parseExpect(path) {
         }
         spec.cart = value
         break
+      case 'bios':
+        if (value !== '1' && value !== '2') throw new Error(`${where}: bios must be 1 or 2`)
+        spec.bios = [Number(value)]
+        break
       case 'expect-failure':
         spec.expectFailure = true
         break
@@ -321,10 +334,11 @@ function parseExpect(path) {
 // ---------------------------------------------------------------------------
 
 class Machine {
-  constructor(consoleMode, port) {
+  constructor(consoleMode, port, bios) {
+    this.bios = bios
     this.consoleMode = consoleMode
     this.port = port
-    this.state = join(BUILD, `ready-${consoleMode.replace(/\s+/g, '-')}.state`)
+    this.state = join(BUILD, `ready-${bios}-${consoleMode.replace(/\s+/g, '-')}.state`)
     this.emulator = emulatorCommand()
   }
 
@@ -339,7 +353,7 @@ class Machine {
       String(this.port),
       '--rtc',
       RTC,
-      ...MACHINE_FLAGS,
+      ...(this.bios === 1 ? BIOS1.flags : MACHINE_FLAGS),
       // A ceiling on the whole session, so a wedged machine fails the run
       // instead of holding CI open. A machine stays up for the whole harness,
       // which takes about 10 minutes on a CI runner, so this has to be well
@@ -361,7 +375,7 @@ class Machine {
     })
 
     await this.waitForServer()
-    assertMachine(JSON.parse(this.dbg(['info', '--json'], { required: true }).out), this.consoleMode)
+    assertMachine(JSON.parse(this.dbg(['info', '--json'], { required: true }).out), this.consoleMode, this.bios === 1 ? BIOS1.card : undefined)
 
     // Boot to the BASIC prompt once, then snapshot: a restore is about a
     // millisecond against the 330,000 cycles it takes to boot, and it is exact,
@@ -380,6 +394,21 @@ class Machine {
    * still independent of how fast the host is.
    */
   waitForPrompt() {
+    // BIOS 1.x waits at its splash. Check which BIOS it names, then press Enter for BASIC.
+    if (this.bios === 1) {
+      const video = isVideo(this.consoleMode)
+      if (video) for (let i = 0; i < 30 && !this.screen().includes('ESC=MONITOR'); i++) this.settle(200_000)
+      const splash = video ? this.screen()
+        : JSON.parse(this.dbg(['wait', '--serial', 'ESC=MONITOR', '--run', 'turbo', '--timeout', '60s', '--json'], { required: true }).out).output
+      assertBooted(this.consoleMode, splash ?? '', BIOS1.header)
+      if (video) {
+        this.dbg(['send', '\\r'], { required: true })
+        this.settle(1_000_000)
+        if (!/^OK\s*$/m.test(this.screen())) throw new Error('the BIOS 1.x machine never reached the OK prompt')
+      } else this.dbg(['send', '\\r', '--wait', 'OK', '--timeout', '60s'], { required: true })
+      return
+    }
+
     // A storage machine is still a serial console — the only difference is
     // the --cf attached at boot — so it waits the same way.
     if (!isVideo(this.consoleMode)) {
@@ -541,7 +570,7 @@ function runCartCase(caseFile) {
       ...prefix,
       'run',
       '--headless',
-      ...MACHINE_FLAGS,
+      ...(caseFile.bios === 1 ? BIOS1.flags : MACHINE_FLAGS),
       '--cart', crt,
       '--no-cart-save',
       '--timeout', spec.timeout
@@ -654,7 +683,7 @@ function runCase(machine, caseFile) {
     }
   }
 
-  if (spec.picture) {
+  if (spec.picture && machine.bios === 2) {
     const { hash } = JSON.parse(machine.dbg(['screen', 'hash', '--json'], { required: true }).out)
     output += `\n--- picture ---\n${hash}`
     if (hash !== spec.picture.hash) {
@@ -706,7 +735,7 @@ function buildStorageFixture() {
 async function main() {
   const args = process.argv.slice(2)
   const verbose = args.includes('--verbose')
-  const filters = args.filter((a) => !a.startsWith('--'))
+  const filters = args.filter((a, n) => !a.startsWith('--') && args[n - 1] !== '--bios')
 
   if (!existsSync(SAMPLES)) {
     console.log('verify: no samples/ directory')
@@ -722,6 +751,10 @@ async function main() {
     console.error('verify: no cases matched')
     process.exit(1)
   }
+
+  // Each case once for each line it runs on.
+  const only = args.includes('--bios') ? Number(args[args.indexOf('--bios') + 1]) : null
+  cases = cases.flatMap((c) => c.spec.bios.filter((v) => !only || v === only).map((bios) => ({ ...c, bios, mode: `${bios} ${c.spec.console}` })))
 
   const needsAssembler = cases.some((c) => c.kind === 'asm')
   if (needsAssembler && spawnSync('cl65', ['--version']).error) {
@@ -742,13 +775,13 @@ async function main() {
   // A cart case brings its own emulator, so it does not put a mode on this
   // list — otherwise a run filtered down to cart cases alone would boot a
   // machine to the BASIC prompt and never use it.
-  const modes = [...new Set(cases.filter((c) => !c.spec.cart).map((c) => c.spec.console))]
+  const modes = [...new Set(cases.filter((c) => !c.spec.cart).map((c) => c.mode))]
   const machines = new Map()
   let failed = 0
 
   try {
     for (const [i, mode] of modes.entries()) {
-      const machine = new Machine(mode, BASE_PORT + i)
+      const machine = new Machine(mode.slice(2), BASE_PORT + i, Number(mode[0]))
       // Registered before it starts, so a machine the harness refuses is still
       // stopped on the way out rather than left running on its port.
       machines.set(mode, machine)
@@ -761,7 +794,7 @@ async function main() {
       try {
         result = caseFile.spec.cart
           ? runCartCase(caseFile)
-          : runCase(machines.get(caseFile.spec.console), caseFile)
+          : runCase(machines.get(caseFile.mode), caseFile)
       } catch (error) {
         result = { ok: false, output: '', reason: error.message }
       }
@@ -771,11 +804,11 @@ async function main() {
       const note = caseFile.spec.expectFailure ? '  (expected to fail)' : ''
 
       if (passed) {
-        console.log(`ok   ${caseFile.name}${note}`)
+        console.log(`ok   ${caseFile.name} (${caseFile.bios}.x)${note}`)
         if (verbose) console.log(indent(result.output))
       } else {
         failed++
-        console.log(`FAIL ${caseFile.name}${note}`)
+        console.log(`FAIL ${caseFile.name} (${caseFile.bios}.x)${note}`)
         if (caseFile.spec.expectFailure) {
           console.log('       this case is meant to fail, but it passed — the harness is not asserting')
         } else {

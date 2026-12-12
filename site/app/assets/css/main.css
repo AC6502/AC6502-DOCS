@@ -63,7 +63,9 @@
   .js .bios-label { display: none; }
   .js .bios-text + .bios-text { border-top: 0; }
   .js[data-bios="2"] .bios-text[data-only="1"],
-  .js[data-bios="1"] .bios-text[data-only="2"] { display: none; }
+  .js[data-bios="1"] .bios-text[data-only="2"],
+  .js[data-bios="2"] .drawing[data-only="1"],
+  .js[data-bios="1"] .drawing[data-only="2"] { display: none; }
 
   .bios-tag {
     display: inline-block;
@@ -244,6 +246,8 @@
   .prose .call-table th { width: 6rem; border-bottom-width: 1px; border-bottom-color: var(--color-neutral-200); }
   .prose .chips { display: flex; flex-wrap: wrap; gap: 6px 8px; font-size: 15px; }
   .prose .chips a { text-decoration: none; }
+  .prose .only { white-space: nowrap; }
+  .prose .only .bios-tag, .prose td .bios-tag, .prose .call .bios-tag { font-size: 13px; border-width: 1px; padding: 3px 5px 1px; }
   .prose .chips a:hover code { background: var(--color-neutral-950); color: #fff; }
   .prose p.aside { font-size: 15px; color: var(--color-neutral-600); }
   .prose .swatch { display: inline-block; width: 1.4em; height: 1.4em; vertical-align: middle; border: 1px solid var(--color-neutral-300); }

@@ -1,18 +1,19 @@
 # The Keypad Map
 
-Every key on the [KIM keypad](/kim/the-machine) is a number underneath. An MM74C922
+Every key on the [KIM's keypad](/kim/using/keyboard) is a number underneath. An MM74C922
 encoder — sixteen keys natively, extended to twenty-four with a 74HC00 — scans
 the pad and hands the 65C21 PIA a five-bit code on `PA0`–`PA4`. The KC Monitor
 looks that code up and decides what it means.
 
 You need this if you are writing your own code for the keypad. If you are just
-using the KC Monitor, [The KIM keypad](/kim/the-machine) is the page you want.
+using the KC Monitor, [The Keypad](/kim/using/keyboard) is the page you want.
 
 ::photo
 ---
-src: "/images/photos/kim-keypad.jpg"
-alt: "A close-up of the keypad: sixteen white keys numbered 0 to 9 and A to F, with dark Esc, INS, DEL, PGUP, PGDN and arrow keys around them."
-caption: "The twenty-four keys of the Keypad Helper Rev 1.0. The white ones are the hexadecimal digits; the dark ones move you about and change what you are looking at."
+src: "/images/renders/kim-keypad.webp"
+alt: "The KIM's keypad from above: white keys 0 to 9 and A to F, and dark gray ESC, INS, PGUP, PGDN, DEL and arrow keys."
+caption: "The twenty-four keys. The white ones are the hex digits."
+narrow: true
 ---
 ::
 
@@ -62,7 +63,7 @@ you are navigating.
 :::warning{title="The code is not the value"}
 They line up for `1` to `9` and nowhere else. Key `0` is code `$0A`, and `C` to
 `F` run *backwards* — `$0C` is `F` and `$0F` is `C`. The encoder numbers the
-switches in the order they sit on the board, and the firmware turns that into a
+switches in the order they are wired, and the firmware turns that into a
 digit with a lookup table.
 
 If you read a code off the port yourself, you must look it up. There is no

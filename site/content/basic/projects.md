@@ -4,7 +4,8 @@ Eight finished programs. Type them in, run them, then change the line each one
 suggests at the end and run it again — that last part is where the learning
 actually happens.
 
-All of them run on an ACE exactly as printed.
+All of them run exactly as printed on any machine that has the parts they use: most need only the screen or a terminal,
+and the tune needs a sound card.
 
 ## A guessing game
 
@@ -40,7 +41,7 @@ caption: "Click it, then type your guesses. It is thinking of a number from 1 to
 ::
 
 :::tip{title="It picks the same number every time"}
-`RND` starts from the same place whenever the ACE is switched on, so the first
+`RND` starts from the same place whenever the machine is switched on, so the first
 game after a cold start is always the same. Add a line that counts while it
 waits for a keypress and use that as a seed — `RND(-S)` sets the starting point
 — and no two games will be alike.

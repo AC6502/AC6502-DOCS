@@ -103,6 +103,7 @@ keyword or error string on this site is typed in by hand.
 ```sh
 npm run facts         # regenerate data/, and check samples/lib/6502-VDP.inc against it
 npm run facts:check   # fail if either is stale (run before committing)
+npm run facts:bios1   # the same for BIOS 1.x, into data/bios-1/ (-- --check to compare)
 ```
 
 | File | Extracted from |
@@ -141,7 +142,7 @@ drift from tested output.
    `.expect` file saying what must be true. The harness refuses to run a
    listing that has no `.expect`.
 2. `npm run verify` boots the emulator, runs every case, and prints `ok`/`FAIL`
-   per case. `npm run verify -- <name>` runs one; add `-- --verbose` to see
+   per case, on BIOS 2.x and on 1.x. `npm run verify -- <name>` runs one, and `-- --bios 1` runs one line; add `-- --verbose` to see
    what the machine actually printed.
 3. Reference it from a chapter with VitePress's snippet import so the page
    embeds the tested file:

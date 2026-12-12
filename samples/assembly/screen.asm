@@ -73,7 +73,7 @@ Start:
   inc Row
   jsr DrawRow
 
-  ldx #16                       ; centered in the box
+  ldx #17                       ; centered in the box
   ldy #BOX_TOP + 2
   jsr VideoSetCursor
   ldy #0
@@ -113,5 +113,5 @@ DrawRow:
   lda Right
   jmp VideoChroutRaw
 
-Title:        .byte "THE ACE", $00
+Title:        .byte "AC6502", $00
 NoScreenMsg:  .byte "NO SCREEN TO DRAW ON", CHAR_CR, CHAR_LF, $00

@@ -3,6 +3,7 @@
 # it and loads the score back; then byte 3 of slot 0, the low half of the
 # score, is changed without the check number and the third run finds the save
 # damaged, erases it, and starts again in the same slot.
+bios 2
 wait (OK|\?)
 send 1500\r
 send RUN\r

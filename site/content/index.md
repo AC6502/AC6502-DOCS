@@ -225,30 +225,35 @@ If you don't have a KIM in front of you, here is one. Start it, and press those 
 |---|---|
 | have a {{ name }} with nothing plugged in | [Setting Up](/setting-up) |
 | have it plugged in and want to see it start | [First Power-On](/first-power-on) |
+| have it running, and want to do something with it | [Your First Ten Minutes](/first-ten-minutes) |
+| want to know what each part is for | [The Machine](/the-machine) |
+| want to learn to program it | [BASIC](/basic), or [assembly](/assembly) |
+| want to write programs on your own computer | [Cross-Development](/crossdev) |
+| want something to play | [Software](/software) |
 
 ::machine{name="ace"}
 Still to build it? [The ACE's repository](https://github.com/AC6502/AC6502-ACE#build-it) has the boards, the parts list
-and a printable build guide. [ac6502.org](https://ac6502.org/ace) has a tour of the board, one part at a time.
+and a printable build guide. [The Machine](/the-machine) has a tour of the board, one part at a time.
 ::
 
 ::machine{name="cob"}
 Still to build it? [The COB's repository](https://github.com/AC6502/AC6502-COB#build-it) has the boards, the parts list
-and a printable build guide. [ac6502.org](https://ac6502.org/cob) has a tour of the cards, one at a time.
+and a printable build guide. [The Machine](/the-machine) has a tour of the cards, one at a time.
 ::
 
 ::machine{name="dev"}
 Still to build it? [The DEV's repository](https://github.com/AC6502/AC6502-DEV#build-it) has the board, the parts list
-and a printable build guide. [ac6502.org](https://ac6502.org/dev) has a tour of it, one part at a time.
+and a printable build guide. [The Machine](/the-machine) has a tour of it, one part at a time.
 ::
 
 ::machine{name="kim"}
 Still to build it? [The KIM's repository](https://github.com/AC6502/AC6502-KIM#build-it) has the boards, the parts list
-and a printable build guide. [ac6502.org](https://ac6502.org/kim) has a tour of it, one part at a time.
+and a printable build guide. [The Machine](/the-machine) has a tour of it, one part at a time.
 ::
 
 ::machine{name="vcs"}
 Still to build it? [The VCS's repository](https://github.com/AC6502/AC6502-VCS#build-it) has the boards, the cartridges,
-the parts list and a printable build guide. [ac6502.org](https://ac6502.org/vcs) has a tour of it, one part at a time.
+the parts list and a printable build guide. [The Machine](/the-machine) has a tour of it, one part at a time.
 ::
 
 ## One of five

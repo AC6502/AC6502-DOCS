@@ -28,7 +28,7 @@ PRINT 1, 2, 3
 OK
 ```
 
-Columns are 14 characters wide. Three of them fit across the ACE's 40-column
+Columns are 14 characters wide. Three of them fit across the 40-column
 screen, and a fourth wraps onto the next line — which looks like a bug the first
 time it happens and isn't.
 
@@ -122,14 +122,14 @@ sense of anything you've read with [`PEEK`](/basic/machine).
 
 ## On the screen versus down the wire
 
-Everything above is the same whether you're looking at the ACE's own screen or a
+Everything above is the same whether you're looking at the machine's own screen or a
 terminal on the serial port, with one difference worth knowing: the screen is 40
 columns wide and shows the 95 ordinary printable characters. Character codes
 above 126 don't appear on it at all, so `PRINT CHR$(219)` puts nothing on the
 screen even though the character exists in the machine's character set.
 
 :::details{title="Drawing with characters"}
-If you want block graphics on the ACE's screen, build them out of the ordinary
+If you want block graphics on the screen, build them out of the ordinary
 printable characters — `*`, `#`, `.`, `O` and friends. The full character set is
 reachable from assembly, where you talk to the video chip directly rather than
 through `PRINT`.

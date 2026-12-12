@@ -1,18 +1,18 @@
-# The ACE on a PicoCalc
+# On a PicoCalc
 
 The [PicoCalc](https://www.clockworkpi.com/picocalc) is a handheld: a keyboard,
 a square screen, a speaker, a battery, and a Raspberry Pi Pico inside it that
 you can put your own firmware on. Put this firmware on it and the handheld *is*
-an ACE — the same ROM, the same BASIC, the same Monitor, the same
+an AC6502 — the same ROM, the same BASIC, the same Monitor, the same
 cards answering in the same slots.
 
 :::info{title="The PicoCalc runs BIOS 1.6"}
-The ACE this firmware turns the handheld into is the one with a TMS9918A video
-card, running BIOS 1.6: the splash, the Monitor, and the screen modes of that
-chip, rather than the AC6502-PICOVDP and BIOS 2.1 the rest of this guide
-describes. For programming it, the reference is the
-[BIOS 1.6 edition](https://docs.ac6502.org/v1/using/picocalc) of
-this guide. This page is about the handheld, and holds either way.
+The handheld is an AC6502 with a TMS9918A video card, so it runs BIOS 1.x. Choose **BIOS 1.x** at any switch in this guide,
+and the rest of it follows.
+
+Its ROM is version 1.6, and three things in this guide came in 1.7 and 1.8: the [serial
+mirror](/using/serial#the-serial-mirror), `GOTO` and `GOSUB` at the prompt, and a better look for the sound chip and the
+memory card at power-on. [Load ROM](#the-launcher) puts a newer one in.
 :::
 
 It's a pocket machine rather than a program on a laptop. There's no operating
@@ -58,7 +58,7 @@ sure which board is in front of you, look at the drive that appears in step 2:
 ## The first time
 
 Press the PicoCalc's power button. You get the splash, the two-line menu, and
-then BASIC, exactly as on any other machine in this guide — with one difference
+then BASIC, exactly as on any other machine with BIOS 1.x — with one difference
 worth knowing about the first time: **it takes a while.** Where hardware is at
 the `OK` prompt in about five seconds, a Pico 1 takes something like thirty.
 It's emulating a whole computer on a microcontroller, and that is the price.
@@ -85,13 +85,13 @@ attached still run.
 
 ## Typing on it
 
-The PicoCalc's keyboard is the ACE's keyboard. Everything you type arrives in
+The PicoCalc's keyboard does the job of the AC6502's own. Everything you type arrives in
 capitals, because that is all the machine's own keyboard has ever sent, and
 <kbd>Ctrl</kbd> makes the control codes it always did — <kbd>Ctrl</kbd>+<kbd>C</kbd>
 stops a program, and the rest are in [The keyboard](/using/keyboard).
 
 The arrow pad is the four cursor keys. <kbd>Del</kbd> and <kbd>Ins</kbd> are the
-keys of those names. The keys an ACE has never had — the function row,
+keys of those names. The keys an AC6502 has never had — the function row,
 <kbd>CapsLk</kbd>, <kbd>Home</kbd>, <kbd>End</kbd>, <kbd>Tab</kbd>,
 <kbd>Brk</kbd> — do nothing, apart from <kbd>F1</kbd>, which is the launcher
 below.

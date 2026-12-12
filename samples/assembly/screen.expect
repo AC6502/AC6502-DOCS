@@ -2,5 +2,5 @@
 
 console video
 
-screen ^\s+║\s+THE ACE\s+║\s*$
+screen ^\s+║\s+AC6502\s+║\s*$
 screen ^\s+╚═+╝\s*$

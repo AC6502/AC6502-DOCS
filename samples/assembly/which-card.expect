@@ -1,6 +1,7 @@
 # "What's fitted" — VdpInfo on the emulator's AC6502-PICOVDP: firmware 0.5 and
 # every feature bit this card sets.
 
+bios 2
 console video
 
 screen ^AC6502-PICOVDP, FIRMWARE 0\.5\s*$

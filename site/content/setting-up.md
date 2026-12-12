@@ -6,7 +6,7 @@ the power on last.
 ::
 
 ::machine{name="cob"}
-Put the cards in their slots first, then the cables. Switch the power on last.
+Put the cards in their slots first, then the cables. Plug in the power last.
 ::
 
 ::machine{name="dev"}
@@ -60,74 +60,164 @@ Two ports, both **Atari 2600-compatible**. One is `J6`, the other is `J8`.
 wrong player, that's why.
 ::
 
+## The disk
+
+An **SD card** in the ACE SD Adapter, or a **CompactFlash card** in the ACE CF Adapter. You don't need one to start, but
+your programs are gone at power-off without it. [Storage](/using/storage) gets a new card ready.
+
 ## Power
 
-**5 V DC** into the barrel jack, center positive, 1 A or better. Do this last, once everything else is seated.
+**5 V DC** into the barrel jack, center positive, 2 A or more. Do this last, once everything else is seated. Nothing on
+the board protects it from a supply that is wired the other way around, so check the label first.
 :::
 
 :::machine{name="cob"}
 ::ports{alt="What plugs into the COB: 5 V power on the Clock Card, a TV or monitor on the Video Card's composite jack, powered speakers on the Sound Card, and two joysticks on the back of the keyboard's case"}
 ::
 
-## What plugs in
+## The cards
 
-| Part | On the COB |
-|---|---|
-| **Cards** | Any slot will do: the bus is the same in all of them. |
-| **Monitor** | Composite video from the Video Card, or VGA from the VGA Card. |
-| **Sound** | From the Sound Card. |
-| **Keyboard** | The Keyboard Helper, on a DB-25 cable. |
-| **Joysticks** | Two DB-9 ports on the Keyboard Helper. |
-| **Power** | 5 V, center positive, into the Clock Card, or into a Backplane Pro. |
+With the power off, stand each card in a slot. Any slot will do, because the bus is the same in all of them. Line up the
+card's edge before you push, and press it home evenly.
+
+Each card needs its jumper set once, so that the BIOS can find it.
+[The jumpers that choose a card's window](/the-machine#the-jumpers-that-choose-a-card-s-window) has the list.
+
+If you have two Backplanes, join them with the ribbon cable, pin 1 to pin 1.
+
+## The monitor
+
+- **The Video Card** gives composite video, from its yellow jack. It goes to a TV or a monitor with that input.
+- **The VGA Card** gives VGA, for any VGA monitor. If yours has no VGA socket, a VGA-to-HDMI converter box with its own
+  power supply works.
+- **With neither,** use a terminal on your computer, through a serial card: see
+  [Serial and a Terminal](/using/serial).
+
+## The keyboard and the joysticks
+
+The **Keyboard Helper** goes on its cable to the end of the Backplanes. A PS/2 keyboard plugs in there too, in its place or
+beside it.
+
+Two **Atari 2600-compatible** joysticks plug into the back of the Keyboard Helper.
+
+## Sound
+
+An **RCA cable** from either jack on the Sound Card to a powered speaker, or the line-in of an amplifier.
+
+## The disk
+
+A **CompactFlash card** in the Storage Card, pushed in with the power off. [Storage](/using/storage) gets a new one ready.
+
+## Power
+
+**5 V DC**, center positive, into the Clock Card or the Backplane Pro, whichever you have. Do this last. Nothing protects
+the cards from a supply that is wired the other way around, so check the label first.
 :::
 
 :::machine{name="dev"}
 ::ports{alt="What plugs into the DEV: a computer on the Teensy's USB port for power and serial, a network cable, a USB keyboard or controller, a VGA monitor on the VGA Card and powered speakers on the Sound Card"}
 ::
 
-## What plugs in
+## The SD card
 
-| Part | On the DEV |
-|---|---|
-| **Cards** | A VGA Card and a Sound Card, on the Backplane. |
-| **Monitor** | VGA, from the VGA Card. |
-| **Keyboard** | USB. |
-| **Joysticks** | A USB game controller. |
-| **Sound** | From the Sound Card. |
-| **Network** | An Ethernet cable, for the control page at `6502.local`. |
-| **Power** | The USB port on the Teensy, which is a serial port to your computer too. |
-| **SD card** | It holds the BIOS, your programs and cartridge images. |
+The DEV starts from a microSD card in the Teensy, so make that first. Format it as FAT32, make a folder on it called
+`ROMs`, and copy the BIOS into that as `BIOS.bin`. [The SD card](/the-machine#the-sd-card) has the other folders.
+
+[BIOS 1.8](https://github.com/AC6502/AC6502-BIOS/releases/tag/v1.8) is the one the DEV is tested with.
+
+## The cards
+
+Join the Backplane to the DEV Board with the ribbon cable, pin 1 to pin 1. Then stand the **VGA Card** and the **Sound
+Card** in its slots. Any slot will do.
+
+Use the plain Backplane. The Backplane Pro has a reset and a clock of its own, which would work against the DEV's.
+
+## The monitor
+
+A **VGA cable** from the VGA Card to any VGA monitor. If yours has no VGA socket, a VGA-to-HDMI converter box with its own
+power supply works.
+
+## Sound
+
+An **RCA cable** from either jack on the Sound Card to a powered speaker, or the line-in of an amplifier.
+
+## The keyboard and the controller
+
+A **USB keyboard** in the USB-C socket at the front. For a joystick, plug in an **Xbox One or Xbox 360 controller**. To have
+both, use a USB hub.
+
+## The network
+
+An **Ethernet cable** to your router. You can leave it out: the DEV works without it, and only the control page at
+`http://6502.local/` needs it.
+
+## Power
+
+A **USB cable** from your computer to the Teensy, at the back. It powers the DEV, and gives your computer a serial port to
+it. Do this last.
 :::
 
 :::machine{name="kim"}
 ::ports{alt="What plugs into the KIM: a computer as its terminal on the serial port, and 5 V power"}
 ::
 
-## What plugs in
+## The jumpers
 
-| Part | On the KIM |
-|---|---|
-| **Keypad** | Built in: sixteen hex digits and eight keys that do things. |
-| **Display** | Built in: two lines of sixteen characters. |
-| **Serial** | A DB-9 port, to a computer. |
-| **Breadboards** | Two, with the 6502 BUS on the headers above them. |
-| **Power** | 5 V, center positive. |
+Two jumpers have to be right before you switch on.
+
+- **`KIM ENABLE`** on `KIM`, so that the keypad and the display work.
+- **`CTS EN`** on ground, so that the serial port works with any cable.
+
+## Serial, if you want it
+
+A serial cable gives you a terminal on your computer. You don't need it for the keypad, but you do for BASIC.
+
+Use a **straight-through** cable from the DB-9 port to a USB-to-serial adapter. [Serial and a Terminal](/using/serial) has
+the rest.
+
+## Power
+
+**5 V DC** into the barrel jack, center positive. Nothing on the board protects it from a supply that is wired the other way
+around, so check the label first.
 :::
 
 :::machine{name="vcs"}
 ::ports{alt="What plugs into the VCS: a cartridge in its slot, a VGA monitor, powered speakers and 5 V power"}
 ::
 
-## What plugs in
+## The cartridge
 
-| Part | On the VCS |
+With the power off, stand the cartridge in the slot with its label to the front, and press it home. Always switch off
+before you change it.
+
+## The joysticks
+
+One **GPIO Helper** for each player, on a ribbon cable. A GPIO Helper has two ports: use the one marked `PORT A`, and
+leave the other empty. On the VCS, the port says whose joystick it is:
+
+| Port on the VCS | Player |
 |---|---|
-| **Cartridge** | In the slot. With none in, the VCS starts BASIC. |
-| **Monitor** | A VGA cable, or HDMI or SCART with the other adapters. |
-| **Sound** | An RCA jack, to powered speakers. |
-| **Joysticks** | One GPIO Helper for each player. |
-| **Keyboard** | Optional, on the port headers. |
-| **Power** | 5 V. The VCS Board takes a barrel jack, center positive; the three-board build takes USB-C. |
+| `PORT B` | 1, `JOY(1)` in BASIC |
+| `PORT A` | 2, `JOY(2)` in BASIC |
+
+## The monitor
+
+A **VGA cable** to any VGA monitor. If yours has no VGA socket, a VGA-to-HDMI converter box with its own power supply
+works. The video card takes other adapters, for HDMI or SCART.
+
+## Sound
+
+An **RCA cable** from either jack to a powered speaker, or the line-in of an amplifier.
+
+## A keyboard, for BASIC
+
+You don't need one to play. On the VCS Board, a keyboard plugs in through the COB's Keyboard Encoder Helper, on both port
+headers. On the three-board build, it plugs into the Input Board.
+
+## Power
+
+**5 V DC**. The VCS Board takes it at the barrel jack, center positive, and nothing protects the board from a supply that is
+wired the other way around, so check the label first. The three-board build takes USB-C.
 :::
 
 ::machine{not="kim"}
@@ -173,7 +263,7 @@ On a VGA Card Rev 1.1, or a Rev 1.0 with one wire added.
 It stands in for a TMS9918A. The BIOS is the `BIOS.bin` on the SD card.
 :::
 :::bios-card{v="2" title="A PICO9918 PRO running AC6502-PICOVDP"}
-On a VGA Card Rev 1.1.
+On a VGA Card Rev 1.1, with BIOS 2.x on the SD card. Nobody has tried this on a DEV yet.
 :::
 ::::
 :::::

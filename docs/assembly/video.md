@@ -35,7 +35,7 @@ available to it.
 ```
 ╔══════════════════════╗
 ║                      ║
-║       THE ACE        ║
+║        AC6502        ║
 ║                      ║
 ╚══════════════════════╝
 ```
@@ -66,7 +66,7 @@ prompt in the middle of your artwork.
 
 <Figure
   src="/images/screens/framed-sign.png"
-  alt="A blue screen with a double-lined box drawn in pale yellow, THE ACE centered inside it, and OK below."
+  alt="A blue screen with a double-lined box drawn in pale yellow, AC6502 centered inside it, and OK below."
   caption="Every character of that frame is above 126, so PRINT cannot reach a single one of them."
   screen
 />

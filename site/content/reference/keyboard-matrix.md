@@ -1,12 +1,12 @@
 # The Keyboard Matrix
 
-The ACE's 67 keys are wired as an 8 × 8 grid. A microcontroller on the board —
-an ATmega1284 running the **AB Controller** firmware — drives one row at a
+The AC6502's keyboard has 67 keys, wired as an 8 × 8 grid. It is the same one on an ACE's board and on the COB's Keyboard
+Helper, which a VCS can use too. A microcontroller, an ATmega1284, drives one row at a
 time on `PA0`–`PA7`, reads the columns back on `PB0`–`PB7`, and hands the CPU
 the ASCII code for whatever it found.
 
 You never need this to *use* the machine. You need it if you are building a
-keyboard for an enclosed ACE, chasing a key that has stopped working, or
+keyboard of your own, chasing a key that has stopped working, or
 writing code that reads the ports directly.
 
 Row down the left, column across the top. The small code under each key is what
@@ -45,9 +45,10 @@ They are there for programs you write.
 
 ## The header
 
-The grid comes out of the board on a 1 × 16 pin header at 2 mm pitch: pins 1–8
-are `PA0`–`PA7`, pins 9–16 are `PB0`–`PB7`. On a stock ACE the board's own 67
-switches are soldered across it.
+On an ACE the grid comes out of the board on a 1 × 16 pin header at 2 mm pitch: pins 1–8
+are `PA0`–`PA7`, pins 9–16 are `PB0`–`PB7`. The board's own 67
+switches are soldered across it. On a COB or a VCS the same lines are on the DB-25 that the keyboard plugs into:
+see [Connectors](/cob/reference/connectors#keyboard-db-25).
 
 Anyone putting the board in a case leaves those switches unfitted and wires
 their own 8 × 8 grid here instead. Same rows, same columns, same codes — the

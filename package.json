@@ -13,6 +13,7 @@
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs",
     "facts": "node scripts/extract-facts.mjs",
+    "facts:bios1": "node scripts/extract-facts-bios1.mjs",
     "facts:check": "node scripts/extract-facts.mjs --check",
     "migrate": "node scripts/migrate-assets.mjs",
     "migrate:check": "node scripts/migrate-assets.mjs --check",

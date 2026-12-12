@@ -238,8 +238,8 @@ high. So `:` waits, and arrives when one of the two keys is released.
 
 A joystick with electronics in it, such as an autofire circuit or an adapter,
 can pull the lines about in ways a switch never does, and with one plugged in
-a key can arrive late or wrong. Plain switch joysticks are what the ACE is built
-for.
+a key can arrive late or wrong. Plain switch joysticks are what the machines are
+built for.
 
 ## Polling for keys instead of taking the interrupt
 

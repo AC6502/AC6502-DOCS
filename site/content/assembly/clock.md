@@ -2,7 +2,7 @@
 
 The clock card carries a DS1511Y: a real-time clock with its own battery, and
 256 bytes of memory that survive being switched off. The battery is why your
-ACE knows the date after two weeks in a closet, and the 256 bytes are the
+machine knows the date after two weeks in a closet, and the 256 bytes are the
 best place to keep a high score.
 
 ## Reading the time

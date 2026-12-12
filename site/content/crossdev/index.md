@@ -6,23 +6,39 @@ computer and a fine way to write a short program.
 
 This half is for when you want more room. Cross-development means writing your
 program on your own computer — in your own editor, under version control — and
-building it into something the ACE loads. It is how you write assembly. It is
+building it into something the machine loads. It is how you write assembly. It is
 how you write anything longer than a screenful. And it is how you get a program
 to run and check itself while you are still typing.
 
 ## What you end up with
 
+::bios{v="2"}
 ```sh
 6502 run --vdp picovdp build/countdown.prg
 ```
+::
+
+::bios{v="1"}
+```sh
+6502 run --vdp tms9918a build/countdown.prg
+```
+::
 
 A window opens, the machine boots, and your program runs. Take the window away
 and the same build runs in your terminal, prints what it printed, and tells you
 whether it worked:
 
-```output
-$ printf 'RUN\r' | 6502 run --headless --vdp picovdp --exit-on 'LIFT OFF' --timeout 20s build/countdown.prg
+::bios{v="2"}
+```sh
+printf 'RUN\r' | 6502 run --headless --vdp picovdp --exit-on 'LIFT OFF' --timeout 20s build/countdown.prg
 ```
+::
+
+::bios{v="1"}
+```sh
+printf '\rRUN\r' | 6502 run --headless --vdp tms9918a --exit-on 'LIFT OFF' --timeout 20s build/countdown.prg
+```
+::
 
 That second form is the interesting one. It turns "does my program work" into a
 question a script can answer, which is what makes a test suite possible.
@@ -44,11 +60,27 @@ Three things, and two of them are already on your computer:
 | **cc65** | The assembler and linker — [installing it](/crossdev/cc65) has one trap in it |
 | **The `6502` command** | The emulator, driven from a terminal |
 
-There is no ACE in that list. You can do every chapter here with nothing but a
+There is no AC6502 in that list. You can do every chapter here with nothing but a
 laptop, and move to hardware when you are ready — that is
 [a chapter of its own](/crossdev/to-hardware).
 
 Everything works the same on macOS, Linux and Windows.
+
+## Which BIOS you build for
+
+The video card decides, and two things in this section follow from it:
+
+| | BIOS 2.x | BIOS 1.x |
+|---|---|---|
+| The emulator | `--vdp picovdp` | `--vdp tms9918a` |
+| The template's build | `make VDP=1` | `make` |
+| The include file | `6502-VDP.inc` | `6502.inc` |
+
+Most commands here say `--vdp picovdp`. For BIOS 1.x, say `--vdp tms9918a` in its place. And where a command types something in,
+put a `\r` in front, to get past the start-up menu.
+
+A KIM is built for with `6502-KIM.inc`, and has an emulator command of its own, `6502-kim`. Its programs are
+[raw binaries](/crossdev/templates#the-raw-binary-template).
 
 ## The chapters
 

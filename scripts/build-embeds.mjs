@@ -81,7 +81,12 @@ const EMBEDS = [
   'assembly/inventory.asm',
   'assembly/which-card.asm',
   'assembly/bank-store.asm',
-  'assembly/from-basic.bas'
+  'assembly/from-basic.bas',
+
+  // BIOS 1.x: the TMS9918A's three graphics modes.
+  'bios-1/graphics-1.asm',
+  'bios-1/graphics-2.asm',
+  'bios-1/multicolor.asm'
 ]
 
 /**

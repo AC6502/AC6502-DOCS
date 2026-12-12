@@ -1,7 +1,22 @@
 # Sound and Video
 
-The ACE has three voices of SID sound and a 40×24 screen where every character
-has colors of its own. Here is how to reach both from BASIC.
+::machine{name="ace dev vcs"}
+The {{ name }} has three voices of SID sound, and a screen of 40 columns by 24 rows in color. Here is how to use both from
+BASIC.
+::
+
+::machine{name="cob"}
+With a Sound Card the COB has three voices of SID sound. With a video card it has a screen of 40 columns by 24 rows, in
+color. Here is how to use both from BASIC.
+::
+
+::machine{name="kim"}
+The KIM has neither: its display is the two-line one, and it makes no sound. Add a **Sound Card** and a **VGA Card** from
+the COB, on [a Backplane](/the-machine#add-to-it), and set `KIM ENABLE` to `BASIC`. Then it has three voices and a color
+screen, and this is how to use them from BASIC.
+
+Without the cards, `SOUND` and `VOL` do nothing, and so do `CLS`, `LOCATE` and `COLOR`. A program that uses them still runs.
+::
 
 ## Making a noise
 
@@ -45,7 +60,7 @@ the one below is 131. The notes in between, going up from middle C: 262, 294,
 :::
 
 :::details{title="What's actually making the sound"}
-An ARMSID — a modern, pin-compatible remake of the MOS 6581, the chip that gave
+An ARMSID — a modern part that takes the place of a MOS 6581, the chip that gave
 the Commodore 64 its distinctive voice. Three oscillators, four waveforms each,
 proper envelopes and a filter. `SOUND` and `VOL` only scratch it; the whole
 register set is available to assembly programs and to `POKE`.
@@ -58,11 +73,22 @@ colors**. Three statements:
 
 - **`CLS`** clears it.
 - **`LOCATE row, column`** moves the cursor.
-- **`COLOR foreground, background`** sets the colors for what is printed next,
-  each number from 0 to 15. What is already on the screen keeps its own, and
-  `CLS` fills the whole screen with the new pair. The border around the text
-  follows the background, unless a third number gives it one of its own — and a
-  border set that way stays put until you change it again:
+- **`COLOR foreground, background`** sets the colors, each a number from 0 to 15.
+
+::bios{v="2"}
+`COLOR` sets the colors of what you print next. What is already on the screen keeps its own, and `CLS` fills the whole
+screen with the new pair.
+
+The border around the text follows the background. Give `COLOR` a third number, and the border keeps that color until you
+change it.
+::
+
+::bios{v="1"}
+`COLOR` sets the colors of the whole screen: every character on it changes, and not only what you print next. The border
+follows the background.
+::
+
+These are the sixteen:
 
 <<< table colors
 
@@ -74,7 +100,7 @@ light.
 ::screen
 ---
 src: "/images/screens/screen-text.png"
-alt: "A mostly empty screen with HELLO FROM THE ACE printed in the middle, and OK on the left below it."
+alt: "A mostly empty screen with HELLO FROM THE AC6502 printed in the middle, and OK on the left below it."
 caption: "Three lines of BASIC, and the words land where you put them."
 ---
 ::
@@ -89,6 +115,10 @@ from 1983:
 Fifteen colors, fifteen notes, one loop. Line 40 puts the cursor back in the
 same place every time through, so the word stays put and only its color changes.
 
+::machine{not="kim"}
+Press <kbd>Esc</kbd> if you've heard enough.
+::
+
 ::emulator
 ---
 sample: "basic/color-loop"
@@ -98,7 +128,7 @@ caption: "Fifteen colors and fifteen notes. Click it once for the sound as well 
 ::
 
 :::details{title="The character set"}
-The ACE draws with CP437 — the character set from the original IBM PC. As well
+The screen draws with CP437 — the character set from the original IBM PC. As well
 as letters and numbers there are box-drawing characters, arrows, card suits and
 shaded blocks in the upper half of the set, which between them are enough to
 build a surprisingly good-looking game.
@@ -112,6 +142,9 @@ assembly-language job rather than a BASIC one.
 
 ## Next
 
-- [Storage](/using/storage) — keep the programs you write.
 - [Your first ten minutes](/first-ten-minutes) — if you skipped
   ahead and want the basics.
+
+::machine{not="vcs kim"}
+- [Storage](/using/storage) — keep the programs you write.
+::

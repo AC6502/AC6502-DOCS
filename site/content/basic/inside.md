@@ -97,7 +97,7 @@ and it isn't readable by anything else.
 **A text file** is a listing as plain characters, one line after another. That's
 what you get if you write your program on a laptop in an editor, and it's what
 you send when you paste a listing into a terminal on [the serial
-port](/using/serial). The ACE reads it by pretending you typed it.
+port](/using/serial). The machine reads it by pretending you typed it.
 
 Cross-development tools convert between the two. Two rules travel with them:
 
@@ -110,6 +110,6 @@ Cross-development tools convert between the two. Two rules travel with them:
 ## Where the rest of it is
 
 That's BASIC's half of the map. The other 32K — the ROM that BASIC itself lives
-in, the Kernal and Wozmon beside it, and the eight slots where the cards appear —
+in, the Kernal and the rest of the ROM beside it, and the eight slots where the cards appear —
 belongs to the machine rather than to BASIC, and you reach it with
 [`PEEK`](/basic/machine).

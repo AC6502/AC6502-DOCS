@@ -1,7 +1,9 @@
 # Time and Memory That Lasts
 
-There's a clock chip in the ACE with a battery on it. It knows the date while
-the machine is unplugged, and it has 256 bytes of memory that survive with it.
+There's a clock chip in an ACE, and on a COB's RTC Card, with a battery on it. It knows the date while
+the machine is unplugged, and it has 256 bytes of memory that survive with it. A DEV has both too.
+
+A KIM and a VCS have no clock. Asking one for the time gives `?NO DEVICE ERROR`.
 
 ## Asking the time
 
@@ -54,7 +56,7 @@ PRINT NVRAM(0)
 OK
 ```
 
-Switch the ACE off, come back tomorrow, and byte 0 is still 123.
+Switch the machine off, come back tomorrow, and byte 0 is still 123.
 
 ## What it's good for
 
@@ -100,7 +102,7 @@ changed without the check number being worked out again. Cartridges and
 machine-code games use the same slots in the same way, so a BASIC program can
 list a game's saves, and a save made from BASIC loads in the game.
 
-### Saving and loading
+### Saving and loading :bios-tag{v="2"}
 
 Five keywords do the work, and they take care of the check number:
 
@@ -151,8 +153,8 @@ rather than stopping the program with an error.
 
 ### How the format works
 
-The keywords above don't do anything `NVRAM` can't. This program does all of it
-by hand, which is the way to see what's in the 16 bytes:
+This program does all of it by hand, with `NVRAM`. With BIOS 1.x this is how BASIC uses a slot. With
+2.x it is the way to see what's in the 16 bytes:
 
 <<< samples/basic/savemgr.bas
 
@@ -182,9 +184,8 @@ bit that is set in either number, `AND` gives the bits set in both, and taking
 one from the other leaves the bits set in exactly one.
 
 :::tip{title="No clock card, no slots"}
-The slots live on the clock card. Without one, `NVSAVE`, `NVLOAD` and
-`NVERASE` stop with `?NO DEVICE ERROR`, `NVSTAT()` says every slot is free, and
-`NVFIND()` says `-1`, nothing found. `NVRAM()` reads 0 for every byte.
+The slots live on the clock card. Without one, `NVRAM()` reads 0 for every byte, so every slot looks free, and saving
+stops with `?NO DEVICE ERROR`. `NVSTAT()` says every slot is free too, and `NVFIND()` says `-1`, nothing found.
 :::
 
 ## Timing something

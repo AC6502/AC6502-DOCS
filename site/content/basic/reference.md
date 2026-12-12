@@ -1,11 +1,7 @@
----
-outline: false
----
-
 # Every Keyword
 
-All {{ basic-keywords.counts.total }} of them, alphabetically, each with an example you can type
-straight in. The output printed under each one is what the machine prints.
+All of them, alphabetically, each with an example you can type
+straight in. Most are the same with BIOS 2.x and 1.x. A tag marks the ones that only one of them has. The output printed under each one is what the machine prints.
 
 <<< table keyword-index
 

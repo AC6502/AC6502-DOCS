@@ -37,8 +37,8 @@ That's the same form BASIC's own `SAVE` writes: keywords replaced by one-byte
 tokens, lines chained together. It's smaller than the text, and it's what `LOAD`
 expects.
 
-`-b 2` picks BIOS 2.x's keywords. Without it `bastok` uses the older machine's
-list, and a line with `SCREEN`, `SPRITE` or `NVSAVE` in it comes out as the
+`-b 2` picks BIOS 2.x's keywords. Without it `bastok` uses 1.x's
+list, which is the one for a machine with BIOS 1.x, and a line with `SCREEN`, `SPRITE` or `NVSAVE` in it comes out as the
 letters rather than the keyword — `bastok` warns you when that happens, and
 BASIC says `?SYNTAX ERROR` when it runs.
 
@@ -86,7 +86,7 @@ yourself when the name is ambiguous.
 ## Why not just paste it in?
 
 You can, and for a short program you should — the emulator has a paste button
-and a terminal will paste into a real ACE. Typing a listing in as text is
+and a terminal will paste into a real machine. Typing a listing in as text is
 exactly equivalent to typing it by hand.
 
 Tokenizing wins when:

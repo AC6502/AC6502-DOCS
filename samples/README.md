@@ -108,6 +108,7 @@ One directive per line; `#` starts a comment. A case must assert something.
 | `send <text>` | Extra input after `RUN`, before asserting (repeatable) |
 | `timeout <duration>` | Per-assertion budget (default `20s`) |
 | `cart <512K>` | Build as a Flash Cart image and boot it with `--cart`, in its own emulator |
+| `bios 1` or `bios 2` | Run it only on that BIOS line. Without it, the case runs on both: 2.x with the AC6502-PICOVDP, and 1.x with a TMS9918A |
 | `expect-failure` | This case is *meant* to fail; the harness inverts the result |
 
 Regexes are matched per line (`m` flag) against output with `\r` stripped — the

@@ -1,7 +1,7 @@
 # The Emulator
 
-The whole machine, in software. Same ROM, same BASIC, same everything — it just
-runs on a laptop instead of on a board.
+An AC6502 with every card fitted, in software. Same ROM, same BASIC, same everything — it just
+runs on a laptop instead of on a board. The KIM has [one of its own](#the-kim-has-its-own).
 
 Use it to try the machine before you build one, to work on a program when the
 real one's in another room, or to test something without hunting for a
@@ -15,17 +15,21 @@ caption: "Here's one now, running in this page. Click it once to give it the key
 
 ## In the browser
 
+::bios{v="2"}
 <https://emulator.ac6502.org/?vdp=picovdp>
+::
 
-Nothing to install. Open it, and you get the AC6502 logo, the header and the
-`OK` prompt in a tab. Everything in this guide works there. That address opens
-it with [the video card](#the-video-card) this guide is written for; the app
-remembers whichever card you last chose, and the address overrides it for that
-visit.
+::bios{v="1"}
+<https://emulator.ac6502.org/?vdp=tms9918a>
+::
+
+Nothing to install. Open it, and you get the machine in a tab, starting in BASIC. Everything in this guide works there.
+The address chooses [the video card](#the-video-card), and with it the BIOS. Without that, the app
+remembers whichever card you last chose.
 
 It works on a phone too. The picture keeps its 4:3 shape whichever way you turn
 the phone, the controls rearrange themselves to fit, and the **⌨** button puts
-[the ACE's keyboard](#the-keyboard-on-the-screen) on the screen. Turned sideways,
+[a keyboard](#the-keyboard-on-the-screen) on the screen. Turned sideways,
 the keyboard moves to sit beside the picture instead of under it.
 
 :::tip{title="On a phone, tap ⌨ before you try to type"}
@@ -45,22 +49,19 @@ settings.
 
 Grab it from the
 [AC6502-EMULATOR releases page](https://github.com/AC6502/AC6502-EMULATOR/releases).
-The first time it opens, check **Settings → VIDEO CARD** says
-**AC6502-PICOVDP**.
+The first time it opens, choose the card you want in **Settings → VIDEO CARD**.
 
 ## The video card
 
 The emulator can fit either of two video cards in the machine, and the one it
 fits decides which BIOS it boots:
 
-| Settings → VIDEO CARD | Boots | Documented in |
-|---|---|---|
-| **AC6502-PICOVDP (BIOS 2.x)** | `AC6502 BIOS v2.2`, straight to BASIC | This guide |
-| **TMS9918A (BIOS 1.8)** | The older ACE, with its splash and Monitor | [The BIOS 1.6 edition](https://docs.ac6502.org/v1/using/emulator) |
+| Settings → VIDEO CARD | What you see as it starts |
+|---|---|
+| **AC6502-PICOVDP (BIOS 2.x)** | The logo and `AC6502 BIOS v2.2`, then BASIC |
+| **TMS9918A (BIOS 1.8)** | `6502 BIOS v1.8`, and a choice of BASIC or the Monitor |
 
-An ACE in this guide is always the AC6502-PICOVDP. If the machine greets you with
-a splash and a countdown instead of the logo and `AC6502 BIOS v2.2`, it has the
-other card fitted, and half of what these pages say won't work on it.
+Choose the one your own machine has, or plan to have. The machines in these pages follow the BIOS you have chosen for the guide.
 
 Changing the card is a power cycle with the other card in the slot: memory is
 cleared and the machine boots again, while the CompactFlash card and the clock
@@ -77,9 +78,8 @@ CLOCK** offers 2 MHz as well, under this note:
 > untested on most machines. At 2 MHz the SID, which runs on the CPU's clock,
 > plays an octave higher.
 
-Leave it at 1 MHz. 2 MHz is there for trying a program on a machine whose
-builder has moved the clock jumper, as [the ACE's chapter](/ace/the-machine#the-dip-switches-and-the-jumpers)
-describes, and every program, listing and timing in this guide is written for
+Leave it at 1 MHz. 2 MHz is there for trying a program on an ACE whose
+builder has moved [the clock jumper](/ace/the-machine#the-switches-and-the-jumpers), and every program, listing and timing in this guide is written for
 1 MHz. The setting is not on the toolbar, so it can't be changed by a stray
 click. The choice is saved with the rest of the settings, and a settings file
 saved by an older release starts at 1 MHz. On the command line the same choice
@@ -90,8 +90,7 @@ is `--freq 1` or `--freq 2`, and in a frame on a web page it is `freq=1` or
 
 There's a third place this machine runs, and it isn't a window on a computer at
 all: a [ClockworkPi PicoCalc](/using/picocalc) — a pocket-sized keyboard and
-screen — will run the whole ACE as its firmware. It's the ACE with the older
-video card and BIOS 1.6, which its chapter explains. One file onto the Pico inside
+screen — will run the whole machine as its firmware, with a TMS9918A and BIOS 1.6. One file onto the Pico inside
 it and the handheld boots to the `OK` prompt with nothing else involved: no host
 computer, no application, and a battery.
 
@@ -100,18 +99,18 @@ It has a launcher and an SD card of its own, so it gets
 
 ## The KIM has its own
 
-Fit the [KIM keypad](/kim/the-machine) and you aren't running an ACE any more: the
-Keypad Card's ROM replaces BASIC, and the video and keyboard
-give way to a two-line display and twenty-four keys. That's a different machine,
-so it gets a different emulator — the **KIMulator**, at
+A [KIM](/kim/the-machine) has a keypad and a two-line display where the others have a keyboard and a screen. So it has an
+emulator of its own: the **KIMulator**, at
 <https://kimulator.ac6502.org/>, with desktop builds on
-[its releases page](https://github.com/AC6502/AC6502-KIMULATOR).
+[its releases page](https://github.com/AC6502/AC6502-KIMULATOR/releases).
+
+It shows the display, the pad, a terminal on the serial port, and the breadboards, with eight LEDs on them if you like. On a
+small screen a switch chooses between them. A program goes on running whichever you are looking at.
 
 Everything below is about this one. The KIMulator has the same shape — a
 browser build, a desktop app, a command line, and the same trick for putting a
 machine on a page of your own — with its own set of controls, because the
-hardware it stands for is different. The [KIM chapter](/kim/the-machine) has one
-running on the page.
+hardware it stands for is different.
 
 ## The toolbar
 
@@ -123,10 +122,10 @@ Everything happens from the row of buttons under the picture:
 | **Document+** | Load a cartridge — a 32 KB ROM cart or a [Flash Cart](/assembly/flash-carts) |
 | **Document$** | Load a program (`.prg` / `.bas`) into memory |
 | **▶ / ■** | Run or stop the machine |
-| **↺** | Reset — exactly like the button on a real ACE. Memory survives. |
+| **↺** | Reset — exactly like the button on a real machine. Memory survives. |
 | **⏻** | Power cycle — the cold start. Memory is cleared. |
 | **Speaker** | Mute and unmute |
-| **⌨** | Put the ACE's keyboard on the screen |
+| **⌨** | Put a keyboard on the screen |
 | **Clipboard** | Paste text in as keystrokes |
 | **⚙** | Settings |
 
@@ -147,8 +146,8 @@ quickest way to try anything longer than a couple of lines.
 
 ## The keyboard on the screen
 
-The **⌨** button raises the ACE's own keyboard under the picture: the same 67
-keys, in the same places, at the same widths as the ones soldered to the board.
+The **⌨** button raises the AC6502's own keyboard under the picture: the same 67
+keys, in the same places, at the same widths as an ACE's or a COB's.
 
 It is the way in on a phone or a tablet, which have no keyboard to type on. It
 is also the quickest way to reach <kbd>Fn</kbd>, <kbd>Ins</kbd> or the arrows on
@@ -255,7 +254,7 @@ decides which:
 | **Arrows + Space** | <kbd>↑</kbd> | <kbd>↓</kbd> | <kbd>←</kbd> | <kbd>→</kbd> | <kbd>Space</kbd> | <kbd>/</kbd> | <kbd>.</kbd> | <kbd>,</kbd> |
 
 The numeric keypad is the default, and it's the one that stays out of your way:
-the ACE has no keypad of its own, so nothing you press there can arrive at the
+the machine has no keypad of its own, so nothing you press there can arrive at the
 `OK` prompt as a typed character. You can leave a program listed on the screen
 and play with the keypad without disturbing a line of it.
 
@@ -292,13 +291,13 @@ whose keyboard has no repeat: the emulator ignores your computer's auto-repeat.
 ## Talking to real hardware
 
 The desktop app can open one of your computer's serial ports. Pick the port,
-set it to 19200 8-N-1, connect, and the emulated ACE's serial port is now on a
-real cable. Whatever you plug into the other end talks to the emulated ACE: a
-terminal, or a real ACE to move files to and from with XModem. The emulator is
+set it to 19200 8-N-1, connect, and the emulated machine's serial port is now on a
+real cable. Whatever you plug into the other end talks to it: a
+terminal, or a real machine to move files to and from with XModem. The emulator is
 not a terminal itself, so it can't stand in for one in front of a real board.
 See [Serial and a terminal](/using/serial).
 
-The emulated ACE does its own handshaking on that cable, the way the real chip
+The emulated machine does its own handshaking on that cable, the way the real chip
 does. It raises and lowers the port's real RTS line, and reads the port's CTS,
 DCD and DSR. There is nothing to set on the port itself.
 
@@ -340,14 +339,14 @@ inside a page of yours:
 ```
 
 That's the whole integration. `vdp=picovdp` fits the video card, and with it
-BIOS 2.2; `prg` is your program; `autostart` boots the machine as the page
+BIOS 2.x (`vdp=tms9918a` is the one for 1.x); `prg` is your program; `autostart` boots the machine as the page
 opens; `autotype` types `RUN` once BASIC is up, so a visitor gets a game rather
 than an `OK` prompt and a puzzle. `%5Cr` is how a `\r` — the Enter key —
 survives being written in a URL.
 
 Always name the card. A frame never reads the card a visitor chose in their own
 copy of the emulator, so without `vdp=` it boots whichever card the emulator
-currently starts with, and a program written for this machine needs this one.
+currently starts with, and that may not be the one your program needs.
 
 640 × 520 is the video output doubled, plus the emulator's control bar. Add
 `&controls=none` and 640 × 480 fits the picture exactly.
@@ -415,7 +414,7 @@ with no network.
 
 Somebody will open your link on a phone, and a phone has no keyboard to give the
 machine. The frame works that out for itself: a touch screen with no mouse gets
-the board's keyboard drawn under the picture, a laptop gets the picture and
+a keyboard drawn under the picture, a laptop gets the picture and
 nothing else, and a **⌨** in the control bar changes its mind either way.
 
 `keyboard=1` opens it whatever the device, `keyboard=0` never opens it, and the
@@ -490,9 +489,9 @@ Install**). It's how you'd fold the emulator into a build:
 
 | Flag | What it does |
 |---|---|
-| `--vdp picovdp` | Fit the AC6502-PICOVDP, and boot BIOS 2.2 — give it every time |
+| `--vdp picovdp` | Fit the AC6502-PICOVDP, and boot BIOS 2.x. `--vdp tms9918a` is the card for 1.x. Give one of them every time |
 | `--peer-rts ignore` | Stop holding typed or piped input back while the machine asks it to wait. Input waits unless you say this, which is how a long listing arrives whole. `--no-flow-control` is the older spelling, deprecated |
-| `--cts cable` | Move the ACE's `CTS EN` jumper to the cable (`--dcd cable` for `DCD EN`). Ground is the default and how the boards are built |
+| `--cts cable` | Move the serial port's `CTS EN` jumper to the cable (`--dcd cable` for `DCD EN`). Ground is the default and how the boards are built |
 | `--cf disk.img` | Attach a card image |
 | `--cart Game.crt` | Put a cartridge in the slot — 32 KB ROM, or a 128 KB to 1 MB [Flash Cart](/assembly/flash-carts) |
 | `--cart-save Game.sav` | Where a flash cart's writes go. The default is the image's name with `.sav` |

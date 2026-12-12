@@ -638,7 +638,7 @@
       "mask": "%10000000",
       "maskHex": "$80",
       "slot": 8,
-      "chip": "AC6502-PICOVDP",
+      "chip": "AC6502-PICOVDP or TMS9918A",
       "card": "Video Card / VGA Card",
       "description": "Video card (IO 8): a PICOVDP with the built-in font",
       "source": "BIOS.inc:77",

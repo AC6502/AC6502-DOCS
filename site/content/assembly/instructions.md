@@ -87,8 +87,7 @@ addresses. In practice this only ever bites recursive code.
 The processor pushes the address of `BRK` **plus two**, so a one-byte `BRK`
 would return into the middle of whatever followed it. Assemblers know this;
 what it means for you is that a `BRK` used as a breakpoint should have a spare
-byte after it — and on this machine that byte is reported as the break
-number. `BRK` stops the program and prints where it stopped and every register,
+byte after it. `BRK` stops the program and shows where it stopped and every register,
 which makes it the cheapest debugging tool there is —
 see [Reaching the machine](/basic/machine#when-machine-code-stops).
 :::

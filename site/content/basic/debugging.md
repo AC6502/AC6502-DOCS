@@ -18,7 +18,7 @@ variables still hold whatever they held, and `CONT` sets it going again from
 where it stopped.
 
 :::tip{title="Ctrl+C does the same"}
-Handy when you're driving the ACE from a terminal over the serial port, where
+Handy when you're driving the machine from a terminal over the serial port, where
 <kbd>Esc</kbd> may mean something to the terminal program itself.
 :::
 

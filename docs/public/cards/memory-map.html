@@ -80,7 +80,7 @@
           <tr><td class="td-cmd">5</td><td class="td-addr">$9000&ndash;$93FF</td><td class="td-addr">$10</td><td class="td-desc">Serial Card &mdash; R6551AP ACIA</td></tr>
           <tr><td class="td-cmd">6</td><td class="td-addr">$9400&ndash;$97FF</td><td class="td-addr">$20</td><td class="td-desc">GPIO Card / Input Board &mdash; W65C22 VIA</td></tr>
           <tr><td class="td-cmd">7</td><td class="td-addr">$9800&ndash;$9BFF</td><td class="td-addr">$40</td><td class="td-desc">Sound Card &mdash; ARMSID (SID)</td></tr>
-          <tr><td class="td-cmd">8</td><td class="td-addr">$9C00&ndash;$9FFF</td><td class="td-addr">$80</td><td class="td-desc">Video Card / VGA Card &mdash; AC6502-PICOVDP</td></tr>
+          <tr><td class="td-cmd">8</td><td class="td-addr">$9C00&ndash;$9FFF</td><td class="td-addr">$80</td><td class="td-desc">Video Card / VGA Card &mdash; AC6502-PICOVDP or TMS9918A</td></tr>
         </tbody>
       </table>
       <div class="note-box"><strong>What the machine found.</strong> <code>$030D</code> holds one bit per slot, written by the probe at reset. <code>MEM</code> prints it as <code>HW=$xx</code>; <code>PEEK(781)</code> reads it from BASIC.</div>

@@ -1,12 +1,10 @@
 # What's Fitted
 
-An ACE has everything. That is what the machine is: a complete computer on
-one board, video, sound, storage, serial, clock, sticks and banked RAM all
-present.
+No two AC6502 machines need be the same. An ACE has video, sound, storage, serial, a clock,
+sticks and banked RAM. A VCS has three of those. A COB has whatever its owner plugged in
+this morning, and a KIM may have only the serial port.
 
-Your program will also run on a COB with three cards in it, or on an emulator
-someone started headless, or on a machine whose owner has pulled the sound card
-to fix something. One byte tells you which of those you are on, and checking it
+One byte tells your program which of them it is on, and checking it
 costs four instructions.
 
 ## The byte
@@ -30,7 +28,7 @@ The same byte is what `MEM` prints as `HW=$xx` from BASIC, and what
 
 <<< samples/assembly/inventory.asm
 
-On a complete ACE:
+On a machine with everything:
 
 ```output
 WHAT THIS MACHINE HAS
@@ -100,10 +98,10 @@ uses something a particular release added, ask:
 NewEnough:
 ```
 
-That is the BIOS's version, the one the header prints. The `BASIC v2.0` on the
-line below it is a name rather than a second release number, and doesn't move.
+That is the BIOS's version, the one it prints as it starts. It is 2 and something with BIOS 2.x, and 1 and something
+with 1.x. BASIC's own version, on the line below, is a name rather than a second release number.
 
-## Which video card?
+## Which video card? :bios-tag{v="2"}
 
 `HW_VID` set means more than "there is a video card". The machine only counts a
 card that answers as an **AC6502-PICOVDP** and carries its own character set, since
@@ -165,12 +163,19 @@ The status registers say the same things directly, for a program that talks to
 the card itself: status register 4 reads `$AC` on an AC6502-PICOVDP, 5 is the
 firmware version, and 6 is the feature byte, with bit 7 the character set.
 
+## Which video card? :bios-tag{v="1"}
+
+`HW_VID` set means a card that behaves as a TMS9918A. It may be a real one, or a pico9918, and everything in the chip's own
+[modes](/assembly/tms9918a-modes) works the same on both. If your program wants what only the pico9918 has,
+[Turning It On](/f18a/unlocking) is how to ask it.
+
+## Testing it
+
 :::tip{title="The DIP switches turn cards off"}
-The ACE has an eight-way switch bank that enables and disables each I/O
-section, meant for fault-finding. A switched-off card is invisible to the
+An ACE and a KIM have eight **IO ENABLE** switches, one for each slot. A switched-off part is invisible to the
 power-on probe, so it reads exactly like a card that is not there. That makes
-your detection code testable on real hardware without unplugging anything —
-see [The ACE](/ace/the-machine).
+your detection code testable on real hardware without unplugging anything. On a COB, lift the card out. On a DEV, switch its
+stand-in off.
 :::
 
 Next: [writing a cartridge](/assembly/cartridges).

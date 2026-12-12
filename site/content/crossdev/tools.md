@@ -57,7 +57,7 @@ bastok -T -b 2           # print the token table
 ```
 
 It works out the direction from the file extension. **Give it `-b 2` every
-time.** BIOS 2.0 added keywords, and `bastok` starts from the older machine's
+time.** BIOS 2.x has more keywords, and `bastok` starts from 1.x's
 table unless told otherwise. A listing that uses `SCREEN` or `NVSAVE` comes out
 wrong without it (`bastok` prints a warning naming the line), while one that
 doesn't comes out the same either way, which is how a missing `-b 2` hides in a
@@ -66,7 +66,7 @@ build script until the day a program needs a new keyword.
 
 ## cffs
 
-Builds the disk images the ACE's CompactFlash card holds — up to 256 disk banks
+Builds the disk images a machine's memory card holds — up to 256 disk banks
 of a megabyte each, matching what `DISK n` selects on the machine.
 
 ```sh
@@ -82,7 +82,7 @@ cffs extract disk.img GAME.PRG recovered.prg
 
 The package is called `cffs-image-tool`; the command it installs is `cffs`.
 Write the image to a real card with your operating system's usual disk writer,
-and the ACE reads it. See [Onto real hardware](/crossdev/to-hardware).
+and the machine reads it. See [Onto real hardware](/crossdev/to-hardware).
 
 ## bin2woz
 

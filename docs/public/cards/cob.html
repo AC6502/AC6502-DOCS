@@ -30,7 +30,7 @@
     <div class="section">
       <span class="sec-title">Overview</span>
       <div class="note-box">
-        The <strong>AC6502-COB</strong> (Computer on a Backplane) is the full-featured, modular desktop member of A.C. Wright's <strong>AC6502</strong> family. A real 65C02 CPU plugs into a passive backplane alongside a stack of swappable expansion cards — memory, video, sound, storage, serial, GPIO, real-time clock and more — so the machine can be configured and expanded just like the classic S-100 and bus-card computers of the 1970s and 80s.
+        The <strong>AC6502-COB</strong> (Computer on a Backplane) is the modular machine of the <strong>AC6502</strong> family. A real 65C02 CPU plugs into a passive backplane alongside a stack of swappable expansion cards — memory, video, sound, storage, serial, GPIO, real-time clock and more — so the machine can be configured and expanded just like the classic S-100 and bus-card computers of the 1970s and 80s.
       </div>
     </div>
 
@@ -38,7 +38,7 @@
     <div class="section">
       <span class="sec-title">History &amp; Design</span>
       <div class="note-box">
-        The COB is the "kitchen sink" of the AC6502 ecosystem: where the all-in-one ACE squeezes everything onto one board, the COB spreads each function across its own KiCad-designed card. Cards share a common 16-bit address bus, 8-bit data bus, and the standard 65C02 control signals, all defined by one ecosystem-wide memory map. Every AC6502 machine runs the same shared <strong>BIOS</strong> — kernel, machine-code monitor, and BASIC — so software written on the COB runs unchanged on its siblings.
+        The COB gives each function a card of its own, so you can lift one out to see what it did, swap in another, or design one. Cards share a common 16-bit address bus, 8-bit data bus, and the standard 65C02 control signals, and one memory map. Every AC6502 machine runs the same shared <strong>BIOS</strong> — kernel, machine-code monitor, and BASIC — so software written on the COB runs unchanged on its siblings.
       </div>
     </div>
 
@@ -78,13 +78,13 @@
         <tbody>
           <tr><td class="td-cmd">COB</td><td class="td-desc">Modular backplane desktop (this machine)</td></tr>
           <tr><td class="td-cmd">ACE</td><td class="td-desc">All-in-one single-board computer</td></tr>
-          <tr><td class="td-cmd">KIM</td><td class="td-desc">Keypad + LCD add-on that turns an ACE into a KIM-1</td></tr>
+          <tr><td class="td-cmd">KIM</td><td class="td-desc">A hex keypad, a two-line display and breadboards, like a KIM-1</td></tr>
           <tr><td class="td-cmd">VCS</td><td class="td-desc">Cartridge-based game console</td></tr>
           <tr><td class="td-cmd">DEV</td><td class="td-desc">Emulation-based development system</td></tr>
         </tbody>
       </table>
       <div class="note-box" style="margin-top:5px;">
-        All five machines run the same shared <strong>6502 BIOS</strong>, so a program written on one runs on them all.
+        All five machines share a <strong>BIOS</strong>, so a program written on one runs on any other that has the parts it uses.
       </div>
     </div>
 

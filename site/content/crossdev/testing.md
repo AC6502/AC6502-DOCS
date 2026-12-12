@@ -137,4 +137,4 @@ for a job that never opens a window.
 Pin your versions. A suite that goes red on a morning nobody touched it is a
 suite people stop believing.
 
-Next: [getting the program onto a real ACE](/crossdev/to-hardware).
+Next: [getting the program onto a real machine](/crossdev/to-hardware).

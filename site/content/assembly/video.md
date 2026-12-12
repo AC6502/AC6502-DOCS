@@ -1,26 +1,35 @@
 # The Screen
 
-The video card is an **AC6502-PICOVDP**, and the machine uses it first as a text
-screen: 40 columns by 24 rows of 6 × 8 cells, each character with a color pair
-of its own, drawn in a character set the card carries itself. The screen comes
-up the first time anything is printed — BASIC's header, on a normal start — so
-by the time your program runs it is already there.
+The machine uses its video card first as a text screen: 40 columns by 24 rows, with 256 characters to choose from. By the
+time your program runs, the screen is already there.
+
+::bios{v="2"}
+The card is an **AC6502-PICOVDP**. Each character has a color pair of its own, and the card carries the character set itself.
 
 That is the part of the card this chapter covers. Underneath the text it has
 three more screen layouts, 256 colors, two layers and 64 sprites, and
 [the graphics modes](/assembly/graphics) is where those start.
+::
+
+::bios{v="1"}
+The card is a **TMS9918A**, the chip from the MSX, the ColecoVision and the TI-99/4A, or a **pico9918**, which behaves as one.
+The whole screen has one color for the letters and one for the background.
+
+That is the part of the card this chapter covers. It has three more modes, with 32 sprites, and
+[the TMS9918A's modes](/assembly/tms9918a-modes) is where those start.
+::
 
 ## Text mode, as the machine leaves it
 
 | | |
 |---|---|
-| `VideoClear` | Fill the screen with spaces in the current pen, cursor to the top left |
+| `VideoClear` | Clear the screen, cursor to the top left |
 | `VideoSetCursor` | X = column 0–39, Y = row 0–23 |
 | `VideoGetCursor` | The same two, back out |
 | `VideoPutChar` | Put the character in A **at** the cursor, without moving it |
 | `VideoChroutRaw` | Put it there and advance, wrapping and scrolling as needed |
 | `VideoScroll` | Everything up one line |
-| `VideoSetColor` | The pen: letters and background, one nibble each — and the border |
+| `VideoSetColor` | The colors: letters and background, one nibble each |
 | `InitVideo` | Put the whole thing back to text mode, character set and colors included |
 
 The difference between `VideoPutChar` and `VideoChroutRaw` is the one to keep
@@ -35,7 +44,7 @@ available to it.
 ```output
 ╔══════════════════════╗
 ║                      ║
-║       THE ACE        ║
+║        AC6502        ║
 ║                      ║
 ╚══════════════════════╝
 ```
@@ -54,12 +63,19 @@ Guarding a screenful of drawing with `and #HW_VID` costs four bytes and means
 the program says something sensible instead of drawing into a card that is not
 there. [What's fitted](/assembly/detection) is the whole chapter on this.
 
-**The pen.** `VideoSetColor` takes the letter color in the high nibble and the
+**The color byte.** `VideoSetColor` takes the letter color in the high nibble and the
 background in the low one, so light yellow on dark blue is
-`(TMS_LT_YELLOW * 16) | TMS_DK_BLUE`. The names are all in `6502-VDP.inc`.
-Setting the pen changes nothing already on the screen; it colors what is drawn
+`(TMS_LT_YELLOW * 16) | TMS_DK_BLUE`. The names are all in the include file.
+
+::bios{v="2"}
+Setting it changes nothing already on the screen. It is a pen: it colors what is drawn
 next, and `VideoClear` fills the whole screen with it — which is why the program
-sets the pen first and clears second.
+sets the color first and clears second.
+::
+
+::bios{v="1"}
+It changes the whole screen at once, because there is one pair for all of it.
+::
 
 **Leaving the cursor somewhere sensible.** Whatever prints next carries on from
 wherever you left the cursor, including BASIC's own `OK`. Setting it to a
@@ -69,12 +85,12 @@ prompt in the middle of your artwork.
 ::screen
 ---
 src: "/images/screens/framed-sign.png"
-alt: "A blue screen with a double-lined box drawn in pale yellow, THE ACE centered inside it, and OK below."
+alt: "A blue screen with a double-lined box drawn in pale yellow, AC6502 centered inside it, and OK below."
 caption: "Every character of that frame is above 126, so PRINT cannot reach a single one of them."
 ---
 ::
 
-## A color for every character
+## A color for every character :bios-tag{v="2"}
 
 Every cell on the screen keeps two things: the character, and the color pair it
 was drawn in. So a program can change the pen between one character and the
@@ -118,23 +134,29 @@ returns the orange line to magenta without losing a character.
 
 ## The colors
 
-These are the first sixteen of the card's 256, the ones text mode uses and the
-ones the `TMS_*` names in the include refer to. Color 0 is the one to be careful
-with: text mode draws it as black, but in a graphics layer it is usually
+These are the sixteen that text mode uses, and the
+ones the `TMS_*` names in the include file refer to. Color 0 is the one to be careful
+with: text mode draws it as black, but with graphics it is usually
 *transparent*, letting whatever is behind show through.
+
+With BIOS 2.x they are the first sixteen of the card's 256.
 
 <<< table colors-constants
 
 ## The character set
 
 The 256 glyphs are the IBM code page 437 set: letters, digits, punctuation, box
-drawing, blocks, arrows, card suits, a handful of Greek. They are not in the
+drawing, blocks, arrows, card suits, a handful of Greek.
+
+And you can change them, which is the classic text-mode trick.
+
+::::bios{v="2"}
+They are not in the
 ROM. The card carries them in its firmware and copies them into its own memory,
 at `$0800` of the card's 64 KB, and text mode draws from that copy: eight bytes
 per character, one byte per row, most significant bit on the left, and the top
 six bits of each byte inside the 6 × 8 cell.
 
-Which means you can change the character set — the classic text-mode trick.
 Rewrite the eight bytes of a character you never use, and every place that
 character appears on screen becomes your shape. `VdpPoke` writes one byte of the
 card's memory, X and Y the address:
@@ -177,8 +199,56 @@ makes it the one-line undo for any amount of character-set vandalism. BASIC
 doesn't call it for you when your program returns, so call it before you do, or
 the `OK` prompt will be written in your shapes.
 :::
+::::
 
-## How the screen scrolls
+::::bios{v="1"}
+A copy lives in ROM from `$B800`, eight bytes per character, one byte per row, most significant bit
+on the left. `InitVideo` loads it into the card's own memory at
+power-on, and can reload it any time to put things back.
+
+Rewrite the eight bytes of a character you never use, and every place that
+character appears on screen becomes your shape:
+
+```asm
+PATTERNS = $0800                ; where text mode keeps the glyphs, in the card
+
+  sei                           ; nothing may come between the address and the data
+  lda #<(PATTERNS + '*' * 8)    ; the eight bytes that draw a '*'
+  ldx #>(PATTERNS + '*' * 8)
+  jsr SetVramWrite              ; your own helper: see below
+  ldy #0
+Copy:
+  lda MyShape,y
+  sta VC_DATA
+  iny
+  cpy #8
+  bne Copy
+  cli
+
+MyShape:
+  .byte %01111000
+  .byte %11111100
+  .byte %10110100
+  .byte %11111100
+  .byte %10000100
+  .byte %11001100
+  .byte %01111000
+  .byte %00000000
+```
+
+Draw the shape in the source and you can see it while you type it: six pixels wide, with the two low bits of every byte left
+clear, because text mode doesn't show those. The
+[TMS9918 editor](https://github.com/acwright/TMS9918-EDITOR) does the same job
+with a mouse, and exports the bytes.
+
+:::tip{title="Put it back when you're done"}
+`InitVideo` reloads every glyph from ROM and restores text mode, which makes it
+the one-line undo for any amount of character-set vandalism. Call it before you
+return to BASIC, or the `OK` prompt will be written in your shapes.
+:::
+::::
+
+## How the screen scrolls :bios-tag{v="2"}
 
 When the cursor runs off the bottom row, nothing is copied. The card can scroll
 its picture in hardware, so the Kernal moves the whole text layer up by eight
@@ -201,6 +271,7 @@ needs to know.
 
 ## Talking to the card directly
 
+::::bios{v="2"}
 The card has **two** complete pairs of addresses:
 
 | | Data | Command and status |
@@ -249,3 +320,50 @@ also resets that port's first-write-or-second flag, which is the way to get back
 in step if you are ever unsure.
 
 Next: [the graphics modes](/assembly/graphics).
+::::
+
+::::bios{v="1"}
+Two addresses. `VC_DATA` at `$9C00` reads and writes the card's memory;
+`VC_REG` at `$9C01` sets up what happens next.
+
+**To write to video memory**, send the address as two bytes — low first, then
+high with bit 6 set — and then send data bytes. The address moves on by one after each:
+
+```asm
+SetVramWrite:                   ; A = address low, X = address high
+  sta VC_REG
+  txa
+  ora #$40                      ; bit 6 = write
+  sta VC_REG
+  rts
+```
+
+**To read**, the same with bit 6 clear.
+
+**To set one of the eight mode registers**, send the value, then the register
+number with bit 7 set:
+
+```asm
+SetVdpReg:                      ; A = value, X = register number
+  sta VC_REG
+  txa
+  ora #$80
+  sta VC_REG
+  rts
+```
+
+:::warning{title="Two writes have to arrive together"}
+Every one of those is a pair of writes to the same address, and the card is
+counting them. If an interrupt lands between the two and its handler also talks
+to the card, both get confused. The Kernal's own interrupt handler does not
+touch the video card, but anything of yours might — so `sei` around direct
+register work and `cli` afterwards, which is exactly what the graphics demos
+do.
+:::
+
+Reading `VC_STATUS` (the same address as `VC_REG`) resets the card's
+first-byte-or-second-byte flip-flop, which is the standard way to get back in
+step if you are unsure.
+
+Next: [the TMS9918A's modes](/assembly/tms9918a-modes).
+::::

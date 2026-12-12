@@ -66,7 +66,7 @@ the mirror bit included.
 
 With output that never pauses, the cable sets the pace: a byte takes about
 520 µs at 19200 baud, so the console prints at most about 1,900 characters a
-second with the mirror on.
+second with the mirror on. The mirror needs BIOS 2.2 or 1.8, or newer.
 
 ## The registers, if you want them
 

@@ -1,7 +1,7 @@
 # Console Input and Output
 
-The console is wherever this machine's text goes and comes from. On an ACE
-that is the screen and the keyboard. On a machine with no video card it is the
+The console is wherever this machine's text goes and comes from. On a machine with a video
+card that is the screen and the keyboard. On one without, it is the
 serial port. Your program does not need to know which.
 
 ## Out

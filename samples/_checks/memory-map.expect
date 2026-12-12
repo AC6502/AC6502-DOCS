@@ -15,5 +15,6 @@
 #                   ROM under test is older than v2.0
 #   65280    $FF00  Wozmon: LDA #$1B ($A9)
 
+bios 2
 expect ^PASS$
 absent ^FAIL

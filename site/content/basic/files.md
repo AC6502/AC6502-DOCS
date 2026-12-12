@@ -1,9 +1,9 @@
 # Saving Your Work
 
-Your program lives in memory, and memory forgets when the power goes. The
-CompactFlash card in the side of the ACE doesn't.
+Your program lives in memory, and memory forgets when the power goes. A
+memory card doesn't.
 
-[Storage](/using/storage) covers the card itself — how it's divided into 256
+[Storage](/using/storage) covers the card itself — which kind each machine takes, how it's divided into 256
 disks of a megabyte each, and what `DISK` and `FORMAT` do. This chapter is about
 using it from a program.
 
@@ -103,6 +103,8 @@ or off a laptop:
 SAVE
 ```
 
+### Raw bytes over the serial port :bios-tag{v="2"}
+
 `BSAVE` and `BLOAD` do the same when you leave the name off, which is the way to
 move raw bytes — machine code built on a laptop, say — onto the machine without
 a card:
@@ -118,6 +120,8 @@ XMODEM RX READY
 A transfer travels in blocks of 128 bytes, so what arrives is rounded up to the
 next block, and the bytes past the end of the file are filler. Load it somewhere
 that has room for the extra.
+
+### The settings
 
 [Serial and a terminal](/using/serial) has the settings and the terminal side of
 it.

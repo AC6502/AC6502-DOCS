@@ -11,7 +11,7 @@ pointer in RAM that you are allowed to change.
 
 At power-on the Kernal points all three at its own handlers. `IRQ_PTR` goes to
 the routine that empties the serial port and the keyboards into the ring
-buffer; `BRK_PTR` goes to the break report; `NMI_PTR` goes to an `rti`.
+buffer; `BRK_PTR` goes to the part of the ROM that reports a `BRK`; `NMI_PTR` goes to an `rti`.
 
 ## What the machine's own handler does
 
@@ -85,8 +85,8 @@ The Kernal's handler works out whether it was called by `BRK` by reading the
 saved status register off the stack **at a fixed depth** — past the three
 registers it has just pushed itself. If your handler pushes anything before
 jumping to it, that arithmetic lands on the wrong byte and every hardware
-interrupt looks like a `BRK`, which stops your program with a break report it
-never asked for.
+interrupt looks like a `BRK`, which stops your program for no reason you can
+see.
 
 So a chained handler either uses only instructions that touch no register —
 `inc`, `dec`, `stz` on absolute addresses are the useful ones — or it saves and
@@ -116,9 +116,9 @@ port. The serial chip raises one per received byte. The same VIA's timer 1 is
 what `SysDelay` counts on, and the clock card can be set to interrupt at a
 chosen time.
 
-The video card can interrupt too — at the end of every picture, at a chosen
-line of the screen, or when sprites overflow or collide — though it never does
-until a program asks it to.
+The video card can interrupt too, at the end of every picture, though it never does
+until a program asks it to. With BIOS 2.x's card it can also do it at a chosen
+line of the screen, and when sprites overflow or collide.
 
 All of them arrive on the same line and land in the same handler, which is why
 a handler's first job is always to ask each chip "was it you?".
@@ -140,7 +140,7 @@ clears the serial one, writing the timer's latch clears the timer's. Miss one
 and the processor spends the rest of its life in your handler.
 :::
 
-## The video card's interrupts
+## The video card's interrupts :bios-tag{v="2"}
 
 The card can interrupt at four moments: when it finishes drawing a picture —
 sixty times a second — when it reaches a chosen line of the screen, when too many
@@ -200,8 +200,9 @@ next command on port A depends on them.
 ## `BRK`
 
 `BRK` is a software interrupt, and on this machine it stops the program and
-reports it:
+shows you where it was.
 
+::bios{v="2"}
 ```output
 BREAK $07 AT $0A04
 A=2A X=03 Y=00 P=30 S=FB
@@ -212,10 +213,29 @@ breakpoint number — and the second line is every register as the `BRK` found
 it, with `S` the stack pointer from before the processor pushed anything. Then
 BASIC's prompt comes back, with the program in memory still there. That makes
 `BRK` a breakpoint you can leave in a program and a debugging tool that needs no
-debugger. [Reaching the machine](/basic/machine#when-machine-code-stops) has one
-to run.
+debugger.
 
-The registers stay behind after the report, for a program or for `PEEK`:
+If a program had taken the video card out of text mode, the report puts the
+console back first, so it is always readable.
+::
+
+::bios{v="1"}
+It lands in [the Monitor](/using/monitor), with every register on display:
+
+```output
+6502 MONITOR v1.1
+BRK AT $0A04
+PC=0A06 A=2A X=03 Y=00 SP=FA ---B---C
+.
+```
+
+That makes `BRK` a breakpoint you can leave in a program and a debugging tool that needs no debugger. `X` at the Monitor's dot
+prompt gets you back to BASIC.
+::
+
+[Reaching the machine](/basic/machine#when-machine-code-stops) has one to run.
+
+The registers stay behind afterwards, for a program or for `PEEK`:
 
 | Name | Address | Holds |
 |---|---|---|
@@ -224,14 +244,11 @@ The registers stay behind after the report, for a program or for `PEEK`:
 | `BRK_SP` | `$0316` | The stack pointer |
 | `BRK_PCL`, `BRK_PCH` | `$0311`–`$0312` | The address the processor pushed: the `BRK` **plus two** |
 
-If a program had taken the video card out of text mode, the report puts the
-console back first, so it is always readable.
-
 Point `BRK_PTR` at your own routine and you have caught it instead. The
 processor has already pushed the status register and the return address, and
 your handler needs to know that the address is the `BRK` **plus two**. A
-[cartridge](/assembly/cartridges) has to: the report ends by going back to
-BASIC, and a cartridge has no BASIC to go back to.
+[cartridge](/assembly/cartridges) has to, because it has taken the place of BASIC and the Monitor, where the ROM's own
+routine goes.
 
 ## `WAI`, if your assembler will let you
 

@@ -64,6 +64,9 @@ export const EMULATOR_CARD = EMULATOR.card
  */
 export const MACHINE_FLAGS = ['--vdp', EMULATOR_CARD]
 
+/** The same for BIOS 1.x: the card it is for, and the line it prints as it starts. */
+export const BIOS1 = { card: 'tms9918a', flags: ['--vdp', 'tms9918a'], header: '-- 6502 BIOS v1.8 --' }
+
 /**
  * Refuse a machine that is not the one the site is written against.
  *
@@ -87,23 +90,23 @@ export const MACHINE_FLAGS = ['--vdp', EMULATOR_CARD]
  */
 export const BIOS_HEADER = JSON.parse(readFileSync(join(ROOT, 'data/boot.json'), 'utf-8')).header[0]
 
-export function assertBooted(consoleMode, text) {
-  if (!text.split(/\r?\n/).some((line) => line.trim() === BIOS_HEADER)) {
+export function assertBooted(consoleMode, text, header = BIOS_HEADER) {
+  if (!text.split(/\r?\n/).some((line) => line.trim() === header)) {
     throw new Error(
-      `refusing a ${consoleMode} machine: it did not print "${BIOS_HEADER}" on the way to the prompt, ` +
+      `refusing a ${consoleMode} machine: it did not print "${header}" on the way to the prompt, ` +
         'so it is not running the BIOS this site is written against.'
     )
   }
 }
 
-export function assertMachine(info, consoleMode) {
+export function assertMachine(info, consoleMode, card = EMULATOR_CARD) {
   const problems = []
   if (info.flowControl !== true) problems.push('flow control is off')
-  const wanted = consoleMode.startsWith('video') ? [EMULATOR_CARD] : [EMULATOR_CARD, null]
+  const wanted = consoleMode.startsWith('video') ? [card] : [card, null]
   if (!wanted.includes(info.vdp)) problems.push(`the video card is ${info.vdp ?? 'none'}`)
   if (problems.length) {
     throw new Error(
-      `refusing a ${consoleMode} machine: ${problems.join(' and ')}. This site runs --vdp ${EMULATOR_CARD} ` +
+      `refusing a ${consoleMode} machine: ${problems.join(' and ')}. This site runs --vdp ${card} ` +
         'with flow control left on, and a machine without either is not the check it looks like.'
     )
   }

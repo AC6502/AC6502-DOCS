@@ -33,9 +33,17 @@ countdown.
 
 ## Watch it run
 
+::bios{v="2"}
 ```sh
 6502 run --vdp picovdp build/countdown.prg
 ```
+::
+
+::bios{v="1"}
+```sh
+6502 run --vdp tms9918a build/countdown.prg
+```
+::
 
 A window opens with the machine in it, the program already in memory. Type
 `RUN`:
@@ -66,6 +74,7 @@ That's the whole loop. Edit, `cl65`, `6502 run`, repeat.
 
 The same build, no window, wired to your terminal:
 
+::bios{v="2"}
 ```sh
 printf 'RUN\r' | 6502 run --headless --vdp picovdp --exit-on 'LIFT OFF' --timeout 20s build/countdown.prg
 ```
@@ -89,12 +98,43 @@ RUN
 1
 LIFT OFF
 ```
+::
+
+::bios{v="1"}
+```sh
+printf '\rRUN\r' | 6502 run --headless --vdp tms9918a --exit-on 'LIFT OFF' --timeout 20s build/countdown.prg
+```
+
+```output
+-- 6502 BIOS v1.8 --
+ENTER=BASIC  ESC=MONITOR
+
+6502 BASIC V2.0
+30671 BYTES FREE
+
+OK
+RUN
+10
+9
+8
+7
+6
+5
+4
+3
+2
+1
+LIFT OFF
+```
+
+The `\r` in front answers the start-up menu, which waits about five seconds for a key. Anything else you send while it waits is
+thrown away.
+::
 
 Three things in that command earn their place:
 
-**`--vdp picovdp`.** The video card, and with it the ROM: the PICOVDP boots the
-BIOS this guide describes. Name it every time; without it the emulator fits
-whichever card it starts with, which may not be this one.
+**`--vdp`.** The video card, and with it the ROM: `picovdp` starts BIOS 2.x, and `tms9918a` starts 1.x. Name it every time,
+because the one you get without it may change with a new version of the emulator.
 
 **`--exit-on`.** Stop when the console prints something you named, rather than
 after a duration you guessed. This is what makes the run take 63 milliseconds
@@ -131,7 +171,8 @@ script can check it without capturing the console separately.
 | | |
 |---|---|
 | `6502 run build/game.prg` | A program at `$0800` |
-| `6502 run --vdp picovdp` | With the ACE's video card, and BIOS 2.2 |
+| `6502 run --vdp picovdp` | With an AC6502-PICOVDP, and BIOS 2.x |
+| `6502 run --vdp tms9918a` | With a TMS9918A, and BIOS 1.x |
 | `6502 run --peer-rts ignore` | Piped input sent regardless of the machine asking it to wait (older spelling: `--no-flow-control`) |
 | `6502 run --cart build/game.crt` | A cartridge |
 | `6502 run --bin 0x7F00=data.bin` | Raw bytes at an address, written before boot |

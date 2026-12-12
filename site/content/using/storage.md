@@ -1,7 +1,50 @@
 # Storage
 
-The CompactFlash card is your disk. Programs you save there are still there
-next week; everything in memory disappears the moment the power does.
+::machine{name="ace"}
+An SD card or a CompactFlash card is your disk, whichever adapter the ACE has. Both work the same. Programs you save there
+are still there next week; everything in memory disappears the moment the power does.
+::
+
+::machine{name="cob"}
+The CompactFlash card in the **Storage Card** is your disk. Programs you save there are still there next week; everything
+in memory disappears the moment the power does.
+::
+
+::machine{name="dev"}
+The DEV's disk is a file on its SD card, called `Storage.bin`. Programs you save there are still there next week;
+everything in memory disappears the moment the power does.
+::
+
+::machine{name="kim"}
+A KIM has no disk. What you key in is gone when you switch off.
+
+There are two ways to keep a program. You can [send it from your computer](/using/serial) each time, over the serial port. Or
+add the COB's **Storage Card**, on [a Backplane](/the-machine#add-to-it) or in the card slot, with a CompactFlash card in
+it. From then on BASIC has a disk, and the rest of this page is how to use it.
+::
+
+::machine{name="vcs"}
+A VCS has no disk: its programs come on cartridges. What you type into BASIC is gone when you switch off.
+
+To keep a program, add the COB's **Storage Card**, on a Backplane joined to
+the VCS's bus, with a CompactFlash card in it. From then on BASIC has a disk, and the rest of this page is how to use it.
+::
+
+:::::machine{name="ace cob"}
+## Getting a card ready
+
+1. Put the card in with the power off, and switch on.
+2. Type `FORMAT`, and answer `Y`. That erases disk 0, and nothing else on the card: see [Formatting](#formatting).
+
+That's all. The machine uses the first 256 MB, so any bigger card has room to spare. Your computer can't read the card from
+here on, and may offer to erase it. Say no, and use [`cffs`](#moving-files-to-and-from-your-computer) to move files between
+the two.
+
+::machine{name="ace"}
+**The ACE SD Adapter has a disk of its own,** 16 MB that is always there. With no SD card in, your programs go on that. It
+holds disks 0 to 15. Put a card in, and the ACE uses the card instead.
+::
+:::::
 
 ## Disks on a card
 
@@ -126,6 +169,8 @@ Line 10 puts 42 in memory. Line 20 writes that one byte to the card. Line 30
 wipes it. Line 40 reads it back, and line 50 shows it survived. That's the
 whole shape of a save-game file.
 
+### Over the serial port :bios-tag{v="2"}
+
 Leave the name off and `BSAVE` and `BLOAD` don't use the card at all: they send
 and receive the bytes over the [serial port](/using/serial), the way `SAVE` and
 `LOAD` do without a name.
@@ -141,13 +186,15 @@ DIR
 OK
 ```
 
-Reseat the card, or see [When something's
-wrong](/troubleshooting).
+The machine looks for the card when it starts, so switch off, push the card home, and switch on again. If that doesn't do
+it, see [When Something's Wrong](/troubleshooting).
 
-:::details{title="Making cards on your computer"}
-[`cffs`](https://github.com/AC6502/AC6502-CFFS) builds and edits CompactFlash images
-from a Mac, PC or Linux box — create a card image, drop files into it, then
-write it to a real card or hand it straight to the
-[emulator](/using/emulator). It's the easiest way to move a big pile of
-programs onto a machine at once.
-:::
+## Moving files to and from your computer
+
+[`cffs`](https://github.com/AC6502/AC6502-CFFS) reads and writes these disks on a Mac, a PC or Linux. Make an image of a
+card, put files into it, then write it to a real card or open it in the [emulator](/using/emulator). It's the easiest way
+to move a big pile of programs onto a machine at once.
+
+::machine{name="dev"}
+On the DEV, `Storage.bin` is that image. Switch the DEV off, take its SD card to your computer, and use `cffs` on the file.
+::

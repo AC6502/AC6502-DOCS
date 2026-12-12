@@ -1,7 +1,3 @@
----
-outline: false
----
-
 # The Character Set
 
 Two hundred and fifty-six characters, eight bytes each. They are IBM
@@ -10,8 +6,7 @@ box-drawing lines, card suits, Greek letters and three densities of shading
 alongside the alphabet.
 
 Each glyph is a 6 × 8 cell with the drawing five pixels wide, leaving a column
-of space to its right so that letters don't touch. The set belongs to the video
-card, which carries it in its own firmware, so this table *is* what the screen
+of space to its right so that letters don't touch. The set is the same with BIOS 2.x and 1.x. This table *is* what the screen
 has to work with.
 
 Row is the high hex digit, column the low one. `A` is row `4`, column `1` —
@@ -35,7 +30,7 @@ So this does nothing at all:
 PRINT CHR$(219)
 ```
 
-The character is there on the card. It is `Chrout` that will not pass it on.
+The character is there. It is `Chrout` that will not pass it on.
 
 :::tip{title="Getting at the rest"}
 From assembly there is a second routine, `VideoChroutRaw`, which puts any of
@@ -63,6 +58,7 @@ shape you like and then print `A`.
 
 ## Where it lives
 
+::bios{v="2"}
 Not in the ROM. The video card keeps the set in its firmware and copies it into
 its own memory, at `$0800`–`$0FFF` of the card's 64 KB: 2 KB, 256 characters ×
 8 bytes each, exactly. That copy is the pattern table text mode draws from, and
@@ -73,6 +69,17 @@ eight bytes and every place it appears on the screen changes shape; the Kernal's
 `InitVideo` has the card copy its set in again, and `VdpLoadFont` copies it
 into any pattern table a program has set up. [The screen](/assembly/video)
 covers both, and the character-set tricks that make text-mode games work.
+::
+
+::bios{v="1"}
+The set sits in the ROM at `$B800`–`$BFFF`, immediately above the Kernal and below BASIC.
+It is 2 KB of the 32 KB ROM: 256 characters × 8 bytes each, exactly. The Kernal copies it into the video card's own memory at
+power-on.
+
+[The memory map](/assembly/memory-map) has the rest of the ROM;
+[The screen](/assembly/video) covers writing to the pattern table and the
+character-set tricks that make text-mode games work.
+::
 
 :::card-link
 **[Character Set card](/cards/character-map.html)** — the whole grid plus

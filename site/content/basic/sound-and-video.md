@@ -1,6 +1,6 @@
 # Sound and Video
 
-The ACE has a screen 40 characters wide and 24 rows deep, 16 colors, and three
+The screen is 40 characters wide and 24 rows deep, in 16 colors, and there are three
 voices of SID sound. Five statements reach all of it.
 
 ## Clearing and placing
@@ -20,17 +20,26 @@ least a quick way to find out.
 
 ## Color
 
-`COLOR foreground, background` sets the colors for what you print next, each
+`COLOR foreground, background` sets the colors, each
 from 0 to 15:
 
 <<< table colors
 
 <<< samples/basic/screen-text.bas
 
+::bios{v="2"}
 Every character keeps the colors it was printed in, so changing `COLOR`
 leaves what is already on the screen alone — it's a paint color, not a light
 the whole screen sits under. `CLS` fills the whole screen with the current
 pair, which is how you change the color of everything at once.
+::
+
+::bios{v="1"}
+There's only **one** foreground and one background for the whole screen, not
+one for each character. Change `COLOR` and everything already there changes with
+it, the `OK` prompt included — it isn't a paint color, it's more like a pair
+of colored lights the whole screen sits under.
+::
 
 ## Sound
 
@@ -93,13 +102,23 @@ position first and erase the old one second and it steadies up considerably.
 
 ## What you can't draw
 
-`PRINT` on the ACE's screen shows the ordinary printable characters — letters,
+`PRINT` shows the ordinary printable characters — letters,
 digits, punctuation. Character codes above 126 don't appear, so the box-drawing
 and block characters in the machine's character set aren't reachable this way.
 Build pictures out of `*`, `#`, `.` and `O`, the way the arcade did for years
-before anyone had a sprite — or put the character on the screen yourself, with
+before anyone had a sprite.
+
+::bios{v="2"}
+Or put the character on the screen yourself, with
 `VPOKE`. After a `CLS`, the screen's top row is addresses 0 to 39 of the video
 card's memory, so `VPOKE 0, 201` puts the corner of a double-lined box in the
 top left. [Graphics](/basic/graphics) is the chapter about that memory.
 
 Next: [the graphics screens, with tiles and sprites](/basic/graphics).
+::
+
+::bios{v="1"}
+A program in assembly can put any of them on the screen: see [The Screen](/assembly/video).
+
+Next: [reading the joysticks and the keyboard while a program runs](/basic/controls).
+::

@@ -281,6 +281,8 @@ async function checkExternal(url) {
     // reasoning that keeps `www.analog.com` from failing the build applies, and
     // a check that goes red at random is a check everyone learns to re-run.
     if (status === 429) return { unreachable: 'HTTP 429 — rate-limited, not an answer' }
+    // Tindie's store page answers every program with Cloudflare's challenge, whether or not the page is there.
+    if (status === 403 && new URL(url).hostname === 'www.tindie.com') return { unreachable: 'HTTP 403 — Cloudflare, not an answer' }
 
     // Same reasoning, one layer down. A 5xx is the server saying it failed,
     // not that the page is missing, and 408 is it giving up on the request

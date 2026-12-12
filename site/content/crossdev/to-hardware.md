@@ -1,19 +1,29 @@
 # Onto Real Hardware
 
-Your program runs in the emulator. Here are the five ways to get it onto an ACE,
+Your program runs in the emulator. Here are the ways to get it onto a real machine,
 in the order most people reach for them.
 
 | Way | You need | Good for |
 |---|---|---|
-| [Memory card](#the-memory-card) | A CompactFlash card and a reader | Everything, most of the time |
+| [Memory card](#the-memory-card) | An SD or CompactFlash card and a reader | Everything, most of the time |
 | [Serial cable](#over-the-serial-cable) | A USB-to-serial adapter | Iterating without moving a card |
 | [Wozmon paste](#the-wozmon-paste) | Just the cable | Small machine-code experiments |
 | [EEPROM](#burning-a-cartridge) | A TL866-family programmer | ROM cartridges |
 | [Flash Helper](#programming-a-flash-cart) | An Arduino Mega 2560 and the shield | [Flash Carts](/assembly/flash-carts) |
 
+Which of them you can use depends on the machine:
+
+| Machine | Ways |
+|---|---|
+| **ACE** | All of them |
+| **COB** | All of them, with a Storage Card, a serial card, and the Memory Card's two `HRDB` shunts for cartridges |
+| **DEV** | [Copy the file to its SD card](/dev/the-machine#the-sd-card), or send it from the [control page](/dev/the-machine#the-control-page). It takes programs and cartridge images as they are |
+| **KIM** | The serial cable: [paste it into the KC Monitor](/kim/using/serial#the-kc-monitor-in-a-terminal), or key it in |
+| **VCS** | A cartridge, of either kind |
+
 ## The memory card
 
-Build an image with `cffs`, write it to the card, put the card in the ACE.
+Build an image with `cffs`, write it to the card, put the card in the machine.
 
 ```sh
 cffs create disk.img --size 1M
@@ -61,7 +71,7 @@ RUN
 
 Then write `disk.img` to the card with whatever your operating system uses for
 disk images (`dd`, Raspberry Pi Imager, balenaEtcher — it is a raw image, not a
-filesystem your computer knows). Card in the ACE, and `DIR` shows the same
+filesystem your computer knows). Card in the machine, and `DIR` shows the same
 listing.
 
 A card holds up to 256 of these one-megabyte disks; `--disks 32` builds a bigger
@@ -78,7 +88,7 @@ checked into version control is a 1 MB binary that goes stale immediately.
 With a terminal already connected — [Serial and a terminal](/using/serial) sets
 that up — you can push a program down the wire without touching the card.
 
-On the ACE:
+On the machine:
 
 ```output
 LOAD
@@ -92,13 +102,13 @@ Going the other way, `SAVE` with no filename gives you `XMODEM TX READY` and you
 start an XModem receive. That is how you get a listing you wrote at the machine
 back onto your computer.
 
-You have about a minute to start the transfer before the ACE gives up and
+You have about a minute to start the transfer before the machine gives up and
 returns to the prompt — harmless, just type the command again.
 
 This is the fastest loop for hardware work: edit on your computer, `make`, send,
 run, repeat, with the card never leaving the slot.
 
-`BLOAD` with an address and no name takes raw bytes the same way — a block of
+With BIOS 2.x, `BLOAD` with an address and no name takes raw bytes the same way — a block of
 level data, or machine code built for somewhere other than `$0800`. The transfer
 rounds the file up to a 128-byte block, so leave room after it.
 
@@ -120,7 +130,7 @@ bin2woz -a 0x0800 build/countdown.prg > countdown.woz
 
 Get to Wozmon with `SYS 65280` at BASIC's prompt; its prompt is a backslash.
 Paste the text into your terminal and the bytes go into memory a line at a
-time. No protocol, no card, nothing to install on the ACE's side.
+time. No protocol, no card, nothing to install on the machine's side.
 
 `C000R` takes you back to BASIC, and `SYS 2060` starts the program at `$080C`,
 just past its BASIC stub:
@@ -183,15 +193,16 @@ Then burn it:
 minipro -p AT28C256 -w Cart.crt
 ```
 
-Chip into the cartridge board, cartridge into the ACE, power on. The cartridge
+Chip into the cartridge board, cartridge into the slot with the power off, and switch on. The cartridge
 supplies the reset vector, so it boots straight into your program with no header
 and no BASIC.
 
 ::photo
 ---
-src: "/images/photos/cartridge-burn.jpg"
-alt: "A chip programmer with an EEPROM seated in its ZIF socket and a red LED lit, next to a bare cartridge board and a finished cartridge in an earlier Cart Shell with its VC83 BASIC label."
-caption: "Chip in the programmer, cartridge board waiting beside it. Once it's burned, the chip moves from one to the other. The finished cartridge is in an earlier design of the Cart Shell."
+src: "/images/carts/rom-cart-900.webp"
+alt: "The ROM Cart: a small black board with one chip in a socket, and gold contacts along its lower edge."
+caption: "The ROM Cart. Its chip comes out of the socket to be burned, and goes back in."
+narrow: true
 ---
 ::
 

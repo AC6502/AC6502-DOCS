@@ -19,6 +19,22 @@
   },
 
   "keywords": {
+    "BRK": {
+      "syntax": "BRK",
+      "summary": "Go to the Monitor, to look at memory directly. `X` at its `.` prompt comes back to BASIC.",
+      "example": [
+        "BRK"
+      ],
+      "bios": 1,
+      "wait": "6502 MONITOR",
+      "result": "The Monitor starts, and shows the registers.",
+      "expect": [
+        "6502 MONITOR"
+      ],
+      "see": [
+        "SYS"
+      ]
+    },
     "PRINT": {
       "syntax": "PRINT [item] [;|, item ...]",
       "summary": "Show numbers and text. `;` joins items tightly, `,` moves to the next 14-column zone, and a trailing `;` or `,` holds the cursor on the line.",

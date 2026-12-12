@@ -2,6 +2,7 @@
 # palette entry changed after a key. The text proves the lines are there; the
 # picture proves the colors, including entry 13 turned orange.
 
+bios 2
 console video
 send X
 

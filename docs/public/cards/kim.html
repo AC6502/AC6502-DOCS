@@ -3,22 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AC6502-KIM — Keypad Add-on Reference</title>
+<title>AC6502-KIM — System Reference</title>
 <link rel="stylesheet" href="card.css">
 </head>
 <!--
-  The sheet this replaces presented the KIM as a fifth co-equal machine built
-  on a VCS Main Board. This one presents it as what it is: three boards that
-  turn an ACE into a KIM-1, with the standalone build as a footnote. It matches
-  docs/addons/kim.md.
-
-  Verified against:
-    AC6502-KIM/Hardware/README.md#keypad-card — the cartridge overlay table, the 65C21
-      PIA, the MM74C922 + 74HC00 encoder, the AT28C64 8 KB ROM
-    AC6502-KIM/Firmware/KC Monitor/KC Monitor.asm and its README — the keycodes,
-      the two modes, the serial Wozmon command set and its `>` prompt
-  The old memory map repeated ACCURACY.md A4 ($A000–$BFFF called "Kernal",
-  when $B800–$BFFF is the character set) and left out the PIA window entirely.
+  Checked against:
+    AC6502-KIM/Hardware/README.md: the KIM Board, the KIM ENABLE jumper, the memory table, the breadboard headers
+    AC6502-KIM/Firmware/KC Monitor/KC Monitor.asm and its README: the keycodes, the two modes, the serial commands and
+      the > prompt
 -->
 <body class="card placard">
 
@@ -37,26 +29,39 @@
     <div class="section">
       <span class="sec-title">What this is</span>
       <div class="note-box">
-        Three small boards that turn your <strong>ACE</strong> into a <strong>KIM-1</strong>.
-        No screen full of text and no BASIC &mdash; a <strong>24-key hex keypad</strong>, a
-        <strong>16&times;2 LCD</strong>, and nothing at all between you and the bytes. You talk
-        to the machine the way people did in 1976: by keying in addresses and data, one nibble
-        at a time.
+        A 65C02 computer in the spirit of the <strong>KIM-1</strong>: a <strong>24-key hex
+        keypad</strong>, a <strong>16&times;2 LCD</strong>, two <strong>breadboards</strong> for
+        circuits of your own, and nothing at all between you and the bytes. You talk to it the way
+        people did in 1976: by keying in addresses and data, one digit at a time.
       </div>
     </div>
 
     <div class="section">
-      <span class="sec-title">The three boards</span>
+      <span class="sec-title">What it is made of</span>
       <table>
-        <thead><tr><th style="width:34%">Board</th><th>What it does</th></tr></thead>
+        <thead><tr><th style="width:34%">Part</th><th>What it does</th></tr></thead>
         <tbody>
-          <tr><td class="td-label">Keypad Card</td><td class="td-desc">Goes in the ACE's cartridge slot. Carries the 65C21 PIA and the 8 KB ROM that is the KC Monitor</td></tr>
-          <tr><td class="td-label">Keypad LCD Helper</td><td class="td-desc">The 16&times;2 display. Sits on the Keypad Card</td></tr>
-          <tr><td class="td-label">Keypad Helper</td><td class="td-desc">The 24 keys. Sits on the LCD Helper &mdash; or straight on the card if you would rather have no display</td></tr>
+          <tr><td class="td-label">65C02</td><td class="td-desc">The processor, at 1 MHz</td></tr>
+          <tr><td class="td-label">RAM and ROM</td><td class="td-desc">32 KB of each. The ROM holds the Kernal and BASIC</td></tr>
+          <tr><td class="td-label">KC Monitor</td><td class="td-desc">8 KB of ROM of its own, for the keypad and the display</td></tr>
+          <tr><td class="td-label">Serial port</td><td class="td-desc">DB-9, 19200 8-N-1, with a straight-through cable</td></tr>
+          <tr><td class="td-label">Breadboards</td><td class="td-desc">Two, with the bus and eight selects on sockets above them</td></tr>
+          <tr><td class="td-label">Card slot and bus</td><td class="td-desc">For one COB card, or a ribbon to a Backplane of them</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <span class="sec-title">KIM ENABLE</span>
+      <table>
+        <thead><tr><th style="width:34%">Jumper</th><th>What starts</th></tr></thead>
+        <tbody>
+          <tr><td class="td-label">KIM</td><td class="td-desc">The KC Monitor, on the keypad and in a terminal</td></tr>
+          <tr><td class="td-label">BASIC</td><td class="td-desc">BASIC, in a terminal. The keypad and the display do nothing</td></tr>
         </tbody>
       </table>
       <div class="note-box" style="margin-top:5px;">
-        They stack. Power off, fit them, power on. To go back to being an ACE, pull the card out.
+        Change it with the power off. Set it to BASIC before you fit a cartridge.
       </div>
     </div>
 
@@ -66,34 +71,33 @@
         MOS Technology released the <strong>KIM-1</strong> in 1976 for about $245, to show off
         the 6502 they had just invented. A hex keypad, a six-digit LED display and a 1 KB
         monitor ROM &mdash; and for a great many people it was the first computer they owned.
-        This is that experience, rebuilt from AC6502 parts.
+        This is that experience, rebuilt from AC6502 parts. It does not run a KIM-1's programs.
       </div>
     </div>
 
     <div class="section">
       <span class="sec-title">What it takes over</span>
       <div class="note-box">
-        The Keypad Card does not sit politely in an I/O slot the way everything else in the
-        family does. It <strong>overlays the top of the memory map</strong>: its own ROM
-        replaces BASIC, the Monitor, Wozmon and the CPU vectors, so the machine boots into the
-        KC Monitor instead of into BASIC.
+        With KIM ENABLE on <strong>KIM</strong>, the KC Monitor <strong>takes the top of the memory
+        map</strong>. Its own ROM replaces BASIC and Wozmon, so the machine starts in the KC Monitor
+        instead of in BASIC.
       </div>
       <table>
-        <thead><tr><th style="width:36%">Range</th><th>Under the overlay</th></tr></thead>
+        <thead><tr><th style="width:36%">Range</th><th>What is there</th></tr></thead>
         <tbody>
           <tr><td class="td-addr">$0000&ndash;$07FF</td><td class="td-desc">Zero page, stack, system variables</td></tr>
           <tr><td class="td-addr">$0800&ndash;$7FFF</td><td class="td-desc">Your programs and scratch RAM</td></tr>
           <tr><td class="td-addr">$8000&ndash;$9FFF</td><td class="td-desc">I/O &mdash; eight 1 KB slots, unchanged</td></tr>
-          <tr><td class="td-addr">$A000&ndash;$B7FF</td><td class="td-desc">BIOS Kernal &mdash; still there, still callable</td></tr>
-          <tr><td class="td-addr">$B800&ndash;$BFFF</td><td class="td-desc">Character set &mdash; also still there</td></tr>
+          <tr><td class="td-addr">$A000&ndash;$B7FF</td><td class="td-desc">The Kernal &mdash; still there, still callable</td></tr>
+          <tr><td class="td-addr">$B800&ndash;$BFFF</td><td class="td-desc">With BIOS 1.x the character set, with 2.x more of the Kernal</td></tr>
           <tr><td class="td-addr">$C000&ndash;$DFFF</td><td class="td-desc"><strong>PIA registers</strong> (mirrored I/O window)</td></tr>
           <tr><td class="td-addr">$E000&ndash;$FFF9</td><td class="td-desc"><strong>KC Monitor ROM</strong> (AT28C64, 8 KB)</td></tr>
-          <tr><td class="td-addr">$FFFA&ndash;$FFFF</td><td class="td-desc">The card's own vectors</td></tr>
+          <tr><td class="td-addr">$FFFA&ndash;$FFFF</td><td class="td-desc">The KC Monitor's own vectors</td></tr>
         </tbody>
       </table>
       <div class="note-box" style="margin-top:5px;">
         The Kernal underneath is the useful part: code you key in can still ask it to print a
-        character, read the clock, or talk to the serial port.
+        character or talk to the serial port.
       </div>
     </div>
 
@@ -114,7 +118,7 @@
   </div><!-- /pg-body -->
 
   <div class="pg-footer">
-    <span>AC6502-KIM — KEYPAD ADD-ON</span>
+    <span>AC6502-KIM — SYSTEM REFERENCE</span>
     <span>AC6502</span>
     <span class="pg-num">FRONT</span>
   </div>
@@ -223,22 +227,20 @@
     </div>
 
     <div class="section">
-      <span class="sec-title">Building a KIM on its own</span>
+      <span class="sec-title">The four-board build</span>
       <div class="note-box">
-        You do not have to start from an ACE. The original recipe is a stack of COB cards
-        &mdash; <strong>Backplane</strong>, <strong>CPU Card</strong> and
-        <strong>Memory Card</strong>, or the VCS <strong>Main Board</strong> in place of all
-        three &mdash; plus a <strong>Backplane Helper</strong>, usually a
-        <strong>Serial Card</strong>, and the same three keypad boards. That build is a KIM and
-        nothing else: no video, no sound, no BASIC. It is a lovely object and a genuinely good
-        way to learn the 65C02.
+        The <strong>KIM Board</strong> has everything on it. The KIM was first made as four boards,
+        and still can be: the <strong>Keypad Card</strong>, the <strong>Keypad LCD Helper</strong>
+        and the <strong>Keypad Helper</strong>, with the processor, the memory and the serial port on
+        COB cards or the VCS's <strong>Main Board</strong>. It has no KIM ENABLE jumper: take the
+        Keypad Card out for BASIC, and put it back for the keypad.
       </div>
     </div>
 
   </div><!-- /pg-body -->
 
   <div class="pg-footer">
-    <span>AC6502-KIM — KEYPAD ADD-ON</span>
+    <span>AC6502-KIM — SYSTEM REFERENCE</span>
     <span>AC6502</span>
     <span class="pg-num">BACK</span>
   </div>

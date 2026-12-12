@@ -42,7 +42,7 @@ One byte, called P. `PHP` and `PLP` push and pull it.
 ::diagram
 ---
 name: "status-flags"
-caption: "Bit 5 is not a flag and always reads 1. The break report prints all eight as one byte, P, in hexadecimal."
+caption: "Bit 5 is not a flag and always reads 1. BIOS 2.x's break report prints all eight as one byte, P, in hexadecimal. The Monitor in 1.x prints the other seven by letter, in this order."
 ---
 ::
 

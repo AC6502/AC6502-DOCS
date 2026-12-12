@@ -68,6 +68,9 @@ language, `basic`, `asm` or `sh`, or `output` for what the machine or a terminal
 `::emulator` and `::kim`; the pages here have an example of each. A block inside another needs fewer colons than the
 one around it.
 
+**A drawing that differs with the BIOS** has a second file by the same name in `app/assets/diagrams/`, for 1.x, kept by hand.
+The page shows the reader's own.
+
 **The tour** of a machine is `::tour{machine="ace"}` with a `::stop{title="…"}` for each point, in order. The points and
 pictures come from ac6502.org's tour (`data/tours.json`); the text is the page's own.
 
@@ -87,7 +90,8 @@ npm run site:build
 npm run links:site -- --offline  # every link and heading in the built site; without --offline, the web too
 ```
 
-The other checks (cards, diagrams, samples, screens) test files both sites use.
+The other checks (cards, diagrams, samples, screens) test files both sites use. `npm run verify` runs every sample on a machine
+with BIOS 2.x and on one with 1.x.
 
 ## Where things are
 
@@ -101,7 +105,6 @@ The other checks (cards, diagrams, samples, screens) test files both sites use.
 | `public/images/renders/*-keyboard.webp`, `kim-keypad.webp` | The keyboards and the keypad, cut from the full-size renders by `npm run photos` in the repository's own folder |
 | `modules/updated.ts` | When each page last changed, from git |
 | `modules/markdown.ts` | Listings, tables, heading addresses, the switch, and the errors above |
-| `scripts/from-vitepress.mjs` | Does the mechanical part of moving a page here from `docs/` |
 
 The pictures, drawings, fonts and icons are still the ones in `docs/`.
 

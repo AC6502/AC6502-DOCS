@@ -11,7 +11,7 @@ Press a number to see that part of the board.
 The long chip in the middle is the **65C02**, the processor: a design from the 1970s that is still made today, running at
 1 MHz. That is slow, and it's the point. Nothing happens in here that you can't follow.
 
-The two chips beside it hold 32 KB each. One is **RAM**, where your program lives while it runs. The other, in the
+Two chips near it hold 32 KB each. One is **RAM**, where your program lives while it runs. The other, in the
 socket with the lever, is the **ROM**, which holds [the Kernal](/assembly/kernal), BASIC and Wozmon.
 
 Another 512 KB of RAM is on the board too. A program reaches it 1 KB at a time: see [Banked RAM](/assembly/banking).
@@ -83,7 +83,9 @@ AC6502 is tested at 1 MHz, so 2 MHz is at your own risk.
 
 <<< table ace-parts
 
+:::details{title="Which boards the BIOS uses"}
 <<< table boards-ace
+:::
 
 ## Get one, or change one
 
@@ -168,7 +170,9 @@ on again to see what it did. Never move a card with the power on.
 
 <<< table cob-cards
 
+:::details{title="Which cards the BIOS uses, and how"}
 <<< table boards-cob
+:::
 
 ## The jumpers that choose a card's window
 
@@ -315,13 +319,15 @@ A program that keeps to the Teensy's own memory and cards runs at 1 MHz. One tha
 runs a little slower, because each trip over the real bus takes longer: a game runs at about 85% of that. Every cycle
 still happens in its proper order.
 
-## What's on the board
+## What else is on the board
 
-<<< table boards-dev
-
-A DEV has these parts as well: five level shifters between the Teensy and the bus, a battery for the clock, and a card
+Five level shifters join the Teensy to the bus, a battery keeps the clock going, and there is a card
 slot beside the bus connector. An 8 MB memory chip under the Teensy is optional. With it the banked RAM is the full
 512 KB, and the biggest cartridge images fit. Without it there are 32 KB.
+
+:::details{title="Which boards the BIOS uses"}
+<<< table boards-dev
+:::
 
 ## Get one, or change one
 
@@ -452,7 +458,9 @@ and the serial port on the COB's cards or the VCS's Main Board.
 They work the same, except that the four-board build has no `KIM ENABLE` jumper. Take the Keypad Card out of its slot to
 have BASIC, and put it back for the keypad.
 
+:::details{title="Which boards the BIOS uses"}
 <<< table boards-kim
+:::
 
 ## Get one, or change one
 
@@ -532,8 +540,8 @@ Both also work in an ACE, and in a COB whose Memory Card has its two `HRDB` shun
 To use BASIC, the VCS needs a keyboard. On the VCS Board, add the COB's **Keyboard Encoder Helper**, which plugs into both
 port headers, and takes the COB's keyboard or a PS/2 one. On the three-board build, the Input Board has it already.
 
-A VCS has no disk and no serial port. The programs you type are gone when you switch off, so for longer ones [write them on
-your computer](/crossdev/basic) and put them on a cartridge.
+A VCS has no disk and no serial port, so the programs you type are gone when you switch off. To save them, add the COB's
+**Storage Card**: see [Storage](/using/storage).
 
 ## The two builds
 
@@ -541,7 +549,9 @@ The **VCS Board** is the one in the pictures, with the whole console on one boar
 parts on a Main Board, an Input Board and an Output Board, joined by ribbon cable. It takes its power from USB-C, and it
 has the keyboard controller. They play the same cartridges.
 
+:::details{title="Which boards the BIOS uses"}
 <<< table boards-vcs
+:::
 
 ## Get one, or change one
 

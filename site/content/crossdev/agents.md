@@ -41,6 +41,8 @@ PRINT 6*7
 OK
 ```
 
+For BIOS 1.x, say `--vdp tms9918a`, and put a `\r` in front of the text to get past the start-up menu.
+
 An agent can run that, read the output, and know whether it was right. Add
 `--json` and it gets a structured reason for the stop as well.
 
@@ -96,6 +98,10 @@ finished probing sits unread in the serial port's receive register and blocks
 everything behind it — the console appears to die. Wait for output first, or use
 `--input-after`.
 
+**BIOS 1.x's start-up menu swallows what you type.** It takes <kbd>Enter</kbd> or <kbd>Esc</kbd>
+and acts at once; anything else sent before that choice is thrown away. Lead with
+a carriage return.
+
 **BASIC says `OK` to a statement, not to a stored program line.** Waiting for
 `OK` after typing `10 PRINT "HI"` waits until the timeout. Wait for the line's
 own echo.
@@ -114,7 +120,7 @@ rather than text, `dbg screen hash` compares and `--screenshot` or
 doing.
 
 **Name the video card, and leave flow control alone.** Start every machine with
-`--vdp picovdp`, because that card is what boots BIOS 2.2. Flow control is on
+`--vdp picovdp` or `--vdp tms9918a`, because the card decides which BIOS it starts. Flow control is on
 by default, and `--peer-rts ignore` (or the older spelling
 `--no-flow-control`) turns it off. Turning flow control off means a long paste
 loses lines, so an agent has no reason to pass that flag at all.

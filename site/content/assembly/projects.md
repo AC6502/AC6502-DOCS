@@ -2,7 +2,7 @@
 
 Everything in this section is a program you can assemble and run. Here they are
 in one place, with what each one is worth reading for — and then two more that
-are not about the ACE at all.
+are not about this machine at all.
 
 ## The ones in this section
 
@@ -17,6 +17,7 @@ are not about the ACE at all.
 | The clock | [The clock](/assembly/clock) | Two-digit printing, and battery-backed bytes |
 | Counting interrupts | [Interrupts](/assembly/interrupts) | Chaining a handler without disturbing the stack |
 | What's fitted | [What's fitted](/assembly/detection) | Reading the hardware byte and degrading politely |
+| The graphics modes :bios-tag{v="1"} | [The TMS9918A's modes](/assembly/tms9918a-modes) | Setting the card's registers yourself |
 | Two banks | [Banked RAM](/assembly/banking) | A window, a latch, and keeping your own note |
 | Machine code from BASIC | [BASIC and machine code](/assembly/basic-interop) | `POKE`, `SYS`, `PEEK` |
 
@@ -25,7 +26,7 @@ section, which is the one the debugger and the test script work on.
 
 ## A blinking light
 
-These two are from the [KIM add-on](/kim/the-machine), and they are the smallest
+These two are for the [KIM](/kim/the-machine), and they are the smallest
 complete programs in this whole guide: eight LEDs wired to a port, and enough
 code to make them do something.
 

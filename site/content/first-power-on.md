@@ -71,11 +71,13 @@ ENTER=BASIC  ESC=MONITOR
 OK
 ```
 
-Press <kbd>Enter</kbd>, or just wait, and you get BASIC. Press <kbd>Esc</kbd> and you get the Monitor, a tool for
-looking at memory directly.
+Press <kbd>Enter</kbd>, or just wait, and you get BASIC. Press <kbd>Esc</kbd> and you get [the Monitor](/using/monitor), a
+tool for looking at memory directly.
 ::
 
 To use the keypad again, switch off and set the jumper back to `KIM`.
+
+Now go on to [Your First Ten Minutes](/first-ten-minutes), and write a program.
 :::
 
 :::machine{name="vcs"}
@@ -116,8 +118,17 @@ caption: You have about five seconds to choose.
 ---
 :::
 
-Press <kbd>Enter</kbd>, or just wait, and you get **BASIC**. This is what you want, nearly always. Press <kbd>Esc</kbd>
-and you get the **Monitor** instead, a tool for looking at memory directly.
+Press <kbd>Enter</kbd>, or just wait, and you get **BASIC**. This is what you want, nearly always:
+
+```output
+6502 BASIC V2.0
+30718 BYTES FREE
+
+OK
+```
+
+Press <kbd>Esc</kbd> and you get the **Monitor** instead, a tool for looking at memory directly. It has
+[a page of its own](/using/monitor), and you lose nothing by leaving it for another day.
 ::::
 
 The machine below starts cold, exactly as if you'd reached for the switch. Click it before you type, or your keys go
@@ -137,7 +148,7 @@ names the ones that answered:
 |---|---|
 | `RAM` | The extra banked RAM |
 | `RTC` | The clock, and the memory that survives the power going off |
-| `CF` | The CompactFlash adapter |
+| `CF` | The disk |
 | `SER` | The serial port |
 | `VIA` | The chip behind the joysticks and the keyboard |
 | `SID` | The sound chip |
@@ -147,15 +158,30 @@ names the ones that answered:
 An ACE has all seven. A name that's missing is a part the machine couldn't find.
 ::
 
-::machine{not="ace"}
-A {{ name }} names the cards you fitted. One that's fitted and missing from the line is a card the machine couldn't
-find.
+::machine{name="dev"}
+A DEV has all seven: five of them inside the Teensy, and the `SID` and `VDP` on the Backplane.
 ::
+
+::machine{name="cob"}
+A COB names the cards you fitted. One that's fitted and missing from the line is a card the machine couldn't find.
+::
+
+::machine{name="vcs"}
+A VCS has the last three: `VIA SID VDP`. It has no disk, no clock and no serial port.
+::
+
+## What did it find? :bios-tag{v="1"}
+
+BIOS 1.x looks for the same parts, and doesn't list them. Type `MEM` to ask. It answers with a number, and
+[When Something's Wrong](/troubleshooting#asking-the-machine-what-it-found) says what the number means.
 
 ## What it does before the prompt
 
 ::diagram{name="boot-flow" caption="Switch on, and the machine looks around to see which cards are fitted, sets up the ones it found, and hands over to BASIC, or to a cartridge if one is in the slot."}
 ::
+
+If it finds no video card, it uses the serial port instead, and everything appears in [a terminal](/using/serial) on your
+computer.
 
 ## The `OK` prompt
 
@@ -171,4 +197,9 @@ PRINT 12 * 12
 
 OK
 ```
+
+The **bytes free** are the room for your programs: thirty kilobytes, which in BASIC is a lot.
+
+Now go on to [Your First Ten Minutes](/first-ten-minutes), and make it do something bigger. Is something not right? See
+[When Something's Wrong](/troubleshooting).
 ::::::

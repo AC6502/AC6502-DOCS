@@ -37,7 +37,7 @@ OK
 that `bra` and `stz` are allowed.
 
 **`.include "6502-VDP.inc"`** brings in every Kernal routine, hardware register
-and useful constant by name. It comes with the
+and useful constant by name. With BIOS 1.x it is `6502.inc`, and nothing else here changes. It comes with the
 [program template](/crossdev/templates), and it is why the program says
 `jsr PrintStr` instead of `jsr $A090`.
 
@@ -80,7 +80,7 @@ That is why this program is four lines and not four hundred.
 :::tip{title="It runs on both consoles"}
 `Chrout`, and so `PrintStr`, sends output wherever this machine's console goes
 — the screen if there is a video card, the serial port if there isn't. The same
-file prints on an ACE with a screen and on a machine with no video card driven
+file prints on a machine with a screen and on one with no video card driven
 down a cable, with nothing changed and nothing detected by you.
 :::
 

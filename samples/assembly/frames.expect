@@ -1,6 +1,7 @@
 # "The video card's interrupts" — a handler on port B counts the end of every
 # picture for one second of SysDelay. Sixty a second, near enough.
 
+bios 2
 console video
 cycles 3000000
 

@@ -34,12 +34,14 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { MACHINE_FLAGS, assertBooted, assertMachine, emulatorCommand } from './preflight.mjs'
+import { BIOS1, MACHINE_FLAGS, assertBooted, assertMachine, emulatorCommand } from './preflight.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const SAMPLES = join(ROOT, 'samples')
 const BUILD = join(SAMPLES, 'build')
 const OUT = join(ROOT, 'docs/public/images/screens')
+// The pictures of BIOS 1.x, which only the new site shows.
+const OUT_1 = join(ROOT, 'site/public/images/screens')
 
 // Pinned, as the sample harness pins it: same clock, same screen.
 const RTC = '2026-01-01T00:00:00'
@@ -52,6 +54,7 @@ const SCALE = 2
 /**
  * Every picture the site takes off a real machine.
  *
+ *   bios      1 for a machine with a TMS9918A and BIOS 1.x (default: the site's card and BIOS 2.x)
  *   boot      'prompt' (default) waits for BASIC; 'cold' stops the machine
  *             `cycles` from a cold start, for a screen caught mid-boot
  *   program   a file under samples/ — .bas is typed in, .asm is built and loaded
@@ -138,6 +141,56 @@ const SHOTS = [
     subject: 'A framed sign drawn character by character, in the box-drawing glyphs PRINT cannot reach.',
     where: 'docs/assembly/video.md',
     program: 'samples/assembly/screen.asm'
+  },
+  {
+    name: 'boot-splash-1.8',
+    subject: 'The splash and the five-second choice, caught before BASIC starts.',
+    where: 'site/content/first-power-on.md',
+    bios: 1,
+    boot: 'cold',
+    cycles: 2_650_000
+  },
+  {
+    name: 'monitor',
+    subject: "The Monitor's dot prompt, a memory dump and the register display.",
+    where: 'site/content/using/monitor.md',
+    bios: 1,
+    lines: ['BRK'],
+    sends: ['M 0800\\r', 'R\\r']
+  },
+  {
+    name: 'wozmon-1',
+    subject: "Wozmon's backslash, reached with J, and a dump of its own first bytes.",
+    where: 'site/content/using/monitor.md',
+    bios: 1,
+    lines: ['BRK'],
+    // `J`, not `G`: `G` turns interrupts off on the way out, and the keyboard never reaches Wozmon.
+    sends: ['J FF00\\r', 'FF00.FF0F\\r']
+  },
+  // The three modes are caught while each waits for a key. The key puts text mode back.
+  {
+    name: 'graphics-1',
+    subject: 'Graphics I: thirty-two color pairs, one per row of the pattern table.',
+    where: 'site/content/assembly/tms9918a-modes.md',
+    bios: 1,
+    program: 'samples/bios-1/graphics-1.asm',
+    settle: 8_000_000
+  },
+  {
+    name: 'graphics-2',
+    subject: 'Graphics II, with a color for every eight pixels.',
+    where: 'site/content/assembly/tms9918a-modes.md',
+    bios: 1,
+    program: 'samples/bios-1/graphics-2.asm',
+    settle: 8_000_000
+  },
+  {
+    name: 'multicolor',
+    subject: 'Multicolor mode: 64×48 fat pixels, fifteen colors.',
+    where: 'site/content/assembly/tms9918a-modes.md',
+    bios: 1,
+    program: 'samples/bios-1/multicolor.asm',
+    settle: 8_000_000
   }
 ]
 
@@ -146,7 +199,8 @@ const SHOTS = [
 // ---------------------------------------------------------------------------
 
 class Machine {
-  constructor(port) {
+  constructor(port, bios) {
+    this.bios = bios
     this.port = port
     this.emulator = emulatorCommand()
   }
@@ -164,7 +218,7 @@ class Machine {
       String(this.port),
       '--rtc',
       RTC,
-      ...MACHINE_FLAGS,
+      ...(this.bios === 1 ? BIOS1.flags : MACHINE_FLAGS),
       '--timeout',
       '300s'
     ]
@@ -180,7 +234,7 @@ class Machine {
     })
 
     await this.waitForServer()
-    assertMachine(JSON.parse(this.dbg(['info', '--json'], { required: true }).out), 'video')
+    assertMachine(JSON.parse(this.dbg(['info', '--json'], { required: true }).out), 'video', this.bios === 1 ? BIOS1.card : undefined)
   }
 
   async waitForServer() {
@@ -208,6 +262,13 @@ class Machine {
 
   /** Run until BASIC's prompt is on the screen. */
   waitForPrompt() {
+    if (this.bios === 1) {
+      for (let i = 0; i < 20 && !this.screen().includes('ESC=MONITOR'); i++) this.advance(500_000)
+      assertBooted('video', this.screen(), BIOS1.header)
+      this.send('\\r', 1_000_000)
+      if (!/^OK\s*$/m.test(this.screen())) throw new Error('the machine never reached the OK prompt')
+      return
+    }
     for (let i = 0; i < 20; i++) {
       this.advance(500_000)
       const screen = this.screen()
@@ -318,7 +379,7 @@ function scale(file) {
 // ---------------------------------------------------------------------------
 
 async function takeShot(shot, port, dest = OUT) {
-  const machine = new Machine(port)
+  const machine = new Machine(port, shot.bios)
   const file = join(dest, `${shot.name}.png`)
 
   try {
@@ -383,19 +444,21 @@ async function main() {
     process.exit(1)
   }
 
-  const dest = check ? mkdtempSync(join(tmpdir(), 'screens-')) : OUT
-  mkdirSync(dest, { recursive: true })
+  const scratch = check ? mkdtempSync(join(tmpdir(), 'screens-')) : null
+  for (const folder of [OUT, OUT_1]) mkdirSync(folder, { recursive: true })
   let failed = 0
   let drifted = 0
 
   for (const [i, shot] of shots.entries()) {
+    const home = shot.bios === 1 ? OUT_1 : OUT
+    const dest = scratch ?? home
     try {
       const file = await takeShot(shot, PORT + i, dest)
       if (!existsSync(file)) throw new Error('the emulator wrote no file')
       if (!keep) scale(file)
 
       if (check) {
-        const committed = join(OUT, `${shot.name}.png`)
+        const committed = join(home, `${shot.name}.png`)
         if (!existsSync(committed)) {
           drifted++
           console.log(`DRIFT ${shot.name} — no committed screenshot`)
@@ -416,7 +479,7 @@ async function main() {
   }
 
   if (check) {
-    rmSync(dest, { recursive: true, force: true })
+    rmSync(scratch, { recursive: true, force: true })
     console.log(`\n${shots.length - failed - drifted}/${shots.length} shots current`)
     if (drifted) console.log('Run `npm run screens` and look at what changed before committing.')
     if (failed || drifted) process.exit(1)

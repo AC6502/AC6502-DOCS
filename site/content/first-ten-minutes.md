@@ -1,17 +1,110 @@
 # Your First Ten Minutes
 
+::machine{name="vcs"}
+Take the cartridge out, with the power off, and plug a keyboard in. Switch on, and the VCS starts BASIC.
+::
+
+::machine{not="kim"}
 You're at the `OK` prompt. Everything below gets typed there, one line at a
 time, <kbd>Enter</kbd> after each. Nothing to install, nothing to load.
 
-Or use this one. It's a whole ACE, and everything in this chapter works on it
-exactly as it does on the board.
+Or use this one. Everything in this chapter works on it exactly as it does on
+the board.
+::
 
+:::machine{not="kim"}
 ::emulator
 ---
 caption: "Type into this and it does the same thing the real machine does. Click it first so the keys come here."
 ---
 ::
+:::
 
+:::::machine{name="kim"}
+The display says `--ESC TO START--`. Press <kbd>ESC</kbd>, and write a program: nine bytes that add two numbers.
+
+You can do it here, too:
+
+::kim{panels="lcd,keys" label="Start the KIM" caption="Click the pad once. Your own keyboard works its keys as well."}
+::
+
+## The program
+
+This is what the processor will do. You don't have to understand it yet.
+
+| Address | Bytes | What it says |
+|---|---|---|
+| `$0800` | `A9 02` | Take the number 2 |
+| `$0802` | `18` | Get ready to add |
+| `$0803` | `69 03` | Add 3 |
+| `$0805` | `8D 10 08` | Store the answer at `$0810` |
+| `$0808` | `60` | Go back to the monitor |
+
+Every byte is two hex digits, which is two keys.
+
+## Key it in
+
+1. Key <kbd>0</kbd> <kbd>8</kbd> <kbd>0</kbd> <kbd>0</kbd>. The display moves to `$0800`, where programs go.
+2. Press <kbd>INS</kbd>, to change memory instead of moving around it.
+3. Key <kbd>A</kbd> <kbd>9</kbd>, then <kbd>►</kbd> to move to the next address.
+4. Go on the same way: `02` <kbd>►</kbd> `18` <kbd>►</kbd> `69` <kbd>►</kbd> `03` <kbd>►</kbd> `8D` <kbd>►</kbd> `10`
+   <kbd>►</kbd> `08` <kbd>►</kbd> `60`.
+
+The display now says this:
+
+::lcd{top="---$0808: $60---" bottom="------INS-------"}
+::
+
+Made a mistake? Press <kbd>◄</kbd> until you're back at it, and key the byte again.
+
+## Run it
+
+1. Press <kbd>INS</kbd> again, to stop changing memory.
+2. Key <kbd>0</kbd> <kbd>8</kbd> <kbd>0</kbd> <kbd>0</kbd>, to go back to the start.
+3. Press <kbd>▲</kbd>.
+
+Nothing seems to happen. The program has run already: it takes sixteen millionths of a second. Its answer is at `$0810`, so key
+<kbd>0</kbd> <kbd>8</kbd> <kbd>1</kbd> <kbd>0</kbd> and look:
+
+::lcd{top="---$0810: $05---" bottom="----------------"}
+::
+
+Two and three is five.
+
+## Change it
+
+The 3 is the byte at `$0804`, and the 2 is at `$0801`. Go to `$0801`, press <kbd>INS</kbd>, and key <kbd>2</kbd>
+<kbd>5</kbd>. Press <kbd>INS</kbd>, go back to `$0800`, and press <kbd>▲</kbd>. Now `$0810` says this:
+
+::lcd{top="---$0810: $28---" bottom="----------------"}
+::
+
+Everything here is in hexadecimal, so `$25` and `$03` make `$28`.
+
+## Stopping a runaway program
+
+Now the important one. Key these three bytes in at `$0800`: `4C 00 08`. They tell the processor to jump to `$0800`, where
+it finds the same jump again, for ever.
+
+Run it with <kbd>▲</kbd>. Try the keys, and nothing changes: the program has the processor, and it isn't giving it back.
+
+**Press <kbd>ESC</kbd>.** The program stops and you are back in the monitor. Your program is still there. <kbd>ESC</kbd> is
+how you get out of anything.
+
+## Ten minutes, done
+
+You have written a machine-code program, run it, changed it, and stopped one that wouldn't stop. That is how every
+computer was programmed once.
+
+Where next:
+
+- [The Keypad](/using/keyboard): what every key does.
+- [Build a circuit](/the-machine#build-a-circuit): eight LEDs, and two programs to light them.
+- [Programming in Assembly](/assembly): what those bytes mean, and the rest of them.
+- [BASIC, from a terminal](/first-power-on#basic-from-a-terminal): the other way to program a KIM.
+:::::
+
+:::::::machine{not="kim"}
 ## Doing math
 
 Type a line starting with `PRINT` and BASIC works it out and shows you:
@@ -84,7 +177,7 @@ being remembered, not run. Now type `RUN`:
 RUN
 WHAT IS YOUR NAME? ADA
 HELLO, ADA
-WELCOME TO THE ACE.
+WELCOME TO THE AC6502.
 
 OK
 ```
@@ -119,7 +212,7 @@ LIST
 10 PRINT "WHAT IS YOUR NAME";
 20 INPUT N$
 30 PRINT "HELLO, "; N$
-40 PRINT "WELCOME TO THE ACE."
+40 PRINT "WELCOME TO THE AC6502."
 
 OK
 ```
@@ -199,5 +292,9 @@ Where next:
 
 - [Sound and video](/using/sound-and-video) — make it play a tune and draw on
   the screen.
-- [Storage](/using/storage) — save that program so it's still there tomorrow.
 - [The keyboard](/using/keyboard) — the rest of the keys that do something.
+:::::::
+
+::machine{not="kim vcs"}
+- [Storage](/using/storage) — save that program so it's still there tomorrow.
+::

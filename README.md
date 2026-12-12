@@ -37,7 +37,7 @@ npm run dev     # the site at http://localhost:3000, reloading as you edit
 |---|---|
 | [`site/`](site/README.md) | The site: its pages, its pictures and the printable cards |
 | [`samples/`](samples/README.md) | Every listing the guide shows, and what the machine must answer |
-| `data/` | The facts the tables are made from, read out of the BIOS's source |
+| `data/` | The facts the tables are made from, read out of the BIOS's source and the video card's specification |
 | `scripts/` | The tools that read the facts, run the samples, draw the cards and diagrams, and check it all |
 | [`assets/`](assets/README.md) | The originals of the logos, the cartridge labels and the LED circuit |
 | [`ACCURACY.md`](ACCURACY.md) | Every mistake found in the AC6502's documents, and how each was settled |

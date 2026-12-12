@@ -162,6 +162,7 @@ NeedsCard: .byte "NEEDS BIOS 2 AND AN AC6502-PICOVDP", CHAR_CR, CHAR_LF, $00
 The status registers say the same things directly, for a program that talks to
 the card itself: status register 4 reads `$AC` on an AC6502-PICOVDP, 5 is the
 firmware version, and 6 is the feature byte, with bit 7 the character set.
+[Talking to the Card](/picovdp/ports#is-the-card-there) asks it without the Kernal.
 
 ## Which video card? :bios-tag{v="1"}
 

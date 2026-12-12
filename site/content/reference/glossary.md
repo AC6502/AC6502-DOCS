@@ -111,7 +111,7 @@ own. See [The screen](/assembly/video).
 
 **PICOVDP** — AC6502-PICOVDP in full: the video firmware written for this family, giving text with
 a color per character, four screen layouts up to 320 × 240, two layers, 256
-colors and 64 sprites. See [The screen](/assembly/video).
+colors and 64 sprites. See [What the Card Can Do](/picovdp).
 
 **port B** — with BIOS 2.x, the video card's second pair of addresses, `$9C02`–`$9C03`. The
 Kernal and BASIC use the first pair, so an interrupt handler that uses port B

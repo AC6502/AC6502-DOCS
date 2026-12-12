@@ -87,6 +87,20 @@
     ]
   },
   {
+    "title": "The PICOVDP",
+    "pages": [
+      { "title": "What the Card Can Do", "path": "/picovdp", "bios": 2 },
+      { "title": "Talking to the Card", "path": "/picovdp/ports", "bios": 2 },
+      { "title": "The Card's Memory", "path": "/picovdp/memory", "bios": 2 },
+      { "title": "Tiles and Layers", "path": "/picovdp/layers", "bios": 2 },
+      { "title": "Sprites", "path": "/picovdp/sprites", "bios": 2 },
+      { "title": "Colors", "path": "/picovdp/color", "bios": 2 },
+      { "title": "Frames and Interrupts", "path": "/picovdp/timing", "bios": 2 },
+      { "title": "Programs for the TMS9918A", "path": "/picovdp/tms9918a", "bios": 2 },
+      { "title": "Every Register", "path": "/picovdp/registers", "bios": 2 }
+    ]
+  },
+  {
     "title": "The F18A Mode",
     "pages": [
       { "title": "What F18A Mode Is", "path": "/f18a", "bios": 1 },

@@ -78,6 +78,7 @@ const EMBEDS = [
   'assembly/save-slots.asm',
   'assembly/ticker.asm',
   'assembly/frames.asm',
+  'assembly/split.asm',
   'assembly/inventory.asm',
   'assembly/which-card.asm',
   'assembly/bank-store.asm',

@@ -1,0 +1,71 @@
+<svg class="dg" viewBox="0 0 640 412" role="img" aria-label="What is in front of what: the seven levels, from the backdrop up"
+ xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+<title>What is in front of what: the seven levels, from the backdrop up</title>
+<defs>
+<marker id="dg-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7"
+ orient="auto-start-reverse"><path class="dg-head" d="M0 0 L8 4 L0 8 z"/></marker>
+</defs>
+<text class="dg-t" x="130" y="16" text-anchor="start">Front</text>
+<path class="" d="M130 346L320 346L254 380L64 380Z" fill="#fff"/>
+<path class="dg-r3" d="M130 346L320 346L254 380L64 380Z"/>
+<text class="dg-t" x="30" y="375" text-anchor="start">0</text>
+<text class="dg-t" x="354" y="360" text-anchor="start">The backdrop</text>
+<text class="dg-n" x="354" y="377" text-anchor="start">one color, and the border</text>
+<path class="" d="M130 294L320 294L254 328L64 328Z" fill="#fff"/>
+<path class="dg-open" d="M130 294L320 294L254 328L64 328Z"/>
+<path class="dg-r3" d="M130 294L161.7 294L128.7 311L97 311Z"/>
+<path class="dg-r3" d="M161.7 294L193.3 294L160.3 311L128.7 311Z"/>
+<path class="dg-r3" d="M256.7 294L288.3 294L255.3 311L223.7 311Z"/>
+<path class="dg-r3" d="M288.3 294L320 294L287 311L255.3 311Z"/>
+<path class="dg-r3" d="M97 311L128.7 311L95.7 328L64 328Z"/>
+<path class="dg-r3" d="M128.7 311L160.3 311L127.3 328L95.7 328Z"/>
+<path class="dg-r3" d="M160.3 311L192 311L159 328L127.3 328Z"/>
+<path class="dg-r3" d="M255.3 311L287 311L254 328L222.3 328Z"/>
+<path class="dg-r3" d="M225 294L256.7 294L223.7 311L192 311Z"/>
+<text class="dg-t" x="30" y="323" text-anchor="start">1</text>
+<text class="dg-t" x="354" y="308" text-anchor="start">Layer 0</text>
+<text class="dg-n" x="354" y="325" text-anchor="start">without the priority bit</text>
+<path class="" d="M130 242L320 242L254 276L64 276Z" fill="#fff"/>
+<path class="dg-open" d="M130 242L320 242L254 276L64 276Z"/>
+<ellipse class="dg-r3" cx="142.6" cy="259" rx="17" ry="8"/>
+<ellipse class="dg-r3" cx="231.5" cy="256.3" rx="17" ry="8"/>
+<text class="dg-t" x="30" y="271" text-anchor="start">2</text>
+<text class="dg-t" x="354" y="256" text-anchor="start">Sprites</text>
+<text class="dg-n" x="354" y="273" text-anchor="start">without the priority bit</text>
+<path class="" d="M130 190L320 190L254 224L64 224Z" fill="#fff"/>
+<path class="dg-open" d="M130 190L320 190L254 224L64 224Z"/>
+<path class="dg-r3" d="M130 190L161.7 190L128.7 207L97 207Z"/>
+<path class="dg-r3" d="M161.7 190L193.3 190L160.3 207L128.7 207Z"/>
+<path class="dg-r3" d="M256.7 190L288.3 190L255.3 207L223.7 207Z"/>
+<path class="dg-r3" d="M288.3 190L320 190L287 207L255.3 207Z"/>
+<path class="dg-r3" d="M97 207L128.7 207L95.7 224L64 224Z"/>
+<path class="dg-r3" d="M128.7 207L160.3 207L127.3 224L95.7 224Z"/>
+<path class="dg-r3" d="M160.3 207L192 207L159 224L127.3 224Z"/>
+<path class="dg-r3" d="M255.3 207L287 207L254 224L222.3 224Z"/>
+<path class="dg-r3" d="M225 190L256.7 190L223.7 207L192 207Z"/>
+<text class="dg-t" x="30" y="219" text-anchor="start">3</text>
+<text class="dg-t" x="354" y="204" text-anchor="start">Layer 1</text>
+<text class="dg-n" x="354" y="221" text-anchor="start">without the priority bit</text>
+<path class="" d="M130 138L320 138L254 172L64 172Z" fill="#fff"/>
+<path class="dg-open" d="M130 138L320 138L254 172L64 172Z"/>
+<path class="dg-solid" d="M160.3 155L192 155L159 172L127.3 172Z"/>
+<path class="dg-solid" d="M192 155L223.7 155L190.7 172L159 172Z"/>
+<text class="dg-t" x="30" y="167" text-anchor="start">4</text>
+<text class="dg-t" x="354" y="152" text-anchor="start">Cells of layer 0</text>
+<text class="dg-n" x="354" y="169" text-anchor="start">with the priority bit set</text>
+<path class="" d="M130 86L320 86L254 120L64 120Z" fill="#fff"/>
+<path class="dg-open" d="M130 86L320 86L254 120L64 120Z"/>
+<ellipse class="dg-solid" cx="142.6" cy="103" rx="17" ry="8"/>
+<ellipse class="dg-solid" cx="231.5" cy="100.3" rx="17" ry="8"/>
+<text class="dg-t" x="30" y="115" text-anchor="start">5</text>
+<text class="dg-t" x="354" y="100" text-anchor="start">Sprites</text>
+<text class="dg-n" x="354" y="117" text-anchor="start">with the priority bit set</text>
+<path class="" d="M130 34L320 34L254 68L64 68Z" fill="#fff"/>
+<path class="dg-open" d="M130 34L320 34L254 68L64 68Z"/>
+<path class="dg-solid" d="M160.3 51L192 51L159 68L127.3 68Z"/>
+<path class="dg-solid" d="M192 51L223.7 51L190.7 68L159 68Z"/>
+<text class="dg-t" x="30" y="63" text-anchor="start">6</text>
+<text class="dg-t" x="354" y="48" text-anchor="start">Cells of layer 1</text>
+<text class="dg-n" x="354" y="65" text-anchor="start">with the priority bit set</text>
+<text class="dg-t" x="64" y="402" text-anchor="start">Back</text>
+</svg>

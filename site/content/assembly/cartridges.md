@@ -190,7 +190,7 @@ programs the video chip itself from the start, register by register, in its text
 first graphics mode: that is exactly how `KernalInit` leaves the card, and the
 card still answers to those registers — text mode and Graphics I. The chip's
 other two modes, Graphics II and Multicolor, are gone, and a cartridge that uses
-either will draw the wrong picture.
+either will draw the wrong picture. [Programs for the TMS9918A](/picovdp/tms9918a) has everything that differs.
 
 A cartridge that programs the chip itself must not do two things:
 

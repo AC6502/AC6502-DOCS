@@ -1,0 +1,301 @@
+{
+  "$meta": {
+    "title": "The AC6502-PICOVDP, in words",
+    "description": "What the pages of The PICOVDP say about each register, beside the facts in picovdp.json. Written by hand. When the specification changes, git diff data/picovdp.json shows which of these to read again.",
+    "format": "bits: [bits, name in 6502-VDP.inc or null, what it does]. Every register's bits add up to eight, and every name is checked against the include file when the site is built."
+  },
+  "paletteRows": { "0": "Text colors", "1": "Grays", "14": "Browns", "15": "Blue-grays" },
+  "parts": {
+    "Layer 0, 320 px, 4bpp": "Layer 0",
+    "Layer 1, 320 px, 4bpp with transparency merge": "Layer 1",
+    "Sprite evaluation, 64 slots": "Finding the sprites",
+    "Sprite composite, 32 × 16 px": "Drawing the sprites",
+    "Border and palette expansion, 320 px": "Looking up the colors",
+    "Bus interrupt service, 32 accesses at 2 MHz": "Answering the 65C02",
+    "Line start: register snapshot, 32 VRAM writes": "Starting the line"
+  },
+  "registers": {
+    "display": [
+      {
+        "names": ["VMODE"],
+        "title": "The layout",
+        "bits": [
+          ["7–4", null, "Nothing. Write 0"],
+          ["3–0", null, "The layout: 1 is Text (`VC_VMODE_TEXT`), 2 Compact (`VC_VMODE_COMPACT`), 3 Graphics (`VC_VMODE_GRAPHICS`) and 4 Full (`VC_VMODE_FULL`). At 0 (`VC_VMODE_LEGACY`) the card follows the TMS9918A's own mode bits, and 5 to 15 do the same as 0"]
+        ],
+        "text": ["A change shows from the next line the card draws, so make it with the display off."]
+      },
+      {
+        "names": ["MODE1"],
+        "title": "The display on and off, and the size of the sprites",
+        "bits": [
+          ["7", null, "Nothing. On a TMS9918A it chose the size of the memory"],
+          ["6", "VC_MODE1_DISP", "The display. At 0 the whole screen is the backdrop color"],
+          ["5", "VC_MODE1_IE", "Interrupt at the end of every picture"],
+          ["4", "VC_MODE1_M1", "M1, one of the TMS9918A's mode bits. Used only while `VMODE` is 0"],
+          ["3", "VC_MODE1_M2", "M2, another. Used only while `VMODE` is 0"],
+          ["2", null, "Nothing. Write 0"],
+          ["1", "VC_MODE1_SPRSIZE", "Sprite size: 0 is 8 × 8, and 1 is 16 × 16"],
+          ["0", "VC_MODE1_SPRMAG", "Draw every sprite at twice its size"]
+        ],
+        "text": [
+          "Bit 5 is the same switch as bit 0 of `IRQEN`, under its old name. A program that uses the interrupt and then writes `MODE1` to turn the display on has to set bit 5 too, or it has switched the interrupt off.",
+          "While the display is off, sprites aren't looked at, so none collide and none are left out. The line count and the interrupts carry on."
+        ]
+      },
+      {
+        "names": ["MODE0"],
+        "title": "The last of the TMS9918A's mode bits",
+        "bits": [
+          ["7–2", null, "Nothing. Write 0"],
+          ["1", "VC_MODE0_M3", "M3. Used only while `VMODE` is 0"],
+          ["0", null, "Nothing. On a TMS9918A it let in a picture from outside"]
+        ]
+      },
+      {
+        "names": ["COLOR"],
+        "title": "The border, and the colors of a layer that has no others",
+        "bits": [
+          ["7–4", null, "The letters: the color of every 1 in a one-bit layer with no attribute bytes"],
+          ["3–0", null, "The backdrop, which is the border and whatever shows where every layer is transparent. It is also the color of every 0 in a one-bit layer with no attribute bytes"]
+        ],
+        "text": ["The letters' color comes from the palette row in that layer's own `L0PAL` or `L1PAL`, and so does the color of its 0s. The backdrop always comes from the row in `L0PAL`."]
+      }
+    ],
+    "memory": [
+      {
+        "names": ["VBANK"],
+        "title": "The top two bits of an address",
+        "bits": [
+          ["7–2", null, "Nothing on this card. Write 0"],
+          ["1–0", null, "Bits 15 and 14 of the next address a port is pointed at"]
+        ],
+        "text": ["It is read when an address is set, on either port. Changing it doesn't move a port that is already pointed somewhere. The Kernal expects it at 0."]
+      },
+      {
+        "names": ["VINC"],
+        "title": "How far a port moves on after each byte",
+        "bits": [["7–0", null, "The step, −128 to 127, added to the address after every read or write of a data port. 0 stays where it is"]],
+        "text": ["Both ports use it. A step of 32 or 40 writes down a column of a name table. The Kernal expects it at 1."]
+      }
+    ],
+    "interrupts": [
+      {
+        "names": ["IRQEN"],
+        "title": "What may interrupt",
+        "bits": [
+          ["7–4", null, "Nothing. Write 0"],
+          ["3", "VC_IRQ_COLLISION", "Two sprites have touched"],
+          ["2", "VC_IRQ_OVERFLOW", "A sprite has been left out of a line"],
+          ["1", "VC_IRQ_SCANLINE", "The card has reached the line in `IRQLINE`"],
+          ["0", "VC_IRQ_VBLANK", "The picture has ended. `MODE1`'s bit 5 is the same switch"]
+        ]
+      },
+      {
+        "names": ["IRQLINE"],
+        "title": "The line that interrupts",
+        "bits": [["7–0", null, "A line from 0 to 255, counted from the top of the picture"]]
+      },
+      {
+        "names": ["STATSEL_A", "STATSEL_B"],
+        "title": "Which status register each port reads",
+        "bits": [
+          ["7–4", null, "Nothing. Write 0"],
+          ["3–0", null, "The status register, 0 to 15, that `VC_STATUS` (port A) or `VC_STATUS2` (port B) returns"]
+        ],
+        "text": ["The Kernal expects port A's at 0, and never touches port B's."]
+      }
+    ],
+    "palette": [
+      {
+        "names": ["PALBASE"],
+        "title": "Where the palette is",
+        "bits": [
+          ["7–6", null, "Nothing. Write 0"],
+          ["5–0", null, "The palette's address, in steps of 1 KB: `$3F` is `$FC00`"]
+        ],
+        "text": ["Writing it reads all 256 colors in again from the new address, so a program can keep several palettes in the card's memory and change between them with one write. `VdpSetPalette` always writes to `$FC00`."]
+      }
+    ],
+    "layers": [
+      {
+        "names": ["L0NAME", "L1NAME"],
+        "title": "Where the name table is",
+        "bits": [["7–0", null, "The address, in steps of 1 KB: `$01` is `$0400`, and `$3F` is `$FC00`"]]
+      },
+      {
+        "names": ["L0ATTR", "L1ATTR"],
+        "title": "Where the attribute table is",
+        "bits": [["7–0", null, "The address, in steps of 1 KB, as for the name table"]],
+        "text": ["While `VMODE` is 0, `L0ATTR` counts in steps of 64 bytes, as the TMS9918A's color table does."]
+      },
+      {
+        "names": ["L0PAT", "L1PAT"],
+        "title": "Where the pattern table is",
+        "bits": [["7–0", null, "The address, in steps of 2 KB: `$01` is `$0800`, and `$1F` is `$F800`"]]
+      },
+      {
+        "names": ["L0SCRX", "L1SCRX"],
+        "title": "Scroll across",
+        "bits": [["7–0", null, "How many pixels the layer is moved left. Bit 8 is `VC_LCTRL_SCRX8` in `L0CTRL` or `L1CTRL`"]]
+      },
+      {
+        "names": ["L0SCRY", "L1SCRY"],
+        "title": "Scroll down",
+        "bits": [["7–0", null, "How many pixels the layer is moved up"]]
+      },
+      {
+        "names": ["L0CTRL", "L1CTRL"],
+        "title": "What the layer is made of, and whether it shows",
+        "bits": [
+          ["7", null, "Nothing. Write 0"],
+          ["6", "VC_LCTRL_SCRX8", "Bit 8 of the scroll across, for Full's 320 pixels"],
+          ["5", "VC_LCTRL_OPAQUE", "Draw color 0, and hide everything behind the layer. At 0, color 0 is transparent"],
+          ["4", "VC_LCTRL_ENABLE", "Show the layer"],
+          ["3–2", null, "Where a cell's colors come from: a byte for each cell (`VC_LCTRL_ATTR_CELL`), for each eight tiles (`VC_LCTRL_ATTR_GROUP`) or for each row of each tile (`VC_LCTRL_ATTR_ROW`), or no bytes at all (`VC_LCTRL_ATTR_NONE`)"],
+          ["1–0", null, "Bits per pixel: 1 (`VC_LCTRL_1BPP`), 2 (`VC_LCTRL_2BPP`), 4 (`VC_LCTRL_4BPP`) or 8 (`VC_LCTRL_8BPP`)"]
+        ],
+        "text": ["While `VMODE` is 0, layer 0 takes its bits per pixel and its colors from the TMS9918A's mode instead, and its color 0 is always transparent."]
+      },
+      {
+        "names": ["L0PAL", "L1PAL"],
+        "title": "Which part of the palette",
+        "bits": [
+          ["7–4", null, "Nothing. Write 0"],
+          ["3–0", null, "At 1 bit per pixel, the palette row. At 2, the low two bits choose a quarter of the palette. At 4, the palette row, for a layer with no attribute bytes. At 8, nothing"]
+        ]
+      }
+    ],
+    "sprites": [
+      {
+        "names": ["SPRATTR"],
+        "title": "Where the sprite table is",
+        "bits": [["7–0", null, "The address, in steps of 128 bytes: `$40` is `$2000`. The highest is `$7F80`, so the table is always in the first 32 KB"]],
+        "text": ["`VdpSprite` and BASIC's `SPRITE` write to `$2000`."]
+      },
+      {
+        "names": ["SPRPAT"],
+        "title": "Where the sprites' shapes are",
+        "bits": [["7–0", null, "The address, in steps of 2 KB: `$18` is `$C000`"]]
+      },
+      {
+        "names": ["SPRCOUNT"],
+        "title": "How many sprites",
+        "bits": [["7–0", null, "How many of the 64 the card looks at, from sprite 0 up. Anything over 64 is 64"]]
+      },
+      {
+        "names": ["SPRCTRL"],
+        "title": "Sprites on and off, and how they work",
+        "bits": [
+          ["7–6", null, "Nothing. Write 0"],
+          ["5–4", null, "Bits per pixel: 1 (`VC_SPRCTRL_1BPP`), 2 (`VC_SPRCTRL_2BPP`), 4 (`VC_SPRCTRL_4BPP`) or 8 (`VC_SPRCTRL_8BPP`)"],
+          ["3", "VC_SPRCTRL_DETAIL", "Note which sprites touched, in status registers 8 to 15. It needs bit 1 as well"],
+          ["2", "VC_SPRCTRL_TERM", "A sprite whose Y is `$D0` ends the list, as on a TMS9918A"],
+          ["1", "VC_SPRCTRL_COLLIDE", "Notice when sprites touch"],
+          ["0", "VC_SPRCTRL_ENABLE", "Show sprites"]
+        ],
+        "text": ["In Graphics and Full, `$D0` is line 208 of a 240-line picture. Clear bit 2 there, and let `SPRCOUNT` end the list."]
+      },
+      {
+        "names": ["SPRLIMIT"],
+        "title": "How many sprites share a line",
+        "bits": [["7–0", null, "1 to 32. Anything over 32 is 32, and 0 draws no sprites at all"]]
+      },
+      {
+        "names": ["SPRPAL"],
+        "title": "Which part of the palette",
+        "bits": [
+          ["7–4", null, "Nothing. Write 0"],
+          ["3–0", null, "At 2 bits per pixel, the low two bits choose a quarter of the palette. At 1, the low three choose an eighth. At 4 and 8, nothing"]
+        ]
+      }
+    ],
+    "font": [
+      {
+        "names": ["FONT"],
+        "title": "Copy the character set in",
+        "bits": [
+          ["7", "VC_FONT_LAYER1", "Where to: 0 is layer 0's pattern table (`VC_FONT_LAYER0`), and 1 is layer 1's"],
+          ["6–0", null, "Which font. There is one, number 0 (`VC_FONT_CP437`), and any other number does nothing"]
+        ],
+        "text": ["Every write is an order to copy, even a write of the same value. The card makes the copy at the next vertical blank."]
+      }
+    ]
+  },
+  "status": [
+    {
+      "name": "STAT0",
+      "title": "What has happened, as a TMS9918A says it",
+      "bits": [
+        ["7", "VC_STAT0_F", "A picture has ended. It sets whether or not the interrupt is on"],
+        ["6", "VC_STAT0_OVF", "A sprite has been left out of a line"],
+        ["5", "VC_STAT0_COL", "Two sprites have touched"],
+        ["4–0", "VC_STAT0_SPRITE", "The first sprite left out: the low five bits of its number, or 0 if none was"]
+      ],
+      "text": ["All of them say what has happened since the last time `STAT0` was read, however long ago that was. Reading it clears them, along with `STAT7`, `STAT8` to `STAT15`, and everything waiting in `STAT1` but the line."]
+    },
+    {
+      "name": "STAT1",
+      "title": "Which interrupts are waiting",
+      "bits": [
+        ["7–4", null, "Nothing"],
+        ["3", "VC_IRQ_COLLISION", "Two sprites have touched"],
+        ["2", "VC_IRQ_OVERFLOW", "A sprite has been left out of a line"],
+        ["1", "VC_IRQ_SCANLINE", "The card reached the line in `IRQLINE`"],
+        ["0", "VC_IRQ_VBLANK", "The picture ended"]
+      ],
+      "text": ["Only the interrupts switched on in `IRQEN` show here. Reading it clears all four and nothing else, which is what an interrupt handler wants."]
+    },
+    {
+      "name": "STAT2",
+      "title": "The line being drawn",
+      "bits": [["7–0", null, "The low eight bits of the line, counted from the top of the picture. Lines 256 to 261 read as 0 to 5, with bit 0 of `STAT3` set"]]
+    },
+    {
+      "name": "STAT3",
+      "title": "Between pictures, or between lines",
+      "bits": [
+        ["7–2", null, "Nothing"],
+        ["1", "VC_STAT3_HBLANK", "Between the end of one line and the start of the next. It can be a little late, so don't time anything by it"],
+        ["0", "VC_STAT3_VBLANK", "The vertical blank: the picture has ended and the next hasn't begun, borders included"]
+      ]
+    },
+    {
+      "name": "STAT4",
+      "title": "The card's name",
+      "bits": [["7–0", null, "Always `$AC` (`VC_ID`)"]]
+    },
+    {
+      "name": "STAT5",
+      "title": "The firmware's version",
+      "bits": [["7–0", null, "Two decimal digits: `$12` would be version 1.2"]],
+      "text": ["To find out whether the card can do something, ask `STAT6` and not this."]
+    },
+    {
+      "name": "STAT6",
+      "title": "What the card can do",
+      "bits": [
+        ["7", "VC_CAP_FONT", "It has a character set of its own, and `FONT`"],
+        ["6", null, "Nothing. It reads 0"],
+        ["5", "VC_CAP_VRAM64K", "64 KB of memory"],
+        ["4", "VC_CAP_SCANLINE", "An interrupt at a chosen line"],
+        ["3", "VC_CAP_SCROLL", "Layers that scroll"],
+        ["2", "VC_CAP_FLIP", "Sprites that flip"],
+        ["1", "VC_CAP_8BPP", "Tiles of 256 colors"],
+        ["0", "VC_CAP_LAYER2", "Two layers"]
+      ],
+      "text": ["The card reads `$BF`, which is all of them."]
+    },
+    {
+      "name": "STAT7",
+      "title": "The last sprite left out",
+      "bits": [["7–0", null, "The number, 0 to 63, of the first sprite left out of the latest line that was too full. 0 if there hasn't been one since `STAT0` was read"]]
+    },
+    {
+      "name": "STAT8–STAT15",
+      "title": "Which sprites touched",
+      "bits": [["7–0", null, "A bit for each sprite. `STAT8` (`VC_STAT_COLLIDE`) has sprites 0 to 7, with sprite 0 in bit 0, and `STAT15` has 56 to 63"]],
+      "text": ["They are kept only while `VC_SPRCTRL_DETAIL` is set in `SPRCTRL`. Read them before `STAT0`, which clears them."]
+    }
+  ]
+}

@@ -8,7 +8,8 @@ The card is an **AC6502-PICOVDP**. Each character has a color pair of its own, a
 
 That is the part of the card this chapter covers. Underneath the text it has
 three more screen layouts, 256 colors, two layers and 64 sprites, and
-[the graphics modes](/assembly/graphics) is where those start.
+[the graphics modes](/assembly/graphics) is where those start. [What the Card Can Do](/picovdp)
+has all of it.
 ::
 
 ::bios{v="1"}
@@ -317,7 +318,8 @@ that does it.
 Reading a status address returns one of sixteen status registers, chosen by
 `STATSEL_A` or `STATSEL_B`; the Kernal's `VdpStatus` reads one for you. A read
 also resets that port's first-write-or-second flag, which is the way to get back
-in step if you are ever unsure.
+in step if you are ever unsure. [Talking to the Card](/picovdp/ports) has the rest, and
+[Every Register](/picovdp/registers) has every bit.
 
 Next: [the graphics modes](/assembly/graphics).
 ::::

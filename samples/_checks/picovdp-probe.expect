@@ -1,0 +1,6 @@
+# "Talking to the Card": asking the card itself what it is, with no Kernal. On
+# both BIOS lines, so it has to say no to a TMS9918A as well as yes.
+
+console video
+
+screen ^PASS\s*$

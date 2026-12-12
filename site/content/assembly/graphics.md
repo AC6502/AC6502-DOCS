@@ -24,6 +24,8 @@ draws a pixel.
 Graphics widened to the edges of the screen, at the price of a name table that
 needs 1,200 bytes instead of 960 and a horizontal scroll that needs nine bits.
 
+[What the Card Can Do](/picovdp#the-four-layouts) has all four drawn to scale.
+
 The layout says nothing about color. That is set per layer, and any layout can
 have any of the choices below.
 
@@ -72,7 +74,8 @@ and goes across in a blink; the same set at 4 bits is four times as long.
 
 ### Attributes
 
-The same register chooses where a cell's color comes from:
+The same register chooses where a cell's color comes from
+([Tiles and Layers](/picovdp/layers#where-a-cell-s-color-comes-from) has each one in full):
 
 | `L0CTRL` bits 3–2 | Where | Size |
 |---|---|---|
@@ -110,6 +113,8 @@ tile which picks a row gets a whole set of shades:
 | 2–13 | Twelve hues — red, orange, yellow, chartreuse, green, spring green, cyan, azure, blue, violet, magenta, rose — each dark at 0, pure at 7, nearly white at 15 |
 | 14 | Browns |
 | 15 | Blue-grays |
+
+[Colors](/picovdp/color) shows all 256.
 
 Entry 0 of a row is special: a pixel with the value 0 is *transparent*, and
 whatever is behind it shows through, unless the layer is set to draw it
@@ -176,6 +181,7 @@ above and below, and there are about 4,500 cycles before drawing starts again;
 in Graphics and Full there are no borders, and there are about 1,400. That is
 enough to move sprites and scroll a layer, and not enough to rewrite a name
 table — which is why a full screen is built with the display off.
+[Frames and Interrupts](/picovdp/timing) has a frame line by line.
 
 ## Loading from the card
 
@@ -216,4 +222,7 @@ tiles and no way to make a game. Draw them in a tool on your computer, export
 the bytes, and either `.incbin` them into your program or put them on the
 memory card and load them with `VdpLoadFile`.
 
-Next: layers and sprites.
+Everything the card has, with every register and every bit, is in
+[What the Card Can Do](/picovdp) and the pages after it.
+
+Next: [layers and sprites](/assembly/layers).

@@ -50,7 +50,8 @@ with its attribute's priority bit set jumps in front of ordinary sprites, which
 is how a character walks behind a tree; a sprite with its priority bit set
 jumps in front of layer 1, which is how a cursor stays on top of everything.
 Only a layer with attribute bytes, at 2 bits per pixel or more, has priority
-bits to set.
+bits to set. [Tiles and Layers](/picovdp/layers#what-is-in-front-of-what) has the
+seven levels drawn.
 
 ## Scrolling
 
@@ -107,7 +108,8 @@ The rest is set by register:
 
 A sprite shape is a tile, one row at a time, at the bits per pixel `SPRCTRL`
 chooses, and value 0 is always transparent. Where two sprites overlap, the one
-with the lower number is in front.
+with the lower number is in front. [Sprites](/picovdp/sprites) has the rest: shapes
+of 16 × 16, other depths, and what happens on a crowded line.
 
 ## A layer, a layer, and four sprites
 
@@ -172,6 +174,7 @@ sprites wanted a line than `SPRLIMIT` allows, and some were left off it.
 
 The same two events can interrupt instead, along with the end of every picture
 and a chosen screen line — [Interrupts](/assembly/interrupts#the-video-card-s-interrupts)
-has a handler.
+has a handler, and [Frames and Interrupts](/picovdp/timing#changing-the-picture-part-way-down)
+splits the screen with one.
 
 Next: [making a noise](/assembly/sound).

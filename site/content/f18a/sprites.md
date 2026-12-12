@@ -1,6 +1,6 @@
 ---
 bios: 1
-other: /assembly/layers
+other: /picovdp/sprites
 ---
 
 # Sprites

@@ -1031,10 +1031,273 @@ function keyboard() {
 }
 
 // ---------------------------------------------------------------------------
+// The PICOVDP, from its specification's numbers
+// ---------------------------------------------------------------------------
+
+const commas = (n) => n.toLocaleString('en-US')
+
+/** The four layouts, each inside the 320 × 240 frame, all to one scale and cell by cell. */
+function picovdpModes() {
+  const { frame, modes } = facts('picovdp.json')
+  const S = 0.95
+  const [w, h] = [frame.width * S, frame.height * S]
+  const W = 660
+  const GAP = W - 2 * w
+  const ROW = h + 78
+
+  const body = modes.flatMap((mode, n) => {
+    const x = (n % 2) * (w + GAP)
+    const y = 24 + Math.floor(n / 2) * ROW
+    const [left, top] = [x + mode.x * S, y + mode.y * S]
+    const [pw, ph] = [mode.width * S, mode.height * S]
+    const across = Array.from({ length: mode.columns - 1 }, (_, c) => `M${r(left + (c + 1) * mode.cellWidth * S)} ${r(top)}v${r(ph)}`)
+    const down = Array.from({ length: mode.rows - 1 }, (_, c) => `M${r(left)} ${r(top + (c + 1) * mode.cellHeight * S)}h${r(pw)}`)
+    const border = [mode.x && `${mode.x} at each side`, mode.y && `${mode.y} above and below`].filter(Boolean).join(', ')
+    return [
+      text(x, y - 8, mode.name, 'dg-t'),
+      text(x + w, y - 8, `VMODE ${mode.vmode}`, 'dg-a', 'end'),
+      rect(x, y, w, h, 'dg-r3'),
+      `<rect x="${r(left)}" y="${r(top)}" width="${r(pw)}" height="${r(ph)}" fill="#fff"/>`,
+      path([...across, ...down].join(''), 'dg-l', ' stroke-width="0.5"'),
+      rect(left, top, pw, ph, 'dg-open'),
+      text(x, y + h + 17, `${mode.columns} × ${mode.rows} cells of ${mode.cellWidth} × ${mode.cellHeight}`, 'dg-n'),
+      text(x, y + h + 34, border ? `Border: ${border}` : 'No border', 'dg-n')
+    ]
+  })
+  return svg({ width: W, height: 24 + 2 * ROW - 34, title: 'The four layouts to scale, each inside the 320 by 240 pixels of the screen', body })
+}
+
+/** One frame along the raster's 262 lines, with the numbers a program sees above each bar. */
+function picovdpFrame() {
+  const { frame, modes, blanks } = facts('picovdp.json')
+  const X = 8
+  const W = 660
+  const S = (W - 2 * X) / frame.lines
+  const at = (line) => X + line * S
+  const H = 40
+  const body = []
+
+  blanks.forEach(({ modes: names, active }, n) => {
+    const top = modes.find((m) => m.name === names[0]).y
+    const y = 50 + n * 132
+    const end = top + active
+    // Where each part starts, as a line of the frame, with the line number a program sees there.
+    const parts = [
+      top && { from: 0, to: top, label: 'Border', shown: frame.lines - top, cls: 'dg-r' },
+      { from: top, to: end, label: 'The picture', shown: 0, cls: 'dg-solid' },
+      top && { from: end, to: frame.height, label: 'Border', shown: active, cls: 'dg-r' },
+      { from: frame.height, to: frame.lines, label: 'Off', shown: frame.height - top, cls: 'dg-open' }
+    ].filter(Boolean)
+
+    body.push(text(X, y - 26, names.join(' and '), 'dg-t'))
+    for (const part of parts) {
+      const inv = part.cls === 'dg-solid'
+      body.push(rect(at(part.from), y, (part.to - part.from) * S, H, part.cls))
+      body.push(text((at(part.from) + at(part.to)) / 2, y + 24, part.label, inv ? 'dg-t dg-inv' : 'dg-n', 'middle'))
+      body.push(text(at(part.from), y - 7, part.shown, 'dg-a'))
+    }
+    // The vertical blank runs from the end of one picture to the top of the next, so it wraps around the frame's end.
+    const foot = y + H + 9
+    const spans = [[end, frame.lines], ...(top ? [[0, top]] : [])]
+    for (const [from, to] of spans) body.push(path(`M${r(at(from))} ${foot - 5}V${foot}H${r(at(to))}${to === top ? `V${foot - 5}` : ''}`, 'dg-l'))
+    body.push(text(at(end), foot + 16, 'Vertical blank starts', 'dg-n', 'end'))
+    if (top) body.push(text(at(0), foot + 16, 'and ends', 'dg-n'))
+    else body.push(text(at(frame.lines), foot + 16, 'ends', 'dg-n', 'end'))
+  })
+
+  const y = 50 + blanks.length * 132 - 24
+  const ticks = [0, 24, 216, 240, 262].filter((line) => [0, frame.height, frame.lines, ...blanks.flatMap((b) => {
+    const top = modes.find((m) => m.name === b.modes[0]).y
+    return [top, top + b.active]
+  })].includes(line))
+  body.push(line(X, y, at(frame.lines), y))
+  for (const tick of ticks) {
+    body.push(line(at(tick), y, at(tick), y + 6))
+    body.push(text(at(tick), y + 20, tick, 'dg-a', tick === 0 ? 'start' : tick === frame.lines ? 'end' : 'middle'))
+  }
+  body.push(text(at(120), y + 20, 'Lines from the top of the screen', 'dg-n', 'middle'))
+  return svg({ width: W, height: y + 30, title: 'One frame, line by line, with the line numbers a program sees and where the vertical blank falls', body })
+}
+
+/** The card's 64 KB to scale, and the low end of it enlarged as three programs lay it out. */
+function picovdpMemory() {
+  const { memory } = facts('picovdp.json')
+  const { text: textMode, screen } = facts('hardware.json').videoLayouts
+  const steps = (name) => (name === 'SPRATTR' ? 0x80 : name === 'PALBASE' || /NAME|ATTR/.test(name) ? 0x400 : 0x800)
+  const address = (registers, name) => hex(registers[name]) * steps(name)
+  const four = (n) => `$${n.toString(16).toUpperCase().padStart(4, '0')}`
+  const packed = Object.fromEntries(memory.filter((m) => m.register).map((m) => [m.register, m.value]))
+
+  const W = 700
+  const TOP = 58
+  const LOW = 0x2100
+  const H = 528
+  const foot = TOP + H
+
+  // --- left: all of it. What is high in memory is in the same place in both graphics layouts.
+  const X = 48
+  const BOX = 116
+  const whole = (n) => foot - (n / 0x10000) * H
+  const body = [text(X, 20, 'All 64 KB', 'dg-t'), text(X, 38, 'to scale', 'dg-n')]
+  const high = [
+    ['L0PAT', 'Layer 0', 'tiles', 'dg-r2'],
+    ['L1PAT', 'Layer 1', 'tiles', 'dg-r2'],
+    ['SPRPAT', 'Sprite', 'shapes', 'dg-r2'],
+    ['PALBASE', 'Palette', null, 'dg-solid']
+  ]
+  body.push(rect(X, TOP, BOX, H, 'dg-open'))
+  body.push(text(X - 6, whole(0), '$0000', 'dg-a', 'end'))
+  body.push(rect(X, whole(LOW), BOX, foot - whole(LOW), 'dg-r3'))
+  body.push(text(X + 10, (whole(LOW) + foot) / 2 - 4, 'The small', 'dg-t'), text(X + 10, (whole(LOW) + foot) / 2 + 14, 'tables', 'dg-t'))
+  for (const [name, label, second, cls] of high) {
+    const start = address(packed, name)
+    const inBoth = name === 'PALBASE' ? address(textMode, name) : address(screen, name)
+    if (start !== inBoth) throw new Error(`picovdp-memory: ${name} is at ${four(start)} in the specification and ${four(inBoth)} in the BIOS`)
+    const { size: bytes } = memory.find((m) => m.register === name)
+    const h = (bytes / 0x10000) * H
+    body.push(rect(X, whole(start) - h, BOX, h, cls))
+    body.push(text(X - 6, whole(start), four(start), 'dg-a', 'end'))
+    if (second) body.push(text(X + 10, whole(start) - h / 2 - 2, label, 'dg-t'), text(X + 10, whole(start) - h / 2 + 16, second, 'dg-t'))
+    else body.push(text(X + 10, whole(start) + 14, label, 'dg-t'))
+  }
+
+  // --- right: the first 8 KB or so, sixteen bytes to a pixel.
+  const near = (n) => foot - (n / LOW) * H
+  const COL = 118
+  const first = 246
+  const step = COL + 45
+  body.push(path(`M${X + BOX} ${r(whole(LOW))}L${first - 46} ${TOP}`, 'dg-l dg-dash'), path(`M${X + BOX} ${foot}H${first - 46}`, 'dg-l dg-dash'))
+
+  const { columns, rows } = facts('picovdp.json').modes.reduce((big, mode) => (mode.columns * mode.rows > big.columns * big.rows ? mode : big))
+  const full = columns * rows
+  const small = (registers, bytes, names) => names.map(([name, label]) => ({ at: address(registers, name), bytes: name === 'SPRATTR' ? 256 : bytes, label }))
+  const four_ = [['L0NAME', 'Layer 0 names'], ['L0ATTR', 'Layer 0 colors'], ['L1NAME', 'Layer 1 names'], ['L1ATTR', 'Layer 1 colors'], ['SPRATTR', 'Sprites']]
+  const layouts = [
+    { title: 'Text mode', note: 'as the BIOS sets it up', tables: [...small(textMode, 960, four_.slice(0, 2)), { at: address(textMode, 'L0PAT'), bytes: 2048, label: 'Characters' }] },
+    { title: 'Screen 1, 2 and 3', note: 'as BASIC sets them up', tables: small(screen, full, four_) },
+    { title: 'Packed closer', note: 'with no room for Full', tables: small(packed, 960, four_) }
+  ]
+  layouts.forEach((layout, n) => {
+    const x = first + n * step
+    body.push(text(x, 20, layout.title, 'dg-t'), text(x, 38, layout.note, 'dg-n'))
+    body.push(rect(x, TOP, COL, H, 'dg-open'))
+    for (const t of layout.tables) {
+      const h = (t.bytes / LOW) * H
+      const y = near(t.at) - h
+      if (t.at + t.bytes > LOW) throw new Error(`picovdp-memory: ${t.label} doesn't fit the enlarged part`)
+      body.push(rect(x, y, COL, h, t.label === 'Characters' ? 'dg-r2' : 'dg-r3'))
+      body.push(text(x + 8, y + h / 2 + (h > 40 ? -2 : 4), t.label, h > 40 ? 'dg-t' : 'dg-n'))
+      if (h > 40) body.push(text(x + 8, y + h / 2 + 15, `${commas(t.bytes)} bytes`, 'dg-n'))
+      body.push(text(x - 5, near(t.at), four(t.at), 'dg-a', 'end'))
+    }
+  })
+  return svg({ width: W, height: foot + 12, title: "The video card's 64 KB of memory to scale, with the small tables enlarged", body })
+}
+
+/** Seven sheets, the backdrop at the back. What a priority bit lifts is darker. */
+function picovdpPriority() {
+  const { priorities } = facts('picovdp.json')
+  const W = 640
+  const X = 64
+  const STEP = 52
+  const TOP = 34
+  const [LONG, SLANT, DEEP] = [190, 66, 34]
+
+  const what = (source) => {
+    const kind = source.match(/^(Layer [01]|Sprite|Backdrop)/)?.[0]
+    const lifted = /b6 set/.test(source)
+    if (!kind || !(lifted || /normal|b6 clear|^Backdrop/.test(source))) throw new Error(`picovdp-priority: no drawing for "${source}"`)
+    return { kind, lifted }
+  }
+  const body = [text(X + SLANT, 16, 'Front', 'dg-t')]
+  // The back one first, so each sheet covers the one behind it.
+  for (const { level, source } of [...priorities].reverse()) {
+    const { kind, lifted } = what(source)
+    const y = TOP + (priorities.length - 1 - level) * STEP
+    const point = (across, down) => `${r(X + SLANT + across * LONG - down * SLANT)} ${r(y + down * DEEP)}`
+    const quad = (a, b, c, d, cls) => path(`M${point(a, b)}L${point(c, b)}L${point(c, d)}L${point(a, d)}Z`, cls)
+    body.push(path(`M${point(0, 0)}L${point(1, 0)}L${point(1, 1)}L${point(0, 1)}Z`, '', ' fill="#fff"'))
+    if (kind === 'Backdrop') body.push(quad(0, 0, 1, 1, 'dg-r3'))
+    else {
+      body.push(quad(0, 0, 1, 1, 'dg-open'))
+      const ink = lifted ? 'dg-solid' : 'dg-r3'
+      if (kind === 'Sprite') {
+        for (const [a, d] of [[0.24, 0.5], [0.68, 0.42]]) body.push(`<ellipse class="${ink}" cx="${point(a, d).split(' ')[0]}" cy="${point(a, d).split(' ')[1]}" rx="17" ry="8"/>`)
+      } else {
+        // Cells of a grid: most of a layer is ordinary, and one or two of its cells have the bit.
+        const cells = lifted ? [[2, 1], [3, 1]] : [[0, 0], [1, 0], [4, 0], [5, 0], [0, 1], [1, 1], [2, 1], [5, 1], [3, 0]]
+        for (const [c, d] of cells) body.push(quad(c / 6, d / 2, (c + 1) / 6, (d + 1) / 2, ink))
+      }
+    }
+    const names = { 'Layer 0': lifted ? 'Cells of layer 0' : 'Layer 0', 'Layer 1': lifted ? 'Cells of layer 1' : 'Layer 1', Sprite: 'Sprites', Backdrop: 'The backdrop' }
+    const tx = X + SLANT + LONG + 34
+    body.push(text(X - 34, y + DEEP / 2 + 12, level, 'dg-t'))
+    body.push(text(tx, y + 14, names[kind], 'dg-t'))
+    body.push(text(tx, y + 31, lifted ? 'with the priority bit set' : kind === 'Backdrop' ? 'one color, and the border' : 'without the priority bit', 'dg-n'))
+  }
+  const foot = TOP + (priorities.length - 1) * STEP + DEEP
+  body.push(text(X, foot + 22, 'Back', 'dg-t'))
+  return svg({ width: W, height: foot + 32, title: 'What is in front of what: the seven levels, from the backdrop up', body })
+}
+
+/** The time there is for a line, and what it goes on. */
+function picovdpLine() {
+  const { budget, oneCore, quiet, busy } = facts('picovdp.json').line
+  const words = facts('picovdp-words.json').parts
+  const W = 660
+  const X = 8
+  const most = Math.max(oneCore.total, ...busy.map((b) => b.at32))
+  const S = (W - 2 * X) / (Math.ceil(most / 1000) * 1000)
+  const body = []
+
+  // --- what there is to do, one part after another
+  let x = X
+  const y = 52
+  body.push(text(X, 18, 'The fullest line there can be, if one processor drew it all', 'dg-t'))
+  const classes = ['dg-r3', 'dg-r2', 'dg-r3', 'dg-solid', 'dg-r2', 'dg-r3', 'dg-r']
+  oneCore.parts.forEach(({ part, cycles }, n) => {
+    if (!words[part]) throw new Error(`picovdp-line: picovdp-words.json has no words for "${part}"`)
+    body.push(rect(x, y, cycles * S, 30, classes[n]))
+    body.push(text(x + (cycles * S) / 2, y + 20, n + 1, classes[n] === 'dg-solid' ? 'dg-a dg-inv' : 'dg-a', 'middle'))
+    x += cycles * S
+  })
+  body.push(text(x + 8, y + 20, commas(oneCore.total), 'dg-a'))
+  oneCore.parts.forEach(({ part, cycles }, n) => {
+    const [cx, cy] = [X + (n % 3) * 216, y + 54 + Math.floor(n / 3) * 20]
+    body.push(text(cx, cy, n + 1, 'dg-a'), text(cx + 16, cy, words[part], 'dg-n'), text(cx + 196, cy, commas(cycles), 'dg-a', 'end'))
+  })
+
+  // --- what it takes with the two sharing it
+  const second = y + 138
+  body.push(text(X, second, 'The same kind of line, as the card does it, with two processors', 'dg-t'))
+  const bars = [
+    ['16 sprites on the line', quiet, 'at16'],
+    ["16, with the 65C02 busy in the card's memory", busy, 'at16'],
+    ['32 sprites on the line', quiet, 'at32'],
+    ["32, with the 65C02 busy in the card's memory", busy, 'at32']
+  ]
+  let top = second + 16
+  for (const [label, rows, at] of bars) {
+    const [least, worst] = [rows[0][at], rows.at(-1)[at]]
+    body.push(text(X, top + 12, label, 'dg-n'))
+    body.push(rect(X, top + 18, worst * S, 18, 'dg-r2'), rect(X, top + 18, least * S, 18, 'dg-r3'))
+    top += 46
+  }
+  body.push(line(X + budget * S, 34, X + budget * S, top + 4, 'dg-l dg-dash'))
+  body.push(text(X + budget * S - 6, 44, `The time there is: ${commas(budget)}`, 'dg-n', 'end'))
+  return svg({ width: W, height: top + 10, title: 'How long the card takes over one line, against the time there is for it', body })
+}
+
+// ---------------------------------------------------------------------------
 // Driver
 // ---------------------------------------------------------------------------
 
 const DIAGRAMS = {
+  'picovdp-modes': picovdpModes,
+  'picovdp-frame': picovdpFrame,
+  'picovdp-memory': picovdpMemory,
+  'picovdp-priority': picovdpPriority,
+  'picovdp-line': picovdpLine,
   'memory-map': memoryMap,
   'zero-page': zeroPage,
   'basic-memory': basicMemory,

@@ -74,6 +74,12 @@
       "bytes": 177,
       "prg64": "CggKAKUyMDYwAAAArQ0DKYDwXam0ICegIBigqcmFQKnNhUGpu4VCqQaFQyB4CKm6hUCFQqkghUGiA9rmQyB4CPrK0PapyIVAqc2FQam8hULmQyB4CKIRoAggHqCgALmTCPAGICqgyID1ogCgFEweoKmaoAggkKBgogikQyAeoKVAICqgohalQSAqoMrQ-KVCTCqgQUM2NTAyAE5PIFNDUkVFTiBUTyBEUkFXIE9ODQoA"
     },
+    "assembly/split": {
+      "source": "samples/assembly/split.asm",
+      "built": "cl65",
+      "bytes": 344,
+      "prg64": "CggKAKUyMDYwAAAAIHugyQKQBSCxoJAHqS-gCUyQoCAYoKm8oAggkKCpEo1XCakGoAkgkKDOVwnQ9CCOCJxWCXitAAONVAmtAQONVQmplo0AA6kIjQEDqQGNA5ypjo0DnKkVogsgtKCpA6IKILSgWCCOCKkAogogtKB4rVQJjQADrVUJjQEDWCAVoEwYoCAMoPD7TAmgSK0DnCkD8BpKrVYJkAwayfCQAqkAjVYJqQCNA5ypk40DnGhsVAlUSElTIFNUQVlTIFNUSUxMLiBQUkVTUyBBIEtFWS4NCi0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KAH4tLl9fLi1-fi0uX18uLX5-LS5fXy4tfn4tLl9fLi1-fi0uX18uLX4ATkVFRFMgQklPUyAyIEFORCBBTiBBQzY1MDItUElDT1ZEUA0KAAAAAAA"
+    },
     "assembly/sprites": {
       "source": "samples/assembly/sprites.asm",
       "built": "cl65",

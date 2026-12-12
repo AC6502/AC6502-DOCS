@@ -1,0 +1,40 @@
+<svg class="dg" viewBox="0 0 660 602" role="img" aria-label="The four layouts to scale, each inside the 320 by 240 pixels of the screen"
+ xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+<title>The four layouts to scale, each inside the 320 by 240 pixels of the screen</title>
+<defs>
+<marker id="dg-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7"
+ orient="auto-start-reverse"><path class="dg-head" d="M0 0 L8 4 L0 8 z"/></marker>
+</defs>
+<text class="dg-t" x="0" y="16" text-anchor="start">Text</text>
+<text class="dg-a" x="304" y="16" text-anchor="end">VMODE 1</text>
+<rect class="dg-r3" x="0" y="24" width="304" height="228"/>
+<rect x="38" y="46.8" width="228" height="182.4" fill="#fff"/>
+<path class="dg-l" d="M43.7 46.8v182.4M49.4 46.8v182.4M55.1 46.8v182.4M60.8 46.8v182.4M66.5 46.8v182.4M72.2 46.8v182.4M77.9 46.8v182.4M83.6 46.8v182.4M89.3 46.8v182.4M95 46.8v182.4M100.7 46.8v182.4M106.4 46.8v182.4M112.1 46.8v182.4M117.8 46.8v182.4M123.5 46.8v182.4M129.2 46.8v182.4M134.9 46.8v182.4M140.6 46.8v182.4M146.3 46.8v182.4M152 46.8v182.4M157.7 46.8v182.4M163.4 46.8v182.4M169.1 46.8v182.4M174.8 46.8v182.4M180.5 46.8v182.4M186.2 46.8v182.4M191.9 46.8v182.4M197.6 46.8v182.4M203.3 46.8v182.4M209 46.8v182.4M214.7 46.8v182.4M220.4 46.8v182.4M226.1 46.8v182.4M231.8 46.8v182.4M237.5 46.8v182.4M243.2 46.8v182.4M248.9 46.8v182.4M254.6 46.8v182.4M260.3 46.8v182.4M38 54.4h228M38 62h228M38 69.6h228M38 77.2h228M38 84.8h228M38 92.4h228M38 100h228M38 107.6h228M38 115.2h228M38 122.8h228M38 130.4h228M38 138h228M38 145.6h228M38 153.2h228M38 160.8h228M38 168.4h228M38 176h228M38 183.6h228M38 191.2h228M38 198.8h228M38 206.4h228M38 214h228M38 221.6h228" stroke-width="0.5"/>
+<rect class="dg-open" x="38" y="46.8" width="228" height="182.4"/>
+<text class="dg-n" x="0" y="269" text-anchor="start">40 × 24 cells of 6 × 8</text>
+<text class="dg-n" x="0" y="286" text-anchor="start">Border: 40 at each side, 24 above and below</text>
+<text class="dg-t" x="356" y="16" text-anchor="start">Compact</text>
+<text class="dg-a" x="660" y="16" text-anchor="end">VMODE 2</text>
+<rect class="dg-r3" x="356" y="24" width="304" height="228"/>
+<rect x="386.4" y="46.8" width="243.2" height="182.4" fill="#fff"/>
+<path class="dg-l" d="M394 46.8v182.4M401.6 46.8v182.4M409.2 46.8v182.4M416.8 46.8v182.4M424.4 46.8v182.4M432 46.8v182.4M439.6 46.8v182.4M447.2 46.8v182.4M454.8 46.8v182.4M462.4 46.8v182.4M470 46.8v182.4M477.6 46.8v182.4M485.2 46.8v182.4M492.8 46.8v182.4M500.4 46.8v182.4M508 46.8v182.4M515.6 46.8v182.4M523.2 46.8v182.4M530.8 46.8v182.4M538.4 46.8v182.4M546 46.8v182.4M553.6 46.8v182.4M561.2 46.8v182.4M568.8 46.8v182.4M576.4 46.8v182.4M584 46.8v182.4M591.6 46.8v182.4M599.2 46.8v182.4M606.8 46.8v182.4M614.4 46.8v182.4M622 46.8v182.4M386.4 54.4h243.2M386.4 62h243.2M386.4 69.6h243.2M386.4 77.2h243.2M386.4 84.8h243.2M386.4 92.4h243.2M386.4 100h243.2M386.4 107.6h243.2M386.4 115.2h243.2M386.4 122.8h243.2M386.4 130.4h243.2M386.4 138h243.2M386.4 145.6h243.2M386.4 153.2h243.2M386.4 160.8h243.2M386.4 168.4h243.2M386.4 176h243.2M386.4 183.6h243.2M386.4 191.2h243.2M386.4 198.8h243.2M386.4 206.4h243.2M386.4 214h243.2M386.4 221.6h243.2" stroke-width="0.5"/>
+<rect class="dg-open" x="386.4" y="46.8" width="243.2" height="182.4"/>
+<text class="dg-n" x="356" y="269" text-anchor="start">32 × 24 cells of 8 × 8</text>
+<text class="dg-n" x="356" y="286" text-anchor="start">Border: 32 at each side, 24 above and below</text>
+<text class="dg-t" x="0" y="322" text-anchor="start">Graphics</text>
+<text class="dg-a" x="304" y="322" text-anchor="end">VMODE 3</text>
+<rect class="dg-r3" x="0" y="330" width="304" height="228"/>
+<rect x="30.4" y="330" width="243.2" height="228" fill="#fff"/>
+<path class="dg-l" d="M38 330v228M45.6 330v228M53.2 330v228M60.8 330v228M68.4 330v228M76 330v228M83.6 330v228M91.2 330v228M98.8 330v228M106.4 330v228M114 330v228M121.6 330v228M129.2 330v228M136.8 330v228M144.4 330v228M152 330v228M159.6 330v228M167.2 330v228M174.8 330v228M182.4 330v228M190 330v228M197.6 330v228M205.2 330v228M212.8 330v228M220.4 330v228M228 330v228M235.6 330v228M243.2 330v228M250.8 330v228M258.4 330v228M266 330v228M30.4 337.6h243.2M30.4 345.2h243.2M30.4 352.8h243.2M30.4 360.4h243.2M30.4 368h243.2M30.4 375.6h243.2M30.4 383.2h243.2M30.4 390.8h243.2M30.4 398.4h243.2M30.4 406h243.2M30.4 413.6h243.2M30.4 421.2h243.2M30.4 428.8h243.2M30.4 436.4h243.2M30.4 444h243.2M30.4 451.6h243.2M30.4 459.2h243.2M30.4 466.8h243.2M30.4 474.4h243.2M30.4 482h243.2M30.4 489.6h243.2M30.4 497.2h243.2M30.4 504.8h243.2M30.4 512.4h243.2M30.4 520h243.2M30.4 527.6h243.2M30.4 535.2h243.2M30.4 542.8h243.2M30.4 550.4h243.2" stroke-width="0.5"/>
+<rect class="dg-open" x="30.4" y="330" width="243.2" height="228"/>
+<text class="dg-n" x="0" y="575" text-anchor="start">32 × 30 cells of 8 × 8</text>
+<text class="dg-n" x="0" y="592" text-anchor="start">Border: 32 at each side</text>
+<text class="dg-t" x="356" y="322" text-anchor="start">Full</text>
+<text class="dg-a" x="660" y="322" text-anchor="end">VMODE 4</text>
+<rect class="dg-r3" x="356" y="330" width="304" height="228"/>
+<rect x="356" y="330" width="304" height="228" fill="#fff"/>
+<path class="dg-l" d="M363.6 330v228M371.2 330v228M378.8 330v228M386.4 330v228M394 330v228M401.6 330v228M409.2 330v228M416.8 330v228M424.4 330v228M432 330v228M439.6 330v228M447.2 330v228M454.8 330v228M462.4 330v228M470 330v228M477.6 330v228M485.2 330v228M492.8 330v228M500.4 330v228M508 330v228M515.6 330v228M523.2 330v228M530.8 330v228M538.4 330v228M546 330v228M553.6 330v228M561.2 330v228M568.8 330v228M576.4 330v228M584 330v228M591.6 330v228M599.2 330v228M606.8 330v228M614.4 330v228M622 330v228M629.6 330v228M637.2 330v228M644.8 330v228M652.4 330v228M356 337.6h304M356 345.2h304M356 352.8h304M356 360.4h304M356 368h304M356 375.6h304M356 383.2h304M356 390.8h304M356 398.4h304M356 406h304M356 413.6h304M356 421.2h304M356 428.8h304M356 436.4h304M356 444h304M356 451.6h304M356 459.2h304M356 466.8h304M356 474.4h304M356 482h304M356 489.6h304M356 497.2h304M356 504.8h304M356 512.4h304M356 520h304M356 527.6h304M356 535.2h304M356 542.8h304M356 550.4h304" stroke-width="0.5"/>
+<rect class="dg-open" x="356" y="330" width="304" height="228"/>
+<text class="dg-n" x="356" y="575" text-anchor="start">40 × 30 cells of 8 × 8</text>
+<text class="dg-n" x="356" y="592" text-anchor="start">No border</text>
+</svg>

@@ -1,0 +1,11 @@
+# "Frames and Interrupts" — one layer scrolled twice in every picture, by a
+# handler on port B. Where the waves are depends on when the machine is asked,
+# so this runs the program to its end: a key sets them moving, another stops
+# them, and BASIC has to come back with the handler and the interrupts gone.
+
+bios 2
+console video
+send X
+send X
+
+screen ^OK\s*$

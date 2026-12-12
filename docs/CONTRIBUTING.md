@@ -45,13 +45,14 @@ check:voice` stops at the common slips:
 
 ## The facts
 
-The tables come from `data/`, which is read out of the BIOS's source. Nobody types an address, a keyword or an error message
+The tables come from `data/`, which is read out of the BIOS's source and the video card's specification. Nobody types an address, a keyword or an error message
 onto a page by hand.
 
 ```sh
 npm run facts         # BIOS 2.x, from ../AC6502-BIOS, or from --bios <folder>
 npm run facts:check   # the same, changing nothing
 npm run facts:bios1   # BIOS 1.x, into data/bios-1/
+npm run facts:picovdp # the video card, from ../AC6502-PICOVDP/SPEC.md, or from --spec <file>
 ```
 
 | File in `data/` | What it has |
@@ -60,6 +61,8 @@ npm run facts:bios1   # BIOS 1.x, into data/bios-1/
 | `kernal.json` | Every call in the Kernal's jump table |
 | `memory-map.json` | The RAM, the ROM, the IO, and the name of everything in them |
 | `hardware.json` | The eight IO slots and their registers, and the colors |
+| `picovdp.json` | The video card's modes, frame, memory, colors and registers, from its specification |
+| `picovdp-words.json` | What the pages say about each register, with its bits. Written by hand. The build checks every name against `samples/lib/6502-VDP.inc` |
 | `basic-keywords.json`, `errors.json` | BASIC's keywords and messages |
 | `charset.json` | The 256 characters |
 | `systems.json` | What is on each machine. Written by hand, from the machines' repositories |
@@ -127,6 +130,18 @@ npm run build && npm run links
 
 A new feature comes with a page that says what to type, and a sample that shows the machine answers. Some pages print the
 BIOS's header, and `npm run check:voice` finds the ones that still show the old version.
+
+## After a change to the video card's specification
+
+```sh
+npm run facts:picovdp -- --check   # fails if SPEC.md has changed since data/picovdp.json was made
+npm run facts:picovdp
+git diff data/picovdp.json         # what changed. Each register's own text is in there, to compare
+npm run diagrams
+```
+
+Bring `data/picovdp-words.json` and the pages in `site/content/picovdp/` up to date with it. If only the SHA-256 changed, the
+change was in the specification's prose: read it there.
 
 ## After a new emulator
 

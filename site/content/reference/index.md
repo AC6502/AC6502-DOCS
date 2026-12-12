@@ -90,3 +90,5 @@ Not cards, but the same job:
   [every error message](/basic/errors) — the BASIC reference in full
 - [The memory map](/assembly/memory-map) and [The Kernal](/assembly/kernal) —
   the programmer's reference in full
+- [Every register](/picovdp/registers) of the video card of BIOS 2.x, and its
+  [256 colors](/picovdp/color)

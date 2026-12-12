@@ -1,6 +1,6 @@
 ---
 bios: 1
-other: /assembly/graphics
+other: /picovdp/registers
 ---
 
 # Every Register

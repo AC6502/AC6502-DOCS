@@ -197,6 +197,9 @@ that puts text mode back.
 handler that does must put them back before it returns, because the Kernal's
 next command on port A depends on them.
 
+[Frames and Interrupts](/picovdp/timing) has the other three, when each one comes, and a program that uses the line
+interrupt to split the screen in two.
+
 ## `BRK`
 
 `BRK` is a software interrupt, and on this machine it stops the program and

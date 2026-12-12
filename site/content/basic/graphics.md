@@ -120,6 +120,8 @@ The rows start out as:
 | 14 | Browns |
 | 15 | Blue-grays |
 
+[Colors](/picovdp/color) shows all 256.
+
 ## Sprites: `SPRITE`
 
 A sprite is a small picture that goes anywhere, over the tiles and not stuck to
@@ -144,6 +146,7 @@ Sprites are 8 pixels square. `VREG 1, 65` draws every one of them twice the
 size, and `VREG 1, 64` puts them back. `VREG` writes one of the card's
 **registers**, the settings that decide how it draws, and register 1 holds a
 few switches at once: 64 keeps the picture on, and 1 doubles the sprites.
+[Every Register](/picovdp/registers) has the others.
 
 ## Scrolling: `SCROLL`
 

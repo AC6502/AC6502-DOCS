@@ -1,0 +1,60 @@
+<svg class="dg" viewBox="0 0 660 400" role="img" aria-label="How long the card takes over one line, against the time there is for it"
+ xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+<title>How long the card takes over one line, against the time there is for it</title>
+<defs>
+<marker id="dg-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7"
+ orient="auto-start-reverse"><path class="dg-head" d="M0 0 L8 4 L0 8 z"/></marker>
+</defs>
+<text class="dg-t" x="8" y="18" text-anchor="start">The fullest line there can be, if one processor drew it all</text>
+<rect class="dg-r3" x="8" y="52" width="53.9" height="30"/>
+<text class="dg-a" x="35" y="72" text-anchor="middle">1</text>
+<rect class="dg-r2" x="61.9" y="52" width="95.1" height="30"/>
+<text class="dg-a" x="109.5" y="72" text-anchor="middle">2</text>
+<rect class="dg-r3" x="157" y="52" width="23.8" height="30"/>
+<text class="dg-a" x="168.9" y="72" text-anchor="middle">3</text>
+<rect class="dg-solid" x="180.8" y="52" width="191.1" height="30"/>
+<text class="dg-a dg-inv" x="276.4" y="72" text-anchor="middle">4</text>
+<rect class="dg-r2" x="371.9" y="52" width="31.5" height="30"/>
+<text class="dg-a" x="387.6" y="72" text-anchor="middle">5</text>
+<rect class="dg-r3" x="403.4" y="52" width="57.6" height="30"/>
+<text class="dg-a" x="432.2" y="72" text-anchor="middle">6</text>
+<rect class="dg-r" x="461" y="52" width="16.4" height="30"/>
+<text class="dg-a" x="469.2" y="72" text-anchor="middle">7</text>
+<text class="dg-a" x="485.4" y="72" text-anchor="start">24,780</text>
+<text class="dg-a" x="8" y="106" text-anchor="start">1</text>
+<text class="dg-n" x="24" y="106" text-anchor="start">Layer 0</text>
+<text class="dg-a" x="204" y="106" text-anchor="end">2,846</text>
+<text class="dg-a" x="224" y="106" text-anchor="start">2</text>
+<text class="dg-n" x="240" y="106" text-anchor="start">Layer 1</text>
+<text class="dg-a" x="420" y="106" text-anchor="end">5,021</text>
+<text class="dg-a" x="440" y="106" text-anchor="start">3</text>
+<text class="dg-n" x="456" y="106" text-anchor="start">Finding the sprites</text>
+<text class="dg-a" x="636" y="106" text-anchor="end">1,258</text>
+<text class="dg-a" x="8" y="126" text-anchor="start">4</text>
+<text class="dg-n" x="24" y="126" text-anchor="start">Drawing the sprites</text>
+<text class="dg-a" x="204" y="126" text-anchor="end">10,087</text>
+<text class="dg-a" x="224" y="126" text-anchor="start">5</text>
+<text class="dg-n" x="240" y="126" text-anchor="start">Looking up the colors</text>
+<text class="dg-a" x="420" y="126" text-anchor="end">1,662</text>
+<text class="dg-a" x="440" y="126" text-anchor="start">6</text>
+<text class="dg-n" x="456" y="126" text-anchor="start">Answering the 65C02</text>
+<text class="dg-a" x="636" y="126" text-anchor="end">3,040</text>
+<text class="dg-a" x="8" y="146" text-anchor="start">7</text>
+<text class="dg-n" x="24" y="146" text-anchor="start">Starting the line</text>
+<text class="dg-a" x="204" y="146" text-anchor="end">866</text>
+<text class="dg-t" x="8" y="190" text-anchor="start">The same kind of line, as the card does it, with two processors</text>
+<text class="dg-n" x="8" y="218" text-anchor="start">16 sprites on the line</text>
+<rect class="dg-r2" x="8" y="224" width="293" height="18"/>
+<rect class="dg-r3" x="8" y="224" width="253.2" height="18"/>
+<text class="dg-n" x="8" y="264" text-anchor="start">16, with the 65C02 busy in the card's memory</text>
+<rect class="dg-r2" x="8" y="270" width="396.5" height="18"/>
+<rect class="dg-r3" x="8" y="270" width="342.4" height="18"/>
+<text class="dg-n" x="8" y="310" text-anchor="start">32 sprites on the line</text>
+<rect class="dg-r2" x="8" y="316" width="381.9" height="18"/>
+<rect class="dg-r3" x="8" y="316" width="322.2" height="18"/>
+<text class="dg-n" x="8" y="356" text-anchor="start">32, with the 65C02 busy in the card's memory</text>
+<rect class="dg-r2" x="8" y="362" width="633.5" height="18"/>
+<rect class="dg-r3" x="8" y="362" width="461.3" height="18"/>
+<line class="dg-l dg-dash" x1="431.7" y1="34" x2="431.7" y2="394"/>
+<text class="dg-n" x="425.7" y="44" text-anchor="end">The time there is: 22,371</text>
+</svg>

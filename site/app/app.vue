@@ -6,8 +6,8 @@ const year = useRuntimeConfig().public.buildYear
 <template>
   <div class="font-sans text-[17px] leading-[1.65] text-neutral-950">
     <a href="#page" class="skip">Skip to the page</a>
-    <header class="border-b border-neutral-200 px-[5%] py-[18px]">
-      <div class="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-x-6 gap-y-3">
+    <header class="edges border-b border-neutral-200 py-[18px]">
+      <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <NuxtLink to="/" class="display text-[40px] no-underline">AC6502 Docs</NuxtLink>
         <nav aria-label="AC6502">
           <ul class="flex flex-wrap items-center gap-x-[22px] gap-y-2 text-[15px] font-medium">
@@ -24,8 +24,8 @@ const year = useRuntimeConfig().public.buildYear
     </header>
     <MachineMenu />
     <NuxtPage />
-    <footer class="bg-neutral-950 px-[5%] py-10 text-sm text-neutral-400">
-      <div class="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-6">
+    <footer class="edges bg-neutral-950 py-10 text-sm text-neutral-400">
+      <div class="flex flex-wrap items-center justify-between gap-6">
         <span class="display text-[32px] text-white">AC6502</span>
         <span>Open-source hardware and software. Designed by A.C. Wright.</span>
         <span>© {{ year }} A.C. Wright Design</span>

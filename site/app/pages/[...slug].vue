@@ -75,7 +75,7 @@ useHead({ link: [{ rel: 'canonical', href: () => `https://docs.ac6502.org${route
 </script>
 
 <template>
-  <div class="columns">
+  <div class="edges columns">
     <nav aria-label="Contents" class="contents-list" :class="{ open }">
       <button type="button" class="display" :aria-expanded="open" aria-controls="contents" @click="open = !open">
         <span>Contents</span><span aria-hidden="true">{{ open ? '–' : '+' }}</span>

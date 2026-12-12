@@ -784,7 +784,7 @@ function bootFlow() {
   const steps = [
     { label: 'Power on', sub: 'or the reset button' },
     { label: 'The Kernal starts', sub: 'sets up the video card and the console' },
-    { label: 'It looks for the cards', sub: 'one bit per slot: RAM, clock, disk, serial, sound, video' },
+    { label: 'It looks for the cards', sub: 'RAM, clock, disk, serial, sound and video' },
     { label: 'A cartridge?', sub: 'if one is fitted, it takes over here', cls: 'dg-r2' }
   ]
 

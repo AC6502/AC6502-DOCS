@@ -15,7 +15,7 @@
 <line class="dg-l" x1="280" y1="192" x2="280" y2="222" marker-end="url(#dg-arrow)"/>
 <rect class="dg-r" x="150" y="222" width="260" height="66"/>
 <text class="dg-t" x="164" y="248" text-anchor="start">It looks for the cards</text>
-<text class="dg-n" x="164" y="268" text-anchor="start">one bit per slot: RAM, clock, disk, serial, sound, video</text>
+<text class="dg-n" x="164" y="268" text-anchor="start">RAM, clock, disk, serial, sound and video</text>
 <line class="dg-l" x1="280" y1="288" x2="280" y2="318" marker-end="url(#dg-arrow)"/>
 <rect class="dg-r2" x="150" y="318" width="260" height="66"/>
 <text class="dg-t" x="164" y="344" text-anchor="start">A cartridge?</text>

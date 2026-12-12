@@ -5,7 +5,9 @@ family of homebrew 65C02 computers. A friendly, tutorial-first manual in the
 spirit of the Commodore 64 and VIC-20 books that came in the box, and a
 companion to the more technical READMEs in the sibling repos below.
 
-Published at **<https://docs.ac6502.org/v1/>**.
+> **Retired on 2026-12-12.** This edition is no longer published. The guide at
+> <https://docs.ac6502.org/> covers BIOS 1.x and 2.x for all five machines, and the old
+> `/v1/` addresses go to its pages. This branch is kept as a record, as it stood.
 
 > **This branch is the frozen legacy edition.** It documents the TMS9918A video
 > card and BIOS v1.6, the last 1.x release, for the COB, DEV, KIM, VCS,
@@ -544,10 +546,7 @@ machine does not have, and the union would wave it through.
 
 ## Deploying
 
-This branch does not deploy itself. A push to `v1` runs
-`.github/workflows/redeploy.yml`, which starts `deploy.yml` on `main`. That
-workflow builds `main` at the site root, builds this branch into `/v1/`, and
-publishes both as one Pages artifact.
+This branch is no longer built or published. `main` holds the site.
 
 ## Repository layout
 

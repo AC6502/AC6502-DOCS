@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 //
-// Toolchain preflight (PLAN.md, Phase 1, task 4).
+// Toolchain preflight.
 //
-// Checks that everything the sample harness needs is installed and new enough,
-// and reports on the optional tools the cross-development chapter (Phase 5)
-// will tell readers to install. Every claim the docs make about a prerequisite
+// Checks that everything `npm run verify` needs is installed and new enough,
+// and reports on the optional tools the cross-development chapter tells
+// readers to install. Every claim the docs make about a prerequisite
 // is backed by a check in here.
 //
 //   npm run preflight            # report, exit non-zero if a required tool is missing
@@ -23,7 +23,7 @@
 // HEAD build still reports `V2.19 - Git <sha>`. Both checks assemble a probe.
 
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -118,7 +118,9 @@ const checks = [
   { name: 'cl65', required: true, run: checkCc65 },
   { name: 'cl65-w65c02', required: false, run: checkCc65W65C02 },
   { name: 'bastok', required: true, run: checkBastok },
-  { name: 'cffs', required: false, run: () => checkOptional('cffs', ['--version'], 'Build CompactFlash disk images') },
+  { name: 'cffs', required: true, run: () => checkOptional('cffs', ['--version'], 'Build CompactFlash disk images') },
+  { name: 'magick', required: true, run: () => checkOptional('magick', ['--version'], 'Scale and compare the screenshots') },
+  { name: 'chrome', required: true, run: checkChrome },
   { name: 'bin2woz', required: false, run: () => checkOptional('bin2woz', ['--version'], 'Turn a binary into a Wozmon paste-able upload') },
   { name: 'minipro', required: false, run: () => checkOptional('minipro', ['--version'], 'Burn AT28C256 EEPROMs with a TL866') }
 ]
@@ -137,7 +139,7 @@ function checkNode() {
 /**
  * Locate the emulator CLI.
  *
- * `$SIXFIVEOHTWO` wins if set (that is how CI points at a checkout it built),
+ * `$SIXFIVEOHTWO` wins if set (a checkout you built, say),
  * then the `6502` shim the desktop app installs.
  */
 export function emulatorCommand() {
@@ -183,8 +185,7 @@ function checkEmulator() {
  *
  * `build-embeds.mjs` builds every BASIC payload with `--bios 2`. An older
  * bastok has no 2.x table, and one without the option at all would stop on it,
- * so this says why before the embeds check does. CI pins the same release
- * (`BASTOK_REF` in verify.yml).
+ * so this says why before the embeds check does.
  */
 export const BASTOK_MIN_VERSION = '1.1.0'
 
@@ -201,6 +202,22 @@ function checkBastok() {
   return older
     ? { ok: false, version, detail: `need >= ${BASTOK_MIN_VERSION}, the first with the BIOS 2.x token table (--bios 2)` }
     : { ok: true, version, detail: `${purpose}, --bios 2` }
+}
+
+/** The browser that presses the buttons in check-demos.mjs, or undefined. $CHROME can name another Chromium. */
+export function chromePath() {
+  return [
+    process.env.CHROME,
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/usr/bin/google-chrome',
+    '/usr/bin/chromium',
+    '/usr/bin/chromium-browser'
+  ].find((path) => path && existsSync(path))
+}
+
+function checkChrome() {
+  const path = chromePath()
+  return { ok: Boolean(path), detail: path ?? 'Presses the buttons on the pages. $CHROME can name another Chromium' }
 }
 
 /** cc65 is installed and can assemble what the samples and templates use. */

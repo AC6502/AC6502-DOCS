@@ -93,9 +93,10 @@ From the repository's own folder:
 npm run check:voice
 npm run build
 npm run links -- --offline  # every link and heading in the built site; without --offline, the web too
+npm run demos               # every button that starts an emulator, pressed in Chrome
 ```
 
-[docs/CONTRIBUTING.md](../docs/CONTRIBUTING.md) has the other checks, and what to do before a push.
+[docs/CONTRIBUTING.md](../docs/CONTRIBUTING.md) has the other checks. `npm run verify` runs them all, before a push.
 
 ## Where things are
 

@@ -27,6 +27,9 @@ npm --prefix site install
 npm run dev     # the site at http://localhost:3000, reloading as you edit
 ```
 
+A pull request needs no more than that: we run the checks on it. A push to `main` publishes the site, so `npm run verify` comes
+first, which checks everything in about a minute.
+
 - **[site/README.md](site/README.md):** writing a page: text for one machine or one BIOS, listings, pictures and tables.
 - **[docs/CONTRIBUTING.md](docs/CONTRIBUTING.md):** how the guide should sound, adding a listing, the checks, and what to do
   after a new BIOS or emulator.

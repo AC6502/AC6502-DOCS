@@ -5,6 +5,7 @@ import { createServer } from 'node:http'
 import { extname, join, normalize } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+const port = Number(process.env.PORT ?? 3000)
 const out = fileURLToPath(new URL('../.output/public', import.meta.url))
 const types = {
   '.css': 'text/css', '.html': 'text/html; charset=utf-8', '.ico': 'image/x-icon', '.js': 'text/javascript', '.json': 'application/json',
@@ -28,4 +29,4 @@ createServer((request, response) => {
   const file = found ?? join(out, '404.html')
   response.writeHead(found ? 200 : 404, { 'content-type': types[extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-cache' })
   createReadStream(file).pipe(response)
-}).listen(3000, 'localhost', () => console.log('The site is at http://localhost:3000'))
+}).listen(port, 'localhost', () => console.log(`The site is at http://localhost:${port}`))

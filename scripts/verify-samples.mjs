@@ -1,34 +1,37 @@
 #!/usr/bin/env node
 //
-// Sample harness (PLAN.md, Phase 1, task 3).
+// The sample harness.
 //
 // Every listing in the docs is a real file under `samples/`, included into the
 // Markdown by path, and executed here on the actual emulator with its output
 // asserted. The prose cannot drift from the tested file, because it *is* the
 // tested file.
 //
-//   npm run verify                    # every case
-//   npm run verify -- basic/hello     # cases whose path contains this
-//   npm run verify -- --verbose       # print console output for passing cases too
-//   npm run verify -- --bios 1        # only on BIOS 1.x; without it, each case runs on both lines
+//   npm run samples                    # every case
+//   npm run samples -- basic/hello     # cases whose path contains this
+//   npm run samples -- --verbose       # print console output for passing cases too
+//   npm run samples -- --bios 1        # only on BIOS 1.x; without it, each case runs on both lines
+//   npm run samples -- --jobs 4        # how many emulators at a time
+//   npm run samples -- --times         # say how long each case took
 //
 // A case runs on BIOS 2.x and on BIOS 1.x, unless its .expect says `bios 2` or `bios 1`. A picture is compared on 2.x
 // only, because the two video cards draw their colors differently. samples/bios-1/ holds the programs only 1.x runs.
 //
 // The method is the one in AC6502-EMULATOR/docs/DRIVING.md: boot once, snapshot at
-// the prompt, restore per case, wait rather than sleep, bound everything, and
-// branch on exit codes.
+// the prompt, restore per case, wait rather than sleep, and bound everything.
+// Several machines run side by side (scripts/lib/machine.mjs drives each one).
 
-import { spawn, spawnSync } from 'node:child_process'
+import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { availableParallelism } from 'node:os'
 import { dirname, extname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { BIOS1, MACHINE_FLAGS, assertBooted, assertMachine, emulatorCommand } from './preflight.mjs'
+import { BUILD, Machine, assemble, durationMs, isVideo, run, sideBySide } from './lib/machine.mjs'
+import { BIOS1, MACHINE_FLAGS, emulatorCommand } from './preflight.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const SAMPLES = join(ROOT, 'samples')
-const BUILD = join(SAMPLES, 'build')
 // The keyword reference's worked examples. Hand-authored rather than extracted,
 // because "what is this keyword for" is a writing job — but every one of them is
 // typed into the machine here, and the output the reference prints is the output
@@ -39,11 +42,9 @@ const KEYWORDS_1 = new Set(
 )
 // A prepared CompactFlash image for `console storage` cases, built fresh by
 // `buildStorageFixture()` before any machine boots — not checked into git,
-// same treatment as the assembled .prg files below.
+// same treatment as the assembled .prg files beside it.
 const STORAGE_FIXTURE = join(BUILD, 'storage-fixture.img')
 
-// Pinned so a run on a laptop and a run on a CI box land in the same machine.
-const RTC = '2026-01-01T00:00:00'
 // Off the emulator's default so a harness run cannot collide with the app the
 // author has open.
 const BASE_PORT = Number(process.env.VERIFY_PORT ?? 6512)
@@ -53,6 +54,9 @@ const DEFAULT_TIMEOUT = '20s'
 // cycles — about two seconds at 1 MHz. Cycles rather than wall time, so the
 // result does not depend on how fast the host is.
 const DEFAULT_SETTLE_CYCLES = 2_000_000
+// The same for a program line, which is only stored. Nothing is lost if one
+// takes longer: the machine holds the next line back until it is ready for it.
+const LINE_CYCLES = 250_000
 
 /**
  * The machines a case can ask for. `video storage` is a video console with the
@@ -61,7 +65,6 @@ const DEFAULT_SETTLE_CYCLES = 2_000_000
  * the result is on the screen and a serial console has no card to put it on.
  */
 const CONSOLES = ['serial', 'video', 'storage', 'video storage']
-const isVideo = (mode) => mode.startsWith('video')
 const hasStorage = (mode) => mode.endsWith('storage')
 
 /**
@@ -70,8 +73,8 @@ const hasStorage = (mode) => mode.endsWith('storage')
  * A cartridge case is not like any other case here, and the difference is not
  * a convenience: a cartridge REPLACES $C000-$FFFF, so there is no BASIC prompt
  * to restore to and the shared snapshot is meaningless. Each one therefore
- * gets its own emulator process, started with --cart, run to its timeout, and
- * asserted on what it printed. That also means no `screen`, `picture` or
+ * gets its own emulator process, started with --cart, run until it prints the
+ * last line expected of it, and asserted on what it printed. That also means no `screen`, `picture` or
  * `send`: those all go through the debugger on a machine this harness kept a
  * handle on, and this one is a one-shot.
  *
@@ -330,370 +333,139 @@ function parseExpect(path) {
 }
 
 // ---------------------------------------------------------------------------
-// Driving one emulator
-// ---------------------------------------------------------------------------
-
-class Machine {
-  constructor(consoleMode, port, bios) {
-    this.bios = bios
-    this.consoleMode = consoleMode
-    this.port = port
-    this.state = join(BUILD, `ready-${bios}-${consoleMode.replace(/\s+/g, '-')}.state`)
-    this.emulator = emulatorCommand()
-  }
-
-  async start() {
-    const args = [
-      ...this.emulator.prefix,
-      'run',
-      '--headless',
-      '--quiet',
-      '--debug',
-      '--debug-port',
-      String(this.port),
-      '--rtc',
-      RTC,
-      ...(this.bios === 1 ? BIOS1.flags : MACHINE_FLAGS),
-      // A ceiling on the whole session, so a wedged machine fails the run
-      // instead of holding CI open. A machine stays up for the whole harness,
-      // which takes about 10 minutes on a CI runner, so this has to be well
-      // above that: at 600s, a slow runner's last cases all lost their emulator.
-      '--timeout',
-      '1800s',
-      // Held at the first instruction until the harness asks it to run. BIOS
-      // 2.0 reaches its prompt in a third of a second of turbo, which is less
-      // time than it takes to connect, so a machine that started on its own
-      // would print its header before anything was watching.
-      '--pause'
-    ]
-    if (isVideo(this.consoleMode)) args.push('--console', 'video')
-    if (hasStorage(this.consoleMode)) args.push('--cf', STORAGE_FIXTURE)
-
-    this.process = spawn(this.emulator.command, args, { stdio: 'ignore' })
-    this.process.on('error', (error) => {
-      throw new Error(`could not start the emulator: ${error.message}`)
-    })
-
-    await this.waitForServer()
-    assertMachine(JSON.parse(this.dbg(['info', '--json'], { required: true }).out), this.consoleMode, this.bios === 1 ? BIOS1.card : undefined)
-
-    // Boot to the BASIC prompt once, then snapshot: a restore is about a
-    // millisecond against the 330,000 cycles it takes to boot, and it is exact,
-    // so one case cannot leak into the next.
-    this.waitForPrompt()
-    this.dbg(['state', 'save', this.state], { required: true })
-  }
-
-  /**
-   * Block until BASIC's `OK` prompt is up.
-   *
-   * With a serial console the prompt is in the console byte stream, so this is
-   * one blocking wait. With a video console it is *on the screen* and nothing
-   * reaches the stream, so the machine is advanced in emulated-cycle steps and
-   * the screen is read between them — still waiting rather than sleeping, and
-   * still independent of how fast the host is.
-   */
-  waitForPrompt() {
-    // BIOS 1.x waits at its splash. Check which BIOS it names, then press Enter for BASIC.
-    if (this.bios === 1) {
-      const video = isVideo(this.consoleMode)
-      if (video) for (let i = 0; i < 30 && !this.screen().includes('ESC=MONITOR'); i++) this.settle(200_000)
-      const splash = video ? this.screen()
-        : JSON.parse(this.dbg(['wait', '--serial', 'ESC=MONITOR', '--run', 'turbo', '--timeout', '60s', '--json'], { required: true }).out).output
-      assertBooted(this.consoleMode, splash ?? '', BIOS1.header)
-      if (video) {
-        this.dbg(['send', '\\r'], { required: true })
-        this.settle(1_000_000)
-        if (!/^OK\s*$/m.test(this.screen())) throw new Error('the BIOS 1.x machine never reached the OK prompt')
-      } else this.dbg(['send', '\\r', '--wait', 'OK', '--timeout', '60s'], { required: true })
-      return
-    }
-
-    // A storage machine is still a serial console — the only difference is
-    // the --cf attached at boot — so it waits the same way.
-    if (!isVideo(this.consoleMode)) {
-      const boot = this.dbg(['wait', '--serial', 'OK', '--run', 'turbo', '--timeout', '60s', '--json'], { required: true })
-      assertBooted(this.consoleMode, JSON.parse(boot.out).output ?? '')
-      return
-    }
-
-    // Booting to the prompt costs about 330,000 cycles: BIOS 2.0 has no splash
-    // to wait out. Twenty steps of 100k is ample headroom.
-    for (let i = 0; i < 20; i++) {
-      this.dbg(['wait', '--cycles', '100000', '--run', 'turbo', '--timeout', '60s'], { required: true })
-      // Screen rows are padded to the full 40 columns, so the prompt is `OK`
-      // followed by 38 spaces.
-      const screen = this.screen()
-      if (/^OK\s*$/m.test(screen)) return assertBooted(this.consoleMode, screen)
-    }
-    throw new Error('video machine never reached the OK prompt')
-  }
-
-  screen() {
-    return this.dbg(['screen', 'text'], { required: true }).out
-  }
-
-  /** Advance the machine by a fixed emulated-cycle budget. */
-  settle(cycles) {
-    this.dbg(['wait', '--cycles', String(cycles), '--run', 'turbo', '--timeout', '60s'], {
-      required: true
-    })
-  }
-
-  async waitForServer() {
-    const deadline = Date.now() + 60_000
-    while (Date.now() < deadline) {
-      if (this.dbg(['info']).status === 0) return
-      if (this.process.exitCode !== null) {
-        throw new Error(`emulator exited with ${this.process.exitCode} before the debug server came up`)
-      }
-      await new Promise((r) => setTimeout(r, 100))
-    }
-    throw new Error(`emulator debug server did not come up on port ${this.port}`)
-  }
-
-  /** Back to the saved prompt, running. */
-  reset() {
-    this.dbg(['state', 'load', this.state], { required: true })
-    this.dbg(['run'], { required: true })
-  }
-
-  dbg(args, { required = false } = {}) {
-    // Connection flags go after the subcommand, not before it.
-    const result = spawnSync(
-      this.emulator.command,
-      [...this.emulator.prefix, 'dbg', ...args, '--port', String(this.port)],
-      { encoding: 'utf-8', timeout: 120_000 }
-    )
-
-    if (required && result.status !== 0) {
-      throw new Error(
-        `6502 dbg ${args.join(' ')} failed (${result.status}): ${(result.stderr || '').trim()}`
-      )
-    }
-
-    // The console sends CRLF, as a real serial terminal does.
-    return { ...result, out: (result.stdout ?? '').replace(/\r/g, '') }
-  }
-
-  stop() {
-    this.process?.kill()
-  }
-}
-
-// ---------------------------------------------------------------------------
 // Running a case
 // ---------------------------------------------------------------------------
 
-function buildAssembly(caseFile) {
-  mkdirSync(BUILD, { recursive: true })
-  const prg = join(BUILD, caseFile.name.replace(/[\/\\]/g, '-') + '.prg')
-
-  const result = spawnSync(
-    'cl65',
-    [
-      '-t', 'none',
-      '-C', join(SAMPLES, 'lib', '6502.cfg'),
-      // 6502-VDP.inc, AC6502-ASM's include, lives in samples/lib, next to the config.
-      '--asm-include-dir', join(SAMPLES, 'lib'),
-      '-o', prg,
-      caseFile.path
-    ],
-    { encoding: 'utf-8' }
-  )
-
-  if (result.status !== 0) {
-    throw new Error(`cl65 failed:\n${(result.stderr || result.stdout || '').trim()}`)
-  }
-
-  return prg
+/** What the output, or the screen, has that it shouldn't, and hasn't that it should. */
+function check(spec, output) {
+  return [
+    ...spec.expect.filter(({ pattern }) => !new RegExp(pattern, 'm').test(output)).map(({ pattern, where }) => `${where}: expected /${pattern}/`),
+    ...spec.absent.filter(({ pattern }) => new RegExp(pattern, 'm').test(output)).map(({ pattern, where }) => `${where}: unexpected /${pattern}/`)
+  ]
 }
+
+const outcome = (output, failures) => ({ ok: !failures.length, output: [output].flat().join('\n'), reason: failures.join('\n       ') })
 
 /**
- * Build a cartridge case into a .crt, named with its size.
- *
- * The suffix is not decoration. Everything that loads a .crt picks the mapper
- * from the byte count and warns when the name disagrees, so building this as
- * `flash-hello.crt` would put a warning on stderr on every run — correctly.
- * The name is a label; the bytes decide.
+ * `OK` in a `wait` is BASIC's prompt: the word on a line of its own. Without the
+ * line, the echo of a POKE is a prompt, and so is half of WOODSMOKE.
  */
-function buildCartridge(caseFile) {
-  mkdirSync(BUILD, { recursive: true })
-  const crt = join(
-    BUILD,
-    `${caseFile.name.replace(/[\/\\]/g, '-')}-${caseFile.spec.cart}.crt`
-  )
-
-  const result = spawnSync(
-    'cl65',
-    [
-      '-t', 'none',
-      '-C', join(SAMPLES, 'lib', `6502-${caseFile.spec.cart}.cfg`),
-      '--asm-include-dir', join(SAMPLES, 'lib'),
-      '-o', crt,
-      caseFile.path
-    ],
-    { encoding: 'utf-8' }
-  )
-
-  if (result.status !== 0) {
-    throw new Error(`cl65 failed:\n${(result.stderr || result.stdout || '').trim()}`)
-  }
-
-  return crt
-}
-
-/** "20s", "500ms", "5m" — the emulator's own spelling, in milliseconds. */
-function durationMs(text) {
-  const m = /^(\d+)(ms|s|m)$/.exec(text.trim())
-  if (!m) throw new Error(`cannot read a duration from "${text}"`)
-  return Number(m[1]) * { ms: 1, s: 1000, m: 60_000 }[m[2]]
-}
+const atPrompt = (pattern) => pattern.replace(/\bOK\b/g, '(?:^|\\n)OK\\r?\\n')
 
 /**
  * Run a cartridge case in its own emulator and assert on what it printed.
+ *
+ * It stops at the last line the case expects. `--exit-on` reads the output as
+ * one string, CRLF and all, so that line's `^` and `$` are spelled out.
  *
  * --no-cart-save because a cart that programs itself would otherwise leave a
  * .sav beside the image, and the next run would start from the save rather
  * than from the erased chip — so the case would pass once and then assert
  * something different for the rest of the day.
  */
-function runCartCase(caseFile) {
-  const { spec } = caseFile
-  const crt = buildCartridge(caseFile)
+async function runCartCase({ spec, path, bios }) {
   const { command, prefix } = emulatorCommand()
-  const budget = durationMs(spec.timeout)
+  const last = spec.expect.at(-1)?.pattern.replace(/^\^/, '(?:^|\\n)').replace(/(?<!\\)\$$/, '\\r?\\n')
 
-  const result = spawnSync(
+  const result = await run(
     command,
     [
       ...prefix,
       'run',
       '--headless',
-      ...(caseFile.bios === 1 ? BIOS1.flags : MACHINE_FLAGS),
-      '--cart', crt,
+      ...(bios === 1 ? BIOS1.flags : MACHINE_FLAGS),
+      '--cart', await assemble(path, spec.cart),
       '--no-cart-save',
-      '--timeout', spec.timeout
+      '--timeout', spec.timeout,
+      ...(last ? ['--exit-on', last] : [])
     ],
-    { encoding: 'utf-8', timeout: budget + 10_000 }
+    { timeout: durationMs(spec.timeout) + 10_000 }
   )
 
-  if (result.error) {
-    return { ok: false, output: '', reason: `the emulator did not run: ${result.error.message}` }
-  }
-
-  const output = (result.stdout || '').replace(/\r/g, '')
-  const failures = []
-
-  for (const { pattern, where } of spec.expect) {
-    if (!new RegExp(pattern, 'm').test(output)) failures.push(`${where}: expected /${pattern}/`)
-  }
-  for (const { pattern, where } of spec.absent) {
-    if (new RegExp(pattern, 'm').test(output)) failures.push(`${where}: unexpected /${pattern}/`)
-  }
-
-  return failures.length
-    ? { ok: false, output, reason: failures.join('\n       ') }
-    : { ok: true, output }
+  const output = result.stdout.replace(/\r/g, '')
+  if (!output) return outcome('', [`the cartridge printed nothing (${result.status}): ${result.stderr.trim()}`])
+  return outcome(output, check(spec, output))
 }
 
-function runCase(machine, caseFile) {
-  const { spec } = caseFile
-  const video = isVideo(spec.console)
-  machine.reset()
+async function runCase(machine, { spec, kind, lines, path, runs }) {
+  await machine.call('exec.pause')
+  await machine.call('state.load', { state: machine.ready })
 
-  let output = ''
+  const output = []
 
   /**
    * Send a line and get back to a quiescent machine.
    *
    * Over serial that means waiting for a pattern in the console stream. On a
    * video machine there is no stream to wait on, so the machine is advanced by
-   * a fixed emulated-cycle budget instead — deterministic, because the clock is
-   * pinned and turbo is not paced against the host.
+   * a fixed emulated-cycle budget instead, and stands still between one line
+   * and the next.
+   *
+   * A video case that names a `wait` is watching the serial line: with the
+   * serial mirror on, what the screen prints goes down the cable as well, and
+   * that copy is a console stream like a serial machine's. Program lines are
+   * still typed blind, since the mirror is off until the program turns it on.
    */
-  const send = (text, waitFor) => {
-    // A video case that names a `wait` is watching the serial line: with the
-    // serial mirror on, what the screen prints goes down the cable as well, and
-    // that copy is a console stream like a serial machine's. Program lines are
-    // still typed blind, since the mirror is off until the program turns it on.
-    if (video && spec.waitSerial && waitFor === spec.wait) {
-      const sent = machine.dbg(['send', text, '--wait', waitFor, '--timeout', spec.timeout])
-      machine.settle(spec.cycles)
-      return sent
+  const send = async (text) => {
+    await machine.type(text)
+    let matched = true
+    if (!machine.video || spec.waitSerial) {
+      const waited = await machine.wait(atPrompt(spec.wait), spec.timeout)
+      output.push(waited.output)
+      matched = waited.matched
     }
-    if (video) {
-      const sent = machine.dbg(['send', text, '--timeout', spec.timeout], { required: true })
-      machine.settle(spec.cycles)
-      return { status: 0, out: sent.out }
-    }
-    return machine.dbg(['send', text, '--wait', waitFor, '--timeout', spec.timeout])
+    if (machine.video) await machine.advance(spec.cycles)
+    return matched
   }
 
-  if (caseFile.kind === 'bas' || caseFile.kind === 'example') {
-    const source = caseFile.lines ?? readFileSync(caseFile.path, 'utf-8').split('\n')
-
-    for (const line of source) {
-      const trimmed = line.trim()
-      if (!trimmed) continue
-      // A stored program line prints nothing back, so it waits for its own echo.
-      // A line typed at the prompt runs there and then, so it waits for the
-      // prompt to come back.
-      const waitFor = /^\d/.test(trimmed)
-        ? '^' + escapeRegExp(trimmed.split(/\s+/)[0])
-        : spec.wait
-      output += send(`${trimmed}\\r`, waitFor).out
+  if (kind === 'bas' || kind === 'example') {
+    for (const raw of lines ?? readFileSync(path, 'utf-8').split('\n')) {
+      const line = raw.trim()
+      if (!line) continue
+      // A line typed at the prompt runs there and then, and the prompt comes back.
+      if (!/^\d/.test(line)) await send(`${line}\\r`)
+      else {
+        // A stored program line prints nothing back, so it waits for its own echo.
+        await machine.type(`${line}\\r`)
+        if (machine.video) await machine.advance(LINE_CYCLES)
+        else {
+          const echo = await machine.wait(escapeRegExp(line) + '\\r?\\n', spec.timeout)
+          output.push(echo.output.trimEnd())
+          if (!echo.matched) return outcome(output, [`the machine never echoed "${line}"`])
+        }
+      }
     }
   } else {
-    const prg = caseFile.kind === 'asm' ? buildAssembly(caseFile) : caseFile.path
-    machine.dbg(['load', 'program', prg], { required: true })
+    await machine.load(kind === 'asm' ? await assemble(path) : path)
   }
 
   // An example typed at the prompt has already run by the time it is entered.
-  if (caseFile.runs !== false) {
-    const run = send('RUN\\r', spec.wait)
-    output += run.out
-    if (run.status !== 0) {
-      return { ok: false, output, reason: `RUN never matched /${spec.wait}/ within ${spec.timeout}` }
-    }
+  if (runs !== false && !(await send('RUN\\r'))) {
+    return outcome(output, [`RUN never matched /${spec.wait}/ within ${spec.timeout}`])
   }
-
   for (const text of spec.sends) {
-    const extra = send(text, spec.wait)
-    output += extra.out
-    if (extra.status !== 0) {
-      return { ok: false, output, reason: `send "${text}" never matched /${spec.wait}/` }
-    }
+    if (!(await send(text))) return outcome(output, [`send "${text}" never matched /${spec.wait}/`])
   }
 
-  const failures = []
-
-  for (const { pattern, where } of spec.expect) {
-    if (!new RegExp(pattern, 'm').test(output)) failures.push(`${where}: expected /${pattern}/`)
-  }
-  for (const { pattern, where } of spec.absent) {
-    if (new RegExp(pattern, 'm').test(output)) failures.push(`${where}: unexpected /${pattern}/`)
-  }
+  const failures = check(spec, output.join('\n'))
 
   if (spec.screen.length) {
-    const screen = machine.screen()
-    output += `\n--- screen ---\n${screen}`
+    const screen = await machine.screen()
+    output.push(`--- screen ---\n${screen}`)
     for (const { pattern, where } of spec.screen) {
       if (!new RegExp(pattern, 'm').test(screen)) failures.push(`${where}: screen expected /${pattern}/`)
     }
   }
 
   if (spec.picture && machine.bios === 2) {
-    const { hash } = JSON.parse(machine.dbg(['screen', 'hash', '--json'], { required: true }).out)
-    output += `\n--- picture ---\n${hash}`
+    const { hash } = await machine.call('screen.hash')
+    output.push(`--- picture ---\n${hash}`)
     if (hash !== spec.picture.hash) {
       failures.push(`${spec.picture.where}: picture is ${hash}, expected ${spec.picture.hash}`)
     }
   }
 
-  return failures.length
-    ? { ok: false, output, reason: failures.join('\n       ') }
-    : { ok: true, output }
+  return outcome(output, failures)
 }
 
 function escapeRegExp(text) {
@@ -732,39 +504,44 @@ function buildStorageFixture() {
 // Driver
 // ---------------------------------------------------------------------------
 
+/** Roughly how much there is to run, in emulated cycles. It only decides what starts first. */
+function work({ spec, lines, path, kind }) {
+  if (!isVideo(spec.console)) return 200_000
+  const typed = kind === 'asm' || kind === 'prg' ? 0 : (lines ?? readFileSync(path, 'utf-8').split('\n')).length
+  return typed * LINE_CYCLES + (1 + spec.sends.length) * spec.cycles
+}
+
 async function main() {
   const args = process.argv.slice(2)
+  const value = (flag) => (args.includes(flag) ? Number(args[args.indexOf(flag) + 1]) : null)
   const verbose = args.includes('--verbose')
-  const filters = args.filter((a, n) => !a.startsWith('--') && args[n - 1] !== '--bios')
-
-  if (!existsSync(SAMPLES)) {
-    console.log('verify: no samples/ directory')
-    return
-  }
+  const times = args.includes('--times')
+  const only = value('--bios')
+  const jobs = value('--jobs') ?? Math.max(2, availableParallelism() - 2)
+  const filters = args.filter((a, n) => !a.startsWith('--') && !['--bios', '--jobs'].includes(args[n - 1]))
 
   let cases = [...discover(), ...discoverExamples()]
   if (filters.length) {
     cases = cases.filter((c) => filters.some((f) => c.name.includes(f)))
   }
 
+  // Each case once for each line it runs on.
+  cases = cases.flatMap((c) => c.spec.bios.filter((v) => !only || v === only).map((bios) => ({ ...c, bios })))
+
   if (!cases.length) {
-    console.error('verify: no cases matched')
+    console.error('samples: no cases matched')
     process.exit(1)
   }
 
-  // Each case once for each line it runs on.
-  const only = args.includes('--bios') ? Number(args[args.indexOf('--bios') + 1]) : null
-  cases = cases.flatMap((c) => c.spec.bios.filter((v) => !only || v === only).map((bios) => ({ ...c, bios, mode: `${bios} ${c.spec.console}` })))
-
   const needsAssembler = cases.some((c) => c.kind === 'asm')
   if (needsAssembler && spawnSync('cl65', ['--version']).error) {
-    console.error('verify: cl65 is not installed — run `npm run preflight`')
+    console.error('samples: cl65 is not installed — run `npm run preflight`')
     process.exit(1)
   }
 
   const needsStorage = cases.some((c) => hasStorage(c.spec.console) && !c.spec.cart)
   if (needsStorage && spawnSync('cffs', ['--version']).error) {
-    console.error('verify: cffs is not installed — run `npm run preflight`')
+    console.error('samples: cffs is not installed — run `npm run preflight`')
     process.exit(1)
   }
 
@@ -772,57 +549,81 @@ async function main() {
   mkdirSync(BUILD, { recursive: true })
   if (needsStorage) buildStorageFixture()
 
-  // A cart case brings its own emulator, so it does not put a mode on this
-  // list — otherwise a run filtered down to cart cases alone would boot a
-  // machine to the BASIC prompt and never use it.
-  const modes = [...new Set(cases.filter((c) => !c.spec.cart).map((c) => c.mode))]
-  const machines = new Map()
+  // One pile of cases for each kind of machine, the longest case on top. A cart case brings its own emulator.
+  const piles = new Map()
+  for (const [n, c] of cases.entries()) {
+    const kind = c.spec.cart ? 'cart' : `${c.bios} ${c.spec.console}`
+    if (!piles.has(kind)) piles.set(kind, { kind, bios: c.bios, console: c.spec.console, machines: 0, cases: [] })
+    piles.get(kind).cases.push({ ...c, n, work: work(c) })
+  }
+  for (const pile of piles.values()) pile.cases.sort((a, b) => b.work - a.work)
+
+  const started = []
+  const results = []
+  let printed = 0
   let failed = 0
 
-  try {
-    for (const [i, mode] of modes.entries()) {
-      const machine = new Machine(mode.slice(2), BASE_PORT + i, Number(mode[0]))
-      // Registered before it starts, so a machine the harness refuses is still
-      // stopped on the way out rather than left running on its port.
-      machines.set(mode, machine)
-      await machine.start()
-    }
-
-    for (const caseFile of cases) {
-      let result
-
-      try {
-        result = caseFile.spec.cart
-          ? runCartCase(caseFile)
-          : runCase(machines.get(caseFile.mode), caseFile)
-      } catch (error) {
-        result = { ok: false, output: '', reason: error.message }
-      }
+  // In the order of the cases, whichever finishes first.
+  const report = () => {
+    for (; results[printed]; printed++) {
+      const { name, bios, spec } = cases[printed]
+      const result = results[printed]
 
       // A case marked `expect-failure` exists to prove the harness can fail.
-      const passed = caseFile.spec.expectFailure ? !result.ok : result.ok
-      const note = caseFile.spec.expectFailure ? '  (expected to fail)' : ''
+      const passed = spec.expectFailure ? !result.ok : result.ok
+      const note = (spec.expectFailure ? '  (expected to fail)' : '') + (times ? `  ${(result.ms / 1000).toFixed(1)} s` : '')
+      console.log(`${passed ? 'ok  ' : 'FAIL'} ${name} (${bios}.x)${note}`)
 
-      if (passed) {
-        console.log(`ok   ${caseFile.name} (${caseFile.bios}.x)${note}`)
-        if (verbose) console.log(indent(result.output))
-      } else {
+      if (!passed) {
         failed++
-        console.log(`FAIL ${caseFile.name} (${caseFile.bios}.x)${note}`)
-        if (caseFile.spec.expectFailure) {
-          console.log('       this case is meant to fail, but it passed — the harness is not asserting')
-        } else {
-          console.log(`       ${result.reason}`)
-        }
-        console.log(indent(result.output))
+        console.log(
+          `       ${spec.expectFailure ? 'this case is meant to fail, but it passed — the harness is not asserting' : result.reason}`
+        )
       }
+      if (!passed || verbose) console.log(indent(result.output))
     }
-  } finally {
-    for (const machine of machines.values()) machine.stop()
   }
 
-  const total = cases.length
-  console.log(`\n${total - failed}/${total} cases ok`)
+  try {
+    // Each job takes the pile with the most left for each machine already on it, starts a machine for it, works it to
+    // the bottom, and looks for another.
+    await sideBySide(jobs, Array(jobs).fill(), async (_, job) => {
+      for (;;) {
+        const left = (pile) => pile.cases.reduce((sum, c) => sum + c.work, 0) / (pile.machines + 1)
+        const pile = [...piles.values()].filter((p) => p.cases.length).sort((a, b) => left(b) - left(a))[0]
+        if (!pile) return
+        pile.machines++
+
+        let machine
+        if (pile.kind !== 'cart') {
+          machine = new Machine(pile.console, BASE_PORT + job, pile.bios, hasStorage(pile.console) ? ['--cf', STORAGE_FIXTURE] : [])
+          started.push(machine)
+          await machine.start()
+          // Boot to the BASIC prompt once, then snapshot: a restore is about a
+          // millisecond against the 330,000 cycles it takes to boot, and it is
+          // exact, so one case cannot leak into the next.
+          await machine.boot()
+          machine.ready = (await machine.call('state.save')).state
+        }
+
+        for (let next; (next = pile.cases.shift()); ) {
+          const began = Date.now()
+          const result = await (machine ? runCase(machine, next) : runCartCase(next)).catch((error) =>
+            outcome('', [error.message])
+          )
+          results[next.n] = { ...result, ms: Date.now() - began }
+          report()
+        }
+
+        pile.machines--
+        await machine?.stop()
+      }
+    })
+  } finally {
+    for (const machine of started) machine.stop()
+  }
+
+  console.log(`\n${cases.length - failed}/${cases.length} cases ok`)
   if (failed) process.exit(1)
 }
 
@@ -834,6 +635,6 @@ function indent(text) {
 }
 
 main().catch((error) => {
-  console.error(`verify: ${error.message}`)
+  console.error(`samples: ${error.message}`)
   process.exit(1)
 })

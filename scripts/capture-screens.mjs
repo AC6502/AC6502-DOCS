@@ -7,7 +7,7 @@
  *   npm run screens -- --keep       # leave the 320×240 originals in place
  *   npm run screens:verify          # re-take and compare; writes nothing
  *
- * Phase 8 of PLAN.md, tier 1: a screenshot in this guide is never a photograph
+ * A screenshot in this guide is never a photograph
  * of somebody's monitor. Each one is a real machine, booted from the same ROM
  * the samples run against, driven through the same keystrokes a reader would
  * type, and read straight out of the video card with `dbg screen png`. When the
@@ -28,21 +28,17 @@
  * must not do.
  */
 
-import { spawn, spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { spawnSync } from 'node:child_process'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { availableParallelism, tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { BIOS1, MACHINE_FLAGS, assertBooted, assertMachine, emulatorCommand } from './preflight.mjs'
+import { Machine, assemble, run, sideBySide } from './lib/machine.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const SAMPLES = join(ROOT, 'samples')
-const BUILD = join(SAMPLES, 'build')
 const OUT = join(ROOT, 'site/public/images/screens')
 
-// Pinned, as the sample harness pins it: same clock, same screen.
-const RTC = '2026-01-01T00:00:00'
 const PORT = Number(process.env.SCREENS_PORT ?? 6540)
 // Two seconds of emulated time at 1 MHz — long enough for anything typed at
 // the prompt to finish and draw.
@@ -192,158 +188,23 @@ const SHOTS = [
   }
 ]
 
-// ---------------------------------------------------------------------------
-// One machine, for one shot
-// ---------------------------------------------------------------------------
-
-class Machine {
-  constructor(port, bios) {
-    this.bios = bios
-    this.port = port
-    this.emulator = emulatorCommand()
-  }
-
-  async start() {
-    const args = [
-      ...this.emulator.prefix,
-      'run',
-      '--headless',
-      '--quiet',
-      '--console',
-      'video',
-      '--debug',
-      '--debug-port',
-      String(this.port),
-      '--rtc',
-      RTC,
-      ...(this.bios === 1 ? BIOS1.flags : MACHINE_FLAGS),
-      '--timeout',
-      '300s'
-    ]
-    // Every machine starts paused, and only ever runs by an emulated-cycle
-    // budget. One that ran the moment it was spawned would reach its prompt
-    // before the debug server answered and then idle for however long the host
-    // took, so the same shot could catch the cursor in a different blink.
-    args.push('--pause')
-
-    this.process = spawn(this.emulator.command, args, { stdio: 'ignore' })
-    this.process.on('error', (error) => {
-      throw new Error(`could not start the emulator: ${error.message}`)
-    })
-
-    await this.waitForServer()
-    assertMachine(JSON.parse(this.dbg(['info', '--json'], { required: true }).out), 'video', this.bios === 1 ? BIOS1.card : undefined)
-  }
-
-  async waitForServer() {
-    const deadline = Date.now() + 60_000
-    while (Date.now() < deadline) {
-      if (this.dbg(['info']).status === 0) return
-      if (this.process.exitCode !== null) {
-        throw new Error(`emulator exited with ${this.process.exitCode} before the debug server came up`)
-      }
-      await new Promise((r) => setTimeout(r, 100))
-    }
-    throw new Error(`emulator debug server did not come up on port ${this.port}`)
-  }
-
-  /** Advance by an emulated-cycle budget — the same picture on any host. */
-  advance(cycles) {
-    this.dbg(['wait', '--cycles', String(cycles), '--run', 'turbo', '--timeout', '120s'], {
-      required: true
-    })
-  }
-
-  screen() {
-    return this.dbg(['screen', 'text'], { required: true }).out
-  }
-
-  /** Run until BASIC's prompt is on the screen. */
-  waitForPrompt() {
-    if (this.bios === 1) {
-      for (let i = 0; i < 20 && !this.screen().includes('ESC=MONITOR'); i++) this.advance(500_000)
-      assertBooted('video', this.screen(), BIOS1.header)
-      this.send('\\r', 1_000_000)
-      if (!/^OK\s*$/m.test(this.screen())) throw new Error('the machine never reached the OK prompt')
-      return
-    }
-    for (let i = 0; i < 20; i++) {
-      this.advance(500_000)
-      const screen = this.screen()
-      if (/^OK\s*$/m.test(screen)) return assertBooted('video', screen)
-    }
-    throw new Error('the machine never reached the OK prompt')
-  }
-
-  send(text, settle = SETTLE) {
-    this.dbg(['send', text, '--timeout', '20s'], { required: true })
-    this.advance(settle)
-  }
-
-  capture(file) {
-    this.dbg(['screen', 'png', file], { required: true })
-  }
-
-  dbg(args, { required = false } = {}) {
-    const result = spawnSync(
-      this.emulator.command,
-      [...this.emulator.prefix, 'dbg', ...args, '--port', String(this.port)],
-      { encoding: 'utf-8', timeout: 180_000 }
-    )
-    if (required && result.status !== 0) {
-      throw new Error(`6502 dbg ${args.join(' ')} failed (${result.status}): ${(result.stderr || '').trim()}`)
-    }
-    return { ...result, out: (result.stdout ?? '').replace(/\r/g, '') }
-  }
-
-  stop() {
-    this.process?.kill()
-  }
-}
-
-function buildAssembly(source) {
-  mkdirSync(BUILD, { recursive: true })
-  const prg = join(BUILD, 'screens-' + source.replace(/[\/\\]/g, '-').replace(/\.asm$/, '.prg'))
-  const result = spawnSync(
-    'cl65',
-    [
-      '-t', 'none',
-      '-C', join(SAMPLES, 'lib', '6502.cfg'),
-      '--asm-include-dir', join(SAMPLES, 'lib'),
-      '-o', prg,
-      join(ROOT, source)
-    ],
-    { encoding: 'utf-8' }
-  )
-  if (result.status !== 0) {
-    throw new Error(`cl65 failed:\n${(result.stderr || result.stdout || '').trim()}`)
-  }
-  return prg
-}
-
-/**
- * ImageMagick 7 is one `magick` command; the 6.x a Linux distribution ships is
- * `convert` and `compare`, taking the same arguments. CI runs on the second.
- */
-function imagemagick(tool, args) {
-  const seven = spawnSync('magick', tool === 'convert' ? args : [tool, ...args], { encoding: 'utf-8' })
-  if (!seven.error) return seven
-  return spawnSync(tool, args, { encoding: 'utf-8' })
+async function imagemagick(args) {
+  const result = await run('magick', args)
+  if (result.status === 'ENOENT') throw new Error('ImageMagick is not installed — `brew install imagemagick`')
+  return result
 }
 
 /**
  * Whether two PNGs hold the same picture, pixel for pixel.
  *
  * The bytes are compared first, and agree whenever the ImageMagick that wrote
- * both is the same build. A different build — the committed shots come off a
- * Mac, CI's off Linux — can encode identical pixels into different bytes, so
- * when the bytes differ the pixels decide: `compare -metric AE` counts the
+ * both is the same build. A different build can encode identical pixels into
+ * different bytes, so when the bytes differ the pixels decide: `compare -metric AE` counts the
  * pixels that differ, and exits 0 only when none do.
  */
-function samePicture(a, b) {
+async function samePicture(a, b) {
   if (readFileSync(a).equals(readFileSync(b))) return true
-  const result = imagemagick('compare', ['-metric', 'AE', a, b, 'null:'])
-  if (result.error) throw new Error('ImageMagick is not installed — `brew install imagemagick`')
+  const result = await imagemagick(['compare', '-metric', 'AE', a, b, 'null:'])
   if (result.status === 2) throw new Error(`compare failed:\n${(result.stderr || '').trim()}`)
   return result.status === 0
 }
@@ -358,66 +219,56 @@ function samePicture(a, b) {
  * ROM had moved. Without the timestamps the bytes are identical, which is what
  * lets `--check` below mean anything.
  */
-function scale(file) {
-  const result = imagemagick(
-    'convert',
-    [
-      file,
-      '-filter', 'point',
-      '-resize', `${SCALE * 100}%`,
-      '-strip',
-      '-define', 'png:exclude-chunk=date,time',
-      file
-    ]
-  )
-  if (result.error) throw new Error('ImageMagick is not installed — `brew install imagemagick`')
+async function scale(file) {
+  const result = await imagemagick([
+    file,
+    '-filter', 'point',
+    '-resize', `${SCALE * 100}%`,
+    '-strip',
+    '-define', 'png:exclude-chunk=date,time',
+    file
+  ])
   if (result.status !== 0) throw new Error(`magick failed:\n${(result.stderr || '').trim()}`)
 }
 
 // ---------------------------------------------------------------------------
 
-async function takeShot(shot, port, dest = OUT) {
-  const machine = new Machine(port, shot.bios)
+async function takeShot(shot, port, dest) {
+  const machine = new Machine('video', port, shot.bios ?? 2)
   const file = join(dest, `${shot.name}.png`)
+  const send = async (text, settle = SETTLE) => {
+    await machine.type(text)
+    await machine.advance(settle)
+  }
 
   try {
     await machine.start()
 
-    if (shot.boot === 'cold') {
-      machine.advance(shot.cycles)
-      machine.capture(file)
-      return file
-    }
+    if (shot.boot === 'cold') await machine.advance(shot.cycles)
+    else {
+      await machine.boot()
+      for (const line of shot.lines ?? []) await send(`${line}\\r`)
 
-    machine.waitForPrompt()
-
-    for (const line of shot.lines ?? []) machine.send(`${line}\\r`)
-
-    let runs = shot.run
-    if (shot.program) {
-      const ext = shot.program.slice(shot.program.lastIndexOf('.'))
-      if (ext === '.bas') {
+      if (shot.program?.endsWith('.bas')) {
         // Typed in the way a reader types it, from the file the chapter shows.
         for (const line of readFileSync(join(ROOT, shot.program), 'utf-8').split('\n')) {
-          if (line.trim()) machine.send(`${line.trim()}\\r`, 400_000)
+          if (line.trim()) await send(`${line.trim()}\\r`, 400_000)
         }
-      } else {
-        machine.dbg(['load', 'program', ext === '.asm' ? buildAssembly(shot.program) : join(ROOT, shot.program)], {
-          required: true
-        })
+      } else if (shot.program) {
+        const path = join(ROOT, shot.program)
+        await machine.load(path.endsWith('.asm') ? await assemble(path) : path)
       }
-      runs = runs ?? true
+
+      const runs = shot.run ?? Boolean(shot.program)
+      if (runs) await send('RUN\\r', shot.settle)
+      for (const text of shot.sends ?? []) await send(text)
+      if (!runs && !shot.sends?.length) await machine.advance(shot.settle ?? SETTLE)
     }
 
-    if (runs) machine.send('RUN\\r', shot.settle ?? SETTLE)
-
-    for (const send of shot.sends ?? []) machine.send(send)
-    if (!runs && !shot.sends?.length) machine.advance(shot.settle ?? SETTLE)
-
-    machine.capture(file)
+    writeFileSync(file, await machine.png())
     return file
   } finally {
-    machine.stop()
+    await machine.stop()
   }
 }
 
@@ -447,19 +298,18 @@ async function main() {
   let failed = 0
   let drifted = 0
 
-  for (const [i, shot] of shots.entries()) {
-    const dest = scratch ?? OUT
+  const jobs = Math.max(2, availableParallelism() - 2)
+  await sideBySide(jobs, shots, async (shot, i) => {
     try {
-      const file = await takeShot(shot, PORT + i, dest)
-      if (!existsSync(file)) throw new Error('the emulator wrote no file')
-      if (!keep) scale(file)
+      const file = await takeShot(shot, PORT + i, scratch ?? OUT)
+      if (!keep) await scale(file)
 
       if (check) {
         const committed = join(OUT, `${shot.name}.png`)
         if (!existsSync(committed)) {
           drifted++
           console.log(`DRIFT ${shot.name} — no committed screenshot`)
-        } else if (!samePicture(committed, file)) {
+        } else if (!(await samePicture(committed, file))) {
           drifted++
           console.log(`DRIFT ${shot.name} — the machine draws something else now`)
         } else {
@@ -473,7 +323,7 @@ async function main() {
       console.log(`FAIL ${shot.name}`)
       console.log(`       ${error.message}`)
     }
-  }
+  })
 
   if (check) {
     rmSync(scratch, { recursive: true, force: true })

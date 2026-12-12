@@ -10,22 +10,37 @@ For anyone changing the guide, its listings or the tools behind them. The [READM
 - To run the samples: the `6502` command from [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR), at the version in
   `data/emulator.json`, with [cc65](https://cc65.github.io), [cffs](https://github.com/AC6502/AC6502-CFFS) and
   [bastok](https://github.com/AC6502/AC6502-BASTOK). `npm run preflight` says what is missing.
-- To make pictures: ImageMagick 7 (`magick`).
+- To check the screenshots and make pictures: ImageMagick 7 (`magick`).
+- To press the buttons on the pages: Google Chrome, or another Chromium that `$CHROME` names.
 
 Run everything from the repository's own folder.
 
 ## Before you push
 
+A pull request needs none of this: we run the checks on it. Before a push to `main`:
+
 ```sh
-npm run verify        # the wording, cards, diagrams and programs on pages, then every sample on both BIOS lines
-npm run build         # the site, into site/.output/public/
-npm run links         # every link and heading in what was just built, and in these notes
+npm run verify
 ```
 
-`npm run verify -- loops` runs the samples with that word in their name, and `-- --bios 1` runs one BIOS line.
-`npm run links -- --offline` leaves the network out.
+It takes about a minute, and ends with *Ready to push* or with what failed. A push to `main` publishes the site
+(`.github/workflows/deploy.yml` builds it and puts it on GitHub Pages), and nothing on GitHub checks it first.
 
-A push to `main` publishes the site: `.github/workflows/deploy.yml` builds it and puts it on GitHub Pages.
+Each check is a command of its own, to run again by itself:
+
+| Command | What it checks |
+|---|---|
+| `npm run preflight` | The tools the others need are installed, and the emulator is the version in `data/emulator.json` |
+| `npm run check:voice` | The wording of the pages |
+| `npm run facts:picovdp -- --check` | The video card's facts are its specification's. Left out if AC6502-PICOVDP isn't beside this repository |
+| `npm run cards:check`, `cards:verify` | The printable cards follow their rules, and are what `data/` makes |
+| `npm run diagrams:verify`, `embeds:verify` | The diagrams are what `data/` draws, and the programs on pages are what the samples build |
+| `npm run photos:check`, `icons:check` | Every picture cut from a render is here, and every icon, at its size |
+| `npm run samples` | Every sample, on both BIOS lines. `-- loops` runs those with that word in their name, `-- --bios 1` one line, and `-- --times` says how long each took |
+| `npm run screens:verify` | Every screenshot, taken again and compared |
+| `npm run build` | The site builds, into `site/.output/public/` |
+| `npm run links` | Every link and heading in what was just built, and in these notes. `-- --offline` leaves the network out |
+| `npm run demos` | Every button that starts an emulator, pressed in Chrome: it runs the right program, on the right BIOS |
 
 ## Voice
 
@@ -77,14 +92,14 @@ Each made file records the SHA-256 of the sources it was read from.
 Every listing in the guide is a file in `samples/`, and runs on the emulator before it is printed.
 
 1. Add `samples/<topic>/<name>.bas` or `.asm`, with a `<name>.expect` beside it that says what the machine must answer.
-2. `npm run verify -- <name>` runs it. Add `--verbose` to see what the machine printed.
+2. `npm run samples -- <name>` runs it. Add `--verbose` to see what the machine printed.
 3. Put it on the page with `<<< samples/<topic>/<name>.bas`, on a line of its own.
 
 [samples/README.md](../samples/README.md) has every `.expect` directive. A check that isn't worth showing goes in
 `samples/_checks/`.
 
 **The keyword examples** are in `data/basic-examples.json`. Every Keyword prints each one's `example` and `output`, and
-`npm run verify -- reference/MID$` runs one.
+`npm run samples -- reference/MID$` runs one.
 
 **A program to run on the page:** add the sample to `EMBEDS` in `scripts/build-embeds.mjs`, run `npm run embeds`, and write
 `::emulator{sample="basic/times-table"}`. The program is in the address of the frame, so it is always the one printed above it.
@@ -124,9 +139,7 @@ npm run facts -- --bios /tmp/bios
 git diff data/           # what changed. Read this first
 npm run cards
 npm run diagrams
-npm run verify
-npm run screens:verify   # if one differs, look at the picture before taking it again
-npm run build && npm run links
+npm run verify           # if a screenshot differs, look at the picture before taking it again with npm run screens
 ```
 
 A new feature comes with a page that says what to type, and a sample that shows the machine answers. Some pages print the
@@ -146,9 +159,9 @@ change was in the specification's prose: read it there.
 
 ## After a new emulator
 
-1. Put its version in `data/emulator.json`, and in `EMULATOR_REF` in `.github/workflows/verify.yml`.
+1. Put its version in `data/emulator.json`.
 2. `npm run preflight` confirms that it is the one installed.
-3. Run `npm run facts`, then the three commands in [Before you push](#before-you-push), and `npm run screens:verify`.
+3. Run `npm run facts`, then `npm run verify`.
 
 `data/kimulator.json` is the same for the KIMulator.
 

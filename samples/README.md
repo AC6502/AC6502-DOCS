@@ -1,7 +1,7 @@
 # samples/
 
 Every code listing in the docs lives here as a real file, is included into the
-Markdown by path, and is executed by `npm run verify` on the actual emulator
+Markdown by path, and is executed by `npm run samples` on the actual emulator
 with its output asserted. The prose cannot drift from the tested file, because
 it *is* the tested file.
 
@@ -28,7 +28,7 @@ something. It asserts on its own real output with `expect`. **It never contains
 `PRINT "PASS"`.** See *Voice & style* in the top-level README, which is binding.
 
 `_checks/` is where the pure regression cases live: memory-map spot checks, the
-truth-value convention, the storage command surface. Those exist to turn CI red
+truth-value convention, the storage command surface. Those exist to fail
 when the ROM moves, nobody reads them, and they may use the `pass` shorthand
 freely.
 
@@ -83,7 +83,7 @@ they mean below; `run: false` suppresses the automatic `RUN`.
 1. Drop the listing in as `name.bas`, `name.asm` or `name.prg`.
 2. Add a sibling `name.expect` saying what must be true. The harness refuses to
    run a listing that has no `.expect`.
-3. `npm run verify -- name` to run just that case, `-- --verbose` to see what
+3. `npm run samples -- name` to run just that case, `-- --verbose` to see what
    the machine actually printed.
 4. Put it on the page, on a line of its own:
    `<<< samples/basic/name.bas`
@@ -103,7 +103,7 @@ One directive per line; `#` starts a comment. A case must assert something.
 | `screen <regex>` | `dbg screen text` must match — implies `console video` |
 | `picture <hash>` | `dbg screen hash` must be exactly these eight hex digits — implies `console video` |
 | `console serial\|video\|storage\|video storage` | Which machine to run on (default `serial`) |
-| `wait <regex>` | What `RUN` waits for before asserting (default `OK`). On a video case it is waited for in the serial stream — see *The serial mirror* below |
+| `wait <regex>` | What `RUN` waits for before asserting (default `OK`). `OK` here is BASIC's prompt: the word on a line of its own, so the echo of a `POKE` isn't one. On a video case it is waited for in the serial stream — see *The serial mirror* below |
 | `cycles <n>` | Emulated cycles to advance after each send (video only, default 2,000,000) |
 | `send <text>` | Extra input after `RUN`, before asserting (repeatable) |
 | `timeout <duration>` | Per-assertion budget (default `20s`) |
@@ -150,8 +150,9 @@ A `cart` case is a cartridge, not a program: it is linked with
 `lib/6502-512K.cfg` into a 524,288-byte `.crt` and booted with `--cart`. A
 cartridge replaces `$C000-$FFFF`, which is where the shared machine's BASIC
 prompt lives, so there is no prompt to restore to and the boot snapshot means
-nothing. Each cart case therefore gets **its own one-shot emulator**, run to
-its `timeout` and asserted on what it printed.
+nothing. Each cart case therefore gets **its own one-shot emulator**, stopped at
+the last line it `expect`s, or at its `timeout`, and asserted on what it printed.
+Put the `expect` lines in the order the cartridge prints them.
 
 That is also why `screen`, `picture` and `send` are refused in a cart case,
 and why the harness says so rather than failing obscurely: all three go
@@ -204,13 +205,19 @@ The method is the one in
   or that didn't print the header of the BIOS the fact base names (`AC6502 BIOS v2.2`) on the way to the prompt. Reading it
   back rather than asking for it is the point: without flow control a pasted
   listing loses lines, intermittently.
-- **Boot once.** One emulator per console mode, clock pinned with
-  `--rtc 2026-01-01T00:00:00`, snapshotted at the `OK` prompt.
+- **Side by side.** As many emulators at a time as the computer has processors,
+  less two, or as `--jobs` says. Each takes the cases for one BIOS line and one
+  console, the longest first. `scripts/lib/machine.mjs` drives them over the
+  emulator's debug port.
+- **Boot once.** Each emulator starts with its clock pinned at
+  `--rtc 2026-01-01T00:00:00`, and is snapshotted at the `OK` prompt.
 - **Restore per case.** About a millisecond, against the 330,000 cycles it takes to
   boot — and exact, so one case cannot leak into the next.
 - **Wait, never sleep.** Serial cases block on a console pattern; video cases
-  advance a fixed *emulated-cycle* budget, so the result does not depend on how
-  fast the host is.
+  advance a fixed *emulated-cycle* budget and stand still between one line and
+  the next, so the result does not depend on how fast the host is. They don't
+  stop at the first screen that matches, because the prompt they end on is often
+  there before the program has started.
 - **Bound everything.** Every send and wait carries a timeout; the harness exits
   non-zero on any failure.
 

@@ -1,0 +1,78 @@
+[
+  {
+    "title": "Start here",
+    "pages": [
+      { "title": "Setting up", "path": "/setting-up", "machines": true },
+      { "title": "First power-on", "path": "/first-power-on", "machines": true },
+      { "title": "Your first ten minutes" },
+      { "title": "When something's wrong" }
+    ]
+  },
+  {
+    "title": "Using the machine",
+    "pages": [
+      { "title": "The keyboard" },
+      { "title": "Sound and video" },
+      { "title": "Storage" },
+      { "title": "Serial and a terminal" },
+      { "title": "The emulator" },
+      { "title": "On a PicoCalc" }
+    ]
+  },
+  {
+    "title": "Programming in BASIC",
+    "pages": [
+      { "title": "Where to start" },
+      { "title": "Typing it in" },
+      { "title": "Numbers and variables" },
+      { "title": "Showing things" },
+      { "title": "Asking questions" },
+      { "title": "Making decisions" },
+      { "title": "Going around again" },
+      { "title": "Subroutines" },
+      { "title": "Arrays" },
+      { "title": "Working with words" },
+      { "title": "Lists in the program" },
+      { "title": "Your own functions" },
+      { "title": "Sound and video" },
+      { "title": "Graphics" },
+      { "title": "Sticks and keys" },
+      { "title": "Saving your work" },
+      { "title": "Time and memory that lasts" },
+      { "title": "Reaching the machine", "path": "/basic/machine" },
+      { "title": "When it goes wrong" },
+      { "title": "Programs worth typing" }
+    ]
+  },
+  {
+    "title": "Programming in assembly",
+    "pages": [
+      { "title": "Where to start" },
+      { "title": "The 65C02" },
+      { "title": "Registers and addressing" },
+      { "title": "The instruction set" },
+      { "title": "The memory map" },
+      { "title": "The Kernal" },
+      { "title": "Hello world" },
+      { "title": "Console in and out" },
+      { "title": "The screen" },
+      { "title": "The graphics modes", "path": "/assembly/graphics", "bios": 2 },
+      { "title": "The TMS9918A's modes", "path": "/assembly/tms9918a-modes", "bios": 1 },
+      { "title": "Layers and sprites", "bios": 2 },
+      { "title": "Sound" },
+      { "title": "The keyboard and the sticks" },
+      { "title": "Files on the card" },
+      { "title": "Interrupts" },
+      { "title": "Writing a cartridge" }
+    ]
+  },
+  {
+    "title": "Reference",
+    "pages": [
+      { "title": "Printable cards" },
+      { "title": "The character set" },
+      { "title": "Connectors" },
+      { "title": "Glossary" }
+    ]
+  }
+]

@@ -1,0 +1,88 @@
+# The new DOCS site
+
+This folder is the site that will replace today's guide at `docs.ac6502.org`. It has the look and the menu of
+[ac6502.org](https://ac6502.org), and one guide for all five machines and both BIOS lines. Today's guide is in
+[`docs/`](../docs) and stays the published one until this is finished
+([#2](https://github.com/AC6502/AC6502-DOCS/issues/2)). So far five pages are here; the rest are gray in the contents.
+
+It is built with [Nuxt](https://nuxt.com), [Nuxt Content](https://content.nuxt.com) and
+[Tailwind CSS](https://tailwindcss.com), which write every page as a finished HTML file.
+
+## Running it
+
+You need Node.js 22.13 or newer. From this folder:
+
+```sh
+npm install        # once, and again after package.json changes
+npm run dev        # a live copy at http://localhost:3000 that reloads as you edit
+npm run generate   # writes the site to .output/public/
+npm run preview    # serves .output/public/ at http://localhost:3000
+```
+
+## Writing a page
+
+A page is a Markdown file in `content/`, with its line in `data/contents.json`: its title in the contents, its address,
+and `"machines": true` if its text changes with the machine. Those pages have an address for each machine
+(`/kim/setting-up`); every other page has one (`/basic/machine`). Link to either by its address without the machine:
+`[Setting up](/setting-up)` goes to the reader's own.
+
+**Text for one machine, or for all but one.** `{{ name }}` is the machine's name.
+
+```md
+::machine{name="ace cob"}
+The {{ name }} has a keyboard.
+::
+
+::machine{not="kim"}
+Plug the monitor in.
+::
+```
+
+**A switch, where the two BIOS lines differ.** Two blocks, one straight after the other, 2.x first:
+
+```md
+::bios{v="2"}
+BASIC tells you where it stopped.
+::
+
+::bios{v="1"}
+You land in the Monitor.
+::
+```
+
+**A tag, on a section only one line has:** `## Handing SYS the registers :bios-tag{v="2"}`
+
+**A page only one line has:** `bios: 2` at the top of the page and in `data/contents.json`, and `other:` with the
+address of the same subject for the other line.
+
+**A listing** comes from its tested file: `<<< samples/basic/countdown.bas`, on a line of its own. Give a fence its
+language, `basic` or `asm`, or `output` for what the machine shows.
+
+**Boxes and pictures** are `::tip{title="…"}`, `::warning`, `::info`, `::danger`, `::details`, `::photo`, `::screen`,
+`::diagram` and `::emulator`; the pages here have an example of each. A block inside another needs fewer colons than the
+one around it.
+
+The build stops, and says where, when a block is left open or has a name it doesn't know, a switch has one side, a
+listing's file is missing, or a link goes nowhere.
+
+## Where things are
+
+| Path | What it holds |
+|---|---|
+| `content/` | The pages |
+| `data/` | The contents and the machines |
+| `app/components/content/` | What each block is drawn with |
+| `app/assets/css/theme.css` | ac6502.org's stylesheet, an exact copy. Change it in [AC6502-WWW](https://github.com/AC6502/AC6502-WWW), then copy it here. |
+| `modules/markdown.ts` | Listings, heading addresses, the switch, and the errors above |
+| `scripts/from-vitepress.mjs` | Does the mechanical part of moving a page here from `docs/` |
+
+The pictures, drawings, fonts and icons are still the ones in `docs/`.
+
+## Author
+
+A.C. Wright
+
+## License
+
+[MIT](../LICENSE), © A.C. Wright Design. Bebas Neue and Source Code Pro are under the SIL Open Font License, and so is
+Inter.

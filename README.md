@@ -9,6 +9,8 @@ Published at **<https://docs.ac6502.org/>**.
 
 Built with [VitePress](https://vitepress.dev/), deployed to GitHub Pages.
 
+Its replacement, one guide for all five machines, is being built in [`site/`](site/README.md).
+
 **The site describes the BIOS the AC6502-PICOVDP boots (2.2), and every sample, screenshot
 and embedded program in it was produced with that card by the emulator pinned in `data/emulator.json`.**
 Those are the two versions that move, and both are now gates rather than notes: `npm run check:voice` fails on a

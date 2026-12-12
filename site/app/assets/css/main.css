@@ -1,0 +1,219 @@
+/* theme.css is ac6502.org's own stylesheet (AC6502-WWW site/app/assets/css/main.css), copied as it is. */
+@import "./theme.css";
+
+@theme {
+  --font-mono: "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
+}
+
+@font-face {
+  font-family: "Source Code Pro";
+  src: url("/fonts/SourceCodePro-Variable.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  html { color-scheme: light; scroll-padding-top: 88px; overflow-x: clip; }
+}
+
+@layer components {
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 5%; top: 8px; z-index: 30; background: #fff; padding: 8px 12px; }
+
+  /* ---- The segmented menu and the BIOS switch. What is chosen comes from <html>, so it is right from the first paint. */
+  .segmented { border: 2px solid var(--color-neutral-950); }
+  .segmented > * {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 20px 0;
+    font-family: var(--font-display);
+    font-size: 24px;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    background: #fff;
+    color: var(--color-neutral-950);
+    cursor: pointer;
+  }
+  .segmented > *:hover { background: var(--color-neutral-200); }
+  .segmented > *:focus-visible { outline-offset: -6px; }
+  @media (width >= 40rem) { .segmented > a { min-width: 96px; } }
+  @media (width < 40rem) { .segmented > a { padding-inline: 0; } }
+  [data-machine="ace"] .segmented > [data-choice="ace"],
+  [data-machine="cob"] .segmented > [data-choice="cob"],
+  [data-machine="dev"] .segmented > [data-choice="dev"],
+  [data-machine="kim"] .segmented > [data-choice="kim"],
+  [data-machine="vcs"] .segmented > [data-choice="vcs"],
+  [data-bios="2"] .segmented > [data-choice="2"],
+  [data-bios="1"] .segmented > [data-choice="1"] { background: var(--color-neutral-950); color: #fff; }
+
+  .bios { border: 2px solid var(--color-neutral-950); margin: 26px 0; }
+  .bios-bar { display: none; flex-wrap: wrap; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--color-neutral-950); }
+  .bios-bar > a { font-size: 14px; padding: 8px 16px; }
+  .bios-bar .segmented { display: flex; border: 0; }
+  .bios-bar .segmented > * { font-size: 20px; min-width: 104px; padding-inline: 16px; }
+  .bios-bar .segmented > * + * { border-left: 2px solid var(--color-neutral-950); }
+  .bios-text { padding: 20px 20px 4px; }
+  .bios-text + .bios-text { border-top: 1px solid var(--color-neutral-300); }
+  .bios-label { font-size: 22px; }
+  /* With a script the switch works, and one version shows. Without, both do, each under its label. */
+  .js .bios-bar { display: flex; }
+  .js .bios-label { display: none; }
+  .js .bios-text + .bios-text { border-top: 0; }
+  .js[data-bios="2"] .bios-text[data-only="1"],
+  .js[data-bios="1"] .bios-text[data-only="2"] { display: none; }
+
+  .bios-tag {
+    display: inline-block;
+    border: 2px solid currentColor;
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    padding: 4px 8px 2px;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  /* A tag for the line the reader doesn't have is filled in. */
+  [data-bios="2"] .prose .bios-tag[data-only="1"],
+  [data-bios="1"] .prose .bios-tag[data-only="2"] { background: var(--color-neutral-950); color: #fff; border-color: var(--color-neutral-950); }
+
+  .other { border: 2px solid var(--color-neutral-950); padding: 14px 18px; }
+  .js[data-bios="2"] .other[data-not="2"],
+  .js[data-bios="1"] .other[data-not="1"] { display: none; }
+
+  .bios-choice { display: grid; gap: 10px; margin: 0 0 22px; }
+  .bios-choice > button {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 14px;
+    align-items: center;
+    text-align: left;
+    border: 2px solid var(--color-neutral-400);
+    padding: 14px 16px;
+    cursor: pointer;
+  }
+  .bios-choice > button:hover { border-color: var(--color-neutral-950); }
+  .bios-choice > button[aria-checked="true"] { border-color: var(--color-neutral-950); box-shadow: inset 0 0 0 2px var(--color-neutral-950); }
+  .bios-choice .card-text { grid-column: 1; font-size: 15px; line-height: 1.45; color: var(--color-neutral-600); }
+  .bios-choice .bios-tag { grid-column: 2; grid-row: 1 / 3; }
+  [data-bios] .prose .bios-choice > button .bios-tag[data-only] { background: none; color: inherit; border-color: currentColor; }
+  [data-bios] .prose .bios-choice > button[aria-checked="true"] .bios-tag[data-only] { background: var(--color-neutral-950); color: #fff; border-color: var(--color-neutral-950); }
+
+  /* ---- The page */
+  .columns {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 700px) 190px;
+    gap: 56px;
+    justify-content: space-between;
+    max-width: 1422px;
+    margin: auto;
+    padding: 44px 5% 90px;
+  }
+  .contents-list { font-size: 15px; line-height: 1.4; }
+  .contents-list > button { display: none; }
+  .contents-list summary { font-size: 22px; line-height: 1.1; padding: 8px 0; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+  .contents-list summary::-webkit-details-marker { display: none; }
+  .contents-list summary::after { content: "+"; }
+  .contents-list [open] > summary::after { content: "–"; }
+  .contents-list ul { margin: 0 0 14px; }
+  .contents-list li > * { display: flex; gap: 8px; align-items: center; padding: 6px 0; text-decoration: none; }
+  .contents-list li > a:hover { text-decoration: underline; }
+  .contents-list [aria-current] { font-weight: 700; }
+  .contents-list .unwritten { color: #757575; }
+  .contents-list .bios-tag { font-size: 13px; border-width: 1px; padding: 3px 5px 1px; }
+  [data-bios="2"] .contents-list a[data-only="1"],
+  [data-bios="1"] .contents-list a[data-only="2"] { color: #737373; }
+  aside { font-size: 14px; line-height: 1.4; }
+  aside > div { position: sticky; top: 96px; }
+  aside b { display: block; font-size: 22px; line-height: 1.1; margin-bottom: 8px; }
+  aside a { display: block; padding: 5px 0; text-decoration: none; color: var(--color-neutral-600); }
+  aside a:hover { text-decoration: underline; }
+
+  @media (width < 74rem) {
+    .columns { grid-template-columns: 210px minmax(0, 700px); }
+    aside { display: none; }
+  }
+  @media (width < 52rem) {
+    .columns { display: block; padding-top: 12px; }
+    .columns > .contents-list { border-bottom: 1px solid var(--color-neutral-200); margin-bottom: 28px; padding-bottom: 8px; }
+    .js .columns > .contents-list > button { display: flex; width: 100%; justify-content: space-between; align-items: center; min-height: 44px; font-size: 24px; cursor: pointer; }
+    .js .columns > .contents-list:not(.open) > div { display: none; }
+  }
+
+  /* ---- The text */
+  .prose { min-width: 0; }
+  .prose h1, .prose h2, .prose h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: 0.02em; }
+  .prose h1 { font-size: clamp(48px, 7vw, 76px); line-height: 0.95; margin: 0 0 18px; }
+  .prose h2 { font-size: 36px; line-height: 1; margin: 52px 0 12px; }
+  .prose h3 { font-size: 26px; line-height: 1.1; margin: 34px 0 10px; }
+  .prose h2 code, .prose h3 code { font: inherit; background: none; padding: 0; }
+  .prose p { margin: 0 0 16px; }
+  .prose .body > p:first-child, .prose .lede { font-size: 20px; line-height: 1.5; color: #404040; }
+  .prose p a, .prose li a, .prose td a, .bios-bar a { text-underline-offset: 3px; text-decoration: underline; }
+  .prose p a:hover, .prose li a:hover { color: var(--color-neutral-600); }
+  .prose strong, .prose b { font-weight: 600; }
+  .prose .body ul { list-style: disc; padding-left: 1.3em; margin: 0 0 16px; }
+  .prose .body ol { list-style: decimal; padding-left: 1.5em; margin: 0 0 16px; }
+  .prose .body li { margin: 6px 0; }
+  .prose code { font: 0.9em/1.5 var(--font-mono); background: var(--color-neutral-100); padding: 2px 5px; }
+  .prose kbd { font: 600 0.82em/1 var(--font-sans); border: 1px solid var(--color-neutral-400); border-bottom-width: 2px; padding: 2px 6px; white-space: nowrap; }
+  .prose pre { background: var(--color-neutral-100); margin: 0 0 18px; padding: 16px 18px; font: 15px/1.5 var(--font-mono); overflow-x: auto; }
+  .prose pre code { font: inherit; background: none; padding: 0; }
+  .prose pre.output { background: var(--color-neutral-950); color: #fff; }
+  .prose .table-scroll { overflow-x: auto; margin: 0 0 20px; }
+  .prose table { border-collapse: collapse; width: 100%; font-size: 15.5px; line-height: 1.45; }
+  .prose th, .prose td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--color-neutral-200); }
+  .prose th { border-bottom: 2px solid var(--color-neutral-950); font-weight: 600; }
+  .prose figure { margin: 24px 0 26px; }
+  .prose figure img { display: block; width: 100%; height: auto; }
+  .prose figcaption { font-size: 14px; line-height: 1.5; color: var(--color-neutral-600); margin-top: 8px; }
+  .prose .screen img { image-rendering: pixelated; border: 1px solid var(--color-neutral-200); background: #000; }
+  .box { border-left: 6px solid var(--color-neutral-300); background: var(--color-neutral-50); padding: 14px 20px 2px; margin: 24px 0; }
+  .box-warning, .box-danger { border-left-color: var(--color-neutral-950); }
+  .box-title { font-weight: 600; }
+  .prose .body details { border: 1px solid var(--color-neutral-300); margin: 24px 0; }
+  .prose .body summary { font-weight: 600; padding: 12px 18px; cursor: pointer; }
+  .prose .body .details-text { padding: 4px 18px 2px; }
+  .emulator-frame { display: grid; place-items: center; background: var(--color-neutral-950); }
+  .emulator-frame iframe { width: 100%; height: 100%; border: 0; }
+  .onward { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 56px; border-top: 1px solid var(--color-neutral-200); padding-top: 20px; }
+  .onward a { text-decoration: none; font-weight: 600; }
+  .onward a:hover { text-decoration: underline; }
+  .onward [rel="next"] { grid-column: 2; text-align: right; }
+  .onward small { display: block; font-weight: 400; font-size: 14px; color: var(--color-neutral-600); }
+
+  /* ---- Code: ink, with the comments lighter and the keywords darker. */
+  pre.shiki {
+    --code-foreground: #262626;
+    --code-token-constant: #262626;
+    --code-token-string: #525252;
+    --code-token-comment: #6b6b6b;
+    --code-token-keyword: #000;
+    --code-token-parameter: #525252;
+    --code-token-function: #262626;
+    --code-token-string-expression: #525252;
+    --code-token-punctuation: #666;
+    --code-token-link: #262626;
+  }
+}
+
+/* The drawings in docs/.vitepress/diagrams: each is ink at some opacity. */
+.dg { display: block; width: 100%; height: auto; }
+.dg text { fill: currentColor; }
+.dg .dg-t { font-family: var(--font-display); font-size: 15px; letter-spacing: 0.05em; }
+.dg .dg-a { font-family: var(--font-mono); font-size: 12px; fill-opacity: 0.85; }
+.dg .dg-n { font-family: var(--font-sans); font-size: 12px; fill-opacity: 0.75; }
+.dg .dg-r, .dg .dg-r2, .dg .dg-r3 { fill: currentColor; stroke: currentColor; stroke-opacity: 0.35; }
+.dg .dg-r { fill-opacity: 0.06; }
+.dg .dg-r2 { fill-opacity: 0.14; }
+.dg .dg-r3 { fill-opacity: 0.24; }
+.dg .dg-open { fill: none; stroke: currentColor; stroke-opacity: 0.35; }
+.dg .dg-solid { fill: currentColor; fill-opacity: 0.88; stroke: none; }
+.dg .dg-l { fill: none; stroke: currentColor; stroke-opacity: 0.55; }
+.dg .dg-dash { stroke-dasharray: 4 4; }
+.dg .dg-head { fill: currentColor; fill-opacity: 0.6; stroke: none; }
+.dg .dg-inv { fill: #fff; fill-opacity: 1; }

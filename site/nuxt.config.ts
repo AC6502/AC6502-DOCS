@@ -1,0 +1,88 @@
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import tailwindcss from '@tailwindcss/vite'
+import { createCssVariablesTheme } from 'shiki/core'
+import contents from './data/contents.json'
+import machines from './data/machines.json'
+
+const here = (path: string) => fileURLToPath(new URL(path, import.meta.url))
+
+// The two grammars are the ones today's guide uses. A fence or a listing can call the assembler's by any of its names.
+const grammar = (file: string, name: string) => ({
+  ...JSON.parse(readFileSync(here(`../docs/.vitepress/languages/${file}.tmLanguage.json`), 'utf8')),
+  name,
+})
+
+// Every address, by name. A page that changes with the machine has one for each.
+const addresses = contents
+  .flatMap((section) => section.pages as { path?: string; machines?: boolean }[])
+  .filter((page) => page.path)
+  .flatMap((page) => (page.machines ? machines.order.map((id) => `/${id}${page.path}`) : [page.path!]))
+
+export default defineNuxtConfig({
+  compatibilityDate: '2026-12-01',
+  devtools: { enabled: false },
+  modules: ['@nuxt/content'],
+
+  css: [
+    '@fontsource/inter/latin-400.css',
+    '@fontsource/inter/latin-500.css',
+    '@fontsource/inter/latin-600.css',
+    '@fontsource/inter/latin-700.css',
+    '~/assets/css/main.css',
+  ],
+
+  vite: {
+    plugins: [tailwindcss()],
+    server: { fs: { allow: [here('..')] } },
+  },
+
+  content: {
+    experimental: { sqliteConnector: 'native' },
+    renderer: { anchorLinks: false },
+    build: {
+      markdown: {
+        highlight: {
+          theme: { default: createCssVariablesTheme({ name: 'ink', variablePrefix: '--code-' }) as never },
+          langs: [
+            grammar('basic', 'basic'),
+            grammar('6502asm', 'asm'),
+            grammar('6502asm', 'ca65'),
+            'sh',
+            'make',
+            'json',
+          ],
+        },
+      },
+    },
+  },
+
+  runtimeConfig: {
+    public: { buildYear: String(new Date().getFullYear()) },
+  },
+
+  app: {
+    head: {
+      htmlAttrs: { lang: 'en-US' },
+      meta: [
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { name: 'theme-color', content: '#0a0a0a' },
+      ],
+      link: [
+        { rel: 'icon', href: '/favicon.ico' },
+        { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/BebasNeue-Regular.woff2', crossorigin: '' },
+      ],
+    },
+  },
+
+  nitro: {
+    // The pictures, fonts and icons stay where today's guide keeps them until it is replaced.
+    publicAssets: [{ dir: here('../docs/public'), baseURL: '/' }],
+    prerender: {
+      routes: ['/', ...addresses],
+      crawlLinks: true,
+      failOnError: true,
+      autoSubfolderIndex: false,
+    },
+  },
+})

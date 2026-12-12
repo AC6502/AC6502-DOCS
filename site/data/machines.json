@@ -1,0 +1,11 @@
+{
+  "order": ["ace", "cob", "dev", "kim", "vcs"],
+  "home": "ace",
+  "names": {
+    "ace": { "name": "ACE", "full": "All-in-one Computer Experience" },
+    "cob": { "name": "COB", "full": "Computer On a Backplane" },
+    "dev": { "name": "DEV", "full": "Development Environment Vehicle" },
+    "kim": { "name": "KIM", "full": "Keypad Input Monitor" },
+    "vcs": { "name": "VCS", "full": "Video Computer System" }
+  }
+}

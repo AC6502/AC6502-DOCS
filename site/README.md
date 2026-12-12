@@ -3,7 +3,8 @@
 This folder is the site that will replace today's guide at `docs.ac6502.org`. It has the look and the menu of
 [ac6502.org](https://ac6502.org), and one guide for all five machines and both BIOS lines. Today's guide is in
 [`docs/`](../docs) and stays the published one until this is finished
-([#2](https://github.com/AC6502/AC6502-DOCS/issues/2)). So far six pages are here; the rest are gray in the contents.
+([#2](https://github.com/AC6502/AC6502-DOCS/issues/2)). Every page has moved here, so until then a correction to a page is
+made in both.
 
 It is built with [Nuxt](https://nuxt.com), [Nuxt Content](https://content.nuxt.com) and
 [Tailwind CSS](https://tailwindcss.com), which write every page as a finished HTML file.
@@ -56,15 +57,31 @@ You land in the Monitor.
 **A page only one line has:** `bios: 2` at the top of the page and in `data/contents.json`, and `other:` with the
 address of the same subject for the other line.
 
+**A table from `data/`** is `<<< table kernal-calls`, on a line of its own; `modules/lib/tables.ts` has them all. One value is
+`{{ kernal.publishedSlots }}`, the file's name and the way to it.
+
 **A listing** comes from its tested file: `<<< samples/basic/countdown.bas`, on a line of its own. Give a fence its
-language, `basic` or `asm`, or `output` for what the machine shows.
+language, `basic`, `asm` or `sh`, or `output` for what the machine or a terminal shows, or `text`.
 
 **Boxes and pictures** are `::tip{title="…"}`, `::warning`, `::info`, `::danger`, `::details`, `::photo`, `::screen`,
-`::diagram`, `::ports`, `::lcd`, `::emulator` and `::kim`; the pages here have an example of each. A block inside another needs fewer colons than the
+`::diagram`, `::ports`, `::lcd`, `::card-link`,
+`::emulator` and `::kim`; the pages here have an example of each. A block inside another needs fewer colons than the
 one around it.
 
 The build stops, and says where, when a block is left open or has a name it doesn't know, a switch has one side, a
-listing's file is missing, or a link goes nowhere.
+listing's file or a table is missing, or a link goes nowhere.
+
+## Checking it
+
+From the repository's own folder:
+
+```sh
+npm run check:voice              # the wording, here and in docs/
+npm run site:build
+npm run links:site -- --offline  # every link and heading in the built site; without --offline, the web too
+```
+
+The other checks (cards, diagrams, samples, screens) test files both sites use.
 
 ## Where things are
 
@@ -75,7 +92,8 @@ listing's file is missing, or a link goes nowhere.
 | `app/components/content/` | What each block is drawn with |
 | `app/assets/css/theme.css` | ac6502.org's stylesheet, an exact copy. Change it in [AC6502-WWW](https://github.com/AC6502/AC6502-WWW), then copy it here. |
 | `public/images/renders/`, `public/images/ports/` | ac6502.org's renders and port drawings, exact copies. AC6502-WWW's tools make them; copy them here. |
-| `modules/markdown.ts` | Listings, heading addresses, the switch, and the errors above |
+| `modules/updated.ts` | When each page last changed, from git |
+| `modules/markdown.ts` | Listings, tables, heading addresses, the switch, and the errors above |
 | `scripts/from-vitepress.mjs` | Does the mechanical part of moving a page here from `docs/` |
 
 The pictures, drawings, fonts and icons are still the ones in `docs/`.

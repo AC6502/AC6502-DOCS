@@ -17,7 +17,7 @@ async function choose(id: MachineId) {
 </script>
 
 <template>
-  <div class="sticky top-0 z-20 border-b border-neutral-200 bg-white/95 px-[5%] py-3 backdrop-blur-sm">
+  <section aria-label="The machine this guide is for" class="sticky top-0 z-20 border-b border-neutral-200 bg-white/95 px-[5%] py-3 backdrop-blur-sm">
     <div role="radiogroup" aria-label="Your machine" class="segmented mx-auto grid grid-cols-5 sm:flex sm:w-fit" @keydown="onArrow">
       <a
         v-for="id in machines.order as MachineId[]"
@@ -31,5 +31,5 @@ async function choose(id: MachineId) {
         @click.exact.prevent="choose(id)"
       >{{ machines.names[id].name }}</a>
     </div>
-  </div>
+  </section>
 </template>

@@ -157,7 +157,7 @@ export function tables(repository: string) {
 
     'keyword-index': () => `<p class="chips">${keywords().map((kw: any) => keywordLink(kw.name)).join(' ')}</p>`,
     'keyword-jobs': () => (keywords(), table(['Job', 'Keywords'], KEYWORD_JOBS.map(([title, names]) => [esc(title), names.map(keywordLink).join(', ')]))),
-    'precedence': () => table(['', 'Operators'], read('basic-keywords').operatorPrecedence.map((l: any) => [esc(l.level), l.operators.map(code).join(' ')])),
+    'precedence': () => table(['Level', 'Operators'], read('basic-keywords').operatorPrecedence.map((l: any) => [esc(l.level), l.operators.map(code).join(' ')])),
     'keywords': () => keywords().map((kw: any) => [
       `<h3 data-pagefind-weight="10">${esc(kw.name)}{#${keywordId(kw.name)}}</h3>`,
       `<p>${code(kw.syntax)}</p>`,
@@ -185,7 +185,7 @@ export function tables(repository: string) {
       const hex = (n: number) => n.toString(16).toUpperCase()
       const glyph = (bytes: number[]) => bytes.flatMap((byte, y) => [0, 1, 2, 3, 4, 5].filter((x) => byte & (0x80 >> x)).map((x) => `M${x} ${y}h1v1h-1z`)).join('')
       const columns = Array.from({ length: 16 }, (_, n) => n)
-      return `<table class="characters"><thead><tr><th></th>${columns.map((n) => `<th>${hex(n)}</th>`).join('')}</tr></thead><tbody>${columns
+      return `<table class="characters"><thead><tr><td></td>${columns.map((n) => `<th>${hex(n)}</th>`).join('')}</tr></thead><tbody>${columns
         .map((high) => `<tr><th>${hex(high)}x</th>${chars.slice(high * 16, high * 16 + 16)
           .map((ch: any) => `<td title="${esc(`${ch.hex}  ${ch.name}`).replace(/"/g, '&quot;')}"><svg viewBox="0 0 6 8" role="img" aria-label="${esc(ch.name).replace(/"/g, '&quot;')}"><path d="${glyph(ch.rows)}"></path></svg></td>`)
           .join('')}</tr>`).join('')}</tbody></table>`

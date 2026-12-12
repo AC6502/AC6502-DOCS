@@ -129,7 +129,7 @@ eeprom:
 	minipro -p AT28C256 -w $(OUT).crt
 ```
 
-A Flash Cart is burnt with `make flash`, in circuit — see
+A Flash Cart is burned with `make flash`, in circuit — see
 [Onto real hardware](/crossdev/to-hardware).
 :::
 

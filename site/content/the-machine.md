@@ -401,11 +401,11 @@ the hex digits, <kbd>Esc</kbd>, <kbd>Insert</kbd>, <kbd>Delete</kbd>,
 left, right and up arrows are `◄`, `►` and `▲`. Eighteen bytes go in faster
 than you'd think.
 
-The machine above shows one panel at a time, and the **KIM / TERM / BREADBOARD** switch
-in the bar underneath chooses which. **KIM** is the card — the display and the
-pad. **TERM** is the serial monitor described in the next section, on the same
-machine at the same time. **BREADBOARD** is whatever is on the bus, which here
-is the eight LEDs. Switching only changes what you are looking at: a program counting
+The **TERM / BREADBOARD** switch in the bar underneath chooses what is beside the
+display and the pad. **TERM** is the serial monitor described in the next section, on
+the same machine at the same time. **BREADBOARD** is whatever is on the bus, which here
+is the eight LEDs. On a phone there's room for one of the three at a time, and the
+switch has **KIM**, for the display and the pad, as well. Switching only changes what you are looking at: a program counting
 on the LEDs goes on counting while you watch the terminal.
 
 The **⌨** button puts a keyboard on the screen for the terminal, and on a phone

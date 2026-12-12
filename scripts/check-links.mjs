@@ -12,6 +12,7 @@
  *
  *   node scripts/check-links.mjs              # build output + repo notes, network on
  *   node scripts/check-links.mjs --offline    # skip the network, check structure only
+ *   node scripts/check-links.mjs --site       # the new site, in site/.output/public, in place of today's
  *   node scripts/check-links.mjs --verbose    # print every link, not just the broken ones
  *
  * Needs `npm run docs:build` to have run: it walks `docs/.vitepress/dist`,
@@ -24,7 +25,8 @@ import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const DIST = join(REPO, 'docs/.vitepress/dist')
+const NEW_SITE = process.argv.includes('--site')
+const DIST = join(REPO, NEW_SITE ? 'site/.output/public' : 'docs/.vitepress/dist')
 const BASE = '/'
 const SITE = `https://docs.ac6502.org${BASE}`
 
@@ -317,7 +319,7 @@ function report(where, link, problem) {
 /** Everything the built site serves: prose, components, cards, assets. */
 function checkBuiltSite(external) {
   if (!existsSync(DIST)) {
-    console.error('No build to check. Run `npm run docs:build` first.')
+    console.error('No build to check. Run `npm run ' + (NEW_SITE ? 'site:build' : 'docs:build') + '` first.')
     process.exit(1)
   }
 
@@ -506,8 +508,8 @@ function checkFrame(external) {
 
   // The components, whose URLs never exist as text anywhere.
   const components = [
-    { file: 'docs/.vitepress/theme/Emulator.vue', of: CONTRACTS[0] },
-    { file: 'docs/.vitepress/theme/KIM.vue', of: CONTRACTS[1] }
+    { file: NEW_SITE ? 'site/app/components/content/Emulator.vue' : 'docs/.vitepress/theme/Emulator.vue', of: CONTRACTS[0] },
+    { file: NEW_SITE ? 'site/app/components/content/Kim.vue' : 'docs/.vitepress/theme/KIM.vue', of: CONTRACTS[1] }
   ]
 
   for (const { file, of } of components) {
@@ -518,7 +520,7 @@ function checkFrame(external) {
     if (!existsSync(component)) continue
 
     const source = readFileSync(component, 'utf8')
-    for (const m of source.matchAll(/params\.set\(\s*'([^']+)'/g)) {
+    for (const m of source.matchAll(/(?:params|query)\.set\(\s*'([^']+)'/g)) {
       checked.frames++
       if (!of.parameters.has(m[1])) {
         report(file, `params.set('${m[1]}')`,
@@ -528,7 +530,7 @@ function checkFrame(external) {
     // The one parameter this site must never send. See data/emulator.json.
     // The KIM has no such parameter — nothing on that machine persists — so
     // the ban is only asked about where it exists.
-    if (of.contract.banned?.persist && /params\.set\(\s*'persist'/.test(source)) {
+    if (of.contract.banned?.persist && /(?:params|query)\.set\(\s*'persist'/.test(source)) {
       report(file, "params.set('persist')", of.contract.banned.persist)
     }
   }

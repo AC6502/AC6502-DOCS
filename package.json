@@ -32,6 +32,8 @@
     "preflight": "node scripts/preflight.mjs",
     "check:voice": "node scripts/check-voice.mjs",
     "links": "node scripts/check-links.mjs",
+    "site:build": "npm --prefix site run generate",
+    "links:site": "node scripts/check-links.mjs --site",
     "links:offline": "node scripts/check-links.mjs --offline",
     "verify": "node scripts/check-voice.mjs && node scripts/check-cards.mjs && node scripts/build-cards.mjs --check && node scripts/build-diagrams.mjs --check && node scripts/build-embeds.mjs --check && node scripts/import-photos.mjs --check && node scripts/verify-samples.mjs"
   },

@@ -17,7 +17,8 @@ import { dirname, extname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const DOCS = join(ROOT, 'docs')
+// Today's guide, and the new site's pages, until the new one replaces it.
+const PAGES = [join(ROOT, 'docs'), join(ROOT, 'site/content')]
 
 const RULES = [
   {
@@ -54,7 +55,7 @@ const RULES = [
   {
     name: 'British spelling',
     pattern:
-      /\b(colours?|colour(ed|ing|ful)|behaviours?|centres?|centred|licence|greys?|greyscale|maths|amongst|whilst|neighbours?|neighbouring|labell(ed|ing)|modell(ed|ing)|catalogues?|chequer(ed|board)|aluminium|programme|(initiali|recogni|reali|optimi|summari|organi|analy|customi|standardi|prioriti|emphasi|speciali|utili|visuali)s(e|es|ed|ing|ation))\b/i,
+      /\b(colours?|colour(ed|ing|ful)|behaviours?|honours?|burnt|centres?|centred|licence|greys?|greyscale|maths|amongst|whilst|neighbours?|neighbouring|labell(ed|ing)|modell(ed|ing)|catalogues?|chequer(ed|board)|aluminium|programme|(initiali|recogni|reali|optimi|summari|organi|analy|customi|standardi|prioriti|emphasi|speciali|utili|visuali)s(e|es|ed|ing|ation))\b/i,
     why: 'the docs are written in American English — color, behavior, center, gray, initialize'
   },
   {
@@ -87,13 +88,13 @@ const RULES = [
     // could not say "iframe" could not teach this. The banned list is about
     // verification vocabulary and about the site talking about itself — not
     // about refusing to name the web.
-    except: { file: 'docs/using/emulator.md', from: '## Putting your program on the web', to: /^## /m }
+    except: { files: ['docs/using/emulator.md', 'site/content/using/emulator.md'], from: '## Putting your program on the web', to: /^## /m }
   }
 ]
 
 // Snippet imports are paths by necessity — `<<< @/../samples/basic/x.bas` — and
 // are never rendered as text, so they are exempt from the path rules.
-const EXEMPT_LINE = /^\s*<<< @/
+const EXEMPT_LINE = /^\s*<<< (@|samples\/)/
 
 // The site footer reads the BIOS version out of the fact base, so it cannot go
 // stale. Prose and splash transcripts are typed by hand and can — which is
@@ -101,6 +102,8 @@ const EXEMPT_LINE = /^\s*<<< @/
 // a v1.5 machine. Any version a page states next to the word BIOS has to be the
 // one the firmware actually reports.
 const BIOS_VERSION = JSON.parse(readFileSync(join(ROOT, 'data/boot.json'), 'utf-8')).version.string
+// The new site speaks for both BIOS lines, so there the newest 1.x may be named too.
+const BIOS_1X_VERSION = 'v1.8'
 const VERSION_NEAR_BIOS = /BIOS[^\n]{0,40}?\b(v\d+\.\d+)/gi
 // `cards/archive/` holds the superseded v1.0–v1.4 sheets, and a link to one is
 // supposed to name an old version — that is the whole point of the archive.
@@ -147,7 +150,7 @@ function markdownFiles(dir) {
  */
 function exemptRange(rule, path, lines) {
   const exempt = new Set()
-  if (!rule.except || relative(ROOT, path) !== rule.except.file) return exempt
+  if (!rule.except || !rule.except.files.includes(relative(ROOT, path))) return exempt
 
   let inside = false
   for (const [n, line] of lines.entries()) {
@@ -161,7 +164,7 @@ function exemptRange(rule, path, lines) {
 
   if (!inside) {
     throw new Error(
-      `${rule.except.file} no longer has the heading "${rule.except.from}" — ` +
+      `${relative(ROOT, path)} no longer has the heading "${rule.except.from}" — ` +
         `the "${rule.name}" exception is pointing at nothing`
     )
   }
@@ -170,7 +173,7 @@ function exemptRange(rule, path, lines) {
 
 let failures = 0
 
-for (const file of markdownFiles(DOCS)) {
+for (const file of PAGES.flatMap(markdownFiles)) {
   const lines = readFileSync(file, 'utf-8').split('\n')
   const exemptions = RULES.map((rule) => exemptRange(rule, file, lines))
 
@@ -199,6 +202,7 @@ for (const file of markdownFiles(DOCS)) {
 
     for (const hit of line.matchAll(VERSION_NEAR_BIOS)) {
       if (hit[1].toLowerCase() === BIOS_VERSION.toLowerCase()) continue
+      if (hit[1].toLowerCase() === BIOS_1X_VERSION && relative(ROOT, file).startsWith('site/')) continue
       failures++
       console.log(`${relative(ROOT, file)}:${n + 1}  stale BIOS version — "${hit[0].trim()}"`)
       console.log(`       the firmware reports ${BIOS_VERSION}; re-run \`npm run facts\` and fix the page`)

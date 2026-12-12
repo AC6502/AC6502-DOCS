@@ -24,7 +24,7 @@ Row is the high hex digit, column the low one. `A` is row `4`, column `1` —
 Not all of it, and the part it leaves out is what catches people.
 
 `PRINT CHR$(n)` goes through the Kernal's `Chrout`, and `Chrout`'s video path
-passes **`$20` to `$7E`** through to the screen, honours four control codes
+passes **`$20` to `$7E`** through to the screen, honors four control codes
 (carriage return, line feed, backspace and bell), and **discards everything
 else**. That includes every code from `$7F` up: all the box drawing, all the
 shading, every accented letter.

@@ -202,8 +202,10 @@
   .prose .chips a:hover code { background: var(--color-neutral-950); color: #fff; }
   .prose p.aside { font-size: 15px; color: var(--color-neutral-600); }
   .prose .swatch { display: inline-block; width: 1.4em; height: 1.4em; vertical-align: middle; border: 1px solid var(--color-neutral-300); }
-  .prose .characters { table-layout: fixed; min-width: 520px; }
-  .prose .characters th, .prose .characters td { text-align: center; padding: 4px; }
+  .prose .colors { width: auto; }
+  .prose .colors td, .prose .colors th { padding-right: 28px; }
+  .prose .characters { table-layout: fixed; }
+  .prose .characters th, .prose .characters td { text-align: center; padding: 4px clamp(0px, 0.3vw, 4px); }
   .prose .characters th { font: 400 13px/1.4 var(--font-mono); color: var(--color-neutral-600); border-bottom-width: 1px; border-bottom-color: var(--color-neutral-200); }
   .prose .characters svg { width: 100%; max-width: 28px; margin: 0 auto; shape-rendering: crispEdges; }
 

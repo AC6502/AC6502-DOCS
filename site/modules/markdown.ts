@@ -59,6 +59,7 @@ export default defineNuxtModule({
   setup(_options, nuxt) {
     const repository = resolve(nuxt.options.rootDir, '..')
     const made = tables(repository)
+    const embeds = JSON.parse(readFileSync(join(repository, 'data/embeds.json'), 'utf8'))
 
     // <<< samples/basic/countdown.bas
     // puts the tested file in the page. With #name after it, only the lines between
@@ -111,6 +112,8 @@ export default defineNuxtModule({
         const [tag, props, ...children] = node
         if (!htmlTags.has(tag) && !blocks.has(kebabCase(tag)) && !['machine', 'binding', 'svg', 'path'].includes(tag))
           throw new Error(`${page.path}: there is no component for ::${tag}`)
+        if (tag === 'emulator' && props.sample && !embeds.programs[props.sample])
+          throw new Error(`${page.path}: data/embeds.json has no ${props.sample} (npm run embeds makes it)`)
         if (tag === 'binding' && props.value !== 'name') throw new Error(`${page.path}: {{ ${props.value} }} isn't anything`)
         if (/^h[2-6]$/.test(tag)) {
           // ## A heading {#its-address} keeps the address it gives.

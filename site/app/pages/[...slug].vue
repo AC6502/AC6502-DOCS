@@ -29,6 +29,7 @@ const { data: found } = await useAsyncData(
     if (!entry || !!entry.machines !== !!id) return null
     const doc = await queryCollection('docs').path(path).first()
     if (!doc) return null
+    const { default: updated } = await import('#build/updated.mjs')
     // the template has the title
     const value = (doc.body as unknown as { value: Node[] }).value.filter((node) => node[0] !== 'h1')
     return {
@@ -36,6 +37,7 @@ const { data: found } = await useAsyncData(
       bios: doc.bios,
       other: doc.other,
       path,
+      updated: updated[path],
       body: { type: 'minimark', value: id ? forMachine(value, id, machines.names[id].name) : value },
     }
   },
@@ -61,6 +63,8 @@ const at = computed(() => pages.findIndex((p) => p.path === page.value?.path))
 const previous = computed(() => pages[at.value - 1])
 const next = computed(() => pages[at.value + 1])
 
+const day = (date: string) => new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })
+
 const open = ref(false)
 watch(() => route.path, () => (open.value = false))
 
@@ -76,6 +80,12 @@ useSeoMeta({
   ogDescription: lede,
   ogUrl: () => `https://docs.ac6502.org${route.path}`,
   ogSiteName: 'AC6502 Docs',
+  ogType: 'website',
+  ogImage: 'https://docs.ac6502.org/images/link-card.png',
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: 'AC6502 Docs: the guide to the ACE, the COB, the DEV, the KIM and the VCS',
+  twitterCard: 'summary_large_image',
 })
 useHead({ link: [{ rel: 'canonical', href: () => `https://docs.ac6502.org${route.path}` }] })
 </script>
@@ -88,15 +98,21 @@ useHead({ link: [{ rel: 'canonical', href: () => `https://docs.ac6502.org${route
       </button>
       <div id="contents"><ContentsList /></div>
     </nav>
-    <main id="page" class="prose">
+    <main
+      id="page"
+      class="prose"
+      :data-pagefind-body="route.path === '/' ? undefined : ''"
+      :data-pagefind-filter="`machine:${place.id ?? 'all'}`"
+    >
       <template v-if="page">
-        <h1>{{ page.title }} <BiosTag v-if="page.bios" :v="page.bios" /></h1>
-        <p v-if="page.bios && other" class="other" :data-not="page.bios">
+        <h1><span data-pagefind-meta="title">{{ page.title }}</span> <BiosTag v-if="page.bios" :v="page.bios" :data-pagefind-meta="`bios:${page.bios}`" data-pagefind-ignore /></h1>
+        <p v-if="page.bios && other" data-pagefind-ignore class="other" :data-not="page.bios">
           This page is for <strong>BIOS {{ page.bios }}.x</strong>. The same subject for
           <strong>BIOS {{ 3 - page.bios }}.x</strong>: <NuxtLink :to="address(other)">{{ other.title }}</NuxtLink>.
         </p>
         <ContentRenderer :key="`${machine}${page.path}`" :value="page" :components="blocks" :prose="false" class="body" />
-        <nav aria-label="Next and previous" class="onward">
+        <p v-if="page.updated" data-pagefind-ignore class="updated">Last updated <time :datetime="page.updated">{{ day(page.updated) }}</time></p>
+        <nav aria-label="Next and previous" data-pagefind-ignore class="onward">
           <NuxtLink v-if="previous" :to="address(previous)" rel="prev"><small>Previous</small>{{ previous.title }}</NuxtLink>
           <NuxtLink v-if="next" :to="address(next)" rel="next"><small>Next</small>{{ next.title }}</NuxtLink>
         </nav>

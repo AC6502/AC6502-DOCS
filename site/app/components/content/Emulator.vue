@@ -25,7 +25,7 @@ watch(bios, () => (src.value = ''))
 
 <template>
   <figure class="emulator">
-    <div class="emulator-frame" :style="{ aspectRatio: `${emulator.frame.width} / ${emulator.frame.height}` }">
+    <div data-pagefind-ignore class="emulator-frame" :style="{ aspectRatio: `${emulator.frame.width} / ${emulator.frame.height}` }">
       <iframe v-if="src" :src="src" :title="caption ?? label ?? 'The emulator'" :allow="emulator.frame.allow" />
       <button v-else type="button" class="btn" @click="start">{{ label ?? (sample ? 'Run this program' : 'Start the machine') }}</button>
     </div>

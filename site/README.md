@@ -15,7 +15,7 @@ You need Node.js 22.13 or newer. From this folder:
 ```sh
 npm install        # once, and again after package.json changes
 npm run dev        # a live copy at http://localhost:3000 that reloads as you edit
-npm run generate   # writes the site to .output/public/
+npm run generate   # writes the site to .output/public/, with the index the search needs
 npm run preview    # serves .output/public/ at http://localhost:3000
 ```
 

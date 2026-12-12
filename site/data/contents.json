@@ -5,75 +5,113 @@
       { "title": "Welcome", "path": "/", "machines": true },
       { "title": "Setting Up", "path": "/setting-up", "machines": true },
       { "title": "First Power-On", "path": "/first-power-on", "machines": true },
-      { "title": "Your First Ten Minutes" },
-      { "title": "When Something's Wrong" }
+      { "title": "Your First Ten Minutes", "path": "/first-ten-minutes" },
+      { "title": "When Something's Wrong", "path": "/troubleshooting" }
     ]
   },
   {
     "title": "Using the Machine",
     "pages": [
-      { "title": "The Keyboard" },
-      { "title": "Sound and Video" },
-      { "title": "Storage" },
-      { "title": "Serial and a Terminal" },
-      { "title": "The Emulator" },
-      { "title": "On a PicoCalc" }
+      { "title": "The Machine", "path": "/the-machine", "machines": true },
+      { "title": "The Keyboard", "path": "/using/keyboard" },
+      { "title": "Sound and Video", "path": "/using/sound-and-video" },
+      { "title": "Storage", "path": "/using/storage" },
+      { "title": "Serial and a Terminal", "path": "/using/serial" },
+      { "title": "The Emulator", "path": "/using/emulator" },
+      { "title": "On a PicoCalc", "path": "/using/picocalc" },
+      { "title": "Software", "path": "/software" }
     ]
   },
   {
     "title": "Programming in BASIC",
     "pages": [
-      { "title": "Where to Start" },
-      { "title": "Typing It In" },
-      { "title": "Numbers and Variables" },
-      { "title": "Showing Things" },
-      { "title": "Asking Questions" },
-      { "title": "Making Decisions" },
-      { "title": "Going Around Again" },
-      { "title": "Subroutines" },
-      { "title": "Arrays" },
-      { "title": "Working with Words" },
-      { "title": "Lists in the Program" },
-      { "title": "Your Own Functions" },
-      { "title": "Sound and Video" },
-      { "title": "Graphics" },
-      { "title": "Sticks and Keys" },
-      { "title": "Saving Your Work" },
-      { "title": "Time and Memory That Lasts" },
+      { "title": "Where to Start", "path": "/basic" },
+      { "title": "Typing It In", "path": "/basic/typing-it-in" },
+      { "title": "Numbers and Variables", "path": "/basic/numbers-and-variables" },
+      { "title": "Showing Things", "path": "/basic/print" },
+      { "title": "Asking Questions", "path": "/basic/input" },
+      { "title": "Making Decisions", "path": "/basic/decisions" },
+      { "title": "Going Around Again", "path": "/basic/loops" },
+      { "title": "Subroutines", "path": "/basic/subroutines" },
+      { "title": "Arrays", "path": "/basic/arrays" },
+      { "title": "Working with Words", "path": "/basic/strings" },
+      { "title": "Lists in the Program", "path": "/basic/data" },
+      { "title": "Your Own Functions", "path": "/basic/functions" },
+      { "title": "Sound and Video", "path": "/basic/sound-and-video" },
+      { "title": "Graphics", "path": "/basic/graphics" },
+      { "title": "Sticks and Keys", "path": "/basic/controls" },
+      { "title": "Saving Your Work", "path": "/basic/files" },
+      { "title": "Time and Memory That Lasts", "path": "/basic/clock" },
       { "title": "Reaching the Machine", "path": "/basic/machine" },
-      { "title": "When It Goes Wrong" },
-      { "title": "Programs Worth Typing" }
+      { "title": "When It Goes Wrong", "path": "/basic/debugging" },
+      { "title": "Programs Worth Typing", "path": "/basic/projects" }
+    ]
+  },
+  {
+    "title": "BASIC Reference",
+    "pages": [
+      { "title": "Every Keyword", "path": "/basic/reference" },
+      { "title": "Every Error Message", "path": "/basic/errors" },
+      { "title": "What BASIC Does with Your Memory", "path": "/basic/inside" }
     ]
   },
   {
     "title": "Programming in Assembly",
     "pages": [
-      { "title": "Where to Start" },
-      { "title": "The 65C02" },
-      { "title": "Registers and Addressing" },
-      { "title": "The Instruction Set" },
-      { "title": "The Memory Map" },
-      { "title": "The Kernal" },
-      { "title": "Hello World" },
-      { "title": "Console In and Out" },
-      { "title": "The Screen" },
+      { "title": "Where to Start", "path": "/assembly" },
+      { "title": "The 65C02", "path": "/assembly/65c02" },
+      { "title": "Registers and Addressing", "path": "/assembly/registers" },
+      { "title": "The Instruction Set", "path": "/assembly/instructions" },
+      { "title": "The Memory Map", "path": "/assembly/memory-map" },
+      { "title": "The Kernal", "path": "/assembly/kernal" },
+      { "title": "Hello World", "path": "/assembly/hello" },
+      { "title": "Console In and Out", "path": "/assembly/console" },
+      { "title": "The Screen", "path": "/assembly/video" },
       { "title": "The Graphics Modes", "path": "/assembly/graphics", "bios": 2 },
       { "title": "The TMS9918A's Modes", "path": "/assembly/tms9918a-modes", "bios": 1 },
-      { "title": "Layers and Sprites", "bios": 2 },
-      { "title": "Sound" },
-      { "title": "The Keyboard and the Sticks" },
-      { "title": "Files on the Card" },
-      { "title": "Interrupts" },
-      { "title": "Writing a Cartridge" }
+      { "title": "Layers and Sprites", "path": "/assembly/layers", "bios": 2 },
+      { "title": "Sound", "path": "/assembly/sound" },
+      { "title": "The Keyboard and the Sticks", "path": "/assembly/input" },
+      { "title": "Files on the Card", "path": "/assembly/storage" },
+      { "title": "The Serial Port", "path": "/assembly/serial" },
+      { "title": "The Clock", "path": "/assembly/clock" },
+      { "title": "Interrupts", "path": "/assembly/interrupts" },
+      { "title": "What's Fitted", "path": "/assembly/detection" },
+      { "title": "Writing a Cartridge", "path": "/assembly/cartridges" },
+      { "title": "Bigger Cartridges", "path": "/assembly/flash-carts" },
+      { "title": "BASIC and Machine Code", "path": "/assembly/basic-interop" },
+      { "title": "Banked RAM", "path": "/assembly/banking" },
+      { "title": "Idioms and Speed", "path": "/assembly/idioms" },
+      { "title": "Worked Projects", "path": "/assembly/projects" }
+    ]
+  },
+  {
+    "title": "Cross-Development",
+    "pages": [
+      { "title": "Where to Start", "path": "/crossdev" },
+      { "title": "Why Cross-Develop", "path": "/crossdev/why" },
+      { "title": "Installing cc65", "path": "/crossdev/cc65" },
+      { "title": "The Tool Belt", "path": "/crossdev/tools" },
+      { "title": "Starting from a Template", "path": "/crossdev/templates" },
+      { "title": "The Makefile", "path": "/crossdev/makefile" },
+      { "title": "The Linker Config", "path": "/crossdev/linker" },
+      { "title": "Build, Run, Repeat", "path": "/crossdev/build-run-loop" },
+      { "title": "Debugging", "path": "/crossdev/debugging" },
+      { "title": "Testing Your Program", "path": "/crossdev/testing" },
+      { "title": "Onto Real Hardware", "path": "/crossdev/to-hardware" },
+      { "title": "BASIC from Your Editor", "path": "/crossdev/basic" },
+      { "title": "Driving the Machine from an Agent", "path": "/crossdev/agents" }
     ]
   },
   {
     "title": "Reference",
     "pages": [
-      { "title": "Printable Cards" },
-      { "title": "The Character Set" },
-      { "title": "Connectors" },
-      { "title": "Glossary" }
+      { "title": "Printable Cards", "path": "/reference" },
+      { "title": "The Character Set", "path": "/reference/character-set" },
+      { "title": "Connectors", "path": "/reference/connectors" },
+      { "title": "The Keyboard Matrix", "path": "/reference/keyboard-matrix" },
+      { "title": "The Keypad Map", "path": "/reference/keypad-map" },
+      { "title": "Glossary", "path": "/reference/glossary" }
     ]
   }
 ]

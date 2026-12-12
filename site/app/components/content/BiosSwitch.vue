@@ -14,7 +14,7 @@ async function choose(line: number, event: Event) {
 
 <template>
   <div class="bios">
-    <div class="bios-bar">
+    <div class="bios-bar" data-pagefind-ignore>
       <div role="radiogroup" aria-label="BIOS version" class="segmented" @keydown="onArrow">
         <button
           v-for="line in [2, 1]"

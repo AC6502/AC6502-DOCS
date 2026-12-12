@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import { createCssVariablesTheme } from 'shiki/core'
@@ -13,6 +14,12 @@ const grammar = (file: string, name: string) => ({
   ...JSON.parse(readFileSync(here(`../docs/.vitepress/languages/${file}.tmLanguage.json`), 'utf8')),
   name,
 })
+
+// What a page takes in besides its own text. Nuxt Content parses a page again when this changes, and not only the page.
+const inputs = createHash('sha256')
+for (const folder of ['../data', '../samples', './data', './modules', './app/utils', './app/components/content'])
+  for (const file of readdirSync(here(folder), { recursive: true, withFileTypes: true }))
+    if (file.isFile()) inputs.update(readFileSync(`${file.parentPath}/${file.name}`))
 
 // Every address, by name. A page that changes with the machine has one for each.
 const addresses = contents
@@ -43,6 +50,7 @@ export default defineNuxtConfig({
     renderer: { anchorLinks: false },
     build: {
       markdown: {
+        ...{ inputs: inputs.digest('hex') },
         highlight: {
           theme: { default: createCssVariablesTheme({ name: 'ink', variablePrefix: '--code-' }) as never },
           langs: [
@@ -70,7 +78,11 @@ export default defineNuxtConfig({
         { name: 'theme-color', content: '#0a0a0a' },
       ],
       link: [
-        { rel: 'icon', href: '/favicon.ico' },
+        { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/icons/favicon-32.png' },
+        { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/icons/favicon-16.png' },
+        { rel: 'icon', href: '/favicon.ico', sizes: '16x16' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/icons/apple-touch-icon.png' },
+        { rel: 'manifest', href: '/manifest.webmanifest' },
         { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/BebasNeue-Regular.woff2', crossorigin: '' },
       ],
     },
@@ -80,7 +92,7 @@ export default defineNuxtConfig({
     // The pictures, fonts and icons stay where today's guide keeps them until it is replaced.
     publicAssets: [{ dir: here('../docs/public'), baseURL: '/' }],
     prerender: {
-      routes: ['/', ...addresses],
+      routes: ['/', ...addresses, '/not-found', '/sitemap.xml', '/robots.txt'],
       crawlLinks: true,
       failOnError: true,
       autoSubfolderIndex: false,

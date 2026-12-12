@@ -5,7 +5,7 @@ const { machine } = useChoices()
 const route = useRoute()
 const sections = contents as { title: string; pages: Page[] }[]
 const address = (page: Page) => addressFor(page, machine.value)
-const here = (page: Page) => !!page.path && (route.path === page.path || route.path === addressFor(page, route.path.split('/')[1]!))
+const here = (page: Page) => !!page.path && (route.path === page.path || (!!page.machines && isMachine(route.path.split('/')[1]) && route.path === addressFor(page, route.path.split('/')[1]!)))
 </script>
 
 <template>

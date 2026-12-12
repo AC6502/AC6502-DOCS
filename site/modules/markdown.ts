@@ -6,6 +6,7 @@ import { kebabCase } from 'scule'
 import contents from '../data/contents.json'
 import machines from '../data/machines.json'
 import { slugify, textOf, type Node } from '../app/utils/tree'
+import { fact, tables } from './lib/tables'
 
 // A block that is left open or closed with the wrong number of colons loses text without a word, so check them first.
 function checkBlocks(id: string, body: string) {
@@ -57,6 +58,7 @@ export default defineNuxtModule({
   meta: { name: 'markdown' },
   setup(_options, nuxt) {
     const repository = resolve(nuxt.options.rootDir, '..')
+    const made = tables(repository)
 
     // <<< samples/basic/countdown.bas
     // puts the tested file in the page. With #name after it, only the lines between
@@ -64,7 +66,7 @@ export default defineNuxtModule({
     nuxt.hook('content:file:beforeParse', ({ file }) => {
       if (!file.id.endsWith('.md')) return
       checkBlocks(file.id, file.body)
-      file.body = file.body.replace(/^<<< +(\S+?)(?:#([\w-]+))? *$/gm, (_line, path: string, region?: string) => {
+      file.body = file.body.replace(/^<<< +(samples\/\S+?)(?:#([\w-]+))? *$/gm, (_line, path: string, region?: string) => {
         const source = join(repository, path)
         if (!existsSync(source)) throw new Error(`${file.id}: there is no ${path}`)
         let code = readFileSync(source, 'utf8').trimEnd()
@@ -76,6 +78,16 @@ export default defineNuxtModule({
           code = lines.slice(start + 1, end).join('\n')
         }
         return `\`\`\`${path.endsWith('.bas') ? 'basic' : 'asm'}\n${code}\n\`\`\``
+      })
+      // <<< table kernal-calls is one of the tables in lib/tables.ts, and {{ kernal.publishedSlots }} one value from data/.
+      file.body = file.body.replace(/^<<< table ([\w-]+) *$/gm, (_line, name: string) => {
+        if (!made[name]) throw new Error(`${file.id}: there is no table "${name}"`)
+        return made[name]()
+      })
+      file.body = file.body.replace(/\{\{ ([\w-]+(?:\.[\w-]+)+) \}\}/g, (_all, path: string) => {
+        const value = fact(repository, path)
+        if (value === undefined) throw new Error(`${file.id}: data/ has no ${path}`)
+        return value
       })
     })
 
@@ -97,7 +109,7 @@ export default defineNuxtModule({
       const visit = (node: Node, used: Set<string>) => {
         if (typeof node === 'string') return
         const [tag, props, ...children] = node
-        if (!htmlTags.has(tag) && !blocks.has(kebabCase(tag)) && tag !== 'machine' && tag !== 'binding')
+        if (!htmlTags.has(tag) && !blocks.has(kebabCase(tag)) && !['machine', 'binding', 'svg', 'path'].includes(tag))
           throw new Error(`${page.path}: there is no component for ::${tag}`)
         if (tag === 'binding' && props.value !== 'name') throw new Error(`${page.path}: {{ ${props.value} }} isn't anything`)
         if (/^h[2-6]$/.test(tag)) {

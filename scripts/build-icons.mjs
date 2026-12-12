@@ -79,7 +79,13 @@ const ICONS = [
   { to: 'icons/icon-maskable-512.png', size: 512, draw: maskable },
 
   // ── Link previews ───────────────────────────────────────────────────────
-  { to: 'images/og-card.png', size: [1200, 630], draw: ogCard }
+  { to: 'images/og-card.png', size: [1200, 630], draw: (out) => linkCard(out, 'ACE DOCUMENTATION', 'A whole 65C02 computer on one board') },
+  // The new site's, in site/public/.
+  {
+    to: '../../site/public/images/link-card.png',
+    size: [1200, 630],
+    draw: (out) => linkCard(out, 'AC6502 DOCS', 'The guide to the ACE, the COB, the DEV, the KIM and the VCS')
+  }
 ]
 
 // ---------------------------------------------------------------------------
@@ -124,7 +130,7 @@ function maskable(out) {
  * numbers are a composition, not a formula, and they want to be readable as
  * one.
  */
-function ogCard(out) {
+function linkCard(out, title, line) {
   magick([
     '-size', '1200x630', 'xc:white',
 
@@ -138,9 +144,9 @@ function ogCard(out) {
     // scrolling past a shared link gets all three in one glance.
     '-fill', '#000000', '-draw', 'rectangle 520,478 680,481',
     '-font', FONT, '-gravity', 'north',
-    '-pointsize', '30', '-kerning', '9', '-annotate', '+5+512', 'ACE DOCUMENTATION',
+    '-pointsize', '30', '-kerning', '9', '-annotate', '+5+512', title,
     '-fill', '#555555', '-pointsize', '23', '-kerning', '0',
-    '-annotate', '+0+562', 'A whole 65C02 computer on one board',
+    '-annotate', '+0+562', line,
 
     // Scrapers are the least forgiving consumers of any image here, and some
     // of them will not take a grayscale PNG. Force full-color 8-bit.
@@ -184,7 +190,7 @@ for (const icon of ICONS) {
     continue
   }
 
-  if (!existsSync(FONT) && icon.to.endsWith('og-card.png')) {
+  if (!existsSync(FONT) && icon.to.endsWith('-card.png')) {
     problems++
     console.log(`MISS ${icon.to} — font not found: ${FONT}`)
     continue

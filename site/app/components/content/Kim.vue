@@ -17,7 +17,7 @@ function start() {
 
 <template>
   <figure class="emulator">
-    <div class="emulator-frame" :class="{ upright: panels === 'lcd,keys' }" :style="{ aspectRatio: `${kimulator.frame.width} / ${kimulator.frame.height}` }">
+    <div data-pagefind-ignore class="emulator-frame" :class="{ upright: panels === 'lcd,keys' }" :style="{ aspectRatio: `${kimulator.frame.width} / ${kimulator.frame.height}` }">
       <iframe v-if="src" :src="src" :title="caption ?? label ?? 'The KIMulator'" :allow="kimulator.frame.allow" />
       <button v-else type="button" class="btn" @click="start">{{ label ?? 'Start the KIM' }}</button>
     </div>

@@ -3,7 +3,7 @@ bios: 2
 other: /assembly/tms9918a-modes
 ---
 
-# The graphics modes
+# The Graphics Modes
 
 Text mode is one of four screen layouts the video card can draw. The other
 three are grids of 8 × 8 tiles, and in all four the card works the same way:
@@ -36,7 +36,7 @@ Once the text screen is up, `VMODE` is 1, and a program that wants the old
 modes writes 0 there first. Graphics II and Multicolor aren't there at all — a
 program that uses either draws the wrong picture — and the old chip's
 own modes are in
-[The TMS9918A's modes](/assembly/tms9918a-modes).
+[The TMS9918A's Modes](/assembly/tms9918a-modes).
 ::
 
 ## Three tables make a picture

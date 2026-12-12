@@ -1,7 +1,7 @@
-# First power-on
+# First Power-On
 
 ::machine{name="kim"}
-Switch it on. The two-line display asks for a key, and waits.
+Switch it on. The two-line display lights up, and waits for a key. It needs nothing but the power.
 ::
 
 ::machine{name="ace cob dev"}
@@ -9,32 +9,55 @@ Switch it on. You hear a short beep, and the picture comes up. What it shows say
 ::
 
 ::machine{name="vcs"}
-Switch it on with no cartridge in. You hear a short beep, and the picture comes up. What it shows says which BIOS you
-have.
+Push a cartridge into the slot and switch on. The game starts by itself.
 ::
 
 :::machine{name="kim"}
-```output
---ESC TO START--
-```
+::lcd{top="KIM MONITOR v1.1" bottom="--ESC TO START--"}
+::
 
-Press <kbd>ESC</kbd>, the only key it takes, and you're in the KC Monitor: an address on the left of the display, the
-byte at that address on the right, and a keypad that changes it.
+Press <kbd>ESC</kbd>, the only key it takes. You're in the KC Monitor:
+
+::lcd{top="---$0800: $00---" bottom="----------------"}
+::
+
+`$0800` is an address in memory, and `$00` is the byte that is stored there. Yours may hold a different byte. The
+display looks the same with BIOS 2.x and 1.x, and the keypad works the same with either.
+
+The KIM below starts cold, exactly as if you'd reached for the switch.
+
+::kim{panels="lcd,keys" label="Switch it on" caption="Cold from the switch. Press ESC on its keypad."}
+::
+
+## Your first keys
+
+- Key <kbd>0</kbd> <kbd>9</kbd> <kbd>0</kbd> <kbd>0</kbd>, and the display moves to the address `$0900`.
+- <kbd>◄</kbd> and <kbd>►</kbd> step back and forward one address.
+- <kbd>INS</kbd> switches to changing the byte: key <kbd>4</kbd> <kbd>2</kbd>, and it's `$42`. Press <kbd>INS</kbd> again
+  to go back to moving around.
+
+## If the display stays blank
+
+- **The backlight is on, but there's no text:** turn the contrast trimmer beside the display, `VR1`, a little at a time.
+- **There's still no text:** check the `KIM ENABLE` jumper. In its `BASIC` position, the keypad and the display do
+  nothing.
 
 ## BASIC, from a terminal
 
-With a terminal on the serial port, the KIM starts BASIC as the others do. What comes up says which BIOS is in it:
+This part needs a serial cable, and a terminal on your computer. You can leave it for another day. Switch off, set the
+`KIM ENABLE` jumper to `BASIC`, and switch on. BASIC starts on the terminal, and what comes up says which BIOS is in the
+KIM:
 
 ::bios{v="2"}
 ```output
 AC6502 BIOS v2.2
 BASIC v2.0 30718 BYTES FREE
-RAM RTC CF SER VIA SID
+SER
 
 OK
 ```
 
-That's BASIC, ready for you.
+`SER` is the serial port. BASIC names the cards it finds, and that is the only one a KIM starts with. `OK` is BASIC, ready for you.
 ::
 
 ::bios{v="1"}
@@ -51,6 +74,24 @@ OK
 Press <kbd>Enter</kbd>, or just wait, and you get BASIC. Press <kbd>Esc</kbd> and you get the Monitor, a tool for
 looking at memory directly.
 ::
+
+To use the keypad again, switch off and set the jumper back to `KIM`.
+:::
+
+:::machine{name="vcs"}
+::emulator
+---
+cart: https://raw.githubusercontent.com/acwright/WIZARDSLAB/main/AC6502/WizardsLab.crt
+label: Switch it on
+caption: Wizards Lab, a game on a cartridge. Click it once to give it the keyboard, and press Space to start.
+---
+::
+
+To change cartridges, switch off first. Then take one out, push the other in, and switch on again.
+
+## With no cartridge
+
+The VCS starts BASIC instead. You hear a short beep, and what comes up says which BIOS you have.
 :::
 
 :::::machine{not="kim"}
@@ -86,6 +127,7 @@ to this page instead.
 ::
 :::::
 
+::::::machine{not="kim"}
 ## The line of cards :bios-tag{v="2"}
 
 `RAM RTC CF SER VIA SID VDP` is the machine telling you what it found. It looks for each of its cards as it starts, and
@@ -129,3 +171,4 @@ PRINT 12 * 12
 
 OK
 ```
+::::::

@@ -1,77 +1,77 @@
 [
   {
-    "title": "Start here",
+    "title": "Start Here",
     "pages": [
       { "title": "Welcome", "path": "/", "machines": true },
-      { "title": "Setting up", "path": "/setting-up", "machines": true },
-      { "title": "First power-on", "path": "/first-power-on", "machines": true },
-      { "title": "Your first ten minutes" },
-      { "title": "When something's wrong" }
+      { "title": "Setting Up", "path": "/setting-up", "machines": true },
+      { "title": "First Power-On", "path": "/first-power-on", "machines": true },
+      { "title": "Your First Ten Minutes" },
+      { "title": "When Something's Wrong" }
     ]
   },
   {
-    "title": "Using the machine",
+    "title": "Using the Machine",
     "pages": [
-      { "title": "The keyboard" },
-      { "title": "Sound and video" },
+      { "title": "The Keyboard" },
+      { "title": "Sound and Video" },
       { "title": "Storage" },
-      { "title": "Serial and a terminal" },
-      { "title": "The emulator" },
+      { "title": "Serial and a Terminal" },
+      { "title": "The Emulator" },
       { "title": "On a PicoCalc" }
     ]
   },
   {
     "title": "Programming in BASIC",
     "pages": [
-      { "title": "Where to start" },
-      { "title": "Typing it in" },
-      { "title": "Numbers and variables" },
-      { "title": "Showing things" },
-      { "title": "Asking questions" },
-      { "title": "Making decisions" },
-      { "title": "Going around again" },
+      { "title": "Where to Start" },
+      { "title": "Typing It In" },
+      { "title": "Numbers and Variables" },
+      { "title": "Showing Things" },
+      { "title": "Asking Questions" },
+      { "title": "Making Decisions" },
+      { "title": "Going Around Again" },
       { "title": "Subroutines" },
       { "title": "Arrays" },
-      { "title": "Working with words" },
-      { "title": "Lists in the program" },
-      { "title": "Your own functions" },
-      { "title": "Sound and video" },
+      { "title": "Working with Words" },
+      { "title": "Lists in the Program" },
+      { "title": "Your Own Functions" },
+      { "title": "Sound and Video" },
       { "title": "Graphics" },
-      { "title": "Sticks and keys" },
-      { "title": "Saving your work" },
-      { "title": "Time and memory that lasts" },
-      { "title": "Reaching the machine", "path": "/basic/machine" },
-      { "title": "When it goes wrong" },
-      { "title": "Programs worth typing" }
+      { "title": "Sticks and Keys" },
+      { "title": "Saving Your Work" },
+      { "title": "Time and Memory That Lasts" },
+      { "title": "Reaching the Machine", "path": "/basic/machine" },
+      { "title": "When It Goes Wrong" },
+      { "title": "Programs Worth Typing" }
     ]
   },
   {
-    "title": "Programming in assembly",
+    "title": "Programming in Assembly",
     "pages": [
-      { "title": "Where to start" },
+      { "title": "Where to Start" },
       { "title": "The 65C02" },
-      { "title": "Registers and addressing" },
-      { "title": "The instruction set" },
-      { "title": "The memory map" },
+      { "title": "Registers and Addressing" },
+      { "title": "The Instruction Set" },
+      { "title": "The Memory Map" },
       { "title": "The Kernal" },
-      { "title": "Hello world" },
-      { "title": "Console in and out" },
-      { "title": "The screen" },
-      { "title": "The graphics modes", "path": "/assembly/graphics", "bios": 2 },
-      { "title": "The TMS9918A's modes", "path": "/assembly/tms9918a-modes", "bios": 1 },
-      { "title": "Layers and sprites", "bios": 2 },
+      { "title": "Hello World" },
+      { "title": "Console In and Out" },
+      { "title": "The Screen" },
+      { "title": "The Graphics Modes", "path": "/assembly/graphics", "bios": 2 },
+      { "title": "The TMS9918A's Modes", "path": "/assembly/tms9918a-modes", "bios": 1 },
+      { "title": "Layers and Sprites", "bios": 2 },
       { "title": "Sound" },
-      { "title": "The keyboard and the sticks" },
-      { "title": "Files on the card" },
+      { "title": "The Keyboard and the Sticks" },
+      { "title": "Files on the Card" },
       { "title": "Interrupts" },
-      { "title": "Writing a cartridge" }
+      { "title": "Writing a Cartridge" }
     ]
   },
   {
     "title": "Reference",
     "pages": [
-      { "title": "Printable cards" },
-      { "title": "The character set" },
+      { "title": "Printable Cards" },
+      { "title": "The Character Set" },
       { "title": "Connectors" },
       { "title": "Glossary" }
     ]

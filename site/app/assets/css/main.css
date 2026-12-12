@@ -160,7 +160,7 @@
   .prose .body ol { list-style: decimal; padding-left: 1.5em; margin: 0 0 16px; }
   .prose .body li { margin: 6px 0; }
   .prose code { font: 0.9em/1.5 var(--font-mono); background: var(--color-neutral-100); padding: 2px 5px; }
-  .prose kbd { font: 600 0.82em/1 var(--font-sans); border: 1px solid var(--color-neutral-400); border-bottom-width: 2px; padding: 2px 6px; white-space: nowrap; }
+  .prose kbd { font: 600 0.82em/1 "Inter", Arial, sans-serif; border: 1px solid var(--color-neutral-400); border-bottom-width: 2px; padding: 2px 6px; white-space: nowrap; }
   .prose pre { background: var(--color-neutral-100); margin: 0 0 18px; padding: 16px 18px; font: 15px/1.5 var(--font-mono); overflow-x: auto; }
   .prose pre code { font: inherit; background: none; padding: 0; }
   .prose pre.output { background: var(--color-neutral-950); color: #fff; }
@@ -178,6 +178,9 @@
   .prose .body details { border: 1px solid var(--color-neutral-300); margin: 24px 0; }
   .prose .body summary { font-weight: 600; padding: 12px 18px; cursor: pointer; }
   .prose .body .details-text { padding: 4px 18px 2px; }
+  .prose .ports img { width: auto; max-width: 100%; margin-inline: auto; }
+  .prose .lcd { max-width: 420px; margin: 0 0 18px; }
+  .lcd svg { display: block; width: 100%; height: auto; }
   .emulator-frame { display: grid; place-items: center; background: var(--color-neutral-950); }
   /* The KIM's display and keypad alone: upright on a phone, so the keys are big enough to press. */
   @media (width < 40rem) { .emulator-frame.upright { aspect-ratio: 360 / 520 !important; } }

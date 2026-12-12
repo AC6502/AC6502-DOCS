@@ -1,4 +1,4 @@
-# Setting up
+# Setting Up
 
 ::machine{name="ace"}
 Five minutes and a handful of cables. There's no keyboard to find, because the {{ name }} has one built in. Switch
@@ -24,12 +24,7 @@ A picture, sound, a stick and a cartridge. Put the cartridge in with the power o
 ::
 
 :::machine{name="ace"}
-::photo
----
-src: /images/photos/everything-connected.jpg
-alt: A VGA cable, an audio cable, a power supply, a serial null-modem adapter, a joystick, and a CompactFlash card, laid out on a wooden table.
-caption: "What you'll be connecting: VGA, audio, power, a null-modem adapter for serial, a joystick, and a CompactFlash card."
----
+::ports{alt="What plugs into the ACE: a VGA monitor, a PS/2 keyboard, two joysticks, powered speakers and 5 V power, each joined to its port on the back edge of the board"}
 ::
 
 ## The monitor
@@ -71,7 +66,7 @@ wrong player, that's why.
 :::
 
 :::machine{name="cob"}
-::photo{src="/images/photos/cob.jpg" alt="The COB, cards standing in a backplane"}
+::ports{alt="What plugs into the COB: 5 V power on the Clock Card, a TV or monitor on the Video Card's composite jack, powered speakers on the Sound Card, and two joysticks on the back of the keyboard's case"}
 ::
 
 ## What plugs in
@@ -83,10 +78,11 @@ wrong player, that's why.
 | **Sound** | From the Sound Card. |
 | **Keyboard** | The Keyboard Helper, on a DB-25 cable. |
 | **Joysticks** | Two DB-9 ports on the Keyboard Helper. |
+| **Power** | 5 V, center positive, into the Clock Card, or into a Backplane Pro. |
 :::
 
 :::machine{name="dev"}
-::photo{src="/images/photos/dev.jpg" alt="The DEV, a Teensy board driving a backplane"}
+::ports{alt="What plugs into the DEV: a computer on the Teensy's USB port for power and serial, a network cable, a USB keyboard or controller, a VGA monitor on the VGA Card and powered speakers on the Sound Card"}
 ::
 
 ## What plugs in
@@ -97,11 +93,14 @@ wrong player, that's why.
 | **Monitor** | VGA, from the VGA Card. |
 | **Keyboard** | USB. |
 | **Joysticks** | A USB game controller. |
+| **Sound** | From the Sound Card. |
+| **Network** | An Ethernet cable, for the control page at `6502.local`. |
+| **Power** | The USB port on the Teensy, which is a serial port to your computer too. |
 | **SD card** | It holds the BIOS, your programs and cartridge images. |
 :::
 
 :::machine{name="kim"}
-::photo{src="/images/photos/kim.jpg" alt="The KIM, with its keypad, two-line display and breadboards"}
+::ports{alt="What plugs into the KIM: a computer as its terminal on the serial port, and 5 V power"}
 ::
 
 ## What plugs in
@@ -116,7 +115,7 @@ wrong player, that's why.
 :::
 
 :::machine{name="vcs"}
-::photo{src="/images/photos/vcs.jpg" alt="The VCS, with a cartridge slot"}
+::ports{alt="What plugs into the VCS: a cartridge in its slot, a VGA monitor, powered speakers and 5 V power"}
 ::
 
 ## What plugs in
@@ -128,6 +127,7 @@ wrong player, that's why.
 | **Sound** | An RCA jack, to powered speakers. |
 | **Joysticks** | One GPIO Helper for each player. |
 | **Keyboard** | Optional, on the port headers. |
+| **Power** | 5 V. The VCS Board takes a barrel jack, center positive; the three-board build takes USB-C. |
 :::
 
 ::machine{not="kim"}
@@ -200,4 +200,11 @@ On an Output Board Rev 1.1, or a Rev 1.0 with one wire added.
 ::::
 :::::
 
+::machine{not="kim"}
 Not sure? [The first thing the machine shows you](/first-power-on) tells you.
+::
+
+::machine{name="kim"}
+Not sure? The keypad works the same with either. [BASIC, from a terminal](/first-power-on#basic-from-a-terminal), tells
+you which it is.
+::

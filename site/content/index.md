@@ -29,9 +29,9 @@ cartridge, pick up a joystick and play. Then write a game of your own.
 :::machine{name="ace"}
 ::photo
 ---
-src: /images/photos/ace.jpg
-alt: "An ACE from above: one black circuit board carrying every chip, with a 67-key keyboard along the front and connectors across the back."
-caption: This is the whole computer, an ACE Board Rev 1.0. Every chip, the keyboard, and every socket you will ever plug anything into, on one board.
+src: /images/renders/ace-render-1280.webp
+alt: "The ACE, one board with its keyboard along the front, every chip behind it and an SD card adapter at the right."
+caption: "The ACE: every chip, the keyboard, and every socket you will ever plug anything into, on one board."
 ---
 ::
 :::
@@ -39,9 +39,9 @@ caption: This is the whole computer, an ACE Board Rev 1.0. Every chip, the keybo
 :::machine{name="cob"}
 ::photo
 ---
-src: /images/photos/cob.jpg
-alt: A backplane seen from the side with about a dozen cards standing upright in its slots, each labeled along its top edge.
-caption: A COB Rev 1.0 with its cards in, on a Backplane Pro. Every card is one job, such as the processor, the memory or the video, and every card comes out.
+src: /images/renders/cob-render-1280.webp
+alt: "The COB, two backplanes full of upright cards, and a keyboard in its own case on a cable."
+caption: "The COB: a card for each job, on two Backplanes, with its keyboard on a cable."
 ---
 ::
 :::
@@ -49,9 +49,9 @@ caption: A COB Rev 1.0 with its cards in, on a Backplane Pro. Every card is one 
 :::machine{name="dev"}
 ::photo
 ---
-src: /images/dev-render.webp
-alt: The DEV Board, with a Teensy module and four buttons, joined by a ribbon cable to a Backplane with a Sound Card and a VGA Card standing in its slots.
-caption: A render of the DEV Board, with a Sound Card and a VGA Card on the Backplane beside it.
+src: /images/renders/dev-render-1280.webp
+alt: "The DEV Board, with a Teensy module and four buttons, joined by a ribbon cable to a Backplane with a Sound Card and a VGA Card standing in its slots."
+caption: "The DEV: the DEV Board, with a Sound Card and a VGA Card on the Backplane beside it."
 ---
 ::
 :::
@@ -59,9 +59,9 @@ caption: A render of the DEV Board, with a Sound Card and a VGA Card on the Back
 :::machine{name="kim"}
 ::photo
 ---
-src: /images/photos/kim.jpg
-alt: "A KIM from above: a 6502 Main Board with its cards, a two-line LCD showing the KIM Monitor banner above a keypad of 24 keys, and a breadboard wired with a row of LEDs."
-caption: A KIM Rev 1.0, built from separate boards, with a row of LEDs wired up on its breadboard.
+src: /images/renders/kim-render-1280.webp
+alt: "The KIM, one board with two breadboards at the left, and a two-line display above a 24-key keypad at the right."
+caption: "The KIM: a keypad, a two-line display, and breadboards for circuits of your own."
 ---
 ::
 :::
@@ -69,9 +69,9 @@ caption: A KIM Rev 1.0, built from separate boards, with a row of LEDs wired up 
 :::machine{name="vcs"}
 ::photo
 ---
-src: /images/photos/vcs.jpg
-alt: Three boards on a plate with a ROM cartridge standing upright in a slot at the front, its label reading EhBASIC.
-caption: A VCS Rev 1.0, as three boards, with a cartridge in the slot.
+src: /images/renders/vcs-render-1280.webp
+alt: "The VCS, one board with a cartridge standing in its slot, and two joysticks on ribbon cables."
+caption: "The VCS: a cartridge in the slot, and a joystick for each player."
 ---
 ::
 :::
@@ -144,23 +144,18 @@ type that line yourself.
 :::machine{name="kim"}
 There is no operating system to log into and nothing to install. Switch it on, and the two-line display waits for a key:
 
-```output
---ESC TO START--
-```
+::lcd{top="KIM MONITOR v1.1" bottom="--ESC TO START--"}
+::
 
 Press <kbd>ESC</kbd>. Now it shows an address in memory, and the byte that is stored there:
 
-```output
----$0800: $00---
-----------------
-```
+::lcd{top="---$0800: $00---" bottom="----------------"}
+::
 
 Yours may hold a different byte. To change it, press <kbd>INS</kbd>, then <kbd>4</kbd> and <kbd>2</kbd>:
 
-```output
----$0800: $42---
-------INS-------
-```
+::lcd{top="---$0800: $42---" bottom="------INS-------"}
+::
 
 You have just written to the computer's memory by hand. You key in a program the same way, a byte at a time, and
 <kbd>▲</kbd> runs it.
@@ -228,8 +223,8 @@ If you don't have a KIM in front of you, here is one. Start it, and press those 
 
 | If you… | Start here |
 |---|---|
-| have a {{ name }} with nothing plugged in | [Setting up](/setting-up) |
-| have it plugged in and want to see it start | [First power-on](/first-power-on) |
+| have a {{ name }} with nothing plugged in | [Setting Up](/setting-up) |
+| have it plugged in and want to see it start | [First Power-On](/first-power-on) |
 
 ::machine{name="ace"}
 Still to build it? [The ACE's repository](https://github.com/AC6502/AC6502-ACE#build-it) has the boards, the parts list

@@ -3,7 +3,7 @@ bios: 1
 other: /assembly/graphics
 ---
 
-# The TMS9918A's modes
+# The TMS9918A's Modes
 
 Text mode is one of four things the video card can do. The other three draw
 pixels, and getting into them means setting the card's eight mode registers

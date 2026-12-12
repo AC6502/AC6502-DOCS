@@ -33,8 +33,18 @@ export function forMachine(nodes: Node[], id: string, name: string): Node[] {
   })
 }
 
+const SMALL = new Set('a an and as at but by for from in into nor of on or the to with'.split(' '))
+
+/** "Where to go next" as the menus show it: "Where to Go Next". */
+export function titleCase(text: string): string {
+  const words = text.split(' ')
+  return words
+    .map((word, n) => (n && n < words.length - 1 && SMALL.has(word) ? word : word.replace(/(^|-)([a-z])/g, (_all, dash, letter) => dash + letter.toUpperCase())))
+    .join(' ')
+}
+
 export function headings(nodes: Node[]) {
   return nodes.flatMap((node) =>
-    typeof node !== 'string' && node[0] === 'h2' ? [{ id: node[1].id!, text: textOf(node).trim() }] : [],
+    typeof node !== 'string' && node[0] === 'h2' ? [{ id: node[1].id!, text: titleCase(textOf(node).trim()) }] : [],
   )
 }

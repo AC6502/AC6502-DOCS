@@ -1,4 +1,4 @@
-# Reaching the machine
+# Reaching the Machine
 
 BASIC is a program running on a 65C02, and it doesn't hide the fact. Six
 keywords let you reach past it.

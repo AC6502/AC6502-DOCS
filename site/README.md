@@ -21,7 +21,7 @@ npm run preview    # serves .output/public/ at http://localhost:3000
 
 ## Writing a page
 
-A page is a Markdown file in `content/`, with its line in `data/contents.json`: its title in the contents, its address,
+A page is a Markdown file in `content/`, with its line in `data/contents.json`: its title in the contents, in title case, its address,
 and `"machines": true` if its text changes with the machine. Those pages have an address for each machine
 (`/kim/setting-up`); every other page has one (`/basic/machine`). The Welcome page, `content/index.md`, is at `/kim` and
 so on, and `/` shows the reader's own. Link to either by its address without the machine:
@@ -60,7 +60,7 @@ address of the same subject for the other line.
 language, `basic` or `asm`, or `output` for what the machine shows.
 
 **Boxes and pictures** are `::tip{title="…"}`, `::warning`, `::info`, `::danger`, `::details`, `::photo`, `::screen`,
-`::diagram`, `::emulator` and `::kim`; the pages here have an example of each. A block inside another needs fewer colons than the
+`::diagram`, `::ports`, `::lcd`, `::emulator` and `::kim`; the pages here have an example of each. A block inside another needs fewer colons than the
 one around it.
 
 The build stops, and says where, when a block is left open or has a name it doesn't know, a switch has one side, a
@@ -74,6 +74,7 @@ listing's file is missing, or a link goes nowhere.
 | `data/` | The contents and the machines |
 | `app/components/content/` | What each block is drawn with |
 | `app/assets/css/theme.css` | ac6502.org's stylesheet, an exact copy. Change it in [AC6502-WWW](https://github.com/AC6502/AC6502-WWW), then copy it here. |
+| `public/images/renders/`, `public/images/ports/` | ac6502.org's renders and port drawings, exact copies. AC6502-WWW's tools make them; copy them here. |
 | `modules/markdown.ts` | Listings, heading addresses, the switch, and the errors above |
 | `scripts/from-vitepress.mjs` | Does the mechanical part of moving a page here from `docs/` |
 

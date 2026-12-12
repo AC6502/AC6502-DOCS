@@ -11,7 +11,7 @@
       },
       {
         "file": "docs/BASIC.md",
-        "sha256": "5234f0281a0308252153e95778b5953303a0925b0e2efd4560ac39ef285b41e8"
+        "sha256": "1025dd4800a7b5535c209f1ccfb44f6bf5cc83666277b0732f64faef2ea249c8"
       }
     ],
     "warning": "Generated file — edit the BIOS source and re-run the extractor, not this."

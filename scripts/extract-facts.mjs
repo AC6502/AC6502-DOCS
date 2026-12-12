@@ -513,8 +513,40 @@ function extractHardware(src) {
         'AC6502-ASM/6502-VDP.inc (names); AC6502-EMULATOR/src/core/IO/Video.ts DEFAULT_PALETTE ' +
         'row 0 and AC6502-PICOVDP SPEC.md §11 (RGB)',
       check: 'INSPECT'
+    },
+    videoLayouts: {
+      description:
+        'What the BIOS writes to the video card\'s registers: InitVideo for the text screen, and SCREEN 1 to 3 for a ' +
+        'graphics one. A register in neither keeps its value.',
+      text: {
+        ...registerTable(src.kernal, '@InitVideoRegs:', /^\s*\.byte \$80 \| VDP_(\w+),\s*(\$[0-9A-F]{2})/),
+        // It goes through the table with the display off, and is written once more at the end.
+        MODE1: lastMode1(src.kernal)
+      },
+      screen: registerTable(src.basic, 'ScreenLayout:', /^\s*\.byte\s+VDP_(\w+),\s*(\$[0-9A-F]{2}|\d+)/),
+      source: 'Kernal.asm @InitVideoRegs; BASIC.asm ScreenLayout',
+      check: 'GREP'
     }
   }
+}
+
+/** Register and value, from a table of `.byte` pairs under a label. */
+function registerTable({ lines }, label, row) {
+  const found = {}
+  for (const line of lines.slice(lines.findIndex((l) => l.startsWith(label)) + 1)) {
+    const match = line.match(row)
+    if (!match) break
+    found[match[1]] = hex(match[2].startsWith('$') ? parseInt(match[2].slice(1), 16) : Number(match[2]), 2)
+  }
+  if (Object.keys(found).length < 10) throw new Error(`no table of register values at ${label}`)
+  return found
+}
+
+/** The value InitVideo leaves in MODE1: `lda #$40 ; Display on`, then the register. */
+function lastMode1({ lines }) {
+  const at = lines.findIndex((line) => /^\s*lda #\$[0-9A-F]{2}\s*; Display on/.test(line))
+  if (at < 0 || !/ldx #VDP_MODE1/.test(lines[at + 1])) throw new Error('InitVideo no longer turns the display on last')
+  return lines[at].match(/#(\$[0-9A-F]{2})/)[1]
 }
 
 function slotWindow(slot) {

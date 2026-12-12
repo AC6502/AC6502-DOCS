@@ -836,5 +836,48 @@
     ],
     "source": "AC6502-ASM/6502-VDP.inc (names); AC6502-EMULATOR/src/core/IO/Video.ts DEFAULT_PALETTE row 0 and AC6502-PICOVDP SPEC.md §11 (RGB)",
     "check": "INSPECT"
+  },
+  "videoLayouts": {
+    "description": "What the BIOS writes to the video card's registers: InitVideo for the text screen, and SCREEN 1 to 3 for a graphics one. A register in neither keeps its value.",
+    "text": {
+      "MODE1": "$40",
+      "MODE0": "$00",
+      "VMODE": "$01",
+      "VBANK": "$00",
+      "VINC": "$01",
+      "IRQEN": "$00",
+      "STATSEL_A": "$00",
+      "PALBASE": "$3F",
+      "L0NAME": "$00",
+      "L0ATTR": "$01",
+      "L0PAT": "$01",
+      "L0SCRX": "$00",
+      "L0SCRY": "$00",
+      "L0CTRL": "$30",
+      "L0PAL": "$00",
+      "L1CTRL": "$0C",
+      "SPRCTRL": "$26"
+    },
+    "screen": {
+      "MODE1": "$40",
+      "L0NAME": "$00",
+      "L0ATTR": "$02",
+      "L0PAT": "$08",
+      "L0SCRX": "$00",
+      "L0SCRY": "$00",
+      "L0CTRL": "$32",
+      "L1NAME": "$04",
+      "L1ATTR": "$06",
+      "L1PAT": "$10",
+      "L1SCRX": "$00",
+      "L1SCRY": "$00",
+      "L1CTRL": "$02",
+      "SPRATTR": "$40",
+      "SPRPAT": "$18",
+      "SPRCOUNT": "$40",
+      "SPRCTRL": "$23"
+    },
+    "source": "Kernal.asm @InitVideoRegs; BASIC.asm ScreenLayout",
+    "check": "GREP"
   }
 }

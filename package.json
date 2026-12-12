@@ -15,6 +15,7 @@
     "preview": "npm --prefix site run preview",
     "facts": "node scripts/extract-facts.mjs",
     "facts:bios1": "node scripts/extract-facts-bios1.mjs",
+    "facts:picovdp": "node scripts/extract-facts-picovdp.mjs",
     "facts:check": "node scripts/extract-facts.mjs --check",
     "cards": "node scripts/build-cards.mjs",
     "cards:verify": "node scripts/build-cards.mjs --check",

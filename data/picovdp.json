@@ -1,0 +1,1145 @@
+{
+  "$meta": {
+    "title": "The AC6502-PICOVDP",
+    "description": "The video card of BIOS 2.x, from its specification. A field called \"spec\" is the specification’s own text, to compare when it changes.",
+    "generator": "scripts/extract-facts-picovdp.mjs",
+    "sources": [
+      {
+        "file": "AC6502-PICOVDP/SPEC.md",
+        "draft": "0.5",
+        "sha256": "59cda533624c3146e2c0426f96b668d79cfe066b21c811473c404dd78c5aa00c"
+      }
+    ],
+    "warning": "Generated file: change SPEC.md and run npm run facts:picovdp, not this."
+  },
+  "frame": {
+    "width": 320,
+    "height": 240,
+    "lines": 262
+  },
+  "modes": [
+    {
+      "vmode": 1,
+      "name": "Text",
+      "columns": 40,
+      "rows": 24,
+      "cellWidth": 6,
+      "cellHeight": 8,
+      "width": 240,
+      "height": 192,
+      "x": 40,
+      "y": 24
+    },
+    {
+      "vmode": 2,
+      "name": "Compact",
+      "columns": 32,
+      "rows": 24,
+      "cellWidth": 8,
+      "cellHeight": 8,
+      "width": 256,
+      "height": 192,
+      "x": 32,
+      "y": 24
+    },
+    {
+      "vmode": 3,
+      "name": "Graphics",
+      "columns": 32,
+      "rows": 30,
+      "cellWidth": 8,
+      "cellHeight": 8,
+      "width": 256,
+      "height": 240,
+      "x": 32,
+      "y": 0
+    },
+    {
+      "vmode": 4,
+      "name": "Full",
+      "columns": 40,
+      "rows": 30,
+      "cellWidth": 8,
+      "cellHeight": 8,
+      "width": 320,
+      "height": 240,
+      "x": 0,
+      "y": 0
+    }
+  ],
+  "blanks": [
+    {
+      "modes": [
+        "Text",
+        "Compact"
+      ],
+      "active": 192,
+      "milliseconds": 4.48,
+      "cycles": 4480,
+      "cyclesAt2MHz": 8960
+    },
+    {
+      "modes": [
+        "Graphics",
+        "Full"
+      ],
+      "active": 240,
+      "milliseconds": 1.43,
+      "cycles": 1430,
+      "cyclesAt2MHz": 2860
+    }
+  ],
+  "ports": [
+    {
+      "address": "$9C00",
+      "names": [
+        "VC_DATA"
+      ]
+    },
+    {
+      "address": "$9C01",
+      "names": [
+        "VC_REG",
+        "VC_STATUS"
+      ]
+    },
+    {
+      "address": "$9C02",
+      "names": [
+        "VC_DATA2"
+      ]
+    },
+    {
+      "address": "$9C03",
+      "names": [
+        "VC_REG2",
+        "VC_STATUS2"
+      ]
+    }
+  ],
+  "registers": [
+    {
+      "number": "$00",
+      "name": "MODE0",
+      "reset": "$00",
+      "spec": "**b1 M3** legacy mode select (§9); b0 EXTVID *(ignored)*; b7:2 reserved"
+    },
+    {
+      "number": "$01",
+      "name": "MODE1",
+      "reset": "$00",
+      "spec": "b7 *(ignored, 4/16K)*; **b6 DISP** display enable; **b5 IE** vblank IRQ enable; **b4 M1** and **b3 M2** legacy mode select (§9); b2 reserved; **b1 SPRSIZE** 0 = 8×8, 1 = 16×16; **b0 SPRMAG** magnify ×2"
+    },
+    {
+      "number": "$02",
+      "name": "L0NAME",
+      "reset": "$00",
+      "spec": "Layer 0 name table base, ×`$400`. Alias of `$10`.",
+      "sameAs": "$10"
+    },
+    {
+      "number": "$03",
+      "name": "L0ATTR",
+      "reset": "$00",
+      "spec": "Layer 0 attribute table base, ×`$400`. Alias of `$11`.",
+      "sameAs": "$11"
+    },
+    {
+      "number": "$04",
+      "name": "L0PAT",
+      "reset": "$00",
+      "spec": "Layer 0 pattern table base, ×`$800`. Alias of `$12`.",
+      "sameAs": "$12"
+    },
+    {
+      "number": "$05",
+      "name": "SPRATTR",
+      "reset": "$00",
+      "spec": "Sprite attribute table base, ×`$80`. Alias of `$20`.",
+      "sameAs": "$20"
+    },
+    {
+      "number": "$06",
+      "name": "SPRPAT",
+      "reset": "$00",
+      "spec": "Sprite pattern table base, ×`$800`. Alias of `$21`.",
+      "sameAs": "$21"
+    },
+    {
+      "number": "$07",
+      "name": "COLOR",
+      "reset": "$00",
+      "spec": "b7:4 default foreground index, b3:0 backdrop/border index. The foreground indexes the 16-entry palette group of the layer drawing it, named by its `LxPAL` (§8); the backdrop is in `L0PAL`'s (§11)"
+    },
+    {
+      "number": "$08",
+      "name": "VBANK",
+      "reset": "$00",
+      "spec": "VRAM address bits A21:A14, sampled by an address command (§4). Bits 1:0 implemented (64 KB); the rest are stored, ignored, and reserved for a larger VRAM."
+    },
+    {
+      "number": "$09",
+      "name": "VINC",
+      "reset": "$01",
+      "spec": "VRAM auto-increment stride, signed 8-bit, −128…+127. `$00` = no increment."
+    },
+    {
+      "number": "$0A",
+      "name": "IRQEN",
+      "reset": "$00",
+      "spec": "b0 vblank, b1 scanline compare, b2 sprite overflow, b3 sprite collision; b7:4 ignored"
+    },
+    {
+      "number": "$0B",
+      "name": "IRQLINE",
+      "reset": "$00",
+      "spec": "Scanline compare value, display line 0–255"
+    },
+    {
+      "number": "$0C",
+      "name": "PALBASE",
+      "reset": "$3F",
+      "spec": "Palette base, b5:0 ×`$400`; b7:6 ignored. Reset = `$FC00`."
+    },
+    {
+      "number": "$0D",
+      "name": "VMODE",
+      "reset": "$00",
+      "spec": "b3:0 display mode (§9); b7:4 reserved, ignored"
+    },
+    {
+      "number": "$0E",
+      "name": "STATSEL_B",
+      "reset": "$00",
+      "spec": "b3:0: which status register port B returns; b7:4 ignored"
+    },
+    {
+      "number": "$0F",
+      "name": "STATSEL_A",
+      "reset": "$00",
+      "spec": "b3:0: which status register port A returns; b7:4 ignored"
+    },
+    {
+      "number": "$10",
+      "name": "L0NAME",
+      "reset": "$00",
+      "spec": "Name table base, ×`$400` *(= `$02`)*",
+      "sameAs": "$02"
+    },
+    {
+      "number": "$11",
+      "name": "L0ATTR",
+      "reset": "$00",
+      "spec": "Attribute table base, ×`$400` *(= `$03`)*",
+      "sameAs": "$03"
+    },
+    {
+      "number": "$12",
+      "name": "L0PAT",
+      "reset": "$00",
+      "spec": "Pattern table base, ×`$800` *(= `$04`)*",
+      "sameAs": "$04"
+    },
+    {
+      "number": "$13",
+      "name": "L0SCRX",
+      "reset": "$00",
+      "spec": "Horizontal scroll, pixels — bits 7:0; bit 8 is `L0CTRL` b6"
+    },
+    {
+      "number": "$14",
+      "name": "L0SCRY",
+      "reset": "$00",
+      "spec": "Vertical scroll, pixels"
+    },
+    {
+      "number": "$15",
+      "name": "L0CTRL",
+      "reset": "$3C",
+      "spec": "b1:0 bit depth; b3:2 attribute source; b4 layer enable; b5 index 0 opaque; b6 horizontal scroll bit 8; b7 reserved — see §8"
+    },
+    {
+      "number": "$16",
+      "name": "L0PAL",
+      "reset": "$00",
+      "spec": "b3:0 palette group high bits — see §8; b7:4 ignored"
+    },
+    {
+      "number": "$18",
+      "name": "L1NAME",
+      "reset": "$00",
+      "spec": "Name table base, ×`$400`"
+    },
+    {
+      "number": "$19",
+      "name": "L1ATTR",
+      "reset": "$00",
+      "spec": "Attribute table base, ×`$400`"
+    },
+    {
+      "number": "$1A",
+      "name": "L1PAT",
+      "reset": "$00",
+      "spec": "Pattern table base, ×`$800`"
+    },
+    {
+      "number": "$1B",
+      "name": "L1SCRX",
+      "reset": "$00",
+      "spec": "Horizontal scroll, pixels — bits 7:0; bit 8 is `L1CTRL` b6"
+    },
+    {
+      "number": "$1C",
+      "name": "L1SCRY",
+      "reset": "$00",
+      "spec": "Vertical scroll, pixels"
+    },
+    {
+      "number": "$1D",
+      "name": "L1CTRL",
+      "reset": "$0C",
+      "spec": "Same bits as `L0CTRL`. Reset: layer disabled, index 0 transparent."
+    },
+    {
+      "number": "$1E",
+      "name": "L1PAL",
+      "reset": "$00",
+      "spec": "b3:0 palette group high bits; b7:4 ignored"
+    },
+    {
+      "number": "$20",
+      "name": "SPRATTR",
+      "reset": "$00",
+      "spec": "Attribute table base, ×`$80` *(= `$05`)*",
+      "sameAs": "$05"
+    },
+    {
+      "number": "$21",
+      "name": "SPRPAT",
+      "reset": "$00",
+      "spec": "Pattern table base, ×`$800` *(= `$06`)*",
+      "sameAs": "$06"
+    },
+    {
+      "number": "$22",
+      "name": "SPRCOUNT",
+      "reset": "$20",
+      "spec": "Active sprite slots, 0–64; larger values act as 64. Slots at or above this index are not evaluated."
+    },
+    {
+      "number": "$23",
+      "name": "SPRCTRL",
+      "reset": "$27",
+      "spec": "b0 sprites enable; b1 collision detection enable; b2 `$D0` terminates the sprite list; b3 detailed collision reporting; b5:4 bit depth (00 = 1, 01 = 2, 10 = 4, 11 = 8); b7:6 reserved"
+    },
+    {
+      "number": "$24",
+      "name": "SPRLIMIT",
+      "reset": "$10",
+      "spec": "Maximum sprites drawn per scanline, 1–32; larger values act as 32. 0 draws no sprites and reports an overflow on every line a sprite covers."
+    },
+    {
+      "number": "$25",
+      "name": "SPRPAL",
+      "reset": "$00",
+      "spec": "b3:0 palette group high bits for sprites — `LxPAL`'s equivalent; b7:4 ignored"
+    },
+    {
+      "number": "$30",
+      "name": "FONT",
+      "reset": "$00",
+      "spec": "Load a built-in font (§7). **b7** destination: 0 = layer 0's pattern table, at `L0PAT` × `$800`; 1 = layer 1's, at `L1PAT` × `$800`. **b6:0** font ID: `$00` = CP437, 6 × 8; `$01`–`$7F` reserved. Every write is a command"
+    }
+  ],
+  "reserved": [
+    {
+      "from": "$17",
+      "to": "$17"
+    },
+    {
+      "from": "$1F",
+      "to": "$1F"
+    },
+    {
+      "from": "$26",
+      "to": "$27"
+    },
+    {
+      "from": "$28",
+      "to": "$2F"
+    },
+    {
+      "from": "$31",
+      "to": "$7F"
+    }
+  ],
+  "status": [
+    {
+      "number": "0",
+      "name": "STAT0",
+      "spec": "b7 **F** — a picture has ended, set **regardless of `IRQEN`**; b6 **OVF** — a sprite has been dropped; b5 **COL** — two sprites have collided; b4:0 low five bits of the first sprite dropped, 0 while OVF is clear. All four since `STAT0` was last read"
+    },
+    {
+      "number": "1",
+      "name": "STAT1",
+      "spec": "b0 vblank, b1 scanline compare, b2 overflow, b3 collision — the latched sources that are still **enabled** in `IRQEN`; b7:4 reserved"
+    },
+    {
+      "number": "2",
+      "name": "STAT2",
+      "spec": "Current display line, low 8 bits. Lines 256–261 alias to 0–5; `STAT3` b0 disambiguates."
+    },
+    {
+      "number": "3",
+      "name": "STAT3",
+      "spec": "b0 vertical blanking: the display line is at or past the current mode's active line count, borders included; b1 horizontal blanking, during either VGA line of the display line (see below); b7:2 reserved"
+    },
+    {
+      "number": "4",
+      "name": "STAT4",
+      "spec": "**`$AC`** — identification byte"
+    },
+    {
+      "number": "5",
+      "name": "STAT5",
+      "spec": "Firmware version, BCD: high nibble major, low nibble minor"
+    },
+    {
+      "number": "6",
+      "name": "STAT6",
+      "spec": "Capabilities: b0 two layers, b1 8bpp layer, b2 sprite flip, b3 hardware scroll, b4 scanline IRQ, b5 64 KB VRAM, b6 reserved (for a blitter, §19), b7 built-in font: register `$30` and font `$00`, loaded at reset (§7). This card reads `$BF`"
+    },
+    {
+      "number": "7",
+      "name": "STAT7",
+      "spec": "Full index (0–63) of the first sprite dropped on the most recent overflowing line since `STAT0` was last read; 0 if none"
+    },
+    {
+      "number": "8–15",
+      "name": "STAT8–STAT15",
+      "spec": "Collision bitmap — bit *s* mod 8 of `STAT(8 + s/8)`, *s*/8 rounded down, is set if sprite *s* has collided since `STAT0` was last read. Only maintained while `SPRCTRL` b3 is set."
+    }
+  ],
+  "memory": [
+    {
+      "start": "$0000",
+      "end": "$03BF",
+      "name": "Layer 0 name table",
+      "size": 960,
+      "register": "L0NAME",
+      "value": "$00"
+    },
+    {
+      "start": "$0400",
+      "end": "$07BF",
+      "name": "Layer 0 attribute table",
+      "size": 960,
+      "register": "L0ATTR",
+      "value": "$01"
+    },
+    {
+      "start": "$0800",
+      "end": "$0BBF",
+      "name": "Layer 1 name table",
+      "size": 960,
+      "register": "L1NAME",
+      "value": "$02"
+    },
+    {
+      "start": "$0C00",
+      "end": "$0FBF",
+      "name": "Layer 1 attribute table",
+      "size": 960,
+      "register": "L1ATTR",
+      "value": "$03"
+    },
+    {
+      "start": "$1000",
+      "end": "$10FF",
+      "name": "Sprite attribute table",
+      "size": 256,
+      "register": "SPRATTR",
+      "value": "$20"
+    },
+    {
+      "start": "$1100",
+      "end": "$3FFF",
+      "name": null,
+      "size": 12032
+    },
+    {
+      "start": "$4000",
+      "end": "$7FFF",
+      "name": "Layer 0 pattern table",
+      "size": 16384,
+      "register": "L0PAT",
+      "value": "$08"
+    },
+    {
+      "start": "$8000",
+      "end": "$BFFF",
+      "name": "Layer 1 pattern table",
+      "size": 16384,
+      "register": "L1PAT",
+      "value": "$10"
+    },
+    {
+      "start": "$C000",
+      "end": "$DFFF",
+      "name": "Sprite pattern table",
+      "size": 8192,
+      "register": "SPRPAT",
+      "value": "$18"
+    },
+    {
+      "start": "$E000",
+      "end": "$FBFF",
+      "name": null,
+      "size": 7168
+    },
+    {
+      "start": "$FC00",
+      "end": "$FDFF",
+      "name": "Palette",
+      "size": 512,
+      "register": "PALBASE",
+      "value": "$3F"
+    },
+    {
+      "start": "$FE00",
+      "end": "$FFFF",
+      "name": null,
+      "size": 512
+    }
+  ],
+  "alignment": [
+    {
+      "structure": "Name table",
+      "granularity": "1 KB",
+      "size": "768, 960 or 1200 B, by geometry"
+    },
+    {
+      "structure": "Attribute table",
+      "granularity": "1 KB (×$40 for layer 0 in the legacy submode, §9)",
+      "size": "per cell: as the name table; per pattern group: 32 B; per pattern row: 2 KB"
+    },
+    {
+      "structure": "Pattern table",
+      "granularity": "2 KB",
+      "size": "2 KB (text), up to 16 KB (graphics)"
+    },
+    {
+      "structure": "Sprite attribute table",
+      "granularity": "128 B",
+      "size": "256 B"
+    },
+    {
+      "structure": "Sprite pattern table",
+      "granularity": "2 KB",
+      "size": "8 KB for 256 patterns at 4bpp, 16 KB at 8bpp"
+    },
+    {
+      "structure": "Palette",
+      "granularity": "1 KB",
+      "size": "512 B"
+    }
+  ],
+  "font": "b2adc19efd10870196bad05d84eae51500599935c80f13d608a4f62278260577",
+  "depths": [
+    {
+      "code": "00",
+      "bits": 1,
+      "bytesPerTile": 8,
+      "colors": "2, independent fg and bg",
+      "tiles": 256,
+      "fullSet": 2048
+    },
+    {
+      "code": "01",
+      "bits": 2,
+      "bytesPerTile": 16,
+      "colors": "4",
+      "tiles": 512,
+      "fullSet": 8192
+    },
+    {
+      "code": "10",
+      "bits": 4,
+      "bytesPerTile": 32,
+      "colors": "16",
+      "tiles": 512,
+      "fullSet": 16384
+    },
+    {
+      "code": "11",
+      "bits": 8,
+      "bytesPerTile": 64,
+      "colors": "256",
+      "tiles": 256,
+      "fullSet": 16384
+    }
+  ],
+  "sources": [
+    {
+      "code": "00",
+      "source": "Per cell",
+      "address": "LxATTR + cell",
+      "bytes": "768, 960 or 1200"
+    },
+    {
+      "code": "01",
+      "source": "Per pattern group",
+      "address": "LxATTR + (pattern >> 3)",
+      "bytes": "32"
+    },
+    {
+      "code": "10",
+      "source": "Per pattern row",
+      "address": "LxATTR + (pattern × 8) + row",
+      "bytes": "2 KB"
+    },
+    {
+      "code": "11",
+      "source": "None",
+      "address": "no fetch — see below",
+      "bytes": "0"
+    }
+  ],
+  "tileAttribute": [
+    {
+      "bits": "b3:0",
+      "low": "sub-palette",
+      "high": "ignored"
+    },
+    {
+      "bits": "b4",
+      "low": "flip horizontally",
+      "high": "flip horizontally"
+    },
+    {
+      "bits": "b5",
+      "low": "flip vertically",
+      "high": "flip vertically"
+    },
+    {
+      "bits": "b6",
+      "low": "priority — §12 level 4 on layer 0, 6 on layer 1: in front of ordinary sprites, and a layer 0 tile in front of an ordinary layer 1 tile too",
+      "high": "same"
+    },
+    {
+      "bits": "b7",
+      "low": "pattern index bit 8 → 512 tiles",
+      "high": "ignored"
+    }
+  ],
+  "spriteEntry": [
+    {
+      "offset": "+0",
+      "spec": "**Y** — top edge, as a display line (§3). 0–239 position the sprite down the picture; 241–255 mean −15…−1, entering from the top; 240 is the first row below a 240-line picture, and in the 192-line modes 192–240 are all below it. The legacy submode reads this byte as the TMS9918 did (§9)."
+    },
+    {
+      "offset": "+1",
+      "spec": "**X** — left edge, bits 7:0"
+    },
+    {
+      "offset": "+2",
+      "spec": "**Pattern** — index into the sprite pattern table"
+    },
+    {
+      "offset": "+3",
+      "spec": "**Attributes**"
+    }
+  ],
+  "spriteAttribute": [
+    {
+      "bits": "b3:0",
+      "spec": "Sub-palette, 0–15"
+    },
+    {
+      "bits": "b4",
+      "spec": "Flip horizontally"
+    },
+    {
+      "bits": "b5",
+      "spec": "Flip vertically"
+    },
+    {
+      "bits": "b6",
+      "spec": "Priority — 0: behind layer 1, 1: in front of layer 1"
+    },
+    {
+      "bits": "b7",
+      "spec": "X bit 8 — see below"
+    }
+  ],
+  "priorities": [
+    {
+      "level": 6,
+      "source": "Layer 1 tile with attribute b6 set"
+    },
+    {
+      "level": 5,
+      "source": "Sprite with attribute b6 set"
+    },
+    {
+      "level": 4,
+      "source": "Layer 0 tile with attribute b6 set"
+    },
+    {
+      "level": 3,
+      "source": "Layer 1 tile, normal"
+    },
+    {
+      "level": 2,
+      "source": "Sprite with attribute b6 clear"
+    },
+    {
+      "level": 1,
+      "source": "Layer 0 tile, normal"
+    },
+    {
+      "level": 0,
+      "source": "Backdrop"
+    }
+  ],
+  "palette": [
+    {
+      "name": "The sixteen TMS9918 colors the ACE shows today, index 0 transparent",
+      "colors": [
+        "000",
+        "000",
+        "2C4",
+        "6D7",
+        "55E",
+        "77F",
+        "C55",
+        "4EE",
+        "F55",
+        "F77",
+        "CB5",
+        "DC8",
+        "2A4",
+        "C5B",
+        "CCC",
+        "FFF"
+      ]
+    },
+    {
+      "name": "Grayscale ramp, `$000` to `$FFF`",
+      "colors": [
+        "000",
+        "111",
+        "222",
+        "333",
+        "444",
+        "555",
+        "666",
+        "777",
+        "888",
+        "999",
+        "AAA",
+        "BBB",
+        "CCC",
+        "DDD",
+        "EEE",
+        "FFF"
+      ]
+    },
+    {
+      "name": "red",
+      "colors": [
+        "200",
+        "400",
+        "600",
+        "800",
+        "900",
+        "B00",
+        "D00",
+        "F00",
+        "F22",
+        "F33",
+        "F55",
+        "F77",
+        "F88",
+        "FAA",
+        "FCC",
+        "FDD"
+      ]
+    },
+    {
+      "name": "orange",
+      "colors": [
+        "210",
+        "420",
+        "630",
+        "840",
+        "950",
+        "B60",
+        "D70",
+        "F80",
+        "F92",
+        "FA3",
+        "FA5",
+        "FB7",
+        "FC8",
+        "FDA",
+        "FDC",
+        "FED"
+      ]
+    },
+    {
+      "name": "yellow",
+      "colors": [
+        "220",
+        "440",
+        "660",
+        "880",
+        "990",
+        "BB0",
+        "DD0",
+        "FF0",
+        "FF2",
+        "FF3",
+        "FF5",
+        "FF7",
+        "FF8",
+        "FFA",
+        "FFC",
+        "FFD"
+      ]
+    },
+    {
+      "name": "chartreuse",
+      "colors": [
+        "120",
+        "240",
+        "360",
+        "480",
+        "590",
+        "6B0",
+        "7D0",
+        "8F0",
+        "9F2",
+        "AF3",
+        "AF5",
+        "BF7",
+        "CF8",
+        "DFA",
+        "DFC",
+        "EFD"
+      ]
+    },
+    {
+      "name": "green",
+      "colors": [
+        "020",
+        "040",
+        "060",
+        "080",
+        "090",
+        "0B0",
+        "0D0",
+        "0F0",
+        "2F2",
+        "3F3",
+        "5F5",
+        "7F7",
+        "8F8",
+        "AFA",
+        "CFC",
+        "DFD"
+      ]
+    },
+    {
+      "name": "spring green",
+      "colors": [
+        "021",
+        "042",
+        "063",
+        "084",
+        "095",
+        "0B6",
+        "0D7",
+        "0F8",
+        "2F9",
+        "3FA",
+        "5FA",
+        "7FB",
+        "8FC",
+        "AFD",
+        "CFD",
+        "DFE"
+      ]
+    },
+    {
+      "name": "cyan",
+      "colors": [
+        "022",
+        "044",
+        "066",
+        "088",
+        "099",
+        "0BB",
+        "0DD",
+        "0FF",
+        "2FF",
+        "3FF",
+        "5FF",
+        "7FF",
+        "8FF",
+        "AFF",
+        "CFF",
+        "DFF"
+      ]
+    },
+    {
+      "name": "azure",
+      "colors": [
+        "012",
+        "024",
+        "036",
+        "048",
+        "059",
+        "06B",
+        "07D",
+        "08F",
+        "29F",
+        "3AF",
+        "5AF",
+        "7BF",
+        "8CF",
+        "ADF",
+        "CDF",
+        "DEF"
+      ]
+    },
+    {
+      "name": "blue",
+      "colors": [
+        "002",
+        "004",
+        "006",
+        "008",
+        "009",
+        "00B",
+        "00D",
+        "00F",
+        "22F",
+        "33F",
+        "55F",
+        "77F",
+        "88F",
+        "AAF",
+        "CCF",
+        "DDF"
+      ]
+    },
+    {
+      "name": "violet",
+      "colors": [
+        "102",
+        "204",
+        "306",
+        "408",
+        "509",
+        "60B",
+        "70D",
+        "80F",
+        "92F",
+        "A3F",
+        "A5F",
+        "B7F",
+        "C8F",
+        "DAF",
+        "DCF",
+        "EDF"
+      ]
+    },
+    {
+      "name": "magenta",
+      "colors": [
+        "202",
+        "404",
+        "606",
+        "808",
+        "909",
+        "B0B",
+        "D0D",
+        "F0F",
+        "F2F",
+        "F3F",
+        "F5F",
+        "F7F",
+        "F8F",
+        "FAF",
+        "FCF",
+        "FDF"
+      ]
+    },
+    {
+      "name": "rose",
+      "colors": [
+        "201",
+        "402",
+        "603",
+        "804",
+        "905",
+        "B06",
+        "D07",
+        "F08",
+        "F29",
+        "F3A",
+        "F5A",
+        "F7B",
+        "F8C",
+        "FAD",
+        "FCD",
+        "FDE"
+      ]
+    },
+    {
+      "name": "Brown / sepia",
+      "colors": [
+        "110",
+        "321",
+        "431",
+        "642",
+        "742",
+        "852",
+        "A63",
+        "B73",
+        "B84",
+        "C96",
+        "CA7",
+        "DB8",
+        "DBA",
+        "ECB",
+        "EDC",
+        "FEE"
+      ]
+    },
+    {
+      "name": "Blue-gray",
+      "colors": [
+        "112",
+        "223",
+        "334",
+        "446",
+        "468",
+        "579",
+        "68A",
+        "79C",
+        "8AC",
+        "9AD",
+        "ABD",
+        "BCD",
+        "BCE",
+        "CDE",
+        "DEE",
+        "EEF"
+      ]
+    }
+  ],
+  "interrupts": [
+    {
+      "source": "Vertical blank",
+      "bit": 0,
+      "spec": "End of the active picture — the start of display line 192 in Text and Compact, 240 in Graphics and Full. Exactly once a frame"
+    },
+    {
+      "source": "Scanline compare",
+      "bit": 1,
+      "spec": "Start of the line matching `IRQLINE`; `STAT2` reads `IRQLINE` in the handler. Every match, so a handler that reprograms `IRQLINE` gets another"
+    },
+    {
+      "source": "Sprite overflow",
+      "bit": 2,
+      "spec": "As the frame's first line that drops a sprite is built (§3). At most once a frame"
+    },
+    {
+      "source": "Sprite collision",
+      "bit": 3,
+      "spec": "As the frame's first colliding pixel is built. At most once a frame"
+    }
+  ],
+  "line": {
+    "budget": 22371,
+    "oneCore": {
+      "parts": [
+        {
+          "part": "Layer 0, 320 px, 4bpp",
+          "cycles": 2846
+        },
+        {
+          "part": "Layer 1, 320 px, 4bpp with transparency merge",
+          "cycles": 5021
+        },
+        {
+          "part": "Sprite evaluation, 64 slots",
+          "cycles": 1258
+        },
+        {
+          "part": "Sprite composite, 32 × 16 px",
+          "cycles": 10087
+        },
+        {
+          "part": "Border and palette expansion, 320 px",
+          "cycles": 1662
+        },
+        {
+          "part": "Bus interrupt service, 32 accesses at 2 MHz",
+          "cycles": 3040
+        },
+        {
+          "part": "Line start: register snapshot, 32 VRAM writes",
+          "cycles": 866
+        }
+      ],
+      "total": 24780
+    },
+    "quiet": [
+      {
+        "sprites": "16 × 16 sprites",
+        "at32": 17009,
+        "at16": 13368
+      },
+      {
+        "sprites": "16 × 16, detailed collision",
+        "at32": 18921,
+        "at16": 14232
+      },
+      {
+        "sprites": "Magnified",
+        "at32": 18319,
+        "at16": 14305
+      },
+      {
+        "sprites": "Magnified, detailed collision",
+        "at32": 20164,
+        "at16": 15470
+      }
+    ],
+    "busy": [
+      {
+        "sprites": "16 × 16 sprites",
+        "at32": 24354,
+        "at16": 18076
+      },
+      {
+        "sprites": "16 × 16, detailed collision",
+        "at32": 30121,
+        "at16": 19350
+      },
+      {
+        "sprites": "Magnified",
+        "at32": 28612,
+        "at16": 19471
+      },
+      {
+        "sprites": "Magnified, detailed collision",
+        "at32": 33447,
+        "at16": 20935
+      }
+    ]
+  }
+}

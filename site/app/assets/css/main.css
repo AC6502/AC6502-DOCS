@@ -103,6 +103,10 @@
   [data-bios] .prose .bios-choice > button .bios-tag[data-only] { background: none; color: inherit; border-color: currentColor; }
   [data-bios] .prose .bios-choice > button[aria-checked="true"] .bios-tag[data-only] { background: var(--color-neutral-950); color: #fff; border-color: var(--color-neutral-950); }
 
+  /* The KIM has an emulator of its own. Like the menu, the link is right from the first paint. */
+  html:not([data-machine="kim"]) .only-kim,
+  [data-machine="kim"] .not-kim { display: none; }
+
   /* ---- The page. The header, the columns and the footer share their edges, at most 1280px apart, as on ac6502.org.
      The text column stops at 800px, because a line much past 90 characters is hard to follow back to the next one. */
   .edges { padding-inline: max(5%, (100% - 1280px) / 2); }

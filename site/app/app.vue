@@ -11,11 +11,12 @@ const year = useRuntimeConfig().public.buildYear
         <NuxtLink to="/" class="display text-[40px] no-underline">AC6502 Docs</NuxtLink>
         <nav aria-label="AC6502">
           <ul class="flex flex-wrap items-center gap-x-[22px] gap-y-2 text-[15px] font-medium">
-            <li v-for="[label, href] in [
+            <li v-for="[label, href, shown] in [
               ['Website', `https://ac6502.org/${machine}`],
-              ['Emulator', 'https://emulator.ac6502.org'],
+              ['Emulator', 'https://emulator.ac6502.org', 'not-kim'],
+              ['KIMulator', 'https://kimulator.ac6502.org', 'only-kim'],
               ['GitHub', 'https://github.com/AC6502'],
-            ]" :key="label">
+            ]" :key="label" :class="shown">
               <a :href="href" class="no-underline hover:text-neutral-600 hover:underline">{{ label }}</a>
             </li>
           </ul>

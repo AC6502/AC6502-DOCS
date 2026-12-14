@@ -973,7 +973,7 @@ function extractCharset(src) {
     printable: {
       viaChrout: '$20–$7E',
       note:
-        'Chrout puts $20 to $7E on the screen and honours four control codes ' +
+        'Chrout puts $20 to $7E on the screen and honors four control codes ' +
         '(CR, LF, backspace, bell). Everything else, including every glyph ' +
         'above $7E, it discards. VideoChroutRaw draws any of the 256.',
       rawRoutine: 'VideoChroutRaw',

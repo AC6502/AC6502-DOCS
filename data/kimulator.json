@@ -16,10 +16,10 @@
         "authority": "The KC Monitor build bundled with the release, and what changed in it. The contract is not the only thing a bump moves: the ROM travels with it, so a release that leaves EMBEDDING.md untouched can still change what the machine on the page does. Read it as well as the contract. v1.0.8 is the case that proves it — serial `R` became a call, and nothing about the frame moved at all."
       }
     ],
-    "warning": "Hand-authored file. Bumping the version here is what moves the KIM chapter to a new release. v1.3.0 to v1.5.0 moved one row of the contract: `freq`, the CPU clock, `1` or `2`, for that frame only and never saved, where the contract used to list it among the parameters a KIM does not take. The panel names, the pad\u0027s key names and the frame size stayed as they were. The ROMs moved more: the bundled BIOS is 1.8 (two boot probes that read an empty slot as the open bus a real KIM shows, a `GOTO` that runs from the prompt, the DS1501 probe and the serial mirror, none of which a KIM\u0027s own console reaches), and the KC Monitor is v1.1, whose serial `R` lets the monitor\u0027s last byte out before it calls the program. The KIMulator reads an empty slot as open bus from v1.4.0."
+    "warning": "Hand-authored file. Bumping the version here is what moves the KIM chapter to a new release. v1.3.0 to v1.5.1 moved one row of the contract: `freq`, the CPU clock, `1` or `2`, for that frame only and never saved, where the contract used to list it among the parameters a KIM does not take. The panel names, the pad\u0027s key names and the frame size stayed as they were. The ROMs moved more: the bundled BIOS is 1.8 (two boot probes that read an empty slot as the open bus a real KIM shows, a `GOTO` that runs from the prompt, the DS1501 probe and the serial mirror, none of which a KIM\u0027s own console reaches), and the KC Monitor is v1.1, whose serial `R` lets the monitor\u0027s last byte out before it calls the program. The KIMulator reads an empty slot as open bus from v1.4.0."
   },
 
-  "version": "1.5.0",
+  "version": "1.5.1",
 
   "web": {
     "app": "https://kimulator.ac6502.org/",

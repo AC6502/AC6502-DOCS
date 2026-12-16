@@ -274,7 +274,7 @@ The KIM has no video card, so it runs either BIOS. Choose yours, and the rest of
 The card this guide builds an ACE with.
 :::
 :::bios-card{v="1" title="An earlier pico9918"}
-It stands in for a TMS9918A.
+It stands in for a TMS9918A. Its firmware has to be [v1.0.3 or newer](/troubleshooting#a-game-stalls-now-and-then).
 :::
 ::::
 :::::
@@ -285,7 +285,7 @@ It stands in for a TMS9918A.
 Composite video.
 :::
 :::bios-card{v="1" title="The VGA Card, with a pico9918"}
-It stands in for a TMS9918A.
+It stands in for a TMS9918A. Its firmware has to be [v1.0.3 or newer](/troubleshooting#a-game-stalls-now-and-then).
 :::
 :::bios-card{v="2" title="A PICO9918 PRO running AC6502-PICOVDP"}
 On a VGA Card Rev 1.1, or a Rev 1.0 with one wire added.
@@ -299,7 +299,7 @@ On a VGA Card Rev 1.1, or a Rev 1.0 with one wire added.
 Composite video. The `BIOS.bin` on the SD card is the newest 1.x.
 :::
 :::bios-card{v="1" title="The VGA Card, with a pico9918"}
-It stands in for a TMS9918A. The `BIOS.bin` is the newest 1.x.
+It stands in for a TMS9918A. The `BIOS.bin` is the newest 1.x. Its firmware has to be [v1.0.3 or newer](/troubleshooting#a-game-stalls-now-and-then).
 :::
 :::bios-card{v="2" title="A PICO9918 PRO running AC6502-PICOVDP"}
 On a VGA Card Rev 1.1, or a Rev 1.0 with one wire added. The `BIOS.bin` is the newest 2.x.
@@ -321,7 +321,7 @@ It works the same from the keypad. BASIC has more in it.
 :::::machine{name="vcs"}
 ::::bios-choice
 :::bios-card{v="1" title="A pico9918"}
-It stands in for a TMS9918A.
+It stands in for a TMS9918A. Its firmware has to be [v1.0.3 or newer](/troubleshooting#a-game-stalls-now-and-then).
 :::
 :::bios-card{v="2" title="A PICO9918 PRO running AC6502-PICOVDP"}
 On an Output Board Rev 1.1, or a Rev 1.0 with one wire added.

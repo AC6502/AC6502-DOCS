@@ -149,6 +149,19 @@ Check these in order:
    [The newest release](https://github.com/AC6502/AC6502-PICOVDP/releases/latest) has them.
 :::
 
+:::machine{not="kim"}
+## A game stalls now and then :bios-tag{v="1"}
+
+A piece held down pauses as it falls, or a held direction stops for a moment, and the same game runs smoothly in the
+emulator. On a pico9918, that is its firmware: it has to be v1.0.3 or newer. Earlier firmware sometimes misses telling a
+program that a frame has ended, and a game that waits for each frame loses one.
+
+1. **Check the version.** The pico9918 shows it on the screen for a moment at power-on.
+2. **Update it if it's older.** Hold the pico9918's BOOT button while you connect it to a computer by USB, and copy the
+   newest firmware from [its releases](https://github.com/visrealm/pico9918/releases/latest) onto the drive that appears.
+   [Its README](https://github.com/visrealm/pico9918#firmware) says more.
+:::
+
 ## No sound
 
 - Is the RCA lead going to something **powered**? The machine puts out line level,

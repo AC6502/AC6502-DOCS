@@ -23,7 +23,7 @@ never drift apart in version.
 ```
 
 ```output
-3.8.0
+3.8.1
 ```
 
 If you don't have the app yet, it's on the

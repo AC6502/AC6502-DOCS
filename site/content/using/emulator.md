@@ -59,7 +59,7 @@ fits decides which BIOS it boots:
 | Settings → VIDEO CARD | What you see as it starts |
 |---|---|
 | **AC6502-PICOVDP (BIOS 2.x)** | The logo and `AC6502 BIOS v2.2`, then BASIC |
-| **TMS9918A (BIOS 1.8)** | `6502 BIOS v1.8`, and a choice of BASIC or the Monitor |
+| **TMS9918A (BIOS 1.x)** | `6502 BIOS v1.8`, and a choice of BASIC or the Monitor |
 
 Choose the one your own machine has, or plan to have. The machines in these pages follow the BIOS you have chosen for the guide.
 

@@ -51,7 +51,7 @@ const PHOTOS = [
   {
     to: 'cob-keyboard.webp',
     from: join(STILLS, 'COB/COB-top.png'),
-    crop: '1426x448+342+1132',
+    crop: '1426x448+488+1132',
     subject: 'The 67 keys of the Keyboard Helper Rev 1.1, from above, cut to match the ACE.'
   },
   {

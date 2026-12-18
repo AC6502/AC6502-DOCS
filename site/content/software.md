@@ -25,8 +25,9 @@ By Jay Deaton. Flash Cart, 128 KB. :bios-tag{v="2"}
 :symbols{of="VDP, JOY or KEY, SID outline, SER outline"}
 
 A fleet battle on a hex map for up to four ships, people and the computer in any mix: all against all, two teams, or two
-machines joined by a null-modem cable. Everyone plans a move and a shot in secret, then every ship moves and fires at once.
-Each of the four factions has a special of its own: a flak shell, mines, a cloak or a jump.
+machines joined by a null-modem cable, or over the internet with a Hayes-compatible modem, such as a WiFi modem, on the
+serial port. Everyone plans a move and a shot in secret, then every ship moves and fires at once. Each of the four factions
+has a special of its own: a flak shell, mines, a cloak or a jump.
 
 Play with either joystick, or WASD and the arrow keys. The best five scores against the computer are saved on the cartridge
 itself.

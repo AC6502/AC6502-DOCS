@@ -98,7 +98,7 @@ emulator [has the same choice](/using/emulator#the-clock), if you'd like to try 
 ## Build one
 
 The ACE is open hardware. [Its repository](https://github.com/AC6502/AC6502-ACE) has the boards, the parts list, the
-build guide and the schematics. [The bare boards](https://www.tindie.com/stores/acwrightdesign/) are on Tindie.
+build guide and the schematics.
 
 :::card-link
 **[The ACE on two printable pages](/cards/ace.html)**: the board, the memory map and the first things to type.
@@ -227,7 +227,7 @@ steps it, so you can read them.
 ## Build one
 
 The COB is open hardware. [Its repository](https://github.com/AC6502/AC6502-COB) has the cards, the parts lists, the
-build guide and the schematics. [The bare boards](https://www.tindie.com/stores/acwrightdesign/) are on Tindie.
+build guide and the schematics.
 
 :::card-link
 **[The COB on two printable pages](/cards/cob.html)**. [Printable Cards](/reference) has the rest.
@@ -336,8 +336,7 @@ slot beside the bus connector. An 8 MB memory chip under the Teensy is optional.
 
 The DEV is open hardware. [Its repository](https://github.com/AC6502/AC6502-DEV) has the board, the parts list, the build
 guide, the firmware and the schematics. The Backplane and its cards are in
-[the COB's](https://github.com/AC6502/AC6502-COB). [The bare boards](https://www.tindie.com/stores/acwrightdesign/) are on
-Tindie.
+[the COB's](https://github.com/AC6502/AC6502-COB).
 
 :::card-link
 **[The DEV on two printable pages](/cards/dev.html)**. [Printable Cards](/reference) has the rest.
@@ -464,7 +463,7 @@ have BASIC, and put it back for the keypad.
 ## Build one
 
 The KIM is open hardware. [Its repository](https://github.com/AC6502/AC6502-KIM) has the boards, the parts lists, the
-build guide and the schematics. [The bare boards](https://www.tindie.com/stores/acwrightdesign/) are on Tindie.
+build guide and the schematics.
 
 :::card-link
 **[The KIM on two printable pages](/cards/kim.html)**, and **[the keypad on one](/cards/keypad-mapping.html)**.
@@ -551,7 +550,7 @@ has the keyboard controller. They play the same cartridges.
 ## Build one
 
 The VCS is open hardware. [Its repository](https://github.com/AC6502/AC6502-VCS) has the boards, the cartridges, the parts
-lists, the build guide and the schematics. [The bare boards](https://www.tindie.com/stores/acwrightdesign/) are on Tindie.
+lists, the build guide and the schematics.
 
 :::card-link
 **[The VCS on two printable pages](/cards/vcs.html)**. [Printable Cards](/reference) has the rest.

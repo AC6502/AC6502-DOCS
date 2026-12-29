@@ -3,11 +3,11 @@
     "title": "Hardware detection and I/O slots",
     "description": "The HW_PRESENT bitmask set by the Reset probe, and what lives in each 1 KB I/O slot.",
     "generator": "scripts/extract-facts.mjs",
-    "biosVersion": "2.2",
+    "biosVersion": "2.3",
     "sources": [
       {
         "file": "BIOS.inc",
-        "sha256": "0a01eb3e9c855bdd81e4f5825c5d91f3b244bb1c42f1f6b6f9dc46753c26bf59"
+        "sha256": "9ee33d6276204883d53870b8796ee56a23c8669a9ada2e5c51d5d86627a6e034"
       }
     ],
     "warning": "Generated file — edit the BIOS source and re-run the extractor, not this."
@@ -40,13 +40,13 @@
           "symbol": "RAM_DATA_L",
           "address": "$8000",
           "description": "R/W ($8000-$83FE)",
-          "source": "BIOS.inc:184"
+          "source": "BIOS.inc:191"
         },
         {
           "symbol": "RAM_BANK_L",
           "address": "$83FF",
           "description": "Write-only RAM bank latch, value ($00-$FF) sets which of 256 ~1K banks of RAM is selected",
-          "source": "BIOS.inc:185"
+          "source": "BIOS.inc:192"
         }
       ]
     },
@@ -69,13 +69,13 @@
           "symbol": "RAM_DATA_H",
           "address": "$8400",
           "description": "R/W ($8400-$87FE)",
-          "source": "BIOS.inc:188"
+          "source": "BIOS.inc:195"
         },
         {
           "symbol": "RAM_BANK_H",
           "address": "$87FF",
           "description": "Write-only RAM bank latch, value ($00-$FF) sets which of 256 ~1K banks of RAM is selected",
-          "source": "BIOS.inc:189"
+          "source": "BIOS.inc:196"
         }
       ]
     },
@@ -98,109 +98,109 @@
           "symbol": "RTC_SEC",
           "address": "$8800",
           "description": "",
-          "source": "BIOS.inc:192"
+          "source": "BIOS.inc:199"
         },
         {
           "symbol": "RTC_MIN",
           "address": "$8801",
           "description": "",
-          "source": "BIOS.inc:193"
+          "source": "BIOS.inc:200"
         },
         {
           "symbol": "RTC_HR",
           "address": "$8802",
           "description": "",
-          "source": "BIOS.inc:194"
+          "source": "BIOS.inc:201"
         },
         {
           "symbol": "RTC_DAY",
           "address": "$8803",
           "description": "",
-          "source": "BIOS.inc:195"
+          "source": "BIOS.inc:202"
         },
         {
           "symbol": "RTC_DATE",
           "address": "$8804",
           "description": "",
-          "source": "BIOS.inc:196"
+          "source": "BIOS.inc:203"
         },
         {
           "symbol": "RTC_MON",
           "address": "$8805",
           "description": "",
-          "source": "BIOS.inc:197"
+          "source": "BIOS.inc:204"
         },
         {
           "symbol": "RTC_YR",
           "address": "$8806",
           "description": "",
-          "source": "BIOS.inc:198"
+          "source": "BIOS.inc:205"
         },
         {
           "symbol": "RTC_CENT",
           "address": "$8807",
           "description": "",
-          "source": "BIOS.inc:199"
+          "source": "BIOS.inc:206"
         },
         {
           "symbol": "RTC_ALARM_SEC",
           "address": "$8808",
           "description": "",
-          "source": "BIOS.inc:200"
+          "source": "BIOS.inc:207"
         },
         {
           "symbol": "RTC_ALARM_MIN",
           "address": "$8809",
           "description": "",
-          "source": "BIOS.inc:201"
+          "source": "BIOS.inc:208"
         },
         {
           "symbol": "RTC_ALARM_HR",
           "address": "$880A",
           "description": "",
-          "source": "BIOS.inc:202"
+          "source": "BIOS.inc:209"
         },
         {
           "symbol": "RTC_ALARM_DATE",
           "address": "$880B",
           "description": "",
-          "source": "BIOS.inc:203"
+          "source": "BIOS.inc:210"
         },
         {
           "symbol": "RTC_WD_L",
           "address": "$880C",
           "description": "",
-          "source": "BIOS.inc:204"
+          "source": "BIOS.inc:211"
         },
         {
           "symbol": "RTC_WD_H",
           "address": "$880D",
           "description": "",
-          "source": "BIOS.inc:205"
+          "source": "BIOS.inc:212"
         },
         {
           "symbol": "RTC_CTRL_A",
           "address": "$880E",
           "description": "",
-          "source": "BIOS.inc:206"
+          "source": "BIOS.inc:213"
         },
         {
           "symbol": "RTC_CTRL_B",
           "address": "$880F",
           "description": "",
-          "source": "BIOS.inc:207"
+          "source": "BIOS.inc:214"
         },
         {
           "symbol": "RTC_RAM_ADDR",
           "address": "$8810",
           "description": "",
-          "source": "BIOS.inc:208"
+          "source": "BIOS.inc:215"
         },
         {
           "symbol": "RTC_RAM_DATA",
           "address": "$8813",
           "description": "",
-          "source": "BIOS.inc:209"
+          "source": "BIOS.inc:216"
         }
       ]
     },
@@ -223,61 +223,61 @@
           "symbol": "ST_DATA",
           "address": "$8C00",
           "description": "R/W",
-          "source": "BIOS.inc:231"
+          "source": "BIOS.inc:238"
         },
         {
           "symbol": "ST_ERROR",
           "address": "$8C01",
           "description": "Read",
-          "source": "BIOS.inc:232"
+          "source": "BIOS.inc:239"
         },
         {
           "symbol": "ST_FEATURE",
           "address": "$8C01",
           "description": "Write",
-          "source": "BIOS.inc:233"
+          "source": "BIOS.inc:240"
         },
         {
           "symbol": "ST_SECT_CNT",
           "address": "$8C02",
           "description": "R/W",
-          "source": "BIOS.inc:234"
+          "source": "BIOS.inc:241"
         },
         {
           "symbol": "ST_LBA_0",
           "address": "$8C03",
           "description": "R/W",
-          "source": "BIOS.inc:235"
+          "source": "BIOS.inc:242"
         },
         {
           "symbol": "ST_LBA_1",
           "address": "$8C04",
           "description": "R/W",
-          "source": "BIOS.inc:236"
+          "source": "BIOS.inc:243"
         },
         {
           "symbol": "ST_LBA_2",
           "address": "$8C05",
           "description": "R/W",
-          "source": "BIOS.inc:237"
+          "source": "BIOS.inc:244"
         },
         {
           "symbol": "ST_LBA_3",
           "address": "$8C06",
           "description": "R/W",
-          "source": "BIOS.inc:238"
+          "source": "BIOS.inc:245"
         },
         {
           "symbol": "ST_STATUS",
           "address": "$8C07",
           "description": "Read",
-          "source": "BIOS.inc:239"
+          "source": "BIOS.inc:246"
         },
         {
           "symbol": "ST_CMD",
           "address": "$8C07",
           "description": "Write",
-          "source": "BIOS.inc:240"
+          "source": "BIOS.inc:247"
         }
       ]
     },
@@ -300,31 +300,31 @@
           "symbol": "SC_DATA",
           "address": "$9000",
           "description": "R/W",
-          "source": "BIOS.inc:272"
+          "source": "BIOS.inc:279"
         },
         {
           "symbol": "SC_RESET",
           "address": "$9001",
           "description": "Write",
-          "source": "BIOS.inc:273"
+          "source": "BIOS.inc:280"
         },
         {
           "symbol": "SC_STATUS",
           "address": "$9001",
           "description": "Read",
-          "source": "BIOS.inc:274"
+          "source": "BIOS.inc:281"
         },
         {
           "symbol": "SC_CMD",
           "address": "$9002",
           "description": "R/W",
-          "source": "BIOS.inc:275"
+          "source": "BIOS.inc:282"
         },
         {
           "symbol": "SC_CTRL",
           "address": "$9003",
           "description": "R/W",
-          "source": "BIOS.inc:276"
+          "source": "BIOS.inc:283"
         }
       ]
     },
@@ -347,97 +347,97 @@
           "symbol": "GPIO_PORTB",
           "address": "$9400",
           "description": "",
-          "source": "BIOS.inc:296"
+          "source": "BIOS.inc:303"
         },
         {
           "symbol": "GPIO_PORTA",
           "address": "$9401",
           "description": "",
-          "source": "BIOS.inc:297"
+          "source": "BIOS.inc:304"
         },
         {
           "symbol": "GPIO_DDRB",
           "address": "$9402",
           "description": "",
-          "source": "BIOS.inc:298"
+          "source": "BIOS.inc:305"
         },
         {
           "symbol": "GPIO_DDRA",
           "address": "$9403",
           "description": "",
-          "source": "BIOS.inc:299"
+          "source": "BIOS.inc:306"
         },
         {
           "symbol": "GPIO_T1CL",
           "address": "$9404",
           "description": "",
-          "source": "BIOS.inc:300"
+          "source": "BIOS.inc:307"
         },
         {
           "symbol": "GPIO_T1CH",
           "address": "$9405",
           "description": "",
-          "source": "BIOS.inc:301"
+          "source": "BIOS.inc:308"
         },
         {
           "symbol": "GPIO_T1LL",
           "address": "$9406",
           "description": "",
-          "source": "BIOS.inc:302"
+          "source": "BIOS.inc:309"
         },
         {
           "symbol": "GPIO_T1LH",
           "address": "$9407",
           "description": "",
-          "source": "BIOS.inc:303"
+          "source": "BIOS.inc:310"
         },
         {
           "symbol": "GPIO_T2CL",
           "address": "$9408",
           "description": "",
-          "source": "BIOS.inc:304"
+          "source": "BIOS.inc:311"
         },
         {
           "symbol": "GPIO_T2CH",
           "address": "$9409",
           "description": "",
-          "source": "BIOS.inc:305"
+          "source": "BIOS.inc:312"
         },
         {
           "symbol": "GPIO_SR",
           "address": "$940A",
           "description": "",
-          "source": "BIOS.inc:306"
+          "source": "BIOS.inc:313"
         },
         {
           "symbol": "GPIO_ACR",
           "address": "$940B",
           "description": "",
-          "source": "BIOS.inc:307"
+          "source": "BIOS.inc:314"
         },
         {
           "symbol": "GPIO_PCR",
           "address": "$940C",
           "description": "",
-          "source": "BIOS.inc:308"
+          "source": "BIOS.inc:315"
         },
         {
           "symbol": "GPIO_IFR",
           "address": "$940D",
           "description": "",
-          "source": "BIOS.inc:309"
+          "source": "BIOS.inc:316"
         },
         {
           "symbol": "GPIO_IER",
           "address": "$940E",
           "description": "",
-          "source": "BIOS.inc:310"
+          "source": "BIOS.inc:317"
         },
         {
           "symbol": "GPIO_ORA",
           "address": "$940F",
           "description": "",
-          "source": "BIOS.inc:311"
+          "source": "BIOS.inc:318"
         }
       ]
     },
@@ -460,175 +460,175 @@
           "symbol": "SID_V1_FREQ_LO",
           "address": "$9800",
           "description": "Voice 1 Frequency Low",
-          "source": "BIOS.inc:324"
+          "source": "BIOS.inc:331"
         },
         {
           "symbol": "SID_V1_FREQ_HI",
           "address": "$9801",
           "description": "Voice 1 Frequency High",
-          "source": "BIOS.inc:325"
+          "source": "BIOS.inc:332"
         },
         {
           "symbol": "SID_V1_PW_LO",
           "address": "$9802",
           "description": "Voice 1 Pulse Width Low",
-          "source": "BIOS.inc:326"
+          "source": "BIOS.inc:333"
         },
         {
           "symbol": "SID_V1_PW_HI",
           "address": "$9803",
           "description": "Voice 1 Pulse Width High",
-          "source": "BIOS.inc:327"
+          "source": "BIOS.inc:334"
         },
         {
           "symbol": "SID_V1_CTRL",
           "address": "$9804",
           "description": "Voice 1 Control Register",
-          "source": "BIOS.inc:328"
+          "source": "BIOS.inc:335"
         },
         {
           "symbol": "SID_V1_AD",
           "address": "$9805",
           "description": "Voice 1 Attack/Decay",
-          "source": "BIOS.inc:329"
+          "source": "BIOS.inc:336"
         },
         {
           "symbol": "SID_V1_SR",
           "address": "$9806",
           "description": "Voice 1 Sustain/Release",
-          "source": "BIOS.inc:330"
+          "source": "BIOS.inc:337"
         },
         {
           "symbol": "SID_V2_FREQ_LO",
           "address": "$9807",
           "description": "Voice 2 Frequency Low",
-          "source": "BIOS.inc:331"
+          "source": "BIOS.inc:338"
         },
         {
           "symbol": "SID_V2_FREQ_HI",
           "address": "$9808",
           "description": "Voice 2 Frequency High",
-          "source": "BIOS.inc:332"
+          "source": "BIOS.inc:339"
         },
         {
           "symbol": "SID_V2_PW_LO",
           "address": "$9809",
           "description": "Voice 2 Pulse Width Low",
-          "source": "BIOS.inc:333"
+          "source": "BIOS.inc:340"
         },
         {
           "symbol": "SID_V2_PW_HI",
           "address": "$980A",
           "description": "Voice 2 Pulse Width High",
-          "source": "BIOS.inc:334"
+          "source": "BIOS.inc:341"
         },
         {
           "symbol": "SID_V2_CTRL",
           "address": "$980B",
           "description": "Voice 2 Control Register",
-          "source": "BIOS.inc:335"
+          "source": "BIOS.inc:342"
         },
         {
           "symbol": "SID_V2_AD",
           "address": "$980C",
           "description": "Voice 2 Attack/Decay",
-          "source": "BIOS.inc:336"
+          "source": "BIOS.inc:343"
         },
         {
           "symbol": "SID_V2_SR",
           "address": "$980D",
           "description": "Voice 2 Sustain/Release",
-          "source": "BIOS.inc:337"
+          "source": "BIOS.inc:344"
         },
         {
           "symbol": "SID_V3_FREQ_LO",
           "address": "$980E",
           "description": "Voice 3 Frequency Low",
-          "source": "BIOS.inc:338"
+          "source": "BIOS.inc:345"
         },
         {
           "symbol": "SID_V3_FREQ_HI",
           "address": "$980F",
           "description": "Voice 3 Frequency High",
-          "source": "BIOS.inc:339"
+          "source": "BIOS.inc:346"
         },
         {
           "symbol": "SID_V3_PW_LO",
           "address": "$9810",
           "description": "Voice 3 Pulse Width Low",
-          "source": "BIOS.inc:340"
+          "source": "BIOS.inc:347"
         },
         {
           "symbol": "SID_V3_PW_HI",
           "address": "$9811",
           "description": "Voice 3 Pulse Width High",
-          "source": "BIOS.inc:341"
+          "source": "BIOS.inc:348"
         },
         {
           "symbol": "SID_V3_CTRL",
           "address": "$9812",
           "description": "Voice 3 Control Register",
-          "source": "BIOS.inc:342"
+          "source": "BIOS.inc:349"
         },
         {
           "symbol": "SID_V3_AD",
           "address": "$9813",
           "description": "Voice 3 Attack/Decay",
-          "source": "BIOS.inc:343"
+          "source": "BIOS.inc:350"
         },
         {
           "symbol": "SID_V3_SR",
           "address": "$9814",
           "description": "Voice 3 Sustain/Release",
-          "source": "BIOS.inc:344"
+          "source": "BIOS.inc:351"
         },
         {
           "symbol": "SID_FC_LO",
           "address": "$9815",
           "description": "Filter Cutoff Low",
-          "source": "BIOS.inc:345"
+          "source": "BIOS.inc:352"
         },
         {
           "symbol": "SID_FC_HI",
           "address": "$9816",
           "description": "Filter Cutoff High",
-          "source": "BIOS.inc:346"
+          "source": "BIOS.inc:353"
         },
         {
           "symbol": "SID_RES_FILT",
           "address": "$9817",
           "description": "Resonance/Filter",
-          "source": "BIOS.inc:347"
+          "source": "BIOS.inc:354"
         },
         {
           "symbol": "SID_MODE_VOL",
           "address": "$9818",
           "description": "Filter Mode/Volume",
-          "source": "BIOS.inc:348"
+          "source": "BIOS.inc:355"
         },
         {
           "symbol": "SID_PADDLE_X",
           "address": "$9819",
           "description": "Paddle X (Read-only)",
-          "source": "BIOS.inc:349"
+          "source": "BIOS.inc:356"
         },
         {
           "symbol": "SID_PADDLE_Y",
           "address": "$981A",
           "description": "Paddle Y (Read-only)",
-          "source": "BIOS.inc:350"
+          "source": "BIOS.inc:357"
         },
         {
           "symbol": "SID_OSC3",
           "address": "$981B",
           "description": "Oscillator 3 (Read-only)",
-          "source": "BIOS.inc:351"
+          "source": "BIOS.inc:358"
         },
         {
           "symbol": "SID_ENV3",
           "address": "$981C",
           "description": "Envelope 3 (Read-only)",
-          "source": "BIOS.inc:352"
+          "source": "BIOS.inc:359"
         }
       ]
     },
@@ -651,37 +651,37 @@
           "symbol": "VC_DATA",
           "address": "$9C00",
           "description": "R/W  VRAM data, port A",
-          "source": "BIOS.inc:372"
+          "source": "BIOS.inc:379"
         },
         {
           "symbol": "VC_REG",
           "address": "$9C01",
           "description": "Write  command, port A",
-          "source": "BIOS.inc:373"
+          "source": "BIOS.inc:380"
         },
         {
           "symbol": "VC_STATUS",
           "address": "$9C01",
           "description": "Read  status (STATSEL_A selects which), port A",
-          "source": "BIOS.inc:374"
+          "source": "BIOS.inc:381"
         },
         {
           "symbol": "VC_DATA2",
           "address": "$9C02",
           "description": "R/W  VRAM data, port B",
-          "source": "BIOS.inc:375"
+          "source": "BIOS.inc:382"
         },
         {
           "symbol": "VC_REG2",
           "address": "$9C03",
           "description": "Write  command, port B",
-          "source": "BIOS.inc:376"
+          "source": "BIOS.inc:383"
         },
         {
           "symbol": "VC_STATUS2",
           "address": "$9C03",
           "description": "Read  status (STATSEL_B selects which), port B",
-          "source": "BIOS.inc:377"
+          "source": "BIOS.inc:384"
         }
       ]
     }

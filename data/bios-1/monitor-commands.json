@@ -3,7 +3,7 @@
     "title": "Monitor commands",
     "description": "The Supermon-style command set, in dispatch-table order.",
     "generator": "scripts/extract-facts.mjs",
-    "biosVersion": "1.8",
+    "biosVersion": "1.9",
     "sources": [
       {
         "file": "Monitor.asm",
@@ -11,7 +11,7 @@
       },
       {
         "file": "README.md",
-        "sha256": "de9388796d0a1d3411b3b1f482ba08fcb56fec1d4456e8f92cb170d3b1894063"
+        "sha256": "aea6eacca8c57768177879ca00b651e355966ffd72e9c046793c575370b6db7b"
       }
     ],
     "warning": "Generated file — edit the BIOS source and re-run the extractor, not this."

@@ -108,7 +108,7 @@ export function parseDocBlock(block) {
       // The first prose line is usually `Name — what it does`.
       doc.summary = line.replace(/^\S+\s+[—-]\s+/, '')
     } else {
-      doc.notes.push(line)
+      doc.notes.push(line.replace(/ \(issue #\d+\)/g, ''))  // the source may cite its own issues; a page can't
     }
   }
 

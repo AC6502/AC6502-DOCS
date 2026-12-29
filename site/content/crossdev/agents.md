@@ -30,7 +30,7 @@ printf 'PRINT 6*7\r' | 6502 run --headless --vdp picovdp --exit-on 'OK[\s\S]*OK'
 ```
 
 ```output
-AC6502 BIOS v2.2
+AC6502 BIOS v2.3
 BASIC v2.0 30718 BYTES FREE
 RAM RTC CF SER VIA SID
 

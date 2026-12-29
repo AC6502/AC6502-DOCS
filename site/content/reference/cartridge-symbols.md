@@ -31,10 +31,10 @@ The number on `RAM 256` and `RAM 512` is the [banked RAM](/assembly/banking) i
 **No speed symbol** means the cartridge was made for 1 MHz, the standard speed. `1 MHZ` and `2 MHZ` are for one that runs
 right at that speed only, and the two joined are for one that runs right at both.
 
-**A BIOS symbol** means that release, or a later one with the same first number: `BIOS 1.7` runs with 1.7 and 1.8, but not
-with 2.2. Without one, any release of the BIOS that goes with the video card will do.
+**A BIOS symbol** means that release, or a later one with the same first number: `BIOS 1.7` runs with 1.7 to 1.9, but not
+with 2.3. Without one, any release of the BIOS that goes with the video card will do.
 
-:symbols{of="BIOS 1.6, BIOS 1.7, BIOS 1.8, BIOS 2.1, BIOS 2.2"}
+:symbols{of="BIOS 1.6, BIOS 1.7, BIOS 1.8, BIOS 1.9, BIOS 2.1, BIOS 2.2, BIOS 2.3"}
 
 ## If the cartridge says it needs something
 

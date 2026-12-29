@@ -97,8 +97,8 @@ joystick they have to let go first, which is what these two do:
 
 | | |
 |---|---|
-| `KBDisable` | Tell both encoders to release the ports, then wait for them to |
-| `KBEnable` | Give the ports back |
+| `KBDisable` | Turn the keyboard's two interrupts off, tell both encoders to release the ports, then wait for them to |
+| `KBEnable` | Give the ports back, and turn those interrupts on again |
 
 `ReadJoystick1` and `ReadJoystick2` each do the whole dance — disable, read the
 port, enable — which is why calling both costs two settling delays.
@@ -117,6 +117,11 @@ If you are polling both sticks every frame, do it in one window instead:
 That is a genuine saving in a game loop, and it is safe: while the encoders are
 released the ports are static, and nothing in the Kernal's interrupt handler
 touches them.
+
+The two interrupts are the VIA's `CA1` and `CB1`, which say a key has arrived.
+With no keyboard controller fitted nothing drives those lines, and the hand-over
+itself would set them off, so the Kernal keeps them quiet until `KBEnable`. A key
+that arrives just as the controllers are asked to let go is still caught.
 
 :::warning{title="Nothing arrives while the ports are released"}
 Between `KBDisable` and `KBEnable` the controller cannot hand a character over.

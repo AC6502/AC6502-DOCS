@@ -3,85 +3,85 @@
     "title": "Boot sequence",
     "description": "Version, the header, and the path from reset to the BASIC prompt.",
     "generator": "scripts/extract-facts.mjs",
-    "biosVersion": "2.2",
+    "biosVersion": "2.3",
     "sources": [
       {
         "file": "BIOS.inc",
-        "sha256": "0a01eb3e9c855bdd81e4f5825c5d91f3b244bb1c42f1f6b6f9dc46753c26bf59"
+        "sha256": "9ee33d6276204883d53870b8796ee56a23c8669a9ada2e5c51d5d86627a6e034"
       },
       {
         "file": "Kernal.asm",
-        "sha256": "cc30012b34bbc2dc2204d3ffaad6453a578f355aae9e8da575ba335ba77f1b19"
+        "sha256": "76f22ea8d62dca4b38e1e9d2f31f3fb68721e970d845c6e364fcd57042581a37"
       },
       {
         "file": "BASIC.asm",
-        "sha256": "97ec1e668588608b45c7984f940c8049397d5a49fda9163ab3291bfda5bc9f87"
+        "sha256": "df1d53d85e2dd155232468b8a916145d9e4e36eb4c8d3007d46e0cb44f32228c"
       }
     ],
     "warning": "Generated file — edit the BIOS source and re-run the extractor, not this."
   },
   "version": {
     "major": 2,
-    "minor": 2,
-    "string": "v2.2",
-    "source": "BIOS.inc:168-169",
+    "minor": 3,
+    "string": "v2.3",
+    "source": "BIOS.inc:175-176",
     "check": "GREP"
   },
   "headerMatchesVersion": true,
   "headerDerivedFromVersion": true,
   "header": [
-    "AC6502 BIOS v2.2",
+    "AC6502 BIOS v2.3",
     "BASIC v2.0 nnnnn BYTES FREE"
   ],
   "strings": [
     {
       "symbol": "MsgHeader",
-      "text": "AC6502 BIOS v2.2",
+      "text": "AC6502 BIOS v2.3",
       "derivedFrom": "BIOS_VERSION_MAJOR/MINOR",
-      "source": "BASIC.asm:9555",
+      "source": "BASIC.asm:9645",
       "check": "GREP"
     },
     {
       "symbol": "MsgBasicV2",
       "text": "BASIC v2.0 ",
-      "source": "BASIC.asm:9560",
+      "source": "BASIC.asm:9650",
       "check": "GREP"
     },
     {
       "symbol": "MsgBytesFreeNL",
       "text": " BYTES FREE",
-      "source": "BASIC.asm:9563",
+      "source": "BASIC.asm:9653",
       "check": "GREP"
     }
   ],
   "sequence": [
     {
       "step": "Reset the stack pointer to $FF",
-      "source": "Kernal.asm:1125"
+      "source": "Kernal.asm:1136"
     },
     {
       "step": "KernalInit — probe and initialize every card, interrupts still disabled",
-      "source": "Kernal.asm:1126"
+      "source": "Kernal.asm:1137"
     },
     {
       "step": "Beep — guarded, skipped when no SID is fitted",
-      "source": "Kernal.asm:1128"
-    },
-    {
-      "step": "If BOOT_VECTOR ($035B) is non-zero, jmp through it (cartridge takeover)",
-      "source": "Kernal.asm:1134"
-    },
-    {
-      "step": "Halt if neither video nor serial is present — there is no console to boot into",
       "source": "Kernal.asm:1139"
     },
     {
+      "step": "If BOOT_VECTOR ($035B) is non-zero, jmp through it (cartridge takeover)",
+      "source": "Kernal.asm:1145"
+    },
+    {
+      "step": "Halt if neither video nor serial is present — there is no console to boot into",
+      "source": "Kernal.asm:1150"
+    },
+    {
       "step": "Mark BASIC cold, so the header prints and the variables clear; the program at $0800 is kept",
-      "source": "Kernal.asm:1146"
+      "source": "Kernal.asm:1157"
     },
     {
       "step": "cli, then into BASIC, which prints the header on whichever console this machine has",
-      "source": "Kernal.asm:1159"
+      "source": "Kernal.asm:1170"
     }
   ]
 }

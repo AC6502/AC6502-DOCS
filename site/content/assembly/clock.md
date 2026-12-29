@@ -18,7 +18,8 @@ Every one of those numbers is **ordinary binary**. The chip itself stores
 packed decimal, and the Kernal converts in both directions so you never have to
 think about it. Hours are 0 to 23; the year is 0 to 99 with the century kept
 separately, which is how you get `20` and `26` rather than an argument about
-what year `26` means.
+what year `26` means. The chip holds centuries 0 to 39. `RtcWriteDate` doesn't
+check, so a higher one comes back as a different century.
 
 ## Setting it, reading it, and leaving a note
 

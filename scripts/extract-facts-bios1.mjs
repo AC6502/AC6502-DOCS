@@ -189,7 +189,17 @@ function describeTarget(lines, target) {
   const at = findLabel(lines, target)
   if (at === -1) return {}
 
-  const doc = parseDocBlock(commentBlockAbove(lines, at))
+  let block = commentBlockAbove(lines, at)
+  // A routine that outgrew its place moved to the end of the Kernal, and its old address jumps there. The text about it
+  // is where it went.
+  const moved = lines[at + 1].match(/^\s+jmp\s+([A-Z]\w*)/)
+  if (moved && (!block.length || block.some((l) => l.includes('moved past the vectors')))) {
+    const to = findLabel(lines, moved[1])
+    if (to === -1) throw new Error(`Kernal.asm:${at + 2}: ${target} jumps to ${moved[1]}, which isn't there`)
+    block = commentBlockAbove(lines, to)
+  }
+
+  const doc = parseDocBlock(block)
   return {
     description: doc.summary || undefined,
     input: doc.input.length ? doc.input : undefined,

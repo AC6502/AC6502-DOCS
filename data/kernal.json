@@ -3,11 +3,11 @@
     "title": "Kernal jump table",
     "description": "Every published entry point, in slot order, plus the reserved range.",
     "generator": "scripts/extract-facts.mjs",
-    "biosVersion": "2.2",
+    "biosVersion": "2.3",
     "sources": [
       {
         "file": "Kernal.asm",
-        "sha256": "cc30012b34bbc2dc2204d3ffaad6453a578f355aae9e8da575ba335ba77f1b19"
+        "sha256": "76f22ea8d62dca4b38e1e9d2f31f3fb68721e970d845c6e364fcd57042581a37"
       }
     ],
     "warning": "Generated file — edit the BIOS source and re-run the extractor, not this."
@@ -1053,7 +1053,16 @@
       "notes": [
         "Sets CB2/CA2 high, then busy-waits so the encoder firmware has time to let go of",
         "both ports before the caller reads them. Self-contained cycle loop — deliberately",
-        "not SysDelay or the VIA T1 path, so it is safe to call while the caller owns the timers."
+        "not SysDelay or the VIA T1 path, so it is safe to call while the caller owns the timers.",
+        "With no encoder fitted, nothing drives CA1 and CB1, and they pick up edges from",
+        "CA2 and CB2 moving beside them. Each edge was a keyboard interrupt, and put the",
+        "port in the input buffer as a key. So those two interrupts are off",
+        "from here to KBEnable, which drops whatever was flagged in between.",
+        "A real key can still be strobed in the few cycles around the request, with its",
+        "interrupt now off. The encoder leaves that code on the port for 110 us, so it is",
+        "picked up here instead. It is told from a stray edge by waiting: an encoder lets",
+        "its code go, but with none fitted the port reads the same before and after.",
+        "A caller that polls the flags with the interrupts off is left to it."
       ],
       "source": "Kernal.asm:96",
       "check": "GREP"
@@ -1071,7 +1080,11 @@
         "Flags, A"
       ],
       "notes": [
-        "Sets CB2 low (enable matrix encoder) and CA2 low (enable PS/2 encoder)"
+        "Sets CB2 low (enable matrix encoder) and CA2 low (enable PS/2 encoder), and turns",
+        "the keyboard interrupts back on if KBDisable turned them off.",
+        "A flag up straight after that is either a stray edge or a key that was waiting",
+        "for the port, and dropping it lost keys. A key changes what the port reads; a",
+        "stray edge doesn't. Whatever is flagged after the look is left for Irq."
       ],
       "source": "Kernal.asm:97",
       "check": "GREP"

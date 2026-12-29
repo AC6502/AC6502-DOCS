@@ -18,7 +18,7 @@
   {"name": "KEY", "icon": "key", "means": "Keyboard", "styles": ["solid", "outline"]},
   {"name": "VIA", "icon": "chip", "means": "Own circuit on the VIA ports", "styles": ["solid", "outline"]}
  ],
- "bios": ["1.6", "1.7", "1.8", "2.1", "2.2"],
+ "bios": ["1.6", "1.7", "1.8", "1.9", "2.1", "2.2", "2.3"],
  "joined": [
   {"names": ["1 MHZ", "2 MHZ"], "styles": ["solid"]},
   {"names": ["TMS", "VDP"], "styles": ["solid", "outline"]},

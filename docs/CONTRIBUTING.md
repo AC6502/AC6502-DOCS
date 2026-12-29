@@ -134,8 +134,11 @@ Whatever is on a card is on a page too.
 Unpack the release somewhere out of the way, and work from that:
 
 ```sh
-mkdir -p /tmp/bios && git -C ../AC6502-BIOS archive v2.2.0 | tar -x -C /tmp/bios
+mkdir -p /tmp/bios /tmp/bios-1
+git -C ../AC6502-BIOS archive v2.3.0 | tar -x -C /tmp/bios
+git -C ../AC6502-BIOS archive v1.9 | tar -x -C /tmp/bios-1
 npm run facts -- --bios /tmp/bios
+npm run facts:bios1 -- --bios /tmp/bios-1
 git diff data/           # what changed. Read this first
 npm run cards
 npm run diagrams
@@ -144,6 +147,16 @@ npm run verify           # if a screenshot differs, look at the picture before t
 
 A new feature comes with a page that says what to type, and a sample that shows the machine answers. Some pages print the
 BIOS's header, and `npm run check:voice` finds the ones that still show the old version.
+
+These are kept by hand, and nothing fails if one is left behind:
+
+- **The cards no tool makes:** `ace.html`, `monitor-reference.html` and the three `bios-1-*.html`. They show the version, and the
+  1.x ones repeat facts from `data/`.
+- **The includes** in `samples/lib/`, which are AC6502-ASM's.
+- **The cartridge symbols** in `site/app/assets/symbols/`, which are AC6502-VCS's. Each BIOS release has one, and
+  `reference/cartridge-symbols.md` lists them.
+- **The Monitor's `BRK` address** on the pages that show its first screen, which moves with BASIC's code.
+- **BIOS 1.x's version** in `scripts/check-voice.mjs` and `scripts/preflight.mjs`.
 
 ## After a change to the video card's specification
 

@@ -329,7 +329,7 @@ function basicReference() {
               [cmd('Esc'), desc('Stops a running program. <strong>This is the one to remember.</strong>')],
               [cmd('Ctrl + C'), desc('The same thing, for people used to typing it')],
               [cmd('CONT'), desc('Carries on from where <code>STOP</code> or Esc left off')],
-              [cmd('Reset button'), desc('Warm start — your program and variables survive')]
+              [cmd('Reset button'), desc('BASIC starts again. Your program stays, and its variables start over')]
             ]))
         ]
       },
@@ -724,7 +724,7 @@ function keyboardLayout() {
               [cmd('Ctrl + A&hellip;Z'), desc('Sends codes 1 to 26. <code>Ctrl</code>+<code>[</code> sends the same code as <kbd>Esc</kbd>')],
               [cmd('Backspace'), desc('Rubs out the last character you typed')],
               [cmd('Arrow keys'), desc('Send codes <code>$1C</code> to <code>$1F</code>. Nothing in BASIC listens for them &mdash; they are there for programs you write')],
-              [cmd('Reset'), desc('<strong>Warm start.</strong> BASIC starts again with your program intact; its variables start over. The cold start is the power switch')]
+              [cmd('Reset'), desc('BASIC starts again with your program intact. With BIOS 2.x its variables start over; with 1.x they stay. The power switch clears it all')]
             ])),
           section('Keys that send nothing',
             note('Caps Lock, Menu, Alt and Fn send no character.',

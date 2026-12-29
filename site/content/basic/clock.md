@@ -34,7 +34,9 @@ SETDATE 20, 26, 8, 3
 ```
 
 Century, year, month, day — so 2026 is `20, 26`. It reads oddly the first time
-and it's how the clock chip itself thinks about it.
+and it's how the clock chip itself thinks about it. The century goes from 0 to
+39, which is as far as the chip counts. Anything higher is an
+`?ILLEGAL QUANTITY ERROR`.
 
 Set it once and it stays set, through power cuts and across months on a shelf.
 

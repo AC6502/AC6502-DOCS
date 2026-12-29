@@ -120,8 +120,8 @@ never trips over them. See [Interrupts](/assembly/interrupts).
 **program mode** — typing a line *with* a number in front, so it is stored
 rather than run. `RUN` runs what is stored. Compare *immediate mode*.
 
-**prompt** — the `OK` and the blinking cursor: the machine telling you it is
-your turn.
+**prompt** — the `OK` that BASIC prints when it is your turn. With BIOS 2.x a
+cursor blinks on the line below it.
 
 **PRG** — a program file with a two-byte load address on the front. What `SAVE`
 writes and `LOAD` reads.

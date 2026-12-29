@@ -3,4 +3,4 @@
 bios 2
 expect ^ABCDE$
 expect ^MAJOR VERSION 2$
-expect ^MINOR VERSION 2$
+expect ^MINOR VERSION 3$

@@ -1,0 +1,4 @@
+# The clock holds centuries 0 to 39, and SETDATE refuses a higher one (AC6502-BIOS #8, fixed in 2.3.0 and 1.9).
+# The date it had is kept: the RUN the harness sends last prints it again.
+expect ^3926-01-02$
+expect ILLEGAL QUANTITY

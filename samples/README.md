@@ -202,7 +202,7 @@ The method is the one in
   and nothing said about flow control, which is on unless `--peer-rts ignore`
   takes it away. The harness refuses one whose `dbg info` doesn't show flow
   control on and the PICOVDP fitted (or, on a serial console, no card at all),
-  or that didn't print the header of the BIOS the fact base names (`AC6502 BIOS v2.2`) on the way to the prompt. Reading it
+  or that didn't print the header of the BIOS the fact base names (`AC6502 BIOS v2.3`) on the way to the prompt. Reading it
   back rather than asking for it is the point: without flow control a pasted
   listing loses lines, intermittently.
 - **Side by side.** As many emulators at a time as the computer has processors,

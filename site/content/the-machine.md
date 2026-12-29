@@ -64,8 +64,8 @@ The **reset button** is just above <kbd>Esc</kbd>. It starts BASIC again and kee
 
 The **reset button** and the **power switch** do different things:
 
-- **Reset** starts BASIC again and keeps your program. Your variables are cleared, and `LIST` shows the program still
-  there. Use it to get out of anything.
+- **Reset** starts BASIC again and keeps your program: `LIST` shows it still there. With BIOS 2.x your variables start
+  over, and with 1.x they are kept. Use it to get out of anything.
 - **Switching off and on** clears the memory, so save your program first.
 
 ## The switches and the jumpers
@@ -82,6 +82,7 @@ The processor, the IO and the sound chip all run at 2 MHz together, and programs
 happy at either speed. Some programs are not, because they were written for 1 MHz:
 
 - **Sound plays an octave higher.** The SID makes its notes from the same clock.
+- **BASIC's `PAUSE` and `SOUND` last half as long.** They count for 1 MHz. Double the number to get the same time.
 - **A program that keeps time by counting instructions runs twice as fast.** A game written that way may be too quick to
   play.
 

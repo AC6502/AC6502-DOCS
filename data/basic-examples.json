@@ -524,7 +524,7 @@
     },
     "PAUSE": {
       "syntax": "PAUSE n",
-      "summary": "Do nothing for `n` hundredths of a second.",
+      "summary": "Do nothing for `n` hundredths of a second. At 2 MHz, half that.",
       "example": ["10 PRINT \"WAIT FOR IT\"", "20 PAUSE 50", "30 PRINT \"THERE\""],
       "output": ["WAIT FOR IT", "THERE"]
     },
@@ -584,7 +584,7 @@
       "summary": "Write one of the video card's registers, 0 to 127: the settings that decide how it draws. Register 7 is the border.",
       "example": ["VREG 7, 4"],
       "result": "The border around the text turns dark blue. The text and its background stay as they were.",
-      "picture": "e2a1c008",
+      "picture": "94d89127",
       "errors": ["ILLEGAL QUANTITY"],
       "see": ["COLOR", "SPRITE", "VSTAT"]
     },
@@ -601,7 +601,7 @@
       "summary": "Change color `entry` (row × 16 + color) to red, green and blue levels of 0 to 15, and everything drawn in it with it.",
       "example": ["PALETTE 15, 15, 15, 0"],
       "result": "Everything white turns yellow at once — the whole background, since it was drawn in color 15.",
-      "picture": "8906fdde",
+      "picture": "c3978b37",
       "errors": ["ILLEGAL QUANTITY"],
       "see": ["COLOR", "SCREEN"]
     },
@@ -650,7 +650,7 @@
     },
     "SOUND": {
       "syntax": "SOUND voice, freq, dur",
-      "summary": "Play a note: `voice` 1 to 3, `freq` in hertz, `dur` in hundredths of a second. The program waits for the note to finish.",
+      "summary": "Play a note: `voice` 1 to 3, `freq` in hertz, `dur` in hundredths of a second. The program waits for the note to finish. At 2 MHz it is half as long, and an octave higher.",
       "example": ["10 VOL 15", "20 SOUND 1, 262, 20", "30 SOUND 1, 330, 20", "40 SOUND 1, 392, 20"],
       "result": "Three notes — the bottom of a C major chord.",
       "timeout": "40s",
@@ -705,7 +705,7 @@
     },
     "SETDATE": {
       "syntax": "SETDATE cc, yy, mm, dd",
-      "summary": "Set the date: century, year within it, month, day. 2026 is `20, 26`.",
+      "summary": "Set the date: century (0 to 39), year within it, month, day. 2026 is `20, 26`.",
       "example": ["SETDATE 20, 26, 12, 25", "DATE"],
       "output": ["2026-12-25"],
       "see": ["DATE"]

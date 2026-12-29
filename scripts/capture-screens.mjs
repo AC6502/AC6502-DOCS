@@ -60,8 +60,9 @@ const SCALE = 2
 const SHOTS = [
   {
     name: 'boot-header',
-    subject: 'The logo, the header and the prompt: the first thing a machine shows.',
-    where: 'site/content/first-power-on.md'
+    subject: 'The logo, the header and the prompt, with the cursor on: the first thing a machine shows.',
+    where: 'site/content/first-power-on.md',
+    settle: 2_300_000 // the cursor is on for 30 pictures and off for 30
   },
   {
     name: 'first-program',
@@ -137,7 +138,7 @@ const SHOTS = [
     program: 'samples/assembly/screen.asm'
   },
   {
-    name: 'boot-splash-1.8',
+    name: 'boot-splash-1.9',
     subject: 'The splash and the five-second choice, caught before BASIC starts.',
     where: 'site/content/first-power-on.md',
     bios: 1,

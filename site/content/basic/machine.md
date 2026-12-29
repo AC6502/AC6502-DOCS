@@ -145,7 +145,7 @@ and minor in X:
 RUN
 ABCDE
 MAJOR VERSION 2
-MINOR VERSION 2
+MINOR VERSION 3
 
 OK
 ```
@@ -160,8 +160,8 @@ yourself, and `SYS` is how BASIC hands over to it.
 ```output
 BRK
 6502 MONITOR v1.1
-BRK AT $E9D8
-PC=E9DA A=00 X=FF Y=68 SP=FA ---B--ZC
+BRK AT $E9DA
+PC=E9DC A=00 X=FF Y=68 SP=FA ---B--ZC
 .
 ```
 

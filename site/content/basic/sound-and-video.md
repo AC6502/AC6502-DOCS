@@ -48,7 +48,8 @@ of colored lights the whole screen sits under.
 - **voice** — 1, 2 or 3. Three notes can be playing at once.
 - **frequency** — in hertz. Middle C is 262.
 - **duration** — in hundredths of a second, so `SOUND 1, 262, 50` is half a
-  second.
+  second. That's at 1 MHz, the standard speed. At 2 MHz a note is half as long,
+  and an octave higher.
 
 `VOL n` sets the overall volume, 0 to 15. It starts at zero, so **a program that
 makes no noise is usually a program that forgot `VOL`.**

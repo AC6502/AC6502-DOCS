@@ -3,11 +3,11 @@
     "title": "Kernal jump table",
     "description": "Every published entry point, in slot order, plus the reserved range.",
     "generator": "scripts/extract-facts.mjs",
-    "biosVersion": "1.8",
+    "biosVersion": "1.9",
     "sources": [
       {
         "file": "Kernal.asm",
-        "sha256": "087775f6ec1e891626aff22f6ca691a031f3c69476923f3d9c90704ca6c040bb"
+        "sha256": "d502dd5777131c15ec743582bed93de7390ee5b2928614567a0bf724ce764b89"
       }
     ],
     "warning": "Generated file — edit the BIOS source and re-run the extractor, not this."
@@ -20,7 +20,7 @@
     "start": "$A0B1",
     "end": "$A0FE",
     "behavior": "Each reserved slot jumps to UnimplementedStub, which is a bare RTS.",
-    "source": "Kernal.asm:116",
+    "source": "Kernal.asm:118",
     "check": "GREP"
   },
   "totalSlots": 85,
@@ -62,7 +62,7 @@
         "Every boot with a console leaves bit 1 clear.",
         "Preserves: A, X, Y"
       ],
-      "source": "Kernal.asm:43",
+      "source": "Kernal.asm:45",
       "check": "GREP"
     },
     {
@@ -81,7 +81,7 @@
         "On return, carry flag indicates whether a character was available",
         "If character available the character will be in the A register"
       ],
-      "source": "Kernal.asm:44",
+      "source": "Kernal.asm:46",
       "check": "GREP"
     },
     {
@@ -101,7 +101,7 @@
         "ReadBuffer has to keep the address after them, so the body went to the end of",
         "the Kernal with the rest of the new code."
       ],
-      "source": "Kernal.asm:45",
+      "source": "Kernal.asm:47",
       "check": "GREP"
     },
     {
@@ -122,7 +122,7 @@
         "drained. A reader that skipped it would leave a terminal with RTS/CTS flow",
         "control waiting for good."
       ],
-      "source": "Kernal.asm:46",
+      "source": "Kernal.asm:48",
       "check": "GREP"
     },
     {
@@ -137,7 +137,7 @@
       "modifies": [
         "Flags, A"
       ],
-      "source": "Kernal.asm:47",
+      "source": "Kernal.asm:49",
       "check": "GREP"
     },
     {
@@ -152,7 +152,7 @@
       "input": [
         "A = mode (bit 0: 0=video, 1=serial; bit 1: mirror video to serial)"
       ],
-      "source": "Kernal.asm:49",
+      "source": "Kernal.asm:51",
       "check": "GREP"
     },
     {
@@ -167,7 +167,7 @@
       "output": [
         "A = current IO_MODE"
       ],
-      "source": "Kernal.asm:50",
+      "source": "Kernal.asm:52",
       "check": "GREP"
     },
     {
@@ -187,7 +187,7 @@
         "set into the pattern table at $0800, so a program that overwrote the glyphs",
         "can fully restore text mode with a single call."
       ],
-      "source": "Kernal.asm:52",
+      "source": "Kernal.asm:54",
       "check": "GREP"
     },
     {
@@ -205,7 +205,7 @@
       "notes": [
         "Skips silently if no video card is fitted"
       ],
-      "source": "Kernal.asm:53",
+      "source": "Kernal.asm:55",
       "check": "GREP"
     },
     {
@@ -223,7 +223,7 @@
       "modifies": [
         "Flags"
       ],
-      "source": "Kernal.asm:54",
+      "source": "Kernal.asm:56",
       "check": "GREP"
     },
     {
@@ -245,7 +245,7 @@
         "Calculates VRAM address = Y * 40 + X and stores in VID_CURSOR_ADDR",
         "Skips silently if no video card is fitted"
       ],
-      "source": "Kernal.asm:55",
+      "source": "Kernal.asm:57",
       "check": "GREP"
     },
     {
@@ -263,7 +263,7 @@
       "modifies": [
         "Flags"
       ],
-      "source": "Kernal.asm:56",
+      "source": "Kernal.asm:58",
       "check": "GREP"
     },
     {
@@ -282,7 +282,7 @@
         "Copies VRAM rows 1-23 to rows 0-22 (920 bytes), clears row 23 with spaces",
         "Uses SCROLL_BUF ($0320, 40 bytes) as temporary storage"
       ],
-      "source": "Kernal.asm:57",
+      "source": "Kernal.asm:59",
       "check": "GREP"
     },
     {
@@ -303,7 +303,7 @@
       "notes": [
         "Skips silently if no video card is fitted"
       ],
-      "source": "Kernal.asm:58",
+      "source": "Kernal.asm:60",
       "check": "GREP"
     },
     {
@@ -325,7 +325,7 @@
         "Always writes the character glyph at the cursor position and advances.",
         "Preserves: A, X, Y"
       ],
-      "source": "Kernal.asm:59",
+      "source": "Kernal.asm:61",
       "check": "GREP"
     },
     {
@@ -340,7 +340,7 @@
       "modifies": [
         "Flags, A, X"
       ],
-      "source": "Kernal.asm:61",
+      "source": "Kernal.asm:63",
       "check": "GREP"
     },
     {
@@ -359,7 +359,7 @@
         "Uses SidPlayNote on voice 0 with ~475 Hz tone, then silences",
         "Skips silently if SID is absent"
       ],
-      "source": "Kernal.asm:62",
+      "source": "Kernal.asm:64",
       "check": "GREP"
     },
     {
@@ -381,7 +381,7 @@
         "Uses triangle waveform with standard ADSR (Attack=0, Decay=9, Sustain=A, Release=2)",
         "Skips silently if no SID is fitted"
       ],
-      "source": "Kernal.asm:63",
+      "source": "Kernal.asm:65",
       "check": "GREP"
     },
     {
@@ -405,7 +405,7 @@
         "takes the voice to zero on its own.",
         "Skips silently if no SID is fitted"
       ],
-      "source": "Kernal.asm:64",
+      "source": "Kernal.asm:66",
       "check": "GREP"
     },
     {
@@ -426,7 +426,7 @@
       "notes": [
         "Skips silently if no SID is fitted"
       ],
-      "source": "Kernal.asm:65",
+      "source": "Kernal.asm:67",
       "check": "GREP"
     },
     {
@@ -448,7 +448,7 @@
       "modifies": [
         "Flags, A, X, Y, CF_LBA, CF_BUF_PTR"
       ],
-      "source": "Kernal.asm:67",
+      "source": "Kernal.asm:69",
       "check": "GREP"
     },
     {
@@ -470,7 +470,7 @@
       "modifies": [
         "Flags, A, X, Y, CF_LBA, CF_BUF_PTR"
       ],
-      "source": "Kernal.asm:68",
+      "source": "Kernal.asm:70",
       "check": "GREP"
     },
     {
@@ -491,7 +491,7 @@
       "modifies": [
         "Flags, A, X, Y, CF_LBA, CF_BUF_PTR"
       ],
-      "source": "Kernal.asm:69",
+      "source": "Kernal.asm:71",
       "check": "GREP"
     },
     {
@@ -511,7 +511,7 @@
         "CB2 low (enable matrix encoder), CA2 low (enable PS/2 encoder)",
         "CB1 and CA1 falling-edge IRQs enabled"
       ],
-      "source": "Kernal.asm:71",
+      "source": "Kernal.asm:73",
       "check": "GREP"
     },
     {
@@ -534,7 +534,7 @@
         "the same way a C64 reads a CIA port. No sei/PCR save-restore is needed: the port",
         "is static while the encoders are off and no interrupt handler touches these ports."
       ],
-      "source": "Kernal.asm:72",
+      "source": "Kernal.asm:74",
       "check": "GREP"
     },
     {
@@ -552,7 +552,7 @@
       "modifies": [
         "Flags, A"
       ],
-      "source": "Kernal.asm:73",
+      "source": "Kernal.asm:75",
       "check": "GREP"
     },
     {
@@ -567,7 +567,7 @@
       "modifies": [
         "Flags, A"
       ],
-      "source": "Kernal.asm:75",
+      "source": "Kernal.asm:77",
       "check": "GREP"
     },
     {
@@ -589,7 +589,7 @@
         "and put back afterwards if the buffer is still full, and interrupts are held",
         "off meanwhile so that Irq cannot raise it again mid-character."
       ],
-      "source": "Kernal.asm:76",
+      "source": "Kernal.asm:78",
       "check": "GREP"
     },
     {
@@ -612,7 +612,7 @@
       "modifies": [
         "Flags, A, X, Y"
       ],
-      "source": "Kernal.asm:77",
+      "source": "Kernal.asm:79",
       "check": "GREP"
     },
     {
@@ -633,7 +633,7 @@
       "modifies": [
         "Flags, A, X, Y"
       ],
-      "source": "Kernal.asm:78",
+      "source": "Kernal.asm:80",
       "check": "GREP"
     },
     {
@@ -651,7 +651,7 @@
       "modifies": [
         "Flags"
       ],
-      "source": "Kernal.asm:80",
+      "source": "Kernal.asm:82",
       "check": "GREP"
     },
     {
@@ -670,7 +670,7 @@
       "modifies": [
         "Flags"
       ],
-      "source": "Kernal.asm:81",
+      "source": "Kernal.asm:83",
       "check": "GREP"
     },
     {
@@ -688,7 +688,7 @@
       "modifies": [
         "Flags, A, X"
       ],
-      "source": "Kernal.asm:82",
+      "source": "Kernal.asm:84",
       "check": "GREP"
     },
     {
@@ -707,7 +707,7 @@
       "modifies": [
         "Flags, A, X"
       ],
-      "source": "Kernal.asm:83",
+      "source": "Kernal.asm:85",
       "check": "GREP"
     },
     {
@@ -728,7 +728,7 @@
       "modifies": [
         "Flags"
       ],
-      "source": "Kernal.asm:84",
+      "source": "Kernal.asm:86",
       "check": "GREP"
     },
     {
@@ -746,7 +746,7 @@
       "modifies": [
         "Flags"
       ],
-      "source": "Kernal.asm:85",
+      "source": "Kernal.asm:87",
       "check": "GREP"
     },
     {
@@ -768,7 +768,7 @@
       "modifies": [
         "Flags, A, X, Y"
       ],
-      "source": "Kernal.asm:87",
+      "source": "Kernal.asm:89",
       "check": "GREP"
     },
     {
@@ -790,7 +790,7 @@
       "modifies": [
         "Flags, A, X, Y"
       ],
-      "source": "Kernal.asm:88",
+      "source": "Kernal.asm:90",
       "check": "GREP"
     },
     {
@@ -811,7 +811,7 @@
       "notes": [
         "Polls ST_STATUS until BSY=0 and RDY=1, with X/Y timeout (~65536 iterations)"
       ],
-      "source": "Kernal.asm:89",
+      "source": "Kernal.asm:91",
       "check": "GREP"
     },
     {
@@ -832,7 +832,7 @@
       "notes": [
         "Uses VIA T1 in one-shot mode. 9999 cycles @ 1MHz = ~10ms per tick."
       ],
-      "source": "Kernal.asm:91",
+      "source": "Kernal.asm:93",
       "check": "GREP"
     },
     {
@@ -853,7 +853,7 @@
         "Does NOT reset the stack pointer (caller should do this before JSR)",
         "Does NOT display splash or enter boot menu"
       ],
-      "source": "Kernal.asm:92",
+      "source": "Kernal.asm:94",
       "check": "GREP"
     },
     {
@@ -871,7 +871,7 @@
       "modifies": [
         "A, X"
       ],
-      "source": "Kernal.asm:93",
+      "source": "Kernal.asm:95",
       "check": "GREP"
     },
     {
@@ -886,7 +886,7 @@
       "input": [
         "STR_PTR = filename, FS_IO_ADDR = destination address"
       ],
-      "source": "Kernal.asm:95",
+      "source": "Kernal.asm:97",
       "check": "GREP"
     },
     {
@@ -901,7 +901,7 @@
       "input": [
         "STR_PTR = filename, FS_IO_ADDR = source address, FS_FILE_SIZE = byte count"
       ],
-      "source": "Kernal.asm:96",
+      "source": "Kernal.asm:98",
       "check": "GREP"
     },
     {
@@ -919,7 +919,7 @@
       "modifies": [
         "Flags, A, X, Y, CF_LBA, CF_BUF_PTR"
       ],
-      "source": "Kernal.asm:97",
+      "source": "Kernal.asm:99",
       "check": "GREP"
     },
     {
@@ -937,7 +937,7 @@
       "modifies": [
         "Flags"
       ],
-      "source": "Kernal.asm:98",
+      "source": "Kernal.asm:100",
       "check": "GREP"
     },
     {
@@ -955,7 +955,7 @@
       "modifies": [
         "Flags, A"
       ],
-      "source": "Kernal.asm:99",
+      "source": "Kernal.asm:101",
       "check": "GREP"
     },
     {
@@ -970,7 +970,7 @@
       "modifies": [
         "Flags, A, X, Y, FS_FILE_SIZE, FS_DIR_IDX"
       ],
-      "source": "Kernal.asm:100",
+      "source": "Kernal.asm:102",
       "check": "GREP"
     },
     {
@@ -992,7 +992,7 @@
         "through Chrout, so it works for video OR serial).  General-purpose; used by",
         "BASIC (via the BasPrintStr alias) and available to cartridges."
       ],
-      "source": "Kernal.asm:102",
+      "source": "Kernal.asm:104",
       "check": "GREP"
     },
     {
@@ -1004,7 +1004,7 @@
       "summary": "Print CR+LF",
       "target": "PrintCRLFImpl",
       "description": "Emit CR ($0D) then LF ($0A) via Chrout.",
-      "source": "Kernal.asm:103",
+      "source": "Kernal.asm:105",
       "check": "GREP"
     },
     {
@@ -1026,7 +1026,7 @@
         "General-purpose console output; used by BASIC (line numbers) and available",
         "to cartridges.  Shares the FsPrintSize core below."
       ],
-      "source": "Kernal.asm:104",
+      "source": "Kernal.asm:106",
       "check": "GREP"
     },
     {
@@ -1044,9 +1044,18 @@
       "notes": [
         "Sets CB2/CA2 high, then busy-waits so the encoder firmware has time to let go of",
         "both ports before the caller reads them. Self-contained cycle loop — deliberately",
-        "not SysDelay or the VIA T1 path, so it is safe to call while the caller owns the timers."
+        "not SysDelay or the VIA T1 path, so it is safe to call while the caller owns the timers.",
+        "With no encoder fitted, nothing drives CA1 and CB1, and they pick up edges from",
+        "CA2 and CB2 moving beside them. Each edge was a keyboard interrupt, and put the",
+        "port in the input buffer as a key. So those two interrupts are off",
+        "from here to KBEnable, which drops whatever was flagged in between.",
+        "A real key can still be strobed in the few cycles around the request, with its",
+        "interrupt now off. The encoder leaves that code on the port for 110 us, so it is",
+        "picked up here instead. It is told from a stray edge by waiting: an encoder lets",
+        "its code go, but with none fitted the port reads the same before and after.",
+        "A caller that polls the flags with the interrupts off is left to it."
       ],
-      "source": "Kernal.asm:106",
+      "source": "Kernal.asm:108",
       "check": "GREP"
     },
     {
@@ -1062,9 +1071,13 @@
         "Flags, A"
       ],
       "notes": [
-        "Sets CB2 low (enable matrix encoder) and CA2 low (enable PS/2 encoder)"
+        "Sets CB2 low (enable matrix encoder) and CA2 low (enable PS/2 encoder), and turns",
+        "the keyboard interrupts back on if KBDisable turned them off.",
+        "A flag up straight after that is either a stray edge or a key that was waiting",
+        "for the port, and dropping it lost keys. A key changes what the port reads; a",
+        "stray edge doesn't. Whatever is flagged after the look is left for Irq."
       ],
-      "source": "Kernal.asm:107",
+      "source": "Kernal.asm:109",
       "check": "GREP"
     },
     {
@@ -1086,7 +1099,7 @@
       "modifies": [
         "Flags (D and I preserved), A, Y"
       ],
-      "source": "Kernal.asm:109",
+      "source": "Kernal.asm:111",
       "check": "GREP"
     },
     {
@@ -1108,7 +1121,7 @@
       "modifies": [
         "Flags (D and I preserved), A, Y, NV_PTR"
       ],
-      "source": "Kernal.asm:110",
+      "source": "Kernal.asm:112",
       "check": "GREP"
     },
     {
@@ -1129,7 +1142,7 @@
       "modifies": [
         "Flags (D and I preserved), A, Y, NV_PTR"
       ],
-      "source": "Kernal.asm:111",
+      "source": "Kernal.asm:113",
       "check": "GREP"
     },
     {
@@ -1150,7 +1163,7 @@
       "modifies": [
         "Flags (I preserved), A, Y"
       ],
-      "source": "Kernal.asm:112",
+      "source": "Kernal.asm:114",
       "check": "GREP"
     },
     {
@@ -1174,7 +1187,7 @@
       "notes": [
         "Matches any non-free slot, valid or damaged; A = $00 finds the lowest free slot."
       ],
-      "source": "Kernal.asm:113",
+      "source": "Kernal.asm:115",
       "check": "GREP"
     },
     {
@@ -1192,7 +1205,7 @@
       "modifies": [
         "Flags, A, X, Y"
       ],
-      "source": "Kernal.asm:114",
+      "source": "Kernal.asm:116",
       "check": "GREP"
     }
   ]

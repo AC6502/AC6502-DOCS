@@ -3,7 +3,7 @@
     "title": "Memory map",
     "description": "RAM regions, ROM segments and the I/O window, with every named symbol in each.",
     "generator": "scripts/extract-facts.mjs",
-    "biosVersion": "1.8",
+    "biosVersion": "1.9",
     "sources": [
       {
         "file": "BIOS.cfg",
@@ -11,7 +11,7 @@
       },
       {
         "file": "BIOS.inc",
-        "sha256": "2c5783421a89d15d23f213780d8166e79c29a21a13b1b1601b1c801385e5be33"
+        "sha256": "898a929ab2400a0d33336c8473761a14e3a7e97e221959c396a537c25001de02"
       }
     ],
     "warning": "Generated file — edit the BIOS source and re-run the extractor, not this."
@@ -524,6 +524,12 @@
           "address": "$0390",
           "description": "Owner ID input for NvWrite ($00 is refused — that is NvErase)",
           "source": "BIOS.inc:138"
+        },
+        {
+          "symbol": "KB_IER",
+          "address": "$039D",
+          "description": "The keyboard interrupts KBDisable turned off (IER bits CB1, CA1), for",
+          "source": "BIOS.inc:139"
         }
       ],
       "source": "BIOS.inc",
@@ -541,7 +547,7 @@
           "address": "$0400",
           "end": "$07FF",
           "description": "see above; Wozmon's input buffer",
-          "source": "BIOS.inc:163"
+          "source": "BIOS.inc:165"
         }
       ],
       "source": "BIOS.inc",
@@ -559,7 +565,7 @@
           "address": "$0600",
           "end": "$07FF",
           "description": "512-byte sector buffer (overlaps BAS_TOKBUF/BAS_STRBUF)",
-          "source": "BIOS.inc:140"
+          "source": "BIOS.inc:142"
         }
       ],
       "source": "BIOS.inc",
@@ -576,7 +582,7 @@
           "symbol": "PROGRAM_START",
           "address": "$0800",
           "end": "$7FFF",
-          "source": "BIOS.inc:166"
+          "source": "BIOS.inc:168"
         }
       ],
       "source": "BIOS.inc",

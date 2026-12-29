@@ -20,6 +20,13 @@ OK
 It happened right away. This is **immediate mode** — no number in front, so
 BASIC does it and forgets it.
 
+## The cursor :bios-tag{v="2"}
+
+A block blinks on the screen where the next character will go. That's the
+**cursor**, and it means BASIC is waiting for you. It goes away while a program
+runs, and comes back when [`INPUT`](/basic/input) asks for something. The arrow
+keys don't move it.
+
 ## Do it later
 
 Now type the same thing with a number in front:
@@ -97,7 +104,7 @@ To delete a line, type its number on its own and press <kbd>Enter</kbd>:
 20
 ```
 
-There is no line editor and no cursor to move around in a listing. Retyping a
+There is no line editor, and no way to move up into a listing. Retyping a
 line is the way you edit, and it's why short lines are worth writing.
 
 :::tip{title="Get a line back the easy way"}

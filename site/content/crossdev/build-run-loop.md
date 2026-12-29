@@ -80,7 +80,7 @@ printf 'RUN\r' | 6502 run --headless --vdp picovdp --exit-on 'LIFT OFF' --timeou
 ```
 
 ```output
-AC6502 BIOS v2.2
+AC6502 BIOS v2.3
 BASIC v2.0 30671 BYTES FREE
 RAM RTC CF SER VIA SID
 
@@ -106,7 +106,7 @@ printf '\rRUN\r' | 6502 run --headless --vdp tms9918a --exit-on 'LIFT OFF' --tim
 ```
 
 ```output
--- 6502 BIOS v1.8 --
+-- 6502 BIOS v1.9 --
 ENTER=BASIC  ESC=MONITOR
 
 6502 BASIC V2.0
@@ -158,7 +158,7 @@ And for a machine-readable summary, add `--json`, which prints one line to
 stderr on exit:
 
 ```json
-{"reason":"exit-on","cycles":372840,"wallMs":63,"output":"\r\nAC6502 BIOS v2.2\r\nBASIC v2.0 30671 BYTES FREE\r\nRAM RTC CF SER VIA SID\r\n\r\nOK\r\nRUN\r\n10\r\n9\r\n8\r\n7\r\n6\r\n5\r\n4\r\n3\r\n2\r\n1\r\nLIFT OFF"}
+{"reason":"exit-on","cycles":373360,"wallMs":63,"output":"\r\nAC6502 BIOS v2.3\r\nBASIC v2.0 30671 BYTES FREE\r\nRAM RTC CF SER VIA SID\r\n\r\nOK\r\nRUN\r\n10\r\n9\r\n8\r\n7\r\n6\r\n5\r\n4\r\n3\r\n2\r\n1\r\nLIFT OFF\r"}
 ```
 
 `reason` tells you *why* it stopped — `exit-on`, `timeout`, `max-cycles` — which

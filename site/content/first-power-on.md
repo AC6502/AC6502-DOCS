@@ -60,7 +60,7 @@ Choose yours here, and the rest of this guide follows it:
 
 ::bios{v="2"}
 ```output
-AC6502 BIOS v2.2
+AC6502 BIOS v2.3
 BASIC v2.0 30718 BYTES FREE
 SER
 
@@ -73,7 +73,7 @@ BASIC, ready for you.
 
 ::bios{v="1"}
 ```output
--- 6502 BIOS v1.8 --
+-- 6502 BIOS v1.9 --
 ENTER=BASIC  ESC=MONITOR
 
 6502 BASIC V2.0
@@ -124,19 +124,20 @@ Choose yours here, and the rest of this guide follows it:
 :::screen
 ---
 src: /images/screens/boot-header.png
-alt: A screen showing the AC6502 logo, then AC6502 BIOS v2.2, BASIC v2.0 30718 BYTES FREE, the list of IO, and OK.
+alt: A screen showing the AC6502 logo, then AC6502 BIOS v2.3, BASIC v2.0 30718 BYTES FREE, the list of IO, and OK with the cursor under it.
 caption: The logo, the version, the IO it found, and the prompt.
 ---
 :::
 
-That's BASIC, ready for you. There's no menu to wait through and nothing to press first.
+That's BASIC, ready for you. A cursor blinks where the next thing you type will go. There's no menu to wait through and
+nothing to press first.
 ::::
 
 ::::bios{v="1"}
 :::screen
 ---
-src: /images/screens/boot-splash-1.8.png
-alt: "Two centered lines: 6502 BIOS v1.8, and ENTER=BASIC ESC=MONITOR."
+src: /images/screens/boot-splash-1.9.png
+alt: "Two centered lines: 6502 BIOS v1.9, and ENTER=BASIC ESC=MONITOR."
 caption: You have about five seconds to choose.
 ---
 :::

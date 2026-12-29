@@ -1176,6 +1176,28 @@ serial are false at the machine itself.
 | **Status** | `fixed` — both games have the `TMS` symbol and the BIOS 1.x tag, and the chapter and AC6502-CRT's README say what such a cartridge must not do. The games' own fix is AC6502-DOCS #11. |
 | **Consequence** | Somebody with an AC6502-PICOVDP would have burned either game and got a black screen. |
 
+### A88 — "Hundredths of a second", at any speed; a clock for any century; and a cursor that wasn't there — **fixed**
+
+| | |
+|---|---|
+| **Claim** | *Sticks and Keys*, *Sound and Video* and the BASIC cards: `PAUSE n` and `SOUND`'s duration are in hundredths of a second. *The ACE*, "Running at 2 MHz": "The BIOS and BASIC are happy at either speed", with only the pitch of sound given as different. *Time and Memory That Lasts*: `SETDATE` takes a century, with no limit given. The glossary: the prompt is "the `OK` and the blinking cursor". |
+| **Truth** | `PAUSE`, `SOUND` and `SysDelay` count cycles for a 1 MHz clock, so at 2 MHz they last half as long (the owner's decision, 2026-12-29: documented, not changed). The clock keeps centuries 0 to 39: bits 7 and 6 of its century register read back 0, so 99 came back as 19. No BIOS had a cursor before 2.3.0, and 1.x still has none. |
+| **Source** | AC6502-BIOS `Kernal.asm` (`SysDelayImpl`) and `docs/BASIC.md` at `v2.3.0`; AC6502-BIOS #8; AC6502-EMULATOR #9. |
+| **Check** | RUN — an ACE at 2 MHz with an RTC Adapter 1.1, 2026-12-29: `PAUSE 1000` took 5 s by its own clock, and `$99` written to the century register read `$19`. `samples/_checks/setdate-century` holds `SETDATE` to 39. |
+| **Status** | `fixed` — the pages and the cards say what changes at 2 MHz and give the century's range, and *Typing It In* has the cursor, for BIOS 2.x only. |
+| **Consequence** | A melody or a game tuned at 1 MHz runs at double speed on a 2 MHz machine with nothing to say why. |
+
+### A89 — "Your program and variables survive" a reset, or don't — **fixed**
+
+| | |
+|---|---|
+| **Claim** | The BASIC reference card for 2.x: the reset button is a "Warm start — your program and variables survive". The machine pages and the keyboard card, for either BIOS: the variables are cleared. |
+| **Truth** | It depends on the BIOS. 2.x starts BASIC cold and keeps only the program. 1.x starts it warm and keeps both. |
+| **Source** | AC6502-BIOS `docs/KERNAL.md`, *Boot sequence*, step 8, and `tests/probe/a-reset-shows-the-header-and-keeps-the-program.mjs`. |
+| **Check** | RUN — emulator 3.9.0: `A = 42`, a reset, `PRINT A`. BIOS 2.3.0 prints 0 and BIOS 1.9 prints 42. Both still list the program. |
+| **Status** | `fixed` — each says what its BIOS does, and the pages and the card that cover both say both. |
+| **Consequence** | Somebody trusting the card would have pressed reset on 2.x and lost what a program had worked out. |
+
 ### O6 — A picture of a moving program cannot be pinned from the harness — **resolved**
 
 | | |

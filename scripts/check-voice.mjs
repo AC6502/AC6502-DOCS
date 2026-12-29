@@ -101,7 +101,7 @@ const EXEMPT_LINE = /^\s*<<< (@|samples\/)/
 // one the firmware actually reports.
 const BIOS_VERSION = JSON.parse(readFileSync(join(ROOT, 'data/boot.json'), 'utf-8')).version.string
 // The site speaks for both BIOS lines, so a page may name the newest 1.x too.
-const BIOS_1X_VERSION = 'v1.8'
+const BIOS_1X_VERSION = 'v1.9'
 const VERSION_NEAR_BIOS = /BIOS[^\n]{0,40}?\b(v\d+\.\d+)/gi
 // `cards/archive/` holds the superseded v1.0–v1.4 sheets, and a link to one is
 // supposed to name an old version — that is the whole point of the archive.

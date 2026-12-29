@@ -126,7 +126,8 @@ program down to a speed a person can watch:
 10 PAUSE 50
 ```
 
-That's half a second. In a game loop, a `PAUSE 2` or `PAUSE 3` is usually the
+That's half a second. (`PAUSE` counts for a 1 MHz machine, the standard speed. At 2 MHz it waits half
+as long.) In a game loop, a `PAUSE 2` or `PAUSE 3` is usually the
 difference between a smear and an animation.
 
 ## WAIT

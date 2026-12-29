@@ -3,15 +3,15 @@
     "title": "Memory map",
     "description": "RAM regions, ROM segments and the I/O window, with every named symbol in each.",
     "generator": "scripts/extract-facts.mjs",
-    "biosVersion": "2.2",
+    "biosVersion": "2.3",
     "sources": [
       {
         "file": "BIOS.cfg",
-        "sha256": "5775012d1e5c58e0ce567223c3fa09e21b0bc51fe3644300997d63ed7e30226b"
+        "sha256": "1bb978a66dcf48bc9f8ec06491efde6538860b5aed8b6a0c6a4aafa348494533"
       },
       {
         "file": "BIOS.inc",
-        "sha256": "0a01eb3e9c855bdd81e4f5825c5d91f3b244bb1c42f1f6b6f9dc46753c26bf59"
+        "sha256": "9ee33d6276204883d53870b8796ee56a23c8669a9ada2e5c51d5d86627a6e034"
       }
     ],
     "warning": "Generated file — edit the BIOS source and re-run the extractor, not this."
@@ -298,261 +298,291 @@
           "source": "BIOS.inc:91"
         },
         {
+          "symbol": "CUR_ON",
+          "address": "$0320",
+          "description": "b7 set = the cursor is drawn",
+          "source": "BIOS.inc:93"
+        },
+        {
+          "symbol": "CUR_ATTR",
+          "address": "$0321",
+          "description": "The attribute byte of the cell under it",
+          "source": "BIOS.inc:94"
+        },
+        {
+          "symbol": "CUR_FRAMES",
+          "address": "$0322",
+          "description": "Pictures until it is next drawn or taken away",
+          "source": "BIOS.inc:95"
+        },
+        {
+          "symbol": "CUR_BLANK",
+          "address": "$0323",
+          "description": "STAT3 b0, vertical blanking, as last seen",
+          "source": "BIOS.inc:96"
+        },
+        {
           "symbol": "FS_START_SEC",
           "address": "$0348",
           "end": "$0349",
           "description": "File start sector (2 bytes)",
-          "source": "BIOS.inc:94"
+          "source": "BIOS.inc:99"
         },
         {
           "symbol": "FS_FILE_SIZE",
           "address": "$034A",
           "end": "$034B",
           "description": "File size in bytes (2 bytes)",
-          "source": "BIOS.inc:95"
+          "source": "BIOS.inc:100"
         },
         {
           "symbol": "FS_SEC_COUNT",
           "address": "$034C",
           "description": "Number of sectors to read/write",
-          "source": "BIOS.inc:96"
+          "source": "BIOS.inc:101"
         },
         {
           "symbol": "FS_DIR_IDX",
           "address": "$034D",
           "description": "Directory entry index (0-15)",
-          "source": "BIOS.inc:97"
+          "source": "BIOS.inc:102"
         },
         {
           "symbol": "FS_NEXT_SEC",
           "address": "$034E",
           "end": "$034F",
           "description": "Next free sector for allocation (2 bytes)",
-          "source": "BIOS.inc:98"
+          "source": "BIOS.inc:103"
         },
         {
           "symbol": "FS_FNAME_BUF",
           "address": "$0350",
           "end": "$035A",
           "description": "11-byte filename buffer (8 name + 3 ext)",
-          "source": "BIOS.inc:99"
+          "source": "BIOS.inc:104"
         },
         {
           "symbol": "BOOT_VECTOR",
           "address": "$035B",
           "end": "$035C",
           "description": "Cart/boot redirect vector (2 bytes, 0=normal boot)",
-          "source": "BIOS.inc:100"
+          "source": "BIOS.inc:105"
         },
         {
           "symbol": "BAS_TXTTAB",
           "address": "$035D",
           "end": "$035E",
           "description": "Start of program text (= $0800)",
-          "source": "BIOS.inc:103"
+          "source": "BIOS.inc:108"
         },
         {
           "symbol": "BAS_VARTAB",
           "address": "$035F",
           "end": "$0360",
           "description": "End-of-program / start-of-vars pointer",
-          "source": "BIOS.inc:104"
+          "source": "BIOS.inc:109"
         },
         {
           "symbol": "BAS_ARYTAB",
           "address": "$0361",
           "end": "$0362",
           "description": "Start of arrays",
-          "source": "BIOS.inc:105"
+          "source": "BIOS.inc:110"
         },
         {
           "symbol": "BAS_STREND",
           "address": "$0363",
           "end": "$0364",
           "description": "End of arrays",
-          "source": "BIOS.inc:106"
+          "source": "BIOS.inc:111"
         },
         {
           "symbol": "BAS_FRETOP",
           "address": "$0365",
           "end": "$0366",
           "description": "Top-of-string-heap pointer",
-          "source": "BIOS.inc:107"
+          "source": "BIOS.inc:112"
         },
         {
           "symbol": "BAS_MEMSIZ",
           "address": "$0367",
           "end": "$0368",
           "description": "End of usable memory (= $8000)",
-          "source": "BIOS.inc:108"
+          "source": "BIOS.inc:113"
         },
         {
           "symbol": "BAS_CURLIN",
           "address": "$0369",
           "end": "$036A",
           "description": "Currently executing line ($FFFF=direct mode)",
-          "source": "BIOS.inc:109"
+          "source": "BIOS.inc:114"
         },
         {
           "symbol": "BAS_OLDLIN",
           "address": "$036B",
           "end": "$036C",
           "description": "Saved line for CONT",
-          "source": "BIOS.inc:110"
+          "source": "BIOS.inc:115"
         },
         {
           "symbol": "BAS_OLDTEXT",
           "address": "$036D",
           "end": "$036E",
           "description": "Saved text ptr for CONT",
-          "source": "BIOS.inc:111"
+          "source": "BIOS.inc:116"
         },
         {
           "symbol": "BAS_WARM",
           "address": "$036F",
           "description": "Warm-start magic ($A5 = previously initialized)",
-          "source": "BIOS.inc:112"
+          "source": "BIOS.inc:117"
         },
         {
           "symbol": "BAS_POSX",
           "address": "$0370",
           "description": "PRINT column counter (0-39 video / 0-79 serial)",
-          "source": "BIOS.inc:113"
+          "source": "BIOS.inc:118"
         },
         {
           "symbol": "BAS_INPSAV",
           "address": "$0371",
           "end": "$0372",
           "description": "Saved TXTPTR across INPUT REDO retry",
-          "source": "BIOS.inc:114"
+          "source": "BIOS.inc:119"
         },
         {
           "symbol": "BAS_FNPTR",
           "address": "$0373",
           "end": "$0374",
           "description": "FN variable slot addr held across FnCall's expression evaluations (out of ZP so FrmEvl/Garbag cannot touch it)",
-          "source": "BIOS.inc:115"
+          "source": "BIOS.inc:120"
         },
         {
           "symbol": "BAS_STKBASE",
           "address": "$0375",
           "description": "Stack pointer the READY loop restores before each direct-mode line: $FF with no program suspended, or the running program's statement-boundary SP after a STOP/END/Ctrl+C break, which is what keeps its FOR and GOSUB frames alive for CONT.  Reset to $FF wherever the stack is reset (RUN, CLR, NEW, an error)",
-          "source": "BIOS.inc:116"
+          "source": "BIOS.inc:121"
         },
         {
           "symbol": "CF_PROBE_POLLS",
           "address": "$0376",
           "end": "$0377",
           "description": "Boot CF probe: polls, one per 100 cycles, the card answered not ready (0.1 ms each at 1 MHz).  CF_PROBE_LIMIT = never ready; 0 with HW_CF clear = the slot was empty",
-          "source": "BIOS.inc:120"
+          "source": "BIOS.inc:125"
         },
         {
           "symbol": "CF_PROBE_STAT",
           "address": "$0378",
           "description": "Boot CF probe: the first status byte it read (an empty slot reads $8C, open bus)",
-          "source": "BIOS.inc:123"
+          "source": "BIOS.inc:128"
         },
         {
           "symbol": "MIRROR_STALL",
           "address": "$0379",
           "description": "Serial mirror: b7 set = the line took no byte last time, so give it one look. Needs no clearing: a stale b7 costs one look, which an idle line passes",
-          "source": "BIOS.inc:124"
+          "source": "BIOS.inc:129"
         },
         {
           "symbol": "FS_IO_ADDR",
           "address": "$037F",
           "end": "$0380",
           "description": "Load/save target address for FsLoadFileAddr/FsSaveFileAddr",
-          "source": "BIOS.inc:126"
+          "source": "BIOS.inc:131"
         },
         {
           "symbol": "BAS_FNAME",
           "address": "$0381",
           "end": "$038D",
           "description": "13-byte scratch for null-terminated 8.3 filename (12-char \"NAME.EXT\" + null)",
-          "source": "BIOS.inc:127"
+          "source": "BIOS.inc:132"
         },
         {
           "symbol": "PRG_IMAGE_END",
           "address": "$038E",
           "end": "$038F",
           "description": "End address of a program image placed at PROGRAM_START by a loader outside BASIC; 0 = none.  Cleared by KernalInit and consumed by ProgramEnd, so a stale value can never be mistaken for a fresh load.",
-          "source": "BIOS.inc:128"
+          "source": "BIOS.inc:133"
         },
         {
           "symbol": "NV_ID",
           "address": "$0390",
           "description": "Owner ID input for NvWrite ($00 is refused — that is NvErase)",
-          "source": "BIOS.inc:133"
+          "source": "BIOS.inc:138"
+        },
+        {
+          "symbol": "KB_IER",
+          "address": "$039D",
+          "description": "The keyboard interrupts KBDisable turned off (IER bits CB1, CA1), for KBEnable to turn on again; 0 between the two calls' uses",
+          "source": "BIOS.inc:139"
         },
         {
           "symbol": "VID_PEN",
           "address": "$0391",
           "description": "Attribute byte for new output, fg<<4 | bg ($1F from KernalInit)",
-          "source": "BIOS.inc:136"
+          "source": "BIOS.inc:143"
         },
         {
           "symbol": "VID_TOP",
           "address": "$0392",
           "description": "Name-table row shown at the top of the screen (0-23); L0SCRY = VID_TOP * 8",
-          "source": "BIOS.inc:137"
+          "source": "BIOS.inc:144"
         },
         {
           "symbol": "VID_MODE",
           "address": "$0393",
           "description": "$00 = console not set up since KernalInit (card in the legacy submode); $01 = text console intact.  Otherwise low nibble = the VMODE the Kernal last set, b7 = disturbed (sprites, scroll, layers)",
-          "source": "BIOS.inc:138"
+          "source": "BIOS.inc:145"
         },
         {
           "symbol": "VDP_FW",
           "address": "$0394",
           "description": "STAT5 (firmware version, BCD) at boot; $00 if no PICOVDP",
-          "source": "BIOS.inc:141"
+          "source": "BIOS.inc:148"
         },
         {
           "symbol": "VDP_CAPS",
           "address": "$0395",
           "description": "STAT6 (capability bits) at boot; $00 if no PICOVDP",
-          "source": "BIOS.inc:142"
+          "source": "BIOS.inc:149"
         },
         {
           "symbol": "VDP_L0CTRL_SHADOW",
           "address": "$0396",
           "description": "Shadow of the write-only L0CTRL register",
-          "source": "BIOS.inc:143"
+          "source": "BIOS.inc:150"
         },
         {
           "symbol": "VDP_L1CTRL_SHADOW",
           "address": "$0397",
           "description": "Shadow of the write-only L1CTRL register",
-          "source": "BIOS.inc:144"
+          "source": "BIOS.inc:151"
         },
         {
           "symbol": "VDP_P0",
           "address": "$0398",
           "description": "Parameter block for VDP entries that take more than A/X/Y",
-          "source": "BIOS.inc:145"
+          "source": "BIOS.inc:152"
         },
         {
           "symbol": "VDP_P1",
           "address": "$0399",
-          "source": "BIOS.inc:146"
+          "source": "BIOS.inc:153"
         },
         {
           "symbol": "VDP_P2",
           "address": "$039A",
-          "source": "BIOS.inc:147"
+          "source": "BIOS.inc:154"
         },
         {
           "symbol": "VDP_P3",
           "address": "$039B",
-          "source": "BIOS.inc:148"
+          "source": "BIOS.inc:155"
         },
         {
           "symbol": "VID_BORDER",
           "address": "$039C",
           "description": "The border the console shows, register 7's low nibble ($0F from KernalInit, matching VID_PEN's background).  Set before the console is brought up, so InitVideo's border write is the one that was asked for and COLOR fg,bg,border never shows another color on the way",
-          "source": "BIOS.inc:149"
+          "source": "BIOS.inc:156"
         }
       ],
       "source": "BIOS.inc",
@@ -570,7 +600,7 @@
           "address": "$0400",
           "end": "$07FF",
           "description": "see above; Wozmon's input buffer",
-          "source": "BIOS.inc:177"
+          "source": "BIOS.inc:184"
         }
       ],
       "source": "BIOS.inc",
@@ -588,7 +618,7 @@
           "address": "$0600",
           "end": "$07FF",
           "description": "512-byte sector buffer (overlaps BAS_TOKBUF/BAS_STRBUF)",
-          "source": "BIOS.inc:154"
+          "source": "BIOS.inc:161"
         }
       ],
       "source": "BIOS.inc",
@@ -605,7 +635,7 @@
           "symbol": "PROGRAM_START",
           "address": "$0800",
           "end": "$7FFF",
-          "source": "BIOS.inc:180"
+          "source": "BIOS.inc:187"
         }
       ],
       "source": "BIOS.inc",
@@ -686,7 +716,7 @@
     "programStart": "$0800",
     "memoryTop": "$8000",
     "stringHeapTop": "$8000",
-    "source": "BIOS.inc:180",
+    "source": "BIOS.inc:187",
     "check": "GREP"
   }
 }

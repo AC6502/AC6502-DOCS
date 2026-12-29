@@ -65,7 +65,7 @@ export const EMULATOR_CARD = EMULATOR.card
 export const MACHINE_FLAGS = ['--vdp', EMULATOR_CARD]
 
 /** The same for BIOS 1.x: the card it is for, and the line it prints as it starts. */
-export const BIOS1 = { card: 'tms9918a', flags: ['--vdp', 'tms9918a'], header: '-- 6502 BIOS v1.8 --' }
+export const BIOS1 = { card: 'tms9918a', flags: ['--vdp', 'tms9918a'], header: '-- 6502 BIOS v1.9 --' }
 
 /**
  * Refuse a machine that is not the one the site is written against.

@@ -30,6 +30,7 @@ SOUND 1, 440, 50
 `SOUND voice, frequency, length` — the voice is 1, 2 or 3 (there are three, and
 they're independent), the frequency is in hertz, and the length is in
 hundredths of a second. So that line plays a concert A for half a second.
+(On a machine running at 2 MHz it's a quarter of a second, and an octave higher.)
 `SOUND` waits for the note to finish before the program moves on.
 
 Here's a scale:

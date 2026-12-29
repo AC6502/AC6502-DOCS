@@ -58,8 +58,8 @@ fits decides which BIOS it boots:
 
 | Settings → VIDEO CARD | What you see as it starts |
 |---|---|
-| **AC6502-PICOVDP (BIOS 2.x)** | The logo and `AC6502 BIOS v2.2`, then BASIC |
-| **TMS9918A (BIOS 1.x)** | `6502 BIOS v1.8`, and a choice of BASIC or the Monitor |
+| **AC6502-PICOVDP (BIOS 2.x)** | The logo and `AC6502 BIOS v2.3`, then BASIC |
+| **TMS9918A (BIOS 1.x)** | `6502 BIOS v1.9`, and a choice of BASIC or the Monitor |
 
 Choose the one your own machine has, or plan to have. The machines in these pages follow the BIOS you have chosen for the guide.
 
@@ -72,7 +72,8 @@ only the built-in BIOS follows the card.
 ## The clock
 
 The emulated machine runs at 1 MHz, the AC6502 standard, as a real one does. **Settings → CPU
-CLOCK** offers 2 MHz as well. There the SID, which runs on the CPU's clock, plays an octave higher.
+CLOCK** offers 2 MHz as well. There the SID, which runs on the CPU's clock, plays an octave
+higher, and BASIC's `PAUSE` and `SOUND` last half as long.
 
 Leave it at 1 MHz. 2 MHz is there for trying a program on an ACE whose
 builder has moved [the clock jumper](/ace/the-machine#the-switches-and-the-jumpers), and every program, listing and timing in this guide is written for

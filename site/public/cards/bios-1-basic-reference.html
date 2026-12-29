@@ -8,7 +8,7 @@
 </head>
 <body class="card" style="--w-cmd: 22%; --w-syn: 38%; --lh-table: 1.15; --pad-td: 0.5px 3.5px">
 
-<!-- For BIOS 1.8. BIOS 1.x no longer changes but for fixes, so this card is kept as it is. -->
+<!-- For BIOS 1.9. BIOS 1.x no longer changes but for fixes, so this card is kept as it is. -->
 
 <div class="print-hint">To print: letter &middot; 100% scale &middot; margins off &middot; background graphics ON</div>
 
@@ -17,7 +17,7 @@
 
   <div class="pg-header">
     <h1>BASIC Reference</h1>
-    <div class="side-info">AC6502 BIOS<br>BASIC V2.0 &middot; BIOS v1.8</div>
+    <div class="side-info">AC6502 BIOS<br>BASIC V2.0 &middot; BIOS v1.9</div>
   </div>
 
   <div class="pg-body">
@@ -79,12 +79,12 @@
           <tr><td class="td-cmd">CLS</td><td class="td-syn">CLS</td><td class="td-desc">Clear the screen and put the cursor at the top left.</td></tr>
           <tr><td class="td-cmd">LOCATE</td><td class="td-syn">LOCATE row, col</td><td class="td-desc">Put the cursor somewhere. Rows are 0 to 23 down the screen, columns 0 to 39 across.</td></tr>
           <tr><td class="td-cmd">COLOR</td><td class="td-syn">COLOR fg, bg</td><td class="td-desc">Set the text and background colors, each 0 to 15, for everything printed from now on.</td></tr>
-          <tr><td class="td-cmd">SOUND</td><td class="td-syn">SOUND voice, freq, dur</td><td class="td-desc">Play a note: <code>voice</code> 1 to 3, <code>freq</code> in hertz, <code>dur</code> in hundredths of a second. The program waits for the note to finish.</td></tr>
+          <tr><td class="td-cmd">SOUND</td><td class="td-syn">SOUND voice, freq, dur</td><td class="td-desc">Play a note: <code>voice</code> 1 to 3, <code>freq</code> in hertz, <code>dur</code> in hundredths of a second. The program waits for the note to finish. At 2 MHz it is half as long, and an octave higher.</td></tr>
           <tr><td class="td-cmd">VOL</td><td class="td-syn">VOL n</td><td class="td-desc">Set the overall volume, 0 to 15.</td></tr>
           <tr><td class="td-cmd">INKEY</td><td class="td-syn">INKEY</td><td class="td-desc">The code of a key being pressed right now, or <code>0</code> if none. Does not wait — put it in a loop.</td></tr>
           <tr><td class="td-cmd">JOY</td><td class="td-syn">JOY(n)</td><td class="td-desc">Read joystick 1 or 2. The bits are <strong>active low</strong> — a bit that reads <code>0</code> is a direction being pushed, so test with <code>= 0</code>, not with <code>&lt;&gt; 0</code>.</td></tr>
           <tr><td class="td-cmd">WAIT</td><td class="td-syn">WAIT addr, mask</td><td class="td-desc">Hold the program until reading <code>addr</code> and ANDing it with <code>mask</code> gives something other than zero. Nothing else happens while it waits.</td></tr>
-          <tr><td class="td-cmd">PAUSE</td><td class="td-syn">PAUSE n</td><td class="td-desc">Do nothing for <code>n</code> hundredths of a second.</td></tr>
+          <tr><td class="td-cmd">PAUSE</td><td class="td-syn">PAUSE n</td><td class="td-desc">Do nothing for <code>n</code> hundredths of a second. At 2 MHz, half that.</td></tr>
         </tbody>
       </table>
     </div>
@@ -112,7 +112,7 @@
           <tr><td class="td-cmd">TIME</td><td class="td-syn">TIME</td><td class="td-desc">Print the time of day from the battery-backed clock.</td></tr>
           <tr><td class="td-cmd">DATE</td><td class="td-syn">DATE</td><td class="td-desc">Print today's date from the battery-backed clock.</td></tr>
           <tr><td class="td-cmd">SETTIME</td><td class="td-syn">SETTIME hh, mm, ss</td><td class="td-desc">Set the clock. It keeps running with the power off.</td></tr>
-          <tr><td class="td-cmd">SETDATE</td><td class="td-syn">SETDATE cc, yy, mm, dd</td><td class="td-desc">Set the date: century, year within it, month, day. 2026 is <code>20, 26</code>.</td></tr>
+          <tr><td class="td-cmd">SETDATE</td><td class="td-syn">SETDATE cc, yy, mm, dd</td><td class="td-desc">Set the date: century (0 to 39), year within it, month, day. 2026 is <code>20, 26</code>.</td></tr>
           <tr><td class="td-cmd">NVRAM</td><td class="td-syn">NVRAM addr, value   |   NVRAM(addr)</td><td class="td-desc">256 bytes of memory on the clock card that survive a power cut. A statement to write one, a function to read one.</td></tr>
         </tbody>
       </table>
@@ -121,7 +121,7 @@
 
   <div class="pg-footer">
     <span>6502 BASIC — QUICK REFERENCE</span>
-    <span>A.C. WRIGHT 6502</span>
+    <span>AC6502</span>
     <span class="pg-num">FRONT</span>
   </div>
 
@@ -132,7 +132,7 @@
 
   <div class="pg-header">
     <h1>BASIC Reference</h1>
-    <div class="side-info">AC6502 BIOS<br>BASIC V2.0 &middot; BIOS v1.8</div>
+    <div class="side-info">AC6502 BIOS<br>BASIC V2.0 &middot; BIOS v1.9</div>
   </div>
 
   <div class="pg-body">
@@ -251,7 +251,7 @@
 
   <div class="pg-footer">
     <span>6502 BASIC — QUICK REFERENCE</span>
-    <span>A.C. WRIGHT 6502</span>
+    <span>AC6502</span>
     <span class="pg-num">BACK</span>
   </div>
 

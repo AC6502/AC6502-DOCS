@@ -116,7 +116,8 @@ The wake-up is immediate, and nothing is burned in between. It also needs
 
 `SysDelay` waits a number of hundredths of a second: low byte in A, high byte
 in X. It uses the VIA's timer rather than a counting loop, so it takes the same
-time whatever the processor is doing.
+time whatever the processor is doing. It counts for a 1 MHz clock: at 2 MHz the
+wait is half as long.
 
 ```asm
   lda #50                       ; half a second

@@ -8,3 +8,6 @@
 expect ^-1 0$
 expect ^PASS$
 absent ^FAIL$
+
+# A comparison whose right side holds another one (AC6502-BIOS #9, fixed in 2.3.0 and 1.9). Before that it was 0.
+expect ^NESTED-1$

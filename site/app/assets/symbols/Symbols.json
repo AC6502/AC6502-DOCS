@@ -15,6 +15,7 @@
   {"name": "SER", "icon": "serial port", "means": "Serial port", "styles": ["solid", "outline"]},
   {"name": "SID", "icon": "speaker", "means": "Sound", "styles": ["solid", "outline"]},
   {"name": "JOY", "icon": "joystick", "means": "Joystick", "styles": ["solid", "outline"]},
+  {"name": "PAD", "icon": "knob", "means": "Paddles", "styles": ["solid", "outline"]},
   {"name": "KEY", "icon": "key", "means": "Keyboard", "styles": ["solid", "outline"]},
   {"name": "VIA", "icon": "chip", "means": "Own circuit on the VIA ports", "styles": ["solid", "outline"]}
  ],
@@ -23,6 +24,7 @@
   {"names": ["1 MHZ", "2 MHZ"], "styles": ["solid"]},
   {"names": ["TMS", "VDP"], "styles": ["solid", "outline"]},
   {"names": ["TMS", "VDP", "SER"], "styles": ["solid"]},
-  {"names": ["JOY", "KEY"], "styles": ["solid", "outline"]}
+  {"names": ["JOY", "KEY"], "styles": ["solid", "outline"]},
+  {"names": ["JOY", "PAD"], "styles": ["solid", "outline"]}
  ]
 }

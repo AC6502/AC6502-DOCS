@@ -22,6 +22,10 @@ It runs with either video card, it needs a joystick or a keyboard, and it has so
 The number on `RAM 256` and `RAM 512` is the [banked RAM](/assembly/banking) in the machine. It isn't the size of a
 [Flash Cart](/assembly/flash-carts).
 
+**Paddles can be read two ways,** so `PAD` has a second symbol beside it. `SID` means the sound chip reads them, through its own
+paddle inputs. `VIA` means the Paddle Helper's own chip does, on a GPIO port. The helper has a jumper for each paddle: set both to
+match.
+
 ## Joined symbols
 
 <<< table cartridge-symbols-joined
@@ -45,7 +49,7 @@ NEEDS SID
 ```
 
 Look for that part first: is it fitted, and is it switched on? An ACE and a KIM have an **IO ENABLE** switch for each one.
-`NEEDS VIA` means the joystick or the keyboard, because the VIA is the chip that reads them.
+`NEEDS VIA` means the joystick, the keyboard or a Paddle Helper, because the VIA is the chip that reads them.
 
 ## Making a label
 

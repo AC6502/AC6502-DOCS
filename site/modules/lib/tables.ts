@@ -177,9 +177,11 @@ export function tables(repository: string) {
         .map((s: any) => [drawn(s.name), s.styles.includes('outline') ? drawn(`${s.name} outline`) : '', esc(words.joined[s.name])]))
     },
     'cartridge-needs': () => {
+      // Paddles are read by either of two parts: each is its own piece of code
+      const either = (text: string, before = '') => text.split(' or ').map((one) => code(before + one)).join(' or ')
       const { kinds, words } = cartridgeSymbols()
       return table(['On the label', 'In `NEEDS`', 'What it prints'].map(esc), kinds.filter((s: any) => words.symbols[s.name].needs)
-        .map((s: any) => [drawn(s.name), code(words.symbols[s.name].needs), code(`NEEDS ${words.symbols[s.name].prints}`)]))
+        .map((s: any) => [drawn(s.name), either(words.symbols[s.name].needs), either(words.symbols[s.name].prints, 'NEEDS ')]))
     },
     'colors': () => colors(false),
     'colors-constants': () => colors(true),

@@ -10,6 +10,7 @@
     "SER": { "expects": "The serial port", "needs": "HW_SC", "prints": "SER" },
     "JOY": { "expects": "A joystick", "needs": "HW_GPIO", "prints": "VIA" },
     "KEY": { "expects": "A keyboard", "needs": "HW_GPIO", "prints": "VIA" },
+    "PAD": { "expects": "A pair of paddles. SID or VIA beside it says what reads them", "needs": "HW_SID or HW_GPIO", "prints": "SID or VIA" },
     "SID": { "expects": "Sound", "needs": "HW_SID", "prints": "SID" },
     "CF": { "expects": "Storage: a CompactFlash card, or an SD card in its place", "needs": "HW_CF", "prints": "CF" },
     "RTC": { "expects": "The clock, or the memory it keeps with the power off", "needs": "HW_RTC", "prints": "RTC" },
@@ -23,6 +24,7 @@
     "TMS or VDP": "Either video card, with the BIOS that goes with it",
     "TMS or VDP or SER": "A screen on either video card, or a terminal on the serial port",
     "JOY or KEY": "A joystick or a keyboard",
+    "JOY or PAD": "A joystick or a pair of paddles",
     "1 MHZ or 2 MHZ": "Either speed"
   },
   "bios": "That BIOS, or a later one with the same first number"

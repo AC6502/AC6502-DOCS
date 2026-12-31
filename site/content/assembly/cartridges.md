@@ -166,6 +166,7 @@ NEEDS VIA
 
 - **Leave the outline symbols out.** The cartridge works without those parts, so check `HW_PRESENT` where you use them.
 - **A joystick and a keyboard are both `VIA`,** the chip that reads them. The machine can't tell what is plugged into it.
+- **Paddles are `SID` or `VIA`,** whichever reads them. `PAD` is on the label only.
 - **With no video card,** the message goes to the serial port.
 - **It doesn't check the speed or the BIOS.** Nothing in the machine reports its speed, so only the label can. `KernalVersion`
   gives [the BIOS's version](/assembly/detection#which-rom-am-i-on).

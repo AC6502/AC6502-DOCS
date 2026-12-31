@@ -31,6 +31,7 @@ Every socket, plug and header on the VCS, and what is on each pin.
 | **Cartridge** | 2 × 20 card edge, standing up behind the keyboard | Cartridges |
 | **Bus** | 2 × 20 box header | The whole 65C02 bus, for anything you build |
 | **Port A / B** | Two 2 × 6 box headers | A GPIO Helper as a joystick, or a circuit of your own |
+| **Paddles** | 1 × 4 pin header | Two paddles for the SID chip's own inputs |
 ::
 
 ::machine{name="cob"}
@@ -40,6 +41,7 @@ Every socket, plug and header on the VCS, and what is on each pin.
 | **Video** | RCA jack, yellow: composite | The Video Card |
 | **Video** | VGA | The VGA Card |
 | **Audio** | Two RCA jacks, with the same sound on both | The Sound Card |
+| **Paddles** | 1 × 4 pin header | The Sound Card, from Rev 1.1 |
 | **Serial** | DB-9 female | The Serial Card |
 | **Serial** | DB-9 male | The Serial Card Pro |
 | **Port A / B** | Two 2 × 6 box headers | The GPIO Card, for the Keyboard Encoder Helper |
@@ -410,11 +412,25 @@ gives each header's reference on the board, and the same headers on the other
 AC6502 boards.
 ::::
 
-::::machine{name="vcs"}
+::::machine{name="ace cob vcs"}
 ## Paddles
 
-The SID chip has two inputs of its own, for paddles. They are on a 1 × 4 header: pin 1 is ground, pins 2 and 3 are the two
-inputs, and pin 4 is `VCC`.
+The SID chip has two inputs of its own, for paddles. They are on a 1 × 4 header.
+
+::machine{name="cob"}
+It is on the Sound Card, from Rev 1.1.
+::
+
+| Pin | Signal |
+|---|---|
+| 1 | `GND` |
+| 2 | `POTY`, read at `$981A` |
+| 3 | `POTX`, read at `$9819` |
+| 4 | `VCC` |
+
+A paddle is a variable resistor between `VCC` and its input. The SID's datasheet also asks for a capacitor from each
+input to ground, 1000 pF with a 470 kΩ paddle. The board doesn't have them, so add them to whatever you plug in. Paddles
+haven't been tried on an AC6502 yet.
 ::::
 
 ::::machine{name="dev"}
